@@ -13,39 +13,9 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:65
-msgid "{chain} codes were invalidated in a row"
-msgstr "सलग {chain} कोड अवैध झाले"
-
-#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:24
 msgid "{count, plural, one {# result} other {# results}}"
 msgstr "{count, plural, one {# निकाल} other {# निकाल}}"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:19
-msgid "{count} to fix"
-msgstr "{count} दुरुस्त करायचे"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:23
-msgid "{current} of {total}, {name}"
-msgstr "{total} पैकी {current}, {name}"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:24
-msgid "{current} of {total}, {name}, {errors} to fix"
-msgstr "{total} पैकी {current}, {name}, {errors} दुरुस्त करायचे"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:13
-msgid "{done} of {total}"
-msgstr "{total} पैकी {done}"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:14
-msgid "{done} of {total} {unit}"
-msgstr "{total} {unit} पैकी {done}"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:25
@@ -88,44 +58,9 @@ msgid "{figure} can't be recorded — the value is out of range."
 msgstr "{figure} नोंदवता येत नाही — मूल्य मर्यादेबाहेर आहे."
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:16
-msgid "{flow} · Step {current} of {total}"
-msgstr "{flow} · {total} पैकी पायरी {current}"
-
-#. js-lingui-explicit-id
 #: src/copy/data-table.ts:15
 msgid "{from}–{to} of {total}"
 msgstr "{total} पैकी {from}–{to}"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:42
-msgid "{left, plural, one {# try left} other {# tries left}} on this code."
-msgstr "या कोडवर {left, plural, one {# प्रयत्न शिल्लक आहे} other {# प्रयत्न शिल्लक आहेत}}."
-
-#. js-lingui-explicit-id
-#: src/copy/connection.ts:15
-msgid "{message} Last tried at {time}."
-msgstr "{message} शेवटचा प्रयत्न: {time}."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:16
-msgid "{n}-digit code"
-msgstr "{n} अंकी कोड"
-
-#. js-lingui-explicit-id
-#: src/copy/invite-answer.ts:15
-msgid "{name} asks for a new invite"
-msgstr "{name} नवे आमंत्रण मागत आहेत"
-
-#. js-lingui-explicit-id
-#: src/copy/join-request.ts:10
-msgid "{name} asks to join"
-msgstr "{name} सामील होऊ इच्छितात"
-
-#. js-lingui-explicit-id
-#: src/copy/invite-answer.ts:11
-msgid "{name} declined the invite"
-msgstr "{name} यांनी आमंत्रण नाकारले"
 
 #. js-lingui-explicit-id
 #: src/copy/data-table.ts:23
@@ -133,69 +68,9 @@ msgid "{name} moved to {stage}"
 msgstr "{name} — आता {stage} टप्प्यात"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:35
-msgid "{name}, last seen {time}"
-msgstr "{name}, शेवटचे {time} वाजता दिसले"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:34
-msgid "{name}, live"
-msgstr "{name}, लाइव्ह"
-
-#. js-lingui-explicit-id
 #: src/copy/explainer.ts:9
 msgid "{page} of {total}"
 msgstr "{total} पैकी {page}"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:63
-msgid "{perWindow} codes in {windowMinutes} minutes is the limit"
-msgstr "{windowMinutes} मिनिटांत {perWindow} कोड ही मर्यादा आहे"
-
-#. js-lingui-explicit-id
-#: src/copy/join-request.ts:11
-msgid "{phone} asked to be added to {company}."
-msgstr "{phone} यांनी {company} मध्ये जोडले जाण्याची विनंती केली आहे."
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:32
-msgid "{pin}, draggable"
-msgstr "{pin}, ओढता येते"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:18
-msgid "{state} · optional"
-msgstr "{state} · पर्यायी"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:46
-msgid "{tries} wrong tries use a code up"
-msgstr "{tries} चुकीचे प्रयत्न एक कोड संपवतात"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:44
-msgid "A code lasts {codeMinutes} minutes"
-msgstr "एक कोड {codeMinutes} मिनिटे टिकतो"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:13
-msgid "A site shows here once its address is set."
-msgstr "पत्ता नोंदवल्यावर साइट इथे दिसेल."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:58
-msgid "About code limits"
-msgstr "कोडच्या मर्यादेबद्दल"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:81
-msgid "About linking your number"
-msgstr "नंबर जोडण्याबद्दल"
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:16
-msgid "Ask your admin to restore your access, or sign in with another account."
-msgstr "तुमचा प्रवेश परत मिळवण्यासाठी तुमच्या अ‍ॅडमिनला सांगा, किंवा दुसऱ्या खात्याने साइन इन करा."
 
 #. js-lingui-explicit-id
 #: src/copy/explainer.ts:8
@@ -203,44 +78,14 @@ msgid "Back"
 msgstr "मागे"
 
 #. js-lingui-explicit-id
-#: src/copy/app-frame.ts:14
+#: src/copy/app-frame.ts:13
 msgid "Breadcrumb"
 msgstr "नेव्हिगेशन मार्ग"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:28
-msgid "Call again"
-msgstr "पुन्हा कॉल करा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:36
-msgid "Call me with the code"
-msgstr "कोडसह मला कॉल करा"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:9
-msgid "Cancel"
-msgstr "रद्द करा"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:15
 msgid "Capped at the {bound} maximum."
 msgstr "कमाल {bound} वर थांबवले."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:14
-msgid "Change language"
-msgstr "भाषा बदला"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:15
-msgid "Change number"
-msgstr "नंबर बदला"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:41
-msgid "Check the SMS, or send a new code."
-msgstr "SMS तपासा, किंवा नवीन कोड पाठवा."
 
 #. js-lingui-explicit-id
 #: src/copy/charts.ts:6
@@ -259,49 +104,14 @@ msgid "Clear search"
 msgstr "शोध साफ करा"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:13
+#: src/copy/app-frame.ts:20
 msgid "Close"
 msgstr "बंद करा"
 
 #. js-lingui-explicit-id
-#: src/copy/app-frame.ts:13
+#: src/copy/app-frame.ts:12
 msgid "Close the menu"
 msgstr "मेनू बंद करा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:38
-msgid "Code filled from your SMS"
-msgstr "तुमच्या SMS मधून कोड भरला"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:59
-msgid "Code limits"
-msgstr "कोडची मर्यादा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:70
-msgid "company setup"
-msgstr "कंपनी सेटअप"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:79
-msgid "Confirm your mobile number"
-msgstr "तुमचा मोबाइल नंबर निश्चित करा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:72
-msgid "Continue with Google"
-msgstr "Google ने पुढे चला"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:73
-msgid "Continue with Google. Signs you in to the same account as your mobile number."
-msgstr "Google ने पुढे चला. तुमच्या मोबाइल नंबरच्याच खात्यात साइन इन करते."
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:18
-msgid "Couldn't load the map"
-msgstr "नकाशा लोड होऊ शकला नाही"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:10
@@ -316,114 +126,9 @@ msgid "Decrease value"
 msgstr "मूल्य कमी करा"
 
 #. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:16
-msgid "done"
-msgstr "झाले"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:29
-msgid "Done"
-msgstr "झाले"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:28
-msgid "Drag map to adjust"
-msgstr "जुळवण्यासाठी नकाशा ओढा"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:22
-msgid "Drop files here or tap to browse · JPG or PNG up to {size} MB"
-msgstr "फाइल इथे सोडा किंवा निवडण्यासाठी टॅप करा · JPG किंवा PNG, {size} MB पर्यंत"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:23
-msgid "Drop files here or tap to browse · PDF up to {size} MB"
-msgstr "फाइल इथे सोडा किंवा निवडण्यासाठी टॅप करा · PDF, {size} MB पर्यंत"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:40
-msgid "Enter all {n} digits."
-msgstr "सर्व {n} अंक भरा."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:17
-msgid "Enter the code"
-msgstr "कोड टाका"
-
-#. js-lingui-explicit-id
-#: src/copy/door-story.ts:6
-msgid "Every rooftop, from the first call to the last payment."
-msgstr "प्रत्येक छप्पर, पहिल्या कॉलपासून शेवटच्या पेमेंटपर्यंत."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:35
-msgid "Get the code by call"
-msgstr "कॉलवर कोड मिळवा"
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:23
-msgid "Go to home"
-msgstr "होमवर जा"
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:22
-msgid "Go to sign in"
-msgstr "साइन इनवर जा"
-
-#. js-lingui-explicit-id
-#: src/copy/app-frame.ts:16
+#: src/copy/app-frame.ts:15
 msgid "Go to the page"
 msgstr "पेजवर जा"
-
-#. js-lingui-explicit-id
-#: src/copy/door-greeting.ts:11
-msgid "Good afternoon"
-msgstr "शुभ दुपार"
-
-#. js-lingui-explicit-id
-#: src/copy/door-greeting.ts:12
-msgid "Good evening"
-msgstr "शुभ संध्याकाळ"
-
-#. js-lingui-explicit-id
-#: src/copy/door-greeting.ts:10
-msgid "Good morning"
-msgstr "सुप्रभात"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:77
-msgid "Google sign-in did not finish"
-msgstr "Google ने साइन इन पूर्ण झाले नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:82
-msgid "How linking works"
-msgstr "जोडणी कशी होते"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:67
-msgid "If it keeps failing, tell your company admin."
-msgstr "हे वारंवार अयशस्वी होत असेल, तर तुमच्या कंपनीच्या ॲडमिनला सांगा."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:86
-msgid "If this number already has an account, the Google login joins it. If it does not, the code takes you into company signup with the number carried in — the same rule as the front door."
-msgstr "या नंबरचे आधीच खाते असेल, तर Google लॉगिन त्याला जोडले जाते. नसेल, तर कोड तुम्हाला नंबरसह कंपनी साइनअपमध्ये नेतो — मुख्य दारासारखाच नियम."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:103
-msgid "If you've signed in with Google before, it still works."
-msgstr "तुम्ही आधी Google ने साइन इन केले असेल, तर ते अजूनही चालते."
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:37
-msgid "Imagery {date}"
-msgstr "इमेजरी {date}"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:30
-msgid "In progress"
-msgstr "सुरू आहे"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:11
@@ -438,64 +143,24 @@ msgid "Increase value"
 msgstr "मूल्य वाढवा"
 
 #. js-lingui-explicit-id
-#: src/copy/connection.ts:12
-msgid "It may be your connection or ours. Try again in a moment."
-msgstr "हे तुमच्या कनेक्शनमुळे किंवा आमच्या बाजूने असू शकते. थोड्या वेळाने पुन्हा प्रयत्न करा."
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:36
-msgid "last seen {time}"
-msgstr "शेवटचे {time} वाजता दिसले"
-
-#. js-lingui-explicit-id
-#: src/copy/door-story.ts:7
-msgid "Leads, surveys, 3D design, proposals and payments in one calm place, on the phone and at the desk."
-msgstr "लीड, सर्व्हे, 3D डिझाइन, प्रस्ताव आणि पेमेंट एकाच शांत ठिकाणी, फोनवर आणि डेस्कवरही."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:95
-msgid "Links {email}"
-msgstr "{email} जोडते"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:11
-msgid "Loading map"
-msgstr "नकाशा लोड होत आहे"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:31
-msgid "Location confirmed"
-msgstr "स्थानाची पुष्टी झाली"
-
-#. js-lingui-explicit-id
-#: src/copy/app-frame.ts:9
+#: src/copy/app-frame.ts:8
 msgid "Main menu"
 msgstr "मुख्य मेनू"
 
 #. js-lingui-explicit-id
-#: src/copy/app-frame.ts:10
+#: src/copy/app-frame.ts:9
 msgid "Make the menu narrow"
 msgstr "मेनू लहान करा"
 
 #. js-lingui-explicit-id
-#: src/copy/app-frame.ts:11
+#: src/copy/app-frame.ts:10
 msgid "Make the menu wide"
 msgstr "मेनू मोठा करा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:9
-msgid "Mobile number"
-msgstr "मोबाइल नंबर"
 
 #. js-lingui-explicit-id
 #: src/copy/data-table.ts:22
 msgid "Move to {stage}"
 msgstr "{stage} मध्ये हलवा"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:31
-msgid "Needs fixing"
-msgstr "दुरुस्त करायचे आहे"
 
 #. js-lingui-explicit-id
 #: src/copy/explainer.ts:7
@@ -513,89 +178,14 @@ msgid "Next page"
 msgstr "पुढचे पेज"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:22
-msgid "Next step"
-msgstr "पुढची पायरी"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:14
-msgid "No map imagery for this area"
-msgstr "या भागासाठी नकाशाची इमेजरी नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:57
-msgid "No more codes for {windowMinutes} minutes"
-msgstr "{windowMinutes} मिनिटे आणखी कोड नाहीत"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:12
-msgid "No sites to show"
-msgstr "दाखवण्यासाठी कोणतीही साइट नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:18
-msgid "not started"
-msgstr "सुरू झाले नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:32
-msgid "Not started"
-msgstr "सुरू झाले नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:90
-msgid "Not you? Use a different Google account"
-msgstr "तुम्ही नाही? दुसरे Google खाते वापरा"
-
-#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:26
 msgid "Nothing found for “{query}”"
 msgstr "“{query}” साठी काही सापडले नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/app-frame.ts:12
+#: src/copy/app-frame.ts:11
 msgid "Open the menu"
 msgstr "मेनू उघडा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:76
-msgid "Opening Google sign-in"
-msgstr "Google साइन इन उघडत आहोत"
-
-#. js-lingui-explicit-id
-#: src/copy/boot.ts:6
-msgid "Opening Raylinea"
-msgstr "Raylinea उघडत आहे"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:17
-msgid "Optional"
-msgstr "पर्यायी"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:71
-msgid "or"
-msgstr "किंवा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:24
-msgid "Paused for"
-msgstr "या नंबरसाठी थांबवले"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:30
-msgid "Pin pending"
-msgstr "पिन प्रलंबित"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:25
-msgid "Place the pin — tap the map, or press Enter to place it at the centre"
-msgstr "पिन लावा — नकाशावर टॅप करा, किंवा मध्यभागी लावण्यासाठी Enter दाबा"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:33
-msgid "Position"
-msgstr "स्थान"
 
 #. js-lingui-explicit-id
 #: src/copy/date-picker.ts:8
@@ -608,67 +198,12 @@ msgid "Previous page"
 msgstr "मागचे पेज"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:21
-msgid "Previous step"
-msgstr "मागची पायरी"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:14
-msgid "Progress"
-msgstr "प्रगती"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:83
-msgid "Raylinea accounts are mobile numbers. Google never makes a second account."
-msgstr "Raylinea खाती मोबाइल नंबर असतात. Google मुळे कधीही दुसरे खाते तयार होत नाही."
-
-#. js-lingui-explicit-id
-#: src/copy/connection.ts:11
-msgid "Raylinea could not be reached"
-msgstr "Raylinea शी संपर्क होऊ शकला नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:56
-msgid "Raylinea could not be reached, from your side or ours."
-msgstr "Raylinea शी संपर्क होऊ शकला नाही, तुमच्या बाजूने किंवा आमच्या."
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:24
-msgid "Recentre — keeps this zoom"
-msgstr "पुन्हा मध्यभागी आणा — हा झूम कायम राहतो"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:16
-msgid "Remove {name}"
-msgstr "{name} काढा"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:15
-msgid "Remove photo"
-msgstr "फोटो काढा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:31
-msgid "Resend code in {time}"
-msgstr "{time} मध्ये कोड पुन्हा पाठवा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:32
-msgid "Resend code, available in {seconds, plural, one {# second} other {# seconds}}"
-msgstr "कोड पुन्हा पाठवा, {seconds, plural, one {# सेकंदात} other {# सेकंदांत}} उपलब्ध"
-
-#. js-lingui-explicit-id
 #: src/copy/number-field.ts:14
 msgid "Rounded up to the {bound} minimum."
 msgstr "किमान {bound} पर्यंत वाढवले."
 
 #. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:17
-msgid "running"
-msgstr "चालू आहे"
-
-#. js-lingui-explicit-id
-#: src/copy/app-frame.ts:15
+#: src/copy/app-frame.ts:14
 msgid "Search"
 msgstr "शोधा"
 
@@ -678,7 +213,7 @@ msgid "Search a name, a phone number or a page"
 msgstr "नाव, फोन नंबर किंवा पेज शोधा"
 
 #. js-lingui-explicit-id
-#: src/copy/app-frame.ts:20
+#: src/copy/app-frame.ts:19
 msgid "Search everything"
 msgstr "सर्व काही शोधा"
 
@@ -698,229 +233,14 @@ msgid "Select an option"
 msgstr "एक पर्याय निवडा"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:26
-msgid "Send a new code"
-msgstr "नवीन कोड पाठवा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:11
-msgid "Send code"
-msgstr "कोड पाठवा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:27
-msgid "Send it again"
-msgstr "पुन्हा पाठवा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:94
-msgid "Send the code by SMS and link this Google login"
-msgstr "SMS ने कोड पाठवा आणि हे Google लॉगिन जोडा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:29
-msgid "Send the SMS again"
-msgstr "SMS पुन्हा पाठवा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:12
-msgid "Sending the code"
-msgstr "कोड पाठवत आहोत"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:18
-msgid "Sent by SMS to"
-msgstr "SMS ने या नंबरवर पाठवला"
-
-#. js-lingui-explicit-id
 #: src/copy/data-table.ts:24
 msgid "Show more ({count} left)"
 msgstr "आणखी दाखवा ({count} बाकी)"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:7
-msgid "Sign in"
-msgstr "साइन इन करा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:55
-msgid "Sign in again to go on from where you were."
-msgstr "जिथे होता तिथून पुढे जाण्यासाठी पुन्हा साइन इन करा."
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:19
-msgid "Sign in with another account"
-msgstr "दुसऱ्या खात्याने साइन इन करा"
-
-#. js-lingui-explicit-id
-#: src/copy/company-signup.ts:2
-msgid "Sign in with this number"
-msgstr "या नंबरने साइन इन करा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:100
-msgid "Sign in with this number. The code is already verified."
-msgstr "या नंबरने साइन इन करा. कोड आधीच तपासला आहे."
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:6
-msgid "Sign out"
-msgstr "साइन आउट करा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:89
-msgid "Signing in with Google"
-msgstr "Google ने साइन इन करत आहात"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:104
-msgid "SMS codes are paused for {lockMinutes} minutes, so linking waits."
-msgstr "SMS कोड {lockMinutes} मिनिटांसाठी थांबवले आहेत, म्हणून जोडणे थांबले आहे."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:64
-msgid "SMS codes paused for {lockMinutes} minutes"
-msgstr "SMS कोड {lockMinutes} मिनिटांसाठी थांबवले"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:53
-msgid "Something on our side failed"
-msgstr "आमच्या बाजूने काहीतरी बिघडले"
-
-#. js-lingui-explicit-id
 #: src/copy/data-table.ts:21
 msgid "Stages"
 msgstr "टप्पे"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:15
-msgid "Step {current} of {total}"
-msgstr "{total} पैकी पायरी {current}"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:20
-msgid "Step {current} of {total}, {name}, {count} to fix"
-msgstr "{total} पैकी पायरी {current}, {name}, {count} दुरुस्त करायचे"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:37
-msgid "Step {current} of {total}, {name}, done"
-msgstr "{total} पैकी पायरी {current}, {name}, झाले"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:38
-msgid "Step {current} of {total}, {name}, in progress"
-msgstr "{total} पैकी पायरी {current}, {name}, सुरू आहे"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:39
-msgid "Step {current} of {total}, {name}, needs fixing"
-msgstr "{total} पैकी पायरी {current}, {name}, दुरुस्त करायचे आहे"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:40
-msgid "Step {current} of {total}, {name}, not started"
-msgstr "{total} पैकी पायरी {current}, {name}, सुरू झाले नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:15
-msgid "Step {step} of {total}"
-msgstr "{total} पैकी पायरी {step}"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:13
-msgid "Steps"
-msgstr "पायऱ्या"
-
-#. js-lingui-explicit-id
-#: src/copy/connection.ts:13
-msgid "Still no answer from Raylinea."
-msgstr "Raylinea कडून अजूनही उत्तर नाही."
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:11
-msgid "Stop watching"
-msgstr "पाहणे थांबवा"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:10
-msgid "Stops the work — nothing further is computed."
-msgstr "काम थांबवते — पुढे काहीही मोजले जाणार नाही."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:69
-msgid "Taking you to {destination}"
-msgstr "तुम्हाला {destination} कडे नेत आहोत"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:26
-msgid "Tap to browse · JPG or PNG up to {size} MB"
-msgstr "निवडण्यासाठी टॅप करा · JPG किंवा PNG, {size} MB पर्यंत"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:27
-msgid "Tap to browse · PDF up to {size} MB"
-msgstr "निवडण्यासाठी टॅप करा · PDF, {size} MB पर्यंत"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:10
-msgid "Tap to capture or upload"
-msgstr "फोटो काढण्यासाठी किंवा अपलोड करण्यासाठी टॅप करा"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:29
-msgid "Tap to place, or drag the map"
-msgstr "लावण्यासाठी टॅप करा, किंवा नकाशा ओढा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:39
-msgid "That code did not match"
-msgstr "तो कोड जुळला नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:43
-msgid "That code has expired"
-msgstr "त्या कोडची मुदत संपली"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:45
-msgid "That code is used up"
-msgstr "तो कोड संपला आहे"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:11
-msgid "That file is over {size} MB. Retake the photo at a lower resolution or pick a smaller file."
-msgstr "ही फाइल {size} MB पेक्षा मोठी आहे. फोटो कमी रिझोल्यूशनवर पुन्हा काढा किंवा लहान फाइल निवडा."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:10
-msgid "That is {typed} digits. A mobile number here has {needed}."
-msgstr "हे {typed} अंक आहेत. इथे मोबाइल नंबरमध्ये {needed} अंक असतात."
-
-#. js-lingui-explicit-id
-#: src/copy/connection.ts:14
-msgid "That is taking too long to answer."
-msgstr "उत्तर यायला खूप वेळ लागत आहे."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:49
-msgid "The call did not go through"
-msgstr "कॉल लागला नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:47
-msgid "The code did not send"
-msgstr "कोड पाठवला गेला नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:98
-msgid "The code was correct for"
-msgstr "कोड या नंबरसाठी बरोबर होता"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:23
-msgid "The code we checked was for"
-msgstr "आम्ही तपासलेला कोड या नंबरसाठी होता"
 
 #. js-lingui-explicit-id
 #: src/copy/charts.ts:5
@@ -938,54 +258,9 @@ msgid "The next ones did not come."
 msgstr "पुढचे आले नाहीत."
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:50
-msgid "The phone network turned it away"
-msgstr "फोन नेटवर्कने तो परत पाठवला"
-
-#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:28
 msgid "The search did not answer"
 msgstr "शोधाकडून उत्तर आले नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:48
-msgid "The SMS network turned it away"
-msgstr "SMS नेटवर्कने तो परत पाठवला"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:12
-msgid "The work keeps running on the server."
-msgstr "काम सर्व्हरवर चालू राहते."
-
-#. js-lingui-explicit-id
-#: src/copy/invite-answer.ts:16
-msgid "Their invite to {company} ran out. Send a new one from Team."
-msgstr "{company} साठीच्या त्यांच्या आमंत्रणाची मुदत संपली आहे. टीममधून नवे आमंत्रण पाठवा."
-
-#. js-lingui-explicit-id
-#: src/copy/invite-answer.ts:12
-msgid "They said the invite to {company} was not for them. The link no longer works."
-msgstr "{company} चे आमंत्रण त्यांच्यासाठी नव्हते, असे त्यांनी सांगितले. लिंक आता चालत नाही."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:97
-msgid "This Google login cannot be linked"
-msgstr "हे Google लॉगिन जोडता येत नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:15
-msgid "This location has no tiles from our provider. The address and the recorded coordinates are still exact."
-msgstr "या ठिकाणासाठी आमच्या प्रदात्याकडून कोणतीही टाइल नाही. पत्ता आणि नोंदवलेले निर्देशांक तरीही अचूक आहेत."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:99
-msgid "This number is linked to another Google account"
-msgstr "हा नंबर दुसऱ्या Google खात्याला जोडलेला आहे"
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:21
-msgid "This page does not exist"
-msgstr "हे पान अस्तित्वात नाही"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:22
@@ -1001,19 +276,8 @@ msgstr "उघडण्यासाठी"
 #: src/copy/app-frame.ts:29
 #: src/copy/charts.ts:7
 #: src/copy/data-table.ts:11
-#: src/copy/sign-in.ts:37
 msgid "Try again"
 msgstr "पुन्हा प्रयत्न करा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:78
-msgid "Try again, or use your number."
-msgstr "पुन्हा प्रयत्न करा, किंवा तुमचा नंबर वापरा."
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:8
-msgid "Try again. If it keeps failing, tell your admin what you were doing."
-msgstr "पुन्हा प्रयत्न करा. वारंवार अयशस्वी होत असल्यास, तुम्ही काय करत होता ते तुमच्या अ‍ॅडमिनला सांगा."
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:27
@@ -1021,141 +285,6 @@ msgid "Try fewer letters, or a phone number."
 msgstr "कमी अक्षरे किंवा फोन नंबर लिहून पहा."
 
 #. js-lingui-explicit-id
-#: src/copy/dropzone.ts:14
-msgid "Uploaded photo"
-msgstr "अपलोड केलेला फोटो"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:9
-msgid "Uploading…"
-msgstr "अपलोड होत आहे…"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:91
-msgid "Use a different Google account"
-msgstr "दुसरे Google खाते वापरा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:92
-msgid "Use my number instead"
-msgstr "त्याऐवजी माझा नंबर वापरा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:93
-msgid "Use my number instead. Goes back to the phone step."
-msgstr "त्याऐवजी माझा नंबर वापरा. फोनच्या पायरीवर परत जाते."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:25
-msgid "Verify and sign in"
-msgstr "तपासा आणि साइन इन करा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:96
-msgid "Verify the code, link this Google login and sign in"
-msgstr "कोड तपासा, हे Google लॉगिन जोडा आणि साइन इन करा"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:22
-msgid "We call and read the code out to"
-msgstr "आम्ही कॉल करून या नंबरवर कोड वाचून सांगतो"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:52
-msgid "We could not place the call"
-msgstr "आम्ही कॉल करू शकलो नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:51
-msgid "We could not send the code"
-msgstr "आम्ही कोड पाठवू शकलो नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:66
-msgid "We could not sign you in"
-msgstr "आम्ही तुम्हाला साइन इन करू शकलो नाही"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:21
-msgid "We read the code out to"
-msgstr "आम्ही कॉलवर या नंबरला कोड वाचून सांगितला"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:20
-msgid "We tried to call"
-msgstr "आम्ही कॉल करण्याचा प्रयत्न केला"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:19
-msgid "We tried to send by SMS to"
-msgstr "आम्ही SMS ने या नंबरवर पाठवण्याचा प्रयत्न केला"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:80
-msgid "We'll link this Google login to your number."
-msgstr "आम्ही हे Google लॉगिन तुमच्या नंबरला जोडू."
-
-#. js-lingui-explicit-id
-#: src/copy/door-greeting.ts:14
-msgid "Welcome"
-msgstr "स्वागत आहे"
-
-#. js-lingui-explicit-id
-#: src/copy/door-greeting.ts:13
-msgid "Welcome back"
-msgstr "पुन्हा स्वागत आहे"
-
-#. js-lingui-explicit-id
 #: src/copy/data-table.ts:8
 msgid "What to do with {name}"
 msgstr "{name} साठी काय करायचे"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:68
-msgid "You are in"
-msgstr "तुम्ही आत आहात"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:60
-msgid "You can ask for {perWindow} codes every {windowMinutes} minutes, and {day} a day."
-msgstr "तुम्ही दर {windowMinutes} मिनिटांत {perWindow} कोड, आणि दिवसाला {day} कोड मागू शकता."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:54
-msgid "You were signed out"
-msgstr "तुम्ही साइन आउट झाला होता"
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:15
-msgid "Your access was removed"
-msgstr "तुमचा प्रवेश काढून टाकला आहे"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:8
-msgid "Your mobile number is your Raylinea account."
-msgstr "तुमचा मोबाइल नंबर हेच तुमचे Raylinea खाते आहे."
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:23
-msgid "Zoom {level}"
-msgstr "झूम {level}"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:19
-msgid "Zoom in"
-msgstr "झूम इन करा"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:21
-msgid "Zoom in — level {level}"
-msgstr "झूम इन करा — स्तर {level}"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:20
-msgid "Zoom out"
-msgstr "झूम आउट करा"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:22
-msgid "Zoom out — level {level}"
-msgstr "झूम आउट करा — स्तर {level}"

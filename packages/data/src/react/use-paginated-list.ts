@@ -33,7 +33,7 @@ export function usePaginatedList<TItem extends { id: string }>({
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages, lastPageParam) => {
       // An empty page ends the list even when totalCount disagrees. The recipe counts rows
-      // and totals in two separate queries (apps/api/CLAUDE.md), so a concurrent delete can
+      // and totals in two separate queries, so a concurrent delete can
       // leave totalCount above what the table will actually yield — without this the button
       // stays live forever and every press fetches another empty page.
       if (lastPage.items.length === 0) {

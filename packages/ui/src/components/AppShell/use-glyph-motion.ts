@@ -45,7 +45,7 @@ function reach(target: EventTarget | null, from: EventTarget | null): void {
   if (pressed === null || (from instanceof Node && pressed.contains(from))) return;
   const held = pressed.hasChildNodes() ? pressed : (pressed.parentElement ?? pressed);
   const own = held.closest(PRESSED);
-  for (const glyph of held.querySelectorAll('.hg-shell-glyph')) {
+  for (const glyph of held.querySelectorAll('.rl-shell-glyph')) {
     const name = glyphs.get(glyph);
     if (name !== undefined && glyph.closest(PRESSED) === own) play(glyph, name);
   }

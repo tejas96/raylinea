@@ -12,7 +12,7 @@ export function Avatar({ name, hue, size = 32 }: AvatarProps) {
       data-slot="avatar"
       aria-hidden="true"
       data-hue={hue}
-      className={cn('hg-hue grid shrink-0 place-items-center rounded-full text-xs', SIDE[size])}
+      className={cn('rl-hue grid shrink-0 place-items-center rounded-full text-xs', SIDE[size])}
     >
       {tenantInitials(name)}
     </span>

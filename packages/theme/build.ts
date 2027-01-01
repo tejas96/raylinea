@@ -1,7 +1,7 @@
 /**
  * packages/theme build — the typed tokens in `src/tokens/` are the one source. It emits:
- *   dist/tokens.css             the faces, every token in light, dark and field, reduced motion,
- *                               the keyframes and field mode's rules
+ *   dist/tokens.css             the faces, every token in light and dark, reduced motion, the
+ *                               keyframes
  *   dist/base.css               the element base
  *   dist/theme.js + .d.ts       the theme object, and the tokens and contrast pairs as code
  *   dist/tokens.json            the flat `--name` → light value map
@@ -16,7 +16,7 @@ import { measurePairs } from './src/contrast';
 import { lightTokenMap, renderTokensCss } from './src/emit-css';
 import { buildThemeObject, renderThemeTs } from './src/emit-theme';
 import { assertWeightsShipped, readBundledFaces } from './src/font-metrics';
-import { COLOR_TOKENS, DARK, FIELD_PALETTE, LIGHT } from './src/tokens/colors';
+import { COLOR_TOKENS, DARK, LIGHT } from './src/tokens/colors';
 import { BUNDLED_FACES, DISPLAY_WEIGHTS, FONT_STACKS, WEIGHTS } from './src/tokens/typography';
 
 const pkgDir = dirname(fileURLToPath(import.meta.url));
@@ -25,7 +25,7 @@ const distDir = join(pkgDir, 'dist');
 const fontsDir = join(pkgDir, 'assets', 'fonts');
 const css = (name: string) => readFileSync(join(srcDir, 'css', name), 'utf8');
 
-const MODES = { light: LIGHT, dark: DARK, field: FIELD_PALETTE } as const;
+const MODES = { light: LIGHT, dark: DARK } as const;
 
 function measureEveryMode() {
   const measured = Object.entries(MODES).map(([mode, palette]) => ({
@@ -75,10 +75,7 @@ function main() {
   const measured = measureEveryMode();
   copyFonts();
 
-  writeFileSync(
-    join(distDir, 'tokens.css'),
-    renderTokensCss(css('keyframes.css'), css('field-rules.css')),
-  );
+  writeFileSync(join(distDir, 'tokens.css'), renderTokensCss(css('keyframes.css')));
   writeFileSync(join(distDir, 'base.css'), css('base.css'));
   writeFileSync(join(distDir, 'tokens.json'), `${JSON.stringify(lightTokenMap(), null, 2)}\n`);
   writeFileSync(
@@ -91,7 +88,7 @@ function main() {
     display: scriptStack(FONT_STACKS.display, DISPLAY_WEIGHTS),
   });
   copyTokenSources();
-  writeFileSync(join(distDir, 'theme.ts'), renderThemeTs(theme, ''));
+  writeFileSync(join(distDir, 'theme.ts'), renderThemeTs(theme));
   writeFileSync(
     join(distDir, 'index.ts'),
     [
@@ -103,7 +100,7 @@ function main() {
     ].join('\n'),
   );
   console.log(
-    `theme build OK — ${COLOR_TOKENS.length} colours × 3 modes, ${measured[0]?.pairs.length} pairs green in each`,
+    `theme build OK — ${COLOR_TOKENS.length} colours × 2 modes, ${measured[0]?.pairs.length} pairs green in each`,
   );
 }
 

@@ -10,7 +10,7 @@ const layers: RefObject<() => void>[] = [];
  * press outside or a swipe only reports `onClose`, so a holder that asks first keeps the part open.
  * A part its holder mounts only while it is open goes with its own motion under `AnimatePresence`.
  *
- * Android's Back reaches the panel under an ask or a notice, which stands beside it and not inside
+ * Android's Back reaches the panel under an ask, which stands beside it and not inside
  * it. So whichever layer is told, the top one answers.
  */
 export function useOverlay(open: boolean, onClose: () => void) {

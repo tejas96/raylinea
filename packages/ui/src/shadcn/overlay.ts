@@ -7,7 +7,7 @@ export const SCRIM = 'fixed inset-0 z-60 bg-scrim';
 /** No focus ring: the surface takes the focus only so that its title is heard. `!` beats the page's ring. */
 export const OVERLAY_FOCUS = 'outline-none!';
 
-/** The surface: the card colour, its hairline and its shadow. `hg-float` is its ground (`primitives/Ground`). */
-export const OVERLAY = `hg-float bg-card text-card-foreground shadow-2xl ring ring-border ${OVERLAY_FOCUS}`;
+/** The surface: the card colour, its hairline and its shadow. `rl-float` is its ground (`primitives/Ground`). */
+export const OVERLAY = `rl-float bg-card text-card-foreground shadow-2xl ring ring-border ${OVERLAY_FOCUS}`;
 
 export const OVERLAY_TITLE = 'm-0 font-heading text-base font-semibold text-pretty';

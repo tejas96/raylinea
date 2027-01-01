@@ -2,7 +2,7 @@
   "name": "@raylinea/theme",
   "version": "0.0.1",
   "private": true,
-  "description": "Design tokens — one typed source (src/tokens), emitted as web CSS (light, dark, field) and a theme object.",
+  "description": "Design tokens — one typed source (src/tokens), emitted as web CSS (light, dark) and a theme object.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

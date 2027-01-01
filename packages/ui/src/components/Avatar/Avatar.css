@@ -1,17 +1,17 @@
 /* THE CATEGORY HUES — a person's face, and a Badge's kind tone, which takes this class too.
    Each hue is a token pair, its wash and its words, measured in light and dark. */
-.hg-hue[data-hue="ocean"] {
+.rl-hue[data-hue="ocean"] {
   background: var(--hue-ocean-bg);
   color: var(--hue-ocean-text);
 }
-.hg-hue[data-hue="teal"] {
+.rl-hue[data-hue="teal"] {
   background: var(--hue-teal-bg);
   color: var(--hue-teal-text);
 }
-.hg-hue[data-hue="plum"] {
+.rl-hue[data-hue="plum"] {
   background: var(--hue-plum-bg);
   color: var(--hue-plum-text);
 }
-.hg-hue[data-hue] {
+.rl-hue[data-hue] {
   font-weight: var(--fw-semibold);
 }

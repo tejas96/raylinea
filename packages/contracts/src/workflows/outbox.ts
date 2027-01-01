@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { inviteMessageWorkflow } from './invite-message';
+import { platformHealthcheckWorkflow } from './platform';
 import { defineWorkflow, type WorkflowDefinition, type WorkflowResult } from './registry';
 
 /**
@@ -41,9 +41,9 @@ export interface OutboxActivities {
  *
  * A stored event is parsed by its workflow's CURRENT input schema at dispatch, so a change to one
  * of these inputs must still parse every payload already stored, or it ships as expand, then
- * contract (`CLAUDE.md` §8).
+ * contract (`CLAUDE.md`).
  */
-const OUTBOX_WORKFLOWS: readonly WorkflowDefinition[] = [inviteMessageWorkflow];
+const OUTBOX_WORKFLOWS: readonly WorkflowDefinition[] = [platformHealthcheckWorkflow];
 
 export const OUTBOX_WORKFLOW_NAMES: readonly string[] = OUTBOX_WORKFLOWS.map(
   (definition) => definition.name,

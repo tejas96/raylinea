@@ -2,7 +2,7 @@
    `touch-min` is the least room a press takes: 36px for a mouse, 44px under a finger (WCAG 2.5.5).
    Focus ring and disabled treatment are owned here too; the press itself is `shadcn/press`. */
 
-.hg-pressable {
+.rl-pressable {
   min-width: var(--touch-min);
   min-height: var(--touch-min);
   display: inline-flex;
@@ -18,12 +18,12 @@
   cursor: pointer;
 }
 
-.hg-pressable:focus-visible {
+.rl-pressable:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
-.hg-pressable:disabled {
+.rl-pressable:disabled {
   color: var(--text-disabled);
   cursor: not-allowed;
 }
@@ -32,11 +32,11 @@
    on it, at no specificity, so a caller's own `position` always wins. A bounded ink is clipped to
    the target's own corners; it grows from the touch by transform and fades by opacity, in the
    target's own colour, so it reads on a filled and a bare target alike. */
-:where(.hg-pressable[data-inking]) {
+:where(.rl-pressable[data-inking]) {
   position: relative;
 }
 
-.hg-pressable-ink-clip {
+.rl-pressable-ink-clip {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -44,16 +44,16 @@
   pointer-events: none;
 }
 
-.hg-pressable-ink {
+.rl-pressable-ink {
   position: absolute;
   border-radius: 50%;
   background: currentColor;
   opacity: 0;
   pointer-events: none;
-  animation: hg-ink var(--dur-ambient) var(--ease-standard) forwards;
+  animation: rl-ink var(--dur-ambient) var(--ease-standard) forwards;
 }
 
-@keyframes hg-ink {
+@keyframes rl-ink {
   from {
     opacity: 0.16;
     transform: scale(0);

@@ -16,7 +16,7 @@ export function FieldLabel({
   children: TranslatedText;
 }) {
   return (
-    <label htmlFor={htmlFor} className={spokenOnly ? 'hg-spoken-only' : FIELD_LABEL}>
+    <label htmlFor={htmlFor} className={spokenOnly ? 'rl-spoken-only' : FIELD_LABEL}>
       {children}
     </label>
   );

@@ -19,7 +19,7 @@ interface TopBarOwnProps {
 export function TopBar({ bar, menu, wide, words }: TopBarOwnProps) {
   const keys = useSearchKeyCaps();
   return (
-    <header className="hg-top-bar sticky top-0 z-20 flex h-topbar shrink-0 items-center gap-2 border-0 border-b border-solid border-border bg-card px-3 md:gap-3 md:px-4">
+    <header className="rl-top-bar sticky top-0 z-20 flex h-topbar shrink-0 items-center gap-2 border-0 border-b border-solid border-border bg-card px-3 md:gap-3 md:px-4">
       <IconButton
         variant="ghost"
         label={menu.label}

@@ -16,11 +16,11 @@ export function IconTile({
   style,
 }: WebIconTileProps) {
   const vars = {
-    '--hg-icon-tile-size': `${size}px`,
-    '--hg-icon-tile-color': color,
+    '--rl-icon-tile-size': `${size}px`,
+    '--rl-icon-tile-color': color,
   } as CSSProperties;
   return (
-    <span className={classNames('hg-icon-tile', className)} style={{ ...vars, ...style }}>
+    <span className={classNames('rl-icon-tile', className)} style={{ ...vars, ...style }}>
       {children}
     </span>
   );

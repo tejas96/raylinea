@@ -3,8 +3,8 @@ import type { ErrorDetail } from '@raylinea/contracts';
 
 /**
  * Throw this whenever the route's contract declares a code that is NOT one of the base
- * codes — e.g. a deactivation declares 422 `LAST_OWNER`, while a plain
- * `UnprocessableEntityException` makes the filter emit the generic `DOMAIN_RULE_VIOLATION`.
+ * codes: a plain `UnprocessableEntityException` makes the filter emit the generic
+ * `DOMAIN_RULE_VIOLATION`, never the route's own code.
  *
  * `status` is REQUIRED, and that is deliberate: `httpStatusFor` knows only BASE codes, so a default
  * would answer a route-specific literal with the right code and a 500. The throw site always knows

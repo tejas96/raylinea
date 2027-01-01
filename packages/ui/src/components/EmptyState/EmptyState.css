@@ -1,11 +1,10 @@
-/* EmptyState — the empty/error state, centred on a page and at the start in a list. A soft brand bloom behind an icon tile, a
-   headline, an encouraging description and one primary action. Never leave a screen blank.
+/* EmptyState — the empty/error state, centred on a page and at the start in a list: an icon tile or
+   a scene, a headline, an encouraging description and one primary action. Never leave a screen blank.
 
-   The bloom is `BrandBloom`: the brand's light as atmosphere, never as information. The icon well
-   takes the control fill, flat — the well on the page, white in a tile — the opposite of what
-   holds it, as every control on the page is. */
+   The icon well takes the control fill, flat — the well on the page, white in a tile — the opposite
+   of what holds it, as every control on the page is. */
 
-.hg-empty-state {
+.rl-empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -13,17 +12,17 @@
   padding: var(--sp-12) var(--sp-6);
   gap: var(--sp-2);
   font-family: var(--font-sans);
-  animation: hg-rise var(--dur-emphasised) var(--ease-enter) backwards;
+  animation: rl-rise var(--dur-emphasised) var(--ease-enter) backwards;
 }
 
-.hg-empty-state-art {
+.rl-empty-state-art {
   position: relative;
   margin-bottom: var(--sp-3);
   display: grid;
   place-items: center;
 }
 
-.hg-empty-state-icon {
+.rl-empty-state-icon {
   position: relative;
   width: var(--sp-12);
   height: var(--sp-12);
@@ -31,7 +30,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--hg-control-fill);
+  background: var(--rl-control-fill);
   box-shadow:
     inset 0 1px 0 var(--glass-edge),
     0 0 0 1px var(--line-soft);
@@ -39,7 +38,7 @@
 }
 
 /* The title in the display face, as every title is. */
-.hg-empty-state-title {
+.rl-empty-state-title {
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--fs-figure);
@@ -50,7 +49,7 @@
   text-wrap: balance;
 }
 
-.hg-empty-state-description {
+.rl-empty-state-description {
   margin: 0;
   max-width: calc(var(--form-max) * 0.75);
   font-size: var(--fs-body-sm);
@@ -59,6 +58,6 @@
   text-wrap: pretty;
 }
 
-.hg-empty-state-action {
+.rl-empty-state-action {
   margin-top: var(--sp-4);
 }

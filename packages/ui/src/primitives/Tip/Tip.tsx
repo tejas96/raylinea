@@ -60,7 +60,7 @@ export function Tip({ name, reason, opener, children }: TipProps) {
       </Tooltip>
       {/* What a screen reader hears: the tip itself is hidden from it. */}
       {reason === undefined ? null : (
-        <span id={id} className="hg-spoken-only">
+        <span id={id} className="rl-spoken-only">
           {reason}
         </span>
       )}

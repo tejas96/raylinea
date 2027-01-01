@@ -62,7 +62,7 @@ function SpokenTable<Key extends string>({
   columns: readonly ChartColumn<Key>[];
 }) {
   return (
-    <div className="hg-spoken-only">
+    <div className="rl-spoken-only">
       <table>
         <caption>{label}</caption>
         <thead>
@@ -98,7 +98,7 @@ function WaitingChart({ label, series }: Pick<ColumnChartProps<string>, 'label' 
         {WAITING.map((height) => (
           <span
             key={height}
-            className="hg-skeleton block flex-1 rounded-xs"
+            className="rl-skeleton block flex-1 rounded-xs"
             style={{ height: `${height}%` }}
           />
         ))}

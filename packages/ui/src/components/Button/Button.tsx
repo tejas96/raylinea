@@ -96,7 +96,6 @@ export function Button({
       variant={VARIANT[variant]}
       size={SIZE[size]}
       className={cn(
-        'hg-button',
         toned !== undefined && TONE[toned],
         fullWidth && FULL_WIDTH,
         /* A label with a reason is there to be read, so it keeps the readable ink. */

@@ -22,18 +22,18 @@ export function RollingNumber({ value, variant = 'body', color, bold }: RollingN
     return () => watch.disconnect();
   }, []);
   return (
-    <Text as="span" variant={variant} color={color} bold={bold} className="hg-rolling">
-      <span className="hg-spoken-only">{value}</span>
-      <span ref={figure} className="hg-rolling-figure" aria-hidden="true">
+    <Text as="span" variant={variant} color={color} bold={bold}>
+      <span className="rl-spoken-only">{value}</span>
+      <span ref={figure} className="rl-rolling-figure" aria-hidden="true">
         {figureParts(value).map((part, index) =>
           part.kind === 'mark' ? (
             // biome-ignore lint/suspicious/noArrayIndexKey: a figure's places never reorder
             <span key={index}>{part.text}</span>
           ) : (
             // biome-ignore lint/suspicious/noArrayIndexKey: a figure's places never reorder
-            <span key={index} className="hg-rolling-digit" data-digit={part.digit}>
-              <span className="hg-rolling-sizer">{DIGITS[part.digit]}</span>
-              <span className="hg-rolling-strip">
+            <span key={index} className="rl-rolling-digit" data-digit={part.digit}>
+              <span className="rl-rolling-sizer">{DIGITS[part.digit]}</span>
+              <span className="rl-rolling-strip">
                 {DIGITS.map((digit) => (
                   <span key={digit}>{digit}</span>
                 ))}

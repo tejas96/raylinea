@@ -1,36 +1,12 @@
 /* Raylinea — shared component keyframes.
    Additive: no tokens, no rules on elements — only the named animations the composite
    components reference. Loops are dropped under prefers-reduced-motion. */
-/* A shell page arriving with its route fades in. Opacity only: a transform, even for 320ms, makes
-   the page the box every `position: fixed` part inside it measures against, so a head or a foot that
-   stands on the window would slide with the page. */
-@keyframes hg-page-enter {
-  from {
-    opacity: 0;
-  }
-}
-/* A note arriving over the page: from `--pop-rise` away (a phone's foot note drops from the head),
-   from a touch smaller. */
-@keyframes hg-pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(var(--pop-rise)) scale(var(--pop-scale));
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes hg-spin {
+@keyframes rl-spin {
   to {
     transform: rotate(360deg);
   }
 }
-/* An operation whose end is not known: a segment travelling the track. Used by PendingAction's
-   in-row mark and OperationProgress's indeterminate rail. Components render a static, dimmed,
-   full-width fill instead under reduced motion — they read the query rather than relying on a
-   no-op keyframe, because a segment frozen at 34% would read as a determinate third. */
-@keyframes hg-rise {
+@keyframes rl-rise {
   from {
     opacity: 0;
     transform: translateY(6px);
@@ -40,38 +16,8 @@
     transform: translateY(0);
   }
 }
-@keyframes hg-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes hg-indeterminate {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(300%);
-  }
-}
-/* A band of light crossing a hero once: in from the left, gone past the right. */
-@keyframes hg-sweep {
-  0% {
-    opacity: 0;
-    transform: translateX(-100%);
-  }
-  20% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(100%);
-  }
-}
 /* A skeleton's light passing over it while its read is out — the one shimmer, a transform. */
-@keyframes hg-shimmer {
+@keyframes rl-shimmer {
   0% {
     transform: translateX(-100%);
   }
@@ -80,15 +26,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  @keyframes hg-sweep {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 0;
-    }
-  }
-  @keyframes hg-shimmer {
+  @keyframes rl-shimmer {
     from {
       transform: none;
       opacity: 0;
@@ -100,20 +38,12 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  @keyframes hg-spin {
+  @keyframes rl-spin {
     to {
       transform: none;
     }
   }
-  @keyframes hg-indeterminate {
-    0% {
-      transform: none;
-    }
-    100% {
-      transform: none;
-    }
-  }
-  @keyframes hg-rise {
+  @keyframes rl-rise {
     from {
       opacity: 0;
     }

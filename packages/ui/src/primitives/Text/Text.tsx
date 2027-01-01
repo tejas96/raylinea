@@ -58,8 +58,8 @@ export function Text({
   return (
     <Element
       className={classNames(
-        'hg-text',
-        spokenOnly === true ? 'hg-spoken-only' : undefined,
+        'rl-text',
+        spokenOnly === true ? 'rl-spoken-only' : undefined,
         className,
       )}
       data-variant={variant}

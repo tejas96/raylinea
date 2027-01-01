@@ -19,5 +19,4 @@ export const FORMAT_PACK_SCHEMA: z.ZodType<FormatPack, z.ZodTypeDef, unknown> = 
   taxIdLabel: z.string(),
   phone: z.object({ dialCode: z.string(), nsnGroups: z.array(packWhole), nsnLength: packWhole }),
   measurementSystem: z.enum(MEASUREMENT_SYSTEMS),
-  otpDestinationDialCodes: z.array(z.string()),
 });

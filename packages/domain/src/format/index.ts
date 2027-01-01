@@ -26,12 +26,9 @@ export {
   type LanguageFacts,
   type PackLabel,
   type PerLanguage,
-  packLabel,
   UI_LANGUAGES,
   UI_SOURCE_LOCALE,
   type UiLanguage,
-  uiLanguageOfTag,
-  uiLanguageOrSource,
 } from './languages';
 export { formatArea, formatLength, formatWithUnit } from './measurement';
 export {
@@ -62,9 +59,7 @@ export type {
 export { IN_FORMATS, MEASUREMENT_SYSTEMS, withLatinDigits } from './pack';
 export {
   formatPhone,
-  type PhoneDigitsMismatch,
   type PhoneOptions,
-  phoneDigitsMismatch,
   phoneFieldE164Of,
 } from './phone';
 
@@ -78,4 +73,4 @@ export {
 } from './scripts';
 export { packOnTenantTime } from './tenant-pack';
 export { TRANSPORT_FAILURES, type TransportFailure } from './transport-failure';
-export { localMinutes, MS_PER_DAY } from './zone';
+export { localMinutes } from './zone';

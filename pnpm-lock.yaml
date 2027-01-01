@@ -63,9 +63,6 @@ importers:
       '@raylinea/env':
         specifier: workspace:*
         version: link:../../packages/env
-      '@raylinea/i18n':
-        specifier: workspace:*
-        version: link:../../packages/i18n
       '@temporalio/client':
         specifier: 1.22.0
         version: 1.22.0
@@ -84,9 +81,6 @@ importers:
       express:
         specifier: 5.2.1
         version: 5.2.1
-      jose:
-        specifier: 6.2.12
-        version: 6.2.12
       nestjs-pino:
         specifier: 4.6.1
         version: 4.6.1(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(pino-http@11.0.0)(pino@9.14.0)(rxjs@7.8.2)
@@ -332,9 +326,6 @@ importers:
 
   packages/domain:
     dependencies:
-      '@noble/hashes':
-        specifier: 1.8.0
-        version: 1.8.0
       zod:
         specifier: 3.25.76
         version: 3.25.76
@@ -440,9 +431,6 @@ importers:
       input-otp:
         specifier: 1.5.0
         version: 1.5.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      lottie-web:
-        specifier: 5.13.0
-        version: 5.13.0
       lucide-react:
         specifier: 1.60.0
         version: 1.60.0(@types/react@19.2.17)(react@19.2.3)
@@ -502,24 +490,6 @@ importers:
       tsx:
         specifier: 4.23.1
         version: 4.23.1
-      typescript:
-        specifier: 5.8.3
-        version: 5.8.3
-
-  tests/qa-seed:
-    devDependencies:
-      '@playwright/test':
-        specifier: 1.62.1
-        version: 1.62.1
-      '@raylinea/config':
-        specifier: workspace:*
-        version: link:../../packages/config
-      '@raylinea/contracts':
-        specifier: workspace:*
-        version: link:../../packages/contracts
-      '@types/node':
-        specifier: 22.20.1
-        version: 22.20.1
       typescript:
         specifier: 5.8.3
         version: 5.8.3
@@ -1822,10 +1792,6 @@ packages:
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [win32]
-
-  '@noble/hashes@1.8.0':
-    resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
-    engines: {node: ^14.21.3 || >=16}
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -3247,9 +3213,6 @@ packages:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
 
-  jose@6.2.12:
-    resolution: {integrity: sha512-9NiFmJEex0sy2Dk58j2UGBSHgUs2ypF9eZSu4L6vjOX3Dp96Sw1F3uL+H+D1sx02jZZdzUT0HgvCy59CuvXcWw==}
-
   js-sha256@0.10.1:
     resolution: {integrity: sha512-5obBtsz9301ULlsgggLg542s/jqtddfOpV5KJc4hajc9JV8GeY2gZHSVpYBn4nWqAUTJ9v+xwtbJ1mIBgIH5Vw==}
 
@@ -3394,9 +3357,6 @@ packages:
 
   long@5.3.2:
     resolution: {integrity: sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==}
-
-  lottie-web@5.13.0:
-    resolution: {integrity: sha512-+gfBXl6sxXMPe8tKQm7qzLnUy5DUPJPKIyRHwtpCpyUEYjHYRJC/5gjUvdkuO2c3JllrPtHXH5UJJK8LRYl5yQ==}
 
   lru-cache@11.5.2:
     resolution: {integrity: sha512-4pfM1Ff0x50o0tQwb5ucw/RzNyD0/YJME6IVcStalZuMWxdt3sR3huStTtxz4PUmvZfRguvDejasvQ2kifR11g==}
@@ -5622,8 +5582,6 @@ snapshots:
   '@next/swc-win32-x64-msvc@15.5.31':
     optional: true
 
-  '@noble/hashes@1.8.0': {}
-
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
       '@nodelib/fs.stat': 2.0.5
@@ -5697,6 +5655,7 @@ snapshots:
   '@playwright/test@1.62.1':
     dependencies:
       playwright: 1.62.1
+    optional: true
 
   '@protobufjs/aspromise@1.1.2': {}
 
@@ -7012,8 +6971,6 @@ snapshots:
 
   jiti@2.7.0: {}
 
-  jose@6.2.12: {}
-
   js-sha256@0.10.1: {}
 
   js-stringify@1.0.2: {}
@@ -7129,8 +7086,6 @@ snapshots:
       is-unicode-supported: 0.1.0
 
   long@5.3.2: {}
-
-  lottie-web@5.13.0: {}
 
   lru-cache@11.5.2: {}
 
@@ -7489,13 +7444,15 @@ snapshots:
       sonic-boom: 4.2.1
       thread-stream: 3.2.0
 
-  playwright-core@1.62.1: {}
+  playwright-core@1.62.1:
+    optional: true
 
   playwright@1.62.1:
     dependencies:
       playwright-core: 1.62.1
     optionalDependencies:
       fsevents: 2.3.2
+    optional: true
 
   pofile@1.1.4: {}
 

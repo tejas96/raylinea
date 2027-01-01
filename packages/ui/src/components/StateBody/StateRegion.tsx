@@ -19,9 +19,9 @@ export function StateRegion({
   style,
 }: WebStateRegionProps) {
   return (
-    <div className={classNames('hg-state-region', className)} style={style}>
+    <div className={classNames('rl-state-region', className)} style={style}>
       {scene === undefined ? (
-        <span className="hg-state-region-mark hg-tone" data-tone={tone ?? 'neutral'}>
+        <span className="rl-state-region-mark rl-tone" data-tone={tone ?? 'neutral'}>
           <ShellGlyph name={tone === 'warning' ? 'alert-circle' : glyph} size="lg" tone="current" />
         </span>
       ) : (
@@ -37,7 +37,7 @@ export function StateRegion({
           variant="body-sm"
           color="secondary"
           align="center"
-          className="hg-state-region-message"
+          className="rl-state-region-message"
         >
           {message}
         </Text>

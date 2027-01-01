@@ -136,7 +136,7 @@ function BoardColumns<Card, Stage extends string>({
           ))}
         </SlideBox>
       </section>
-      <span role="status" className="hg-spoken-only">
+      <span role="status" className="rl-spoken-only">
         {said}
       </span>
     </LayoutGroup>
@@ -196,9 +196,9 @@ function WaitingBoard({ label }: { label: BoardProps<unknown>['label'] }) {
           <span className="m-2 block h-4 w-1/2 rounded-sm bg-border" />
           {Array.from({ length: cards }, (_, card) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: bars of a wait, all alike
-            <span key={card} className="hg-board-card grid gap-2.5 rounded-lg p-3">
-              <span className="hg-skeleton block h-3.5 w-2/3" />
-              <span className="hg-skeleton block h-3 w-1/2" />
+            <span key={card} className="rl-board-card grid gap-2.5 rounded-lg p-3">
+              <span className="rl-skeleton block h-3.5 w-2/3" />
+              <span className="rl-skeleton block h-3 w-1/2" />
             </span>
           ))}
         </div>

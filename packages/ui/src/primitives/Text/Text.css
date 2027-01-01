@@ -2,117 +2,110 @@
    (11px/600/uppercase/0.08em) is the one sanctioned exception. Titles and hero figures are set in
    the display face, Geist; every other word and number is Inter. */
 
-.hg-text {
+.rl-text {
   margin: 0;
   font-family: var(--font-sans);
   font-weight: var(--fw-regular);
 }
 
-.hg-text[data-variant="hero"],
-.hg-text[data-variant="figure"],
-.hg-text[data-variant="display"],
-.hg-text[data-variant="h1"] {
+.rl-text[data-variant="hero"],
+.rl-text[data-variant="figure"],
+.rl-text[data-variant="display"],
+.rl-text[data-variant="h1"] {
   font-family: var(--font-display);
   font-weight: var(--fw-display);
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-.hg-text[data-variant="hero"] {
+.rl-text[data-variant="hero"] {
   font-size: var(--fs-hero);
   line-height: var(--lh-hero);
   letter-spacing: var(--tr-hero);
 }
 
-.hg-text[data-variant="figure"] {
+.rl-text[data-variant="figure"] {
   font-size: var(--fs-figure);
   line-height: var(--lh-figure);
   letter-spacing: var(--tr-figure);
 }
 
-.hg-text[data-variant="display"] {
+.rl-text[data-variant="display"] {
   font-size: var(--fs-display);
   line-height: var(--lh-display);
   letter-spacing: var(--tr-display);
 }
 
-.hg-text[data-variant="h1"] {
+.rl-text[data-variant="h1"] {
   font-size: var(--fs-h1);
   line-height: var(--lh-h1);
   letter-spacing: var(--tr-h1);
 }
 
-.hg-text[data-variant="h2"],
-.hg-text[data-variant="h3"],
-.hg-text[data-variant="h4"] {
+.rl-text[data-variant="h2"],
+.rl-text[data-variant="h3"],
+.rl-text[data-variant="h4"] {
   font-family: var(--font-display);
 }
 
-.hg-text[data-variant="h2"] {
+.rl-text[data-variant="h2"] {
   font-size: var(--fs-h2);
   line-height: var(--lh-h2);
   letter-spacing: var(--tr-h2);
   font-weight: var(--fw-semibold);
 }
 
-.hg-text[data-variant="h3"] {
+.rl-text[data-variant="h3"] {
   font-size: var(--fs-h3);
   line-height: var(--lh-h3);
   letter-spacing: var(--tr-h3);
   font-weight: var(--fw-semibold);
 }
 
-.hg-text[data-variant="h4"] {
+.rl-text[data-variant="h4"] {
   font-size: var(--fs-h4);
   line-height: var(--lh-h4);
   letter-spacing: var(--tr-h4);
   font-weight: var(--fw-semibold);
 }
 
-.hg-text[data-variant="body-lg"] {
+.rl-text[data-variant="body-lg"] {
   font-size: var(--fs-body-lg);
   line-height: var(--lh-body-lg);
 }
 
-.hg-text[data-variant="body"] {
+.rl-text[data-variant="body"] {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
 }
 
-.hg-text[data-variant="body-sm"] {
+.rl-text[data-variant="body-sm"] {
   font-size: var(--fs-body-sm);
   line-height: var(--lh-body-sm);
 }
 
-.hg-text[data-variant="caption"] {
+.rl-text[data-variant="caption"] {
   font-size: var(--fs-caption);
   line-height: var(--lh-caption);
 }
 
-.hg-text[data-variant="field-label"] {
+.rl-text[data-variant="field-label"] {
   font-size: var(--fs-field-label);
   line-height: var(--lh-label);
   letter-spacing: var(--tr-label);
   font-weight: var(--fw-medium);
 }
 
-.hg-text[data-variant="field-value"] {
+.rl-text[data-variant="field-value"] {
   font-size: var(--fs-field-value);
   line-height: var(--lh-body);
 }
 
-.hg-text[data-variant="field-helper"] {
+.rl-text[data-variant="field-helper"] {
   font-size: var(--fs-field-helper);
   line-height: var(--lh-caption);
 }
 
-/* The overline is Text's alone. An element that cannot be a Text — a table head, a legend, a label
-   inside a control — takes the class `hg-overline` and writes no overline of its own. */
-.hg-overline {
-  font-family: var(--font-sans);
-}
-
-.hg-text[data-variant="overline"],
-.hg-overline {
+.rl-text[data-variant="overline"] {
   font-size: var(--fs-overline);
   /* The overline names no line height of its own: like every board, the body's. */
   line-height: var(--lh-body);
@@ -121,55 +114,55 @@
   text-transform: uppercase;
 }
 
-.hg-text[data-color="primary"] {
+.rl-text[data-color="primary"] {
   color: var(--text-primary);
 }
-.hg-text[data-color="secondary"] {
+.rl-text[data-color="secondary"] {
   color: var(--text-secondary);
 }
-.hg-text[data-color="tertiary"] {
+.rl-text[data-color="tertiary"] {
   color: var(--text-tertiary);
 }
-.hg-text[data-color="disabled"] {
+.rl-text[data-color="disabled"] {
   color: var(--text-disabled);
 }
-.hg-text[data-color="inverse"] {
+.rl-text[data-color="inverse"] {
   color: var(--text-inverse);
 }
-.hg-text[data-color="accent"] {
+.rl-text[data-color="accent"] {
   color: var(--accent);
 }
-.hg-text[data-color="success"] {
+.rl-text[data-color="success"] {
   color: var(--success-text);
 }
-.hg-text[data-color="warning"] {
+.rl-text[data-color="warning"] {
   color: var(--warning-text);
 }
-.hg-text[data-color="danger"] {
+.rl-text[data-color="danger"] {
   color: var(--danger-text);
 }
-.hg-text[data-color="info"] {
+.rl-text[data-color="info"] {
   color: var(--info-text);
 }
 
-.hg-text[data-align="start"] {
+.rl-text[data-align="start"] {
   text-align: start;
 }
-.hg-text[data-align="center"] {
+.rl-text[data-align="center"] {
   text-align: center;
 }
-.hg-text[data-align="end"] {
+.rl-text[data-align="end"] {
   text-align: end;
 }
 
 /* A name a bar keeps to one line (`oneLine`) — never translated copy. */
-.hg-text[data-one-line="true"] {
+.rl-text[data-one-line="true"] {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-/* A record's own name a title keeps to two lines (`twoLines`, `LargeTitle`'s `nameTitle`) — never
+/* A record's own name a title keeps to two lines (`twoLines`) — never
    translated copy. Any element may carry the mark, so a heading clamps by this one rule. */
 [data-two-lines="true"] {
   display: -webkit-box;
@@ -179,14 +172,14 @@
   line-clamp: 2;
 }
 
-.hg-text[data-bold="true"] {
+.rl-text[data-bold="true"] {
   font-weight: var(--fw-bold);
 }
 
 /* Words for a screen reader alone — hidden from the eye, kept in the accessibility tree. The one
    copy of this rule: a `Text` takes `spokenOnly`, an element that cannot be a `Text` takes this
    class, and Biome's `spoken-only-css` refuses the rule in any other stylesheet. */
-.hg-spoken-only {
+.rl-spoken-only {
   position: absolute;
   width: 1px;
   height: 1px;

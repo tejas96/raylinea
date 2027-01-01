@@ -12,15 +12,9 @@
  * dependency-cruiser enforces this (domain-purity-no-layers, domain-purity-no-frameworks).
  */
 
-export * from './audit';
-export * from './auth';
 export * from './files';
 export * from './format';
 export * from './market';
-export * from './messaging';
 export * from './money';
-export * from './notifications';
 export * from './shell';
-export * from './subject';
 export * from './tax';
-export * from './tenancy';

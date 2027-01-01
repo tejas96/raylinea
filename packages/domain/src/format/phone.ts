@@ -6,8 +6,7 @@ import type { FormatPack } from './pack';
  * into the E.164 it is stored as. Storage and transport are always E.164
  * (`packages/contracts` `phoneE164Schema`); nothing here words a refusal — that is the caller's.
  *
- * The grouping is the PACK's, never a fixed 5+5. That constant lived in two places — the auth
- * slice and the design system — which is exactly the drift a pack key exists to end.
+ * The grouping is the PACK's, never a fixed 5+5.
  */
 
 const NON_DIGIT = /\D/g;
@@ -85,23 +84,6 @@ export function formatPhone(pack: FormatPack, value: string, options?: PhoneOpti
   }
   if (raw.startsWith('+')) return raw;
   return groupNationalNumber(digits, pack.phone.nsnGroups);
-}
-
-export interface PhoneDigitsMismatch {
-  readonly typed: number;
-  readonly needed: number;
-}
-
-/**
- * Why a typed number cannot be sent a code: its national part has the wrong number of digits
- * for this market (`pack.phone.nsnLength`). `null` when it has exactly the right count. The
- * front door answers this ON THE FIELD when the primary is pressed, never by gating the
- * primary; the sentence is the screen's, the rule the pack's.
- */
-export function phoneDigitsMismatch(pack: FormatPack, value: string): PhoneDigitsMismatch | null {
-  const typed = nationalNumber(pack, value).length;
-  const needed = pack.phone.nsnLength;
-  return typed === needed ? null : { typed, needed };
 }
 
 /** The shape `phoneE164Schema` holds after its `+`: a non-zero first digit, seven to fifteen in all. */

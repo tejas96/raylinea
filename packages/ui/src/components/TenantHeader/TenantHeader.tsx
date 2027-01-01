@@ -14,10 +14,10 @@ interface WebTenantMarkProps extends TenantMarkProps {
 
 function markVars(size: number, radius: number | undefined, style?: CSSProperties): CssVars {
   return {
-    '--hg-tenant-mark-size': `${size}px`,
-    '--hg-tenant-mark-radius': `${radius ?? Math.round(size * 0.3)}px`,
-    '--hg-tenant-mark-type': `${Math.round(size * 0.42)}px`,
-    '--hg-tenant-mark-logo-max': `${size * 3.4}px`,
+    '--rl-tenant-mark-size': `${size}px`,
+    '--rl-tenant-mark-radius': `${radius ?? Math.round(size * 0.3)}px`,
+    '--rl-tenant-mark-type': `${Math.round(size * 0.42)}px`,
+    '--rl-tenant-mark-logo-max': `${size * 3.4}px`,
     ...style,
   };
 }
@@ -30,13 +30,13 @@ function markVars(size: number, radius: number | undefined, style?: CSSPropertie
 function Monogram({ name, showName }: { name: string; showName: boolean }) {
   if (showName) {
     return (
-      <span className="hg-tenant-mark-monogram" aria-hidden="true">
+      <span className="rl-tenant-mark-monogram" aria-hidden="true">
         {tenantInitials(name)}
       </span>
     );
   }
   return (
-    <span className="hg-tenant-mark-monogram" role="img" aria-label={name}>
+    <span className="rl-tenant-mark-monogram" role="img" aria-label={name}>
       {tenantInitials(name)}
     </span>
   );
@@ -55,7 +55,7 @@ function TenantMarkGlyph({
   if (isLogoUrl(logo) && logo !== notThere) {
     return (
       <img
-        className="hg-tenant-mark-logo"
+        className="rl-tenant-mark-logo"
         src={logo}
         alt={showName ? '' : name}
         onError={() => setNotThere(logo)}
@@ -63,7 +63,7 @@ function TenantMarkGlyph({
     );
   }
   if (logo && !isLogoUrl(logo)) {
-    return <span className="hg-tenant-mark-node">{logo}</span>;
+    return <span className="rl-tenant-mark-node">{logo}</span>;
   }
   return <Monogram name={name} showName={showName} />;
 }
@@ -84,12 +84,12 @@ export function TenantMark({
   style,
 }: WebTenantMarkProps) {
   return (
-    <span className={classNames('hg-tenant-mark', className)} style={markVars(size, radius, style)}>
+    <span className={classNames('rl-tenant-mark', className)} style={markVars(size, radius, style)}>
       <TenantMarkGlyph logo={logo} name={name} showName={showName} />
       {showName ? (
-        <span className="hg-tenant-mark-text">
-          <span className="hg-tenant-mark-name">{name}</span>
-          {meta === undefined ? null : <span className="hg-tenant-mark-meta">{meta}</span>}
+        <span className="rl-tenant-mark-text">
+          <span className="rl-tenant-mark-name">{name}</span>
+          {meta === undefined ? null : <span className="rl-tenant-mark-meta">{meta}</span>}
         </span>
       ) : null}
     </span>

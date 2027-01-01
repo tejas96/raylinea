@@ -6,7 +6,6 @@ import {
   assertPartitionChildrenUngranted,
   assertRlsArmed,
 } from './rls-armed';
-import { assertFileWritePath, seedFiles } from './tenancy-files';
 import { assert, expectFail } from './tenancy-write-paths';
 
 /**
@@ -19,14 +18,8 @@ export async function runTenancyInvariants(adminUrl: string) {
   const sql = postgres(adminUrl, { max: 1, onnotice: () => {} });
   const tenantA = randomUUID();
   const tenantB = randomUUID();
-  const userA = randomUUID();
-  const userB = randomUUID();
-  const membershipA = randomUUID();
-  const membershipB = randomUUID();
-  const invitationA = randomUUID();
-  const invitationB = randomUUID();
-  const files = { fileA: randomUUID(), fileB: randomUUID() };
-  const suffix = tenantA.slice(0, 8);
+  const eventA = randomUUID();
+  const eventB = randomUUID();
 
   try {
     // TENANT tables — those carrying tenant_id — identified from the catalog, never by name.
@@ -115,59 +108,33 @@ export async function runTenancyInvariants(adminUrl: string) {
       });
 
     /*
-     * GREENFIELD GUARD. Until the identity spine lands, no table carries tenant_id, so
-     * nothing below can seed or exercise one — and the catalog half would still "pass" over
-     * zero tenant tables, which is worse than useless: it would report tenancy as proven when
-     * nothing was proven at all. Keyed on TENANT tables: the market pack tables exist before
-     * this returns, and they are readable global reference data with nothing to isolate.
+     * Nothing below can seed or exercise isolation with no table that carries tenant_id, and the
+     * catalog half would still "pass" over zero of them. The outbox is the first, so zero means its
+     * migration did not run.
      */
-    if (tenantTables.length === 0) {
-      console.warn(
-        'tenancy invariants VACUOUS — no table carries tenant_id (only global reference data ' +
-          'is migrated). Verified only that app_user exists without BYPASSRLS/superuser and ' +
-          'that the connecting role can SET ROLE app_user. CROSS-TENANT ISOLATION IS UNPROVEN ' +
-          "until the identity spine's migration lands.",
-      );
-      return;
-    }
-
-    /*
-     * Seed two tenants, one account each, one active owner membership each — admin context.
-     * The market row the tenant references is the real market code; a bare registry row is
-     * harmless reference data and needs no cleanup.
-     */
-    await sql`insert into market_pack (market_code) values ('IN') on conflict do nothing`;
-    await sql`insert into tenant (id, company_name, city, market_code, currency_code,
-        default_language, timezone, created_at) values
-      (${tenantA}, 'Invariant A', 'Pune', 'IN', 'INR', 'en', 'Asia/Kolkata', now()),
-      (${tenantB}, 'Invariant B', 'Pune', 'IN', 'INR', 'en', 'Asia/Kolkata', now())`;
-    await sql`insert into user_account (id, phone_e164, name, interface_language,
-        unit_preference, created_at) values
-      (${userA}, ${`+91900000${suffix.slice(0, 4)}1`}, 'User A', 'en', 'metric', now()),
-      (${userB}, ${`+91900000${suffix.slice(0, 4)}2`}, 'User B', 'en', 'metric', now())`;
-    await sql`insert into tenant_membership (id, tenant_id, user_account_id, status,
-        is_owner, authorization_version, created_at) values
-      (${membershipA}, ${tenantA}, ${userA}, 'active', true, 0, now()),
-      (${membershipB}, ${tenantB}, ${userB}, 'active', true, 0, now())`;
-    // One pending invite per tenant, so the leak loop below reads the invitation table over
-    // real rows rather than over an empty table that is isolated whatever RLS does.
-    await sql`insert into invitation (id, tenant_id, inviter_user_id, invitee_name,
-        invitee_phone_e164, token_hash, status, sent_at, expires_at) values
-      (${invitationA}, ${tenantA}, ${userA}, 'Invitee A', ${`+91900000${suffix.slice(0, 4)}3`},
-       ${`invariant-${invitationA}`}, 'pending', now(), now() + interval '7 days'),
-      (${invitationB}, ${tenantB}, ${userB}, 'Invitee B', ${`+91900000${suffix.slice(0, 4)}4`},
-       ${`invariant-${invitationB}`}, 'pending', now(), now() + interval '7 days')`;
-    // One stored file per tenant, so the leak loop reads real rows.
-    await seedFiles(sql, { tenantA, tenantB, userA, userB, membershipA, membershipB, ...files });
-
     assert(
-      tenantTables.length >= 2,
-      `schema scan found the membership and invitation tables (got ${tenantTables.length})`,
+      tenantTables.includes('orchestration_outbox'),
+      `the scan found the outbox, the first tenant table (got: ${tenantTables.join(', ') || 'none'})`,
     );
 
-    // `tenant` and `user_account` carry no tenant_id, so the scan above never returns them —
-    // but both are ARMED and must prove it like the rest: enabled, forced, a canonical policy.
-    const armed = [...tenantTables, 'tenant', 'user_account'];
+    /*
+     * Seed two tenants and one outbox event each, in the admin context, so the leak loop below reads
+     * real rows rather than a table that is empty whatever RLS does. The market row the tenant
+     * references is the real market code; a bare registry row is harmless reference data.
+     */
+    await sql`insert into market_pack (market_code) values ('IN') on conflict do nothing`;
+    await sql`insert into tenant (id, market_code, currency_code, created_at) values
+      (${tenantA}, 'IN', 'INR', now()),
+      (${tenantB}, 'IN', 'INR', now())`;
+    // Dispatched already, so a running dispatcher's sweep never starts a workflow from a seed row.
+    await sql`insert into orchestration_outbox
+        (id, tenant_id, workflow, payload, created_at, dispatched_at) values
+      (${eventA}, ${tenantA}, 'invariant', '{}', now(), now()),
+      (${eventB}, ${tenantB}, 'invariant', '{}', now(), now())`;
+
+    // `tenant` carries no tenant_id, so the scan above never returns it — but it is ARMED and must
+    // prove it like the rest: enabled, forced, a canonical policy.
+    const armed = [...tenantTables, 'tenant'];
     await assertRlsArmed(sql, armed);
     await assertPartitionChildrenUngranted(sql);
     await assertNoRlsBypassingRoutes(sql);
@@ -182,94 +149,34 @@ export async function runTenancyInvariants(adminUrl: string) {
           where tenant_id = ${tenantB}`;
         assert(leaked[0]?.n === 0, `${table}: tenant A session sees zero tenant B rows`);
       }
-      const visible = await tx`select count(*)::int as n from tenant_membership`;
-      assert(visible[0]?.n >= 1, 'tenant A sees its own memberships');
+      const own = await tx`select id from orchestration_outbox`;
+      assert(
+        own.length === 1 && own[0]?.id === eventA,
+        'orchestration_outbox: only own rows visible',
+      );
       const tenantsVisible = await tx`select id from tenant`;
       assert(
         tenantsVisible.length === 1 && tenantsVisible[0]?.id === tenantA,
         'tenant: only own row visible',
       );
-      // The account policy: a member's account is readable, a stranger's is not.
-      const accountsVisible = await tx`select id from user_account
-        where id in (${userA}, ${userB})`;
-      assert(
-        accountsVisible.length === 1 && accountsVisible[0]?.id === userA,
-        'user_account: only the accounts of own members visible',
-      );
     });
 
-    // Cross-tenant WRITE must fail (WITH CHECK): moving a row to tenant B under tenant A's pin
-    // is refused by the policy itself — UPDATE is granted, so the refusal is RLS and nothing else.
-    await expectFail(
+    // The write path: under tenant A's pin a row of its own is accepted, and the SAME insert pointed
+    // at tenant B is refused by WITH CHECK. The acceptance is proven first, so the refusal can only
+    // be the policy.
+    const insertFor = (tenantId: string) =>
       sql.begin(async (tx) => {
         await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
         await tx`set local role app_user`;
-        await tx`update tenant_membership set tenant_id = ${tenantB} where id = ${membershipA}`;
-      }),
-      'moving a membership into tenant B from tenant A session must fail',
-    );
-
-    // Cross-tenant UPDATE touches zero rows
-    await sql.begin(async (tx) => {
-      await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
-      await tx`set local role app_user`;
-      const updated = await tx`update tenant_membership set authorization_version = 1
-        where id = ${membershipB} returning id`;
-      assert(updated.length === 0, 'update of tenant B membership affects zero rows');
-    });
-
-    // The invite write path: under tenant A's pin an invite for its own tenant
-    // is accepted, a revoke aimed at tenant B's invite touches zero rows, and the SAME insert
-    // pointed at tenant B is refused by WITH CHECK.
-    await sql.begin(async (tx) => {
-      await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
-      await tx`set local role app_user`;
-      const invited = await tx`insert into invitation (id, tenant_id, inviter_user_id,
-          invitee_name, invitee_phone_e164, token_hash, status, sent_at, expires_at) values
-        (${randomUUID()}, ${tenantA}, ${userA}, 'Invitee A2', ${`+91900000${suffix.slice(0, 4)}5`},
-         ${`invariant-${randomUUID()}`}, 'pending', now(), now() + interval '7 days') returning id`;
-      assert(invited.length === 1, 'invitation: own-tenant insert accepted under RLS');
-      const revoked = await tx`update invitation set status = 'revoked'
-        where id = ${invitationB} returning id`;
-      assert(
-        revoked.length === 0,
-        "invitation: a revoke aimed at tenant B's invite touches zero rows",
-      );
-    });
+        return await tx`insert into orchestration_outbox
+            (id, tenant_id, workflow, payload, created_at, dispatched_at) values
+          (${randomUUID()}, ${tenantId}, 'invariant', '{}', now(), now()) returning id`;
+      });
+    const written = await insertFor(tenantA);
+    assert(written.length === 1, 'orchestration_outbox: own-tenant insert accepted under RLS');
     await expectFail(
-      sql.begin(async (tx) => {
-        await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
-        await tx`set local role app_user`;
-        await tx`insert into invitation (id, tenant_id, inviter_user_id, invitee_name,
-          invitee_phone_e164, token_hash, status, sent_at, expires_at) values
-          (${randomUUID()}, ${tenantB}, ${userB}, 'Invitee B2', ${`+91900000${suffix.slice(0, 4)}6`},
-           ${`invariant-${randomUUID()}`}, 'pending', now(), now() + interval '7 days')`;
-      }),
-      'inserting a tenant B invitation from a tenant A session must fail',
-    );
-
-    await assertFileWritePath(sql, { tenantA, tenantB, userA, userB, ...files });
-
-    // The audit log, written on the tenant-scoped path a guarded transition uses.
-    await sql.begin(async (tx) => {
-      await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
-      await tx`set local role app_user`;
-      const written = await tx`insert into audit_log_entry (id, tenant_id, event_type, actor_kind,
-        actor_ref, occurred_at, blocked, subject_kind, subject_ref) values
-        (${randomUUID()}, ${tenantA}, 'team.member_deactivated', 'tenant_user', ${userA}, now(), false,
-         'tenant_membership', ${membershipA}) returning id`;
-      assert(written.length === 1, 'audit_log_entry: own-tenant insert accepted under RLS');
-    });
-    await expectFail(
-      sql.begin(async (tx) => {
-        await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
-        await tx`set local role app_user`;
-        await tx`insert into audit_log_entry (id, tenant_id, event_type, actor_kind, actor_ref,
-          occurred_at, blocked, subject_kind, subject_ref) values
-          (${randomUUID()}, ${tenantB}, 'team.member_deactivated', 'tenant_user', ${userA}, now(), false,
-           'tenant_membership', ${membershipB})`;
-      }),
-      'writing a tenant B audit entry from a tenant A session must fail',
+      insertFor(tenantB),
+      'writing a tenant B row from a tenant A session must fail',
     );
 
     // Fail closed: no app.tenant_id set → zero rows everywhere, the armed tables included
@@ -321,18 +228,12 @@ export async function runTenancyInvariants(adminUrl: string) {
         `${armed.length} tables: ${armed.join(', ')}; ` +
         `no partition-child grants; no RLS-bypassing views or SECURITY DEFINER functions; ` +
         `append-only proven on ${ledgerNames.join(', ')}; ` +
-        `isolation behaviourally exercised on tenant, user_account, tenant_membership, ` +
-        `invitation, audit_log_entry, file, member_photo`,
+        'isolation behaviourally exercised on tenant, orchestration_outbox',
     );
   } finally {
     // The seed rows go, in dependency order, on the admin path; a failure mid-run leaves nothing.
     const tenants = [tenantA, tenantB];
-    await sql`delete from audit_log_entry where tenant_id in ${sql(tenants)}`.catch(() => {});
-    await sql`delete from member_photo where tenant_id in ${sql(tenants)}`.catch(() => {});
-    await sql`delete from file where tenant_id in ${sql(tenants)}`.catch(() => {});
-    await sql`delete from invitation where tenant_id in ${sql(tenants)}`.catch(() => {});
-    await sql`delete from tenant_membership where tenant_id in ${sql(tenants)}`.catch(() => {});
-    await sql`delete from user_account where id in (${userA}, ${userB})`.catch(() => {});
+    await sql`delete from orchestration_outbox where tenant_id in ${sql(tenants)}`.catch(() => {});
     await sql`delete from tenant where id in ${sql(tenants)}`.catch(() => {});
     await sql.end();
   }

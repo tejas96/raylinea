@@ -3,10 +3,7 @@ import type { ColorToken, ThemePalette } from './tokens/colors';
 /**
  * The WCAG 2.x contrast pairs the interface draws, each with the floor its role must keep. Floors
  * are set at the level a role needs, never at a measured value. `build.ts` measures
- * every pair in light, dark and field mode, and a pair below its floor fails the build.
- *
- * The maths is `packages/domain`'s `branding/contrast.ts` written out a second time, because this
- * package depends on nothing in the workspace. A change to WCAG's constants is a change to both.
+ * every pair in light and dark, and a pair below its floor fails the build.
  *
  * Which pairs `packages/ui` actually draws is held by the `ui-colour-pairs` invariant: a colour set
  * on a background in one rule or style object fails it until its pair is declared here.
@@ -40,7 +37,6 @@ const TEXT_BACKGROUNDS = [
   'surface',
   'surface-form',
   'canvas',
-  'surface-alt',
   'fill',
   'fill-hover',
   'surface-raised',
@@ -66,7 +62,7 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
     role: `secondary text on --${bg}`,
     floor: 4.5,
   })),
-  ...(['surface', 'canvas', 'fill', 'surface-alt'] as const).map((bg) => ({
+  ...(['surface', 'canvas', 'fill'] as const).map((bg) => ({
     fg: 'text-tertiary' as const,
     bg,
     role: `meta text and placeholders on --${bg}`,
@@ -104,13 +100,10 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
   ...(['surface', 'canvas', 'canvas-sunken'] as const).map((bg) => ({
     fg: 'logo-sun' as const,
     bg,
-    role: `the logo's sun and the start screen's line on --${bg} (non-text)`,
+    role: `the logo's sun on --${bg} (non-text)`,
     floor: 2,
-    restriction:
-      'WCAG 1.4.11 exempts a logo, and the start screen speaks its wait; never a mark a user must read',
+    restriction: 'WCAG 1.4.11 exempts a logo; never a mark a user must read',
   })),
-  { fg: 'on-logo-tile', bg: 'logo-tile', role: "the app icon's line (non-text)", floor: 3 },
-  { fg: 'logo-sun', bg: 'logo-tile', role: "the app icon's sun (non-text)", floor: 3 },
   { fg: 'on-nav', bg: 'nav', role: "a side menu line's words", floor: 7 },
   { fg: 'on-nav-quiet', bg: 'nav', role: "a side menu group's name", floor: 4.5 },
   { fg: 'on-nav-active', bg: 'nav', role: "the company's name on the side menu", floor: 7 },
@@ -133,7 +126,6 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
     floor: 3,
   },
   { fg: 'accent-hover', bg: 'surface', role: 'a hovered link on a card', floor: 4.5 },
-  { fg: 'accent-text', bg: 'accent-subtle', role: 'selected words on the accent tint', floor: 4.5 },
   { fg: 'accent', bg: 'accent-subtle', role: 'a selected mark on the accent tint', floor: 3 },
   {
     fg: 'text-primary',
@@ -142,31 +134,9 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
     floor: 4.5,
   },
   { fg: 'text-secondary', bg: 'neutral-bg', role: 'quiet words on the neutral tint', floor: 4.5 },
-  {
-    fg: 'text-primary',
-    bg: 'success-bg',
-    role: "a chat message's words in its bubble",
-    floor: 4.5,
-  },
-  {
-    fg: 'accent-text',
-    bg: 'success-bg',
-    role: "the link inside a chat message's bubble",
-    floor: 4.5,
-  },
-  {
-    fg: 'text-secondary',
-    bg: 'success-bg',
-    role: "the note under a chat message's words",
-    floor: 4.5,
-  },
   { fg: 'text-inverse', bg: 'danger-text', role: 'a destructive button label', floor: 4.5 },
   { fg: 'text-inverse', bg: 'text-primary', role: 'words on the ink fill', floor: 4.5 },
   { fg: 'line-strong', bg: 'surface', role: "a field's resting outline (non-text)", floor: 1.4 },
-  { fg: 'on-panel', bg: 'panel', role: 'hero figures and words on the solar glass', floor: 7 },
-  { fg: 'on-panel', bg: 'panel-deep', role: 'hero words at the glass deep end', floor: 7 },
-  { fg: 'on-panel-muted', bg: 'panel', role: 'hero labels on the solar glass', floor: 4.5 },
-  { fg: 'on-panel-muted', bg: 'panel-deep', role: 'hero labels at the deep end', floor: 4.5 },
   ...(['success', 'warning-text', 'danger'] as const).map((s) => ({
     fg: 'text-inverse' as const,
     bg: s,
@@ -203,13 +173,6 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
       bg: 'surface' as const,
       role: `${h} words on a card`,
       floor: 4.5,
-    },
-    { fg: `hue-${h}` as const, bg: 'surface' as const, role: `${h} mark on a card`, floor: 3 },
-    {
-      fg: `hue-${h}` as const,
-      bg: `hue-${h}-bg` as const,
-      role: `${h} mark on its wash`,
-      floor: 3,
     },
   ]),
   ...MARK_BACKGROUNDS.map((bg) => ({

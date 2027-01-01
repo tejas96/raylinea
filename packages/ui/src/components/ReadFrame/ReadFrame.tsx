@@ -16,7 +16,7 @@ export function ReadFrame<Value>({
   const value = useLastReady(read);
   const none = read.kind === 'empty' || (value !== null && isNone(value));
   return (
-    <div ref={frame} tabIndex={-1} className={cn('hg-focus-target min-w-0', className)}>
+    <div ref={frame} tabIndex={-1} className={cn('rl-focus-target min-w-0', className)}>
       {read.kind === 'failed' ? (
         <FailedRead
           title={words.failed}

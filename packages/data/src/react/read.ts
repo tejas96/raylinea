@@ -1,7 +1,6 @@
 'use client';
 import type { Read, ReadFailure } from '@raylinea/domain';
 import type { UseQueryResult } from '@tanstack/react-query';
-import { useMemo } from 'react';
 import { DataError } from '../errors/errors';
 
 /** Why a failed request has no value: the transport's reason, else the server refused it. */
@@ -43,16 +42,4 @@ export function recordReadOf<T>(
     return { kind: 'failed', failure: 'no_connection', retry: () => void query.refetch() };
   }
   return { kind: 'loading' };
-}
-
-/**
- * `recordReadOf`, the same object while what it is read from is the same: a screen part kept
- * from rendering again by its props sees a new read only when the read changed.
- */
-export function useRecordRead<T>(query: UseQueryResult<T>): Exclude<Read<T>, { kind: 'empty' }> {
-  const { data, isError, error, fetchStatus, refetch } = query;
-  return useMemo(
-    () => recordReadOf({ data, isError, error, fetchStatus, refetch }),
-    [data, isError, error, fetchStatus, refetch],
-  );
 }

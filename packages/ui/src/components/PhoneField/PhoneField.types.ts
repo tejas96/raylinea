@@ -32,7 +32,7 @@ export interface PhoneFieldProps {
    * greyed — the field did nothing wrong, the screen is waiting.
    */
   readOnly?: boolean;
-  /** Takes focus on mount — the desktop door, where the number is the one task. */
+  /** Takes focus on mount: for a screen where the number is the one task. */
   autoFocus?: boolean;
   /**
    * Announces the refusal instead of only describing it — for a refusal that happens under the
@@ -41,8 +41,7 @@ export interface PhoneFieldProps {
   announceError?: boolean;
   id?: string;
   /**
-   * Takes the focus when the screen sends it here — Invite Teammate's *Use a different number*.
-   * It takes the keyboard's focus.
+   * Takes the keyboard's focus when the screen sends it here.
    */
   ref?: Ref<FocusHandle>;
 }

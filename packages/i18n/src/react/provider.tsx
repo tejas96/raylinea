@@ -47,16 +47,16 @@ export interface RaylineaI18nProviderProps {
    * The language this mount FOLLOWS: the signed-in person's own, from the session,
    * or null while nobody is signed in. When it CHANGES to a language other than the active
    * one the provider switches — so "the app follows the person" is written here once, never
-   * as an effect in each app root (Law 11). A value equal to the active language is a no-op,
+   * as an effect in each app root. A value equal to the active language is a no-op,
    * which is what keeps persist → session → follow from looping; and only a change of the
    * prop acts, so a person's own switch is never undone by the value it will shortly become.
    * Back to null — a sign-out — returns the mount to the language it rests in: nobody's language
-   * is the device's, or the one chosen on the door, never the previous person's.
+   * is the device's, or the one chosen while signed out, never the previous person's.
    */
   follow?: UiLanguage | null;
   /**
    * The device's own language where the set holds it, else null: what the mount rests in
-   * until a language is chosen on the door — the resting language reads it once, at mount. Null
+   * until a language is chosen — the resting language reads it once, at mount. Null
    * or omitted, the mount rests in the language its runtime started with.
    */
   device?: UiLanguage | null;
@@ -95,7 +95,7 @@ export function RaylineaI18nProvider({
   // The last `follow` value acted on, so only a CHANGE of the prop moves the language — a
   // re-render with the same value, or the person's own switch, must never trigger it. And the
   // language this mount rests in while it follows no one — the device's, then whatever was chosen
-  // on the door: where it returns when there is no one to follow, so a shared device's sign-in
+  // while signed out: where it returns when there is no one to follow, so a shared device's sign-in
   // screen never keeps the previous person's language.
   const followed = useRef<UiLanguage | null | undefined>(undefined);
   const resting = useRef<UiLanguage>(device ?? runtime.locale);

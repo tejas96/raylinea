@@ -1,20 +1,13 @@
 /** Spacing, layout, radius and elevation. Every px value a component sets comes from here. */
 export const SPACING = {
-  'sp-0': 0,
   'sp-0-5': 2,
   'sp-1': 4,
-  'sp-1-5': 6,
   'sp-2': 8,
   'sp-3': 12,
   'sp-4': 16,
-  'sp-5': 20,
   'sp-6': 24,
-  'sp-8': 32,
-  'sp-10': 40,
   'sp-12': 48,
   'sp-16': 64,
-  'sp-20': 80,
-  'sp-24': 96,
 } as const;
 
 /**
@@ -22,28 +15,21 @@ export const SPACING = {
  * `env(safe-area-inset-*)`.
  */
 export const LAYOUT = {
-  'screen-pad-mobile': 20,
+  'screen-pad-narrow': 20,
   'screen-pad-desktop': 32,
   /** The side menu open, and folded to its icons; one of its rows; the bar over a page. */
   'sidebar-w': 240,
   'sidebar-w-folded': 64,
   'nav-row-h': 36,
   'header-h': 64,
-  'topbar-h-mobile': 56,
   /** The three heights of whatever a person presses or types in: a button, a field, a select. */
   'control-h-sm': 32,
   'control-h-md': 36,
   'control-h-lg': 40,
-  /** A chip, a status, and a badge or a tag. */
+  /** A chip, and a badge or a tag. */
   'chip-h': 28,
-  'status-h': 24,
   'badge-h': 22,
-  'section-gap': 24,
-  'tile-pad': 16,
-  'content-max': 1160,
   'bp-desktop': 968,
-  /** A wide window lower than this: a tall card stands beside the picture, not at its foot. */
-  'bp-low': 704,
   'form-max': 480,
   /** The least room a press takes, whatever is drawn inside it. */
   'touch-min': 36,
@@ -74,8 +60,6 @@ export const RADIUS = {
   'r-card': 16,
   /** What covers the page: a dialog, a sheet. */
   'r-panel': 20,
-  /** A dot, a handle, a count, a face, a line's end; and a chip, but for a `pick`. */
-  'r-pill': 999,
 } as const;
 
 export interface Shadow {

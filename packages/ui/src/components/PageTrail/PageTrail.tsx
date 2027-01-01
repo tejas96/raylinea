@@ -19,13 +19,13 @@ export function PageTrail({
 }: PageTrailProps) {
   const back = backCrumbOf(trail);
   return (
-    <div className="hg-page-trail-row">
+    <div className="rl-page-trail-row">
       {narrow ? (
         back === null ? (
           <span />
         ) : oneLine ? (
-          <nav className="hg-page-trail" data-one-line="true" aria-label={label}>
-            <Pressable className="hg-page-trail-crumb hg-page-trail-back" onPress={back.onOpen}>
+          <nav className="rl-page-trail" data-one-line="true" aria-label={label}>
+            <Pressable className="rl-page-trail-crumb rl-page-trail-back" onPress={back.onOpen}>
               <ShellGlyph name="chevron-left" size="sm" tone="current" />
               {back.label}
             </Pressable>
@@ -41,19 +41,19 @@ export function PageTrail({
           </Button>
         )
       ) : (
-        <nav className="hg-page-trail" data-one-line={oneLine} aria-label={label}>
+        <nav className="rl-page-trail" data-one-line={oneLine} aria-label={label}>
           <ol>
             {trail.map((crumb, at) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: a trail is a path in order; two pages above may share a name (a lead and its design), never a place
               <li key={at}>
-                <Pressable className="hg-page-trail-crumb" onPress={crumb.onOpen}>
+                <Pressable className="rl-page-trail-crumb" onPress={crumb.onOpen}>
                   {crumb.label}
                 </Pressable>
                 <ShellGlyph name="chevron-right" size="sm" tone="secondary" />
               </li>
             ))}
             <li>
-              <span className="hg-page-trail-here" aria-current="page">
+              <span className="rl-page-trail-here" aria-current="page">
                 {here}
               </span>
             </li>

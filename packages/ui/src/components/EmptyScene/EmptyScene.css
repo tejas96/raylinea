@@ -3,7 +3,7 @@
    box (60 × 48 compact) is an art dimension, off the 4px scale on purpose; a layer's start is in
    the scene's own units, so it scales with the box. */
 
-.hg-empty-scene {
+.rl-empty-scene {
   display: block;
   width: 120px;
   height: 96px;
@@ -16,26 +16,26 @@
   stroke-linejoin: round;
 }
 
-.hg-empty-scene[data-size="compact"] {
+.rl-empty-scene[data-size="compact"] {
   width: 60px;
   height: 48px;
   /* Half the box draws half the line: twice the units keep it 1.5 on screen. */
   stroke-width: 3;
 }
 
-.hg-empty-scene-layer {
-  animation: hg-empty-scene-in var(--hg-scene-duration) var(--hg-scene-easing)
-    calc(var(--dur-standard) * var(--hg-scene-step)) backwards;
+.rl-empty-scene-layer {
+  animation: rl-empty-scene-in var(--rl-scene-duration) var(--rl-scene-easing)
+    calc(var(--dur-standard) * var(--rl-scene-step)) backwards;
 }
 
 /* A quieter line for what sits behind: the lower rows, the cards still above the tray. */
-.hg-empty-scene-layer[data-faint="true"] {
+.rl-empty-scene-layer[data-faint="true"] {
   stroke-opacity: 0.45;
 }
 
-@keyframes hg-empty-scene-in {
+@keyframes rl-empty-scene-in {
   from {
     opacity: 0;
-    transform: translate(var(--hg-scene-from-x), var(--hg-scene-from-y));
+    transform: translate(var(--rl-scene-from-x), var(--rl-scene-from-y));
   }
 }

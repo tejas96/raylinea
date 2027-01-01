@@ -11,13 +11,13 @@ const VARIANT = {
   ghost: 'ghost',
 } as const satisfies Record<IconButtonVariant, string>;
 
-const SQUARE = 'hg-icon-button size-(--hg-icon-button-size)';
+const SQUARE = 'size-(--rl-icon-button-size)';
 
 /** The side lands as a custom property, so a surface with its own scale can size it. */
-type SizeVars = CSSProperties & Record<'--hg-icon-button-size', string>;
+type SizeVars = CSSProperties & Record<'--rl-icon-button-size', string>;
 
 const sizeVars = (size: number, style: CSSProperties | undefined): SizeVars => ({
-  '--hg-icon-button-size': `${size}px`,
+  '--rl-icon-button-size': `${size}px`,
   ...style,
 });
 

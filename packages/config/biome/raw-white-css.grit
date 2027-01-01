@@ -7,11 +7,11 @@ or {
   CssGenericProperty() as $white where {
     $white <: includes "--surface",
     $white <: r"(?s).*var\(--surface(?:-card)?\).*",
-    register_diagnostic(span=$white, message="Raw white — a control part takes var(--hg-control-fill) or useGround().controlFill, a knob or a ring var(--hg-ground) or useGround().ground; a file that truly needs the white says why in a biome-ignore.")
+    register_diagnostic(span=$white, message="Raw white — a control part takes var(--rl-control-fill), a knob or a ring var(--rl-ground); a file that truly needs the white says why in a biome-ignore.")
   },
   CssGenericProperty() as $white where {
     $white <: includes "--text-inverse",
     $white <: r"(?s).*(?:background(?:-color)?|fill|stroke|box-shadow|border(?:-[a-z]+)*|outline(?:-color)?) *:[^;]*var\(--text-inverse\).*",
-    register_diagnostic(span=$white, message="Raw white — a control part takes var(--hg-control-fill) or useGround().controlFill, a knob or a ring var(--hg-ground) or useGround().ground; a file that truly needs the white says why in a biome-ignore.")
+    register_diagnostic(span=$white, message="Raw white — a control part takes var(--rl-control-fill), a knob or a ring var(--rl-ground); a file that truly needs the white says why in a biome-ignore.")
   }
 }

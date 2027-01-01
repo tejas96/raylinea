@@ -1,17 +1,3 @@
-import {
-  auditActorKindSchema,
-  auditEventTypeSchema,
-  fileContentTypeSchema,
-  invitationStatusSchema,
-  loginProviderSchema,
-  measurementSystemSchema,
-  membershipStatusSchema,
-  notificationTypeSchema,
-  otpChannelSchema,
-  platformKindSchema,
-  subjectKindSchema,
-  uiLanguageSchema,
-} from '@raylinea/contracts';
 import postgres from 'postgres';
 
 /**
@@ -26,64 +12,22 @@ import postgres from 'postgres';
  * or API values the database rejects at insert.
  */
 
-/** pg enum type name → the contract schema whose values it must match, exactly. */
-const MAPPED: Record<string, { options: readonly string[]; contract: string }> = {
-  ui_language: { options: uiLanguageSchema.options, contract: 'uiLanguageSchema' },
-  measurement_system: {
-    options: measurementSystemSchema.options,
-    contract: 'measurementSystemSchema',
-  },
-  membership_status: {
-    options: membershipStatusSchema.options,
-    contract: 'membershipStatusSchema',
-  },
-  platform_kind: { options: platformKindSchema.options, contract: 'platformKindSchema' },
-  otp_channel: { options: otpChannelSchema.options, contract: 'otpChannelSchema' },
-  login_provider: { options: loginProviderSchema.options, contract: 'loginProviderSchema' },
-  audit_event_type: { options: auditEventTypeSchema.options, contract: 'auditEventTypeSchema' },
-  audit_actor_kind: { options: auditActorKindSchema.options, contract: 'auditActorKindSchema' },
-  subject_kind: { options: subjectKindSchema.options, contract: 'subjectKindSchema' },
-  notification_type: {
-    options: notificationTypeSchema.options,
-    contract: 'notificationTypeSchema',
-  },
-  invitation_status: {
-    options: invitationStatusSchema.options,
-    contract: 'invitationStatusSchema',
-  },
-};
+/**
+ * pg enum type name → the contract schema whose values it must match, exactly. Empty while no
+ * migration declares an enum; the migration that adds one adds its line.
+ */
+const MAPPED: Record<string, { options: readonly string[]; contract: string }> = {};
 
 /**
  * pg enums that intentionally have NO contract counterpart, each with the reason.
  * A new pg enum that is neither mapped nor listed here FAILS — which forces a conscious
  * decision ("does this cross the wire?") instead of a silent omission.
  */
-const NO_CONTRACT_YET: Record<string, string> = {
-  storage_provider: "where a file's bytes live is server-internal; it never crosses the wire",
-};
-
-/**
- * A vocabulary held by a CHECK instead of a pgEnum, because one of its values is longer than the
- * 63 bytes Postgres allows an enum label: constraint name → the contract schema whose values its
- * `IN (…)` list must match, exactly.
- */
-const CHECKED: Record<string, { options: readonly string[]; contract: string }> = {
-  file_content_type_known: {
-    options: fileContentTypeSchema.options,
-    contract: 'fileContentTypeSchema',
-  },
-};
-
-/** The quoted literals of a CHECK as Postgres prints it back (`'text/csv'::text`). */
-function checkedValues(definition: string): string[] {
-  return [...definition.matchAll(/'((?:[^']|'')*)'/g)].map(([, value = '']) =>
-    value.replace(/''/g, "'"),
-  );
-}
+const NO_CONTRACT_YET: Record<string, string> = {};
 
 /**
  * Deliberately one-directional. A contract enum with no pg counterpart is NOT a failure:
- * under Law 9 its table lands with its owning module. The migration that stores a new enum pairs it with its contract.
+ * its table lands with its owning module, and that migration pairs it here.
  */
 
 function assert(cond: unknown, msg: string): asserts cond {
@@ -140,8 +84,7 @@ export async function runEnumParity(adminUrl: string) {
     if (dbEnums.size === 0) {
       /*
        * Zero enums is the correct state of a migrated database whose migrations declare none —
-       * and the original defect when nothing was migrated at all, which used to be
-       * indistinguishable from a passing run. The migration LEDGER tells the two apart, not a
+       * and a defect when nothing was migrated at all. The migration LEDGER tells the two apart, not a
        * table count: a readable-global table is not an enum, and its presence must not fail
        * this guard. A missing ledger reads as zero applied migrations.
        */
@@ -166,16 +109,6 @@ export async function runEnumParity(adminUrl: string) {
       checkMappedPair(typname, options, contract, dbEnums, problems);
     }
 
-    // Every CHECK-held vocabulary must match value-for-value, as an enum does.
-    const checks = await sql<{ conname: string; definition: string }[]>`
-      select conname, pg_get_constraintdef(oid) as definition
-      from pg_constraint
-      where contype = 'c' and conname in ${sql(Object.keys(CHECKED))}`;
-    const dbChecks = new Map(checks.map((c) => [c.conname, checkedValues(c.definition)]));
-    for (const [conname, { options, contract }] of Object.entries(CHECKED)) {
-      checkMappedPair(conname, options, contract, dbChecks, problems);
-    }
-
     // A new pg enum must be consciously mapped or consciously excused.
     for (const typname of dbEnums.keys()) {
       if (typname in MAPPED || typname in NO_CONTRACT_YET) continue;
@@ -196,8 +129,7 @@ export async function runEnumParity(adminUrl: string) {
 
     const excused = Object.keys(NO_CONTRACT_YET).filter((t) => dbEnums.has(t)).length;
     console.log(
-      `enum parity OK — ${Object.keys(MAPPED).length} contract-backed enums and ` +
-        `${Object.keys(CHECKED).length} CHECK-held vocabularies match, ` +
+      `enum parity OK — ${Object.keys(MAPPED).length} contract-backed enums match, ` +
         `${excused} intentionally contract-free`,
     );
   } finally {

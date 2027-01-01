@@ -19,8 +19,8 @@ type SideMenuBodyProps = SideMenuProps & {
 
 /** A company's logo is drawn for paper, so it stands on a light tile, never past its edge. */
 const LOGO = 'grid place-items-center overflow-hidden rounded-md bg-sidebar-mark p-1';
-const LOGO_SIZE: CSSProperties & Record<'--hg-tenant-mark-logo-max', string> = {
-  '--hg-tenant-mark-logo-max': '100%',
+const LOGO_SIZE: CSSProperties & Record<'--rl-tenant-mark-logo-max', string> = {
+  '--rl-tenant-mark-logo-max': '100%',
 };
 
 /** The company, the pages by the day's work, then the settings and the person at the foot. */

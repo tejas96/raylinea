@@ -1,4 +1,4 @@
-// biome-ignore-all lint/a11y/noAutofocus: `autoFocus` is the caller's contract (`.types.ts`) — the desktop door has one task, the number.
+// biome-ignore-all lint/a11y/noAutofocus: `autoFocus` is the caller's contract (`.types.ts`): a screen where the number is the one task.
 
 import { phoneFieldE164Of } from '@raylinea/domain';
 import type { CSSProperties } from 'react';
@@ -85,7 +85,7 @@ export function PhoneField({
         />
       </InputBox>
       <FieldMessage id={noteId} error={error} helper={helper} announce={announceError} />
-      <span className="hg-spoken-only">{mkt.phone(value)}</span>
+      <span className="rl-spoken-only">{mkt.phone(value)}</span>
     </div>
   );
 }

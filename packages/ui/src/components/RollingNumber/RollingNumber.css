@@ -5,67 +5,67 @@
    The clip is `clip-path`, not `overflow`: an inline box that hides its overflow loses the text's
    baseline, and the figure would sit above the words beside it. */
 
-.hg-rolling-figure {
+.rl-rolling-figure {
   font-variant-numeric: tabular-nums lining-nums;
   white-space: nowrap;
 }
 
-.hg-rolling-digit {
+.rl-rolling-digit {
   position: relative;
   display: inline-block;
   clip-path: inset(0 -0.2em);
 }
 
-.hg-rolling-sizer {
+.rl-rolling-sizer {
   visibility: hidden;
 }
 
-.hg-rolling-strip {
+.rl-rolling-strip {
   position: absolute;
   inset: 0 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  transform: translateY(var(--hg-roll-to, 0));
+  transform: translateY(var(--rl-roll-to, 0));
 }
 
-.hg-rolling-strip > span {
+.rl-rolling-strip > span {
   display: block;
 }
 
-.hg-rolling-digit[data-digit="1"] {
-  --hg-roll-to: -10%;
+.rl-rolling-digit[data-digit="1"] {
+  --rl-roll-to: -10%;
 }
-.hg-rolling-digit[data-digit="2"] {
-  --hg-roll-to: -20%;
+.rl-rolling-digit[data-digit="2"] {
+  --rl-roll-to: -20%;
 }
-.hg-rolling-digit[data-digit="3"] {
-  --hg-roll-to: -30%;
+.rl-rolling-digit[data-digit="3"] {
+  --rl-roll-to: -30%;
 }
-.hg-rolling-digit[data-digit="4"] {
-  --hg-roll-to: -40%;
+.rl-rolling-digit[data-digit="4"] {
+  --rl-roll-to: -40%;
 }
-.hg-rolling-digit[data-digit="5"] {
-  --hg-roll-to: -50%;
+.rl-rolling-digit[data-digit="5"] {
+  --rl-roll-to: -50%;
 }
-.hg-rolling-digit[data-digit="6"] {
-  --hg-roll-to: -60%;
+.rl-rolling-digit[data-digit="6"] {
+  --rl-roll-to: -60%;
 }
-.hg-rolling-digit[data-digit="7"] {
-  --hg-roll-to: -70%;
+.rl-rolling-digit[data-digit="7"] {
+  --rl-roll-to: -70%;
 }
-.hg-rolling-digit[data-digit="8"] {
-  --hg-roll-to: -80%;
+.rl-rolling-digit[data-digit="8"] {
+  --rl-roll-to: -80%;
 }
-.hg-rolling-digit[data-digit="9"] {
-  --hg-roll-to: -90%;
-}
-
-.hg-rolling-figure[data-roll="on"] .hg-rolling-strip {
-  animation: hg-roll-in var(--dur-data) var(--ease-enter) backwards;
+.rl-rolling-digit[data-digit="9"] {
+  --rl-roll-to: -90%;
 }
 
-@keyframes hg-roll-in {
+.rl-rolling-figure[data-roll="on"] .rl-rolling-strip {
+  animation: rl-roll-in var(--dur-data) var(--ease-enter) backwards;
+}
+
+@keyframes rl-roll-in {
   from {
     transform: translateY(0);
   }

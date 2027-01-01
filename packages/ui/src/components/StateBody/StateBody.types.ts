@@ -5,7 +5,7 @@ import type { EmptySceneName } from '../EmptyScene/EmptyScene.types';
 /**
  * The centred form of a blocked surface that has room — a map, a comparison, a sheet: a mark in a
  * tinted tile, a title, a sentence and one act. `warning` is the error form and its act the retry;
- * the neutral form is `empty`. `unavailable` is `UnavailableNote`'s `region`, never this.
+ * the neutral form is `empty`.
  */
 export interface StateRegionProps {
   tone?: 'warning';

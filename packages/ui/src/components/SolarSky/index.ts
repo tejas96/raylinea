@@ -1,1 +1,0 @@
-export { SolarSky } from './SolarSky';

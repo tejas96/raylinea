@@ -1,8 +1,7 @@
 import { z } from 'zod';
-import { extensibleEnum } from './common';
 
 /**
- * Canonical error contract (apps/api/CLAUDE.md): every non-2xx body is
+ * Canonical error contract: every non-2xx body is
  * `{ error: { code, message, details?, requestId } }`.
  * `code` is UPPER_SNAKE from a per-contract enum — never free text.
  * `message` is human-safe — never stack traces or SQL.
@@ -12,16 +11,6 @@ import { extensibleEnum } from './common';
 export const baseErrorCodes = [
   'VALIDATION_FAILED',
   'UNAUTHENTICATED',
-  /**
-   * The request carried NO credential of any kind — no bearer, no token cookie, no session
-   * cookie. Distinct from `UNAUTHENTICATED`, which means one was carried and did not work.
-   *
-   * The difference is the CLIENT's, not the server's: on a plain `UNAUTHENTICATED` the transport
-   * spends one refresh, which is how a returning client with a lapsed token comes back signed in;
-   * on this code there is nothing to refresh WITH, so it spends nothing. Without the distinction
-   * every signed-out page load posted a refresh that could not succeed.
-   */
-  'NO_CREDENTIAL',
   'FORBIDDEN',
   'NOT_FOUND',
   'CONFLICT',
@@ -35,10 +24,8 @@ export const baseErrorCodeSchema = z.enum(baseErrorCodes);
 
 /**
  * A retry key that already made a record for a DIFFERENT request — another body, another person.
- * Nothing is written. Answered as 422 beside the route's own 422 codes, in an
- * `extensibleEnum` set: the create routes GAINED this code, and a closed set that grows is a
- * breaking change to every client built before it (oasdiff in CI) — so a reader keeps a fallback,
- * as the 401 set's readers do. Only a send that carries a key can meet it.
+ * Nothing is written. Answered as 422 beside the route's own 422 codes, in an `extensibleEnum` set,
+ * so a reader keeps a fallback for a code it does not know. Only a send that carries a key can meet it.
  */
 export const IDEMPOTENCY_KEY_REUSED = 'IDEMPOTENCY_KEY_REUSED' as const;
 export type BaseErrorCode = z.infer<typeof baseErrorCodeSchema>;
@@ -58,7 +45,7 @@ export const baseError = <C extends BaseErrorCode>(code: C) => z.literal(code);
 
 /**
  * Build the envelope for a route's declared code union.
- * Usage: `errorEnvelope(z.enum(['NOT_FOUND', 'LAST_OWNER']))` for a list,
+ * Usage: `errorEnvelope(z.enum(['NOT_FOUND', 'CONFLICT']))` for a list,
  * `errorEnvelope(baseError('NOT_FOUND'))` for one base code.
  */
 export function errorEnvelope<C extends z.ZodTypeAny>(code: C) {
@@ -75,8 +62,7 @@ export function errorEnvelope<C extends z.ZodTypeAny>(code: C) {
 /**
  * Envelope with the code left open. Clients that only need the human-safe `message` parse
  * with this instead of re-declaring `{ error: { message } }` locally — route-specific
- * codes (LAST_OWNER…) are not in the base union and would fail
- * the base envelope. The envelope SHAPE stays defined exactly once, here.
+ * codes are not in the base union and would fail the base envelope. The envelope SHAPE stays defined exactly once, here.
  */
 export const openErrorEnvelopeSchema = errorEnvelope(z.string());
 
@@ -93,26 +79,16 @@ export const sharedRefusals = {
 } as const;
 
 /**
- * HTTP mapping (apps/api/CLAUDE.md — binding):
- * 400 VALIDATION_FAILED · 401 UNAUTHENTICATED / NO_CREDENTIAL · 403 FORBIDDEN ·
+ * HTTP mapping:
+ * 400 VALIDATION_FAILED · 401 UNAUTHENTICATED · 403 FORBIDDEN ·
  * 404 NOT_FOUND (not-found-or-not-yours — never reveal existence across tenants) ·
  * 409 CONFLICT (version/optimistic-concurrency) · 422 DOMAIN_RULE_VIOLATION ·
  * 413 PAYLOAD_TOO_LARGE · 429 RATE_LIMITED · 5xx INTERNAL (opaque).
- */
-/**
- * The status each base code answers with. NOT exported, and that is what holds it.
  *
- * Two codes share a status — 401 is both `UNAUTHENTICATED` and `NO_CREDENTIAL` — so a REVERSE scan of this map returns whichever was
- * declared first, and re-ordering it silently changes what every framework exception says. It
- * did: `NO_CREDENTIAL` added above `UNAUTHENTICATED` turned every ordinary 401 in the api into
- * "you sent nothing", and only a real request showed it. Unexported, there is nothing to scan —
- * `httpStatusFor` answers the forward question and `genericErrorCodeByStatus` the reverse one,
- * each explicitly. Biome has no syntax-level rule, so this is held by a TYPE rather than a lint.
- */
+ * Not exported: `httpStatusFor` answers code to status, `genericErrorCodeByStatus` the other way. */
 const HTTP_STATUS_BY_CODE: Record<BaseErrorCode, number> = {
   VALIDATION_FAILED: 400,
   UNAUTHENTICATED: 401,
-  NO_CREDENTIAL: 401,
   FORBIDDEN: 403,
   NOT_FOUND: 404,
   CONFLICT: 409,
@@ -122,39 +98,15 @@ const HTTP_STATUS_BY_CODE: Record<BaseErrorCode, number> = {
   INTERNAL: 500,
 };
 
-/** The status a code answers with. A function, so no caller can scan the map behind it. */
+/** The status a code answers with. */
 export function httpStatusFor(code: BaseErrorCode): number {
   return HTTP_STATUS_BY_CODE[code];
 }
 
 /**
- * The 401 envelope EVERY guarded route declares. One declaration, so a new authentication code
- * is one edit here rather than one per route, and the routes cannot drift apart.
- *
- * EXTENSIBLE, deliberately. A closed set would make every future authentication code a breaking
- * change: a client built before it validates the
- * response and refuses the whole reply, so the app never sees the error at all. The known codes
- * still travel as `x-extensible-enum` for readers and for the breaking-change judge (oasdiff in
- * CI), and a reader keeps a fallback for a code it does not know.
- *
- * The two codes differ for the CLIENT, not the person: both read "sign in", but a credential
- * that did not work is worth one refresh — a returning client with a lapsed token comes back
- * signed in that way — and no credential at all is worth none.
- */
-export const AUTHENTICATION_CODES = ['UNAUTHENTICATED', 'NO_CREDENTIAL'] as const;
-export const unauthenticatedEnvelope = errorEnvelope(extensibleEnum(AUTHENTICATION_CODES));
-
-/**
- * Which code a plain framework exception becomes, per status.
- *
- * EXPLICIT, and that is the whole point. Two codes share a status — 401 is both
- * `UNAUTHENTICATED` and `NO_CREDENTIAL` — so a reverse `find` over `HTTP_STATUS_BY_CODE` answers with whichever happens to be declared
- * FIRST, and re-ordering that map then silently changes what every 401 in the API says. It did:
- * adding `NO_CREDENTIAL` above `UNAUTHENTICATED` turned every ordinary refusal into
- * "you sent nothing", and only a real request showed it.
- *
- * The others are reachable ONLY through `ContractException`, deliberately, at a throw site that
- * knows which it means. A code missing here is one no framework exception can produce.
+ * Which code a plain framework exception becomes, per status. Explicit, because two codes may share
+ * a status one day: a reverse lookup would then answer whichever was declared first. A code missing
+ * here is one only a `ContractException` can send.
  */
 export const genericErrorCodeByStatus: Record<number, BaseErrorCode> = {
   400: 'VALIDATION_FAILED',

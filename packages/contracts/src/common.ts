@@ -1,12 +1,4 @@
 import { extendZodWithOpenApi } from '@anatine/zod-openapi';
-import {
-  LOGIN_PROVIDERS,
-  MEASUREMENT_SYSTEMS,
-  MEMBERSHIP_STATUSES,
-  OTP_CHANNELS,
-  PLATFORM_KINDS,
-  SUBJECT_KINDS,
-} from '@raylinea/domain';
 import { z } from 'zod';
 
 /** Shared conventions every feature contract builds on. */
@@ -22,26 +14,24 @@ export const REQUEST_BODY_MAX_BYTES = 2 * 1_048_576;
 
 /**
  * The retry key every create route carries: the same key sent again answers with the
- * record the first send made, never a second one. OPTIONAL, because an app in the field sends
- * none until it updates, and a request without one is applied exactly as before.
+ * record the first send made, never a second one. OPTIONAL: a request without one is applied as it
+ * is.
  */
 export const IDEMPOTENCY_KEY_HEADER = 'idempotency-key' as const;
 export const createHeadersSchema = z.object({ [IDEMPOTENCY_KEY_HEADER]: uuidSchema.optional() });
 export type CreateHeaders = z.infer<typeof createHeadersSchema>;
 
 /**
- * A vocabulary that GROWS with the slices (Law 9) — the audit events, the notification
- * types — as a RESPONSE carries it. A closed `z.enum` here would make every module's new value a
- * breaking change: a client built before it validates the
- * response and refuses the whole list. So the wire accepts every known value AND any value a
+ * A vocabulary that GROWS with the modules, as a RESPONSE carries it. A closed `z.enum` here would
+ * make every module's new value a breaking change: a client built before it validates the response
+ * and refuses the whole list. So the wire accepts every known value AND any value a
  * newer server has learned, and the known list travels as `x-extensible-enum` for readers and
  * for the breaking-change judge (oasdiff in CI). The closed `z.enum` still exists beside it for
  * every WRITE and for the pgEnum mirror (invariant `enum-parity`) — but a write that sends back what
  * it read takes any string, the set the api takes now as its spec `enum`, and the api refuses
  * anything else; a consumer rendering one of these keeps a fallback for a value it does not know,
  * never a `Record` that must be total. A
- * FIXED set, such as a membership's status, stays a closed enum: growing one IS a
- * product release.
+ * FIXED set stays a closed enum: growing one IS a product release.
  */
 export function extensibleEnum<const K extends readonly [string, ...string[]]>(
   known: K,
@@ -49,49 +39,13 @@ export function extensibleEnum<const K extends readonly [string, ...string[]]>(
   return z.string().openapi({ 'x-extensible-enum': [...known] });
 }
 
-/** A short-lived signed address of a stored file, which saves it under its own name. */
-export const fileDownloadSchema = z.object({
-  url: z.string().url(),
-  expiresAt: z.string().datetime(),
-});
-export type FileDownload = z.infer<typeof fileDownloadSchema>;
-
-/** E.164 — the only phone shape stored or transported (the identity spine). */
+/** E.164 — the only phone shape stored or transported. */
 export const phoneE164Schema = z
   .string()
   .regex(/^\+[1-9]\d{6,14}$/, 'must be E.164, e.g. +919876543210');
 
 /** ISO 4217 — the tenant's one currency, server-assigned from its market's pack. */
 export const currencyCodeSchema = z.string().length(3);
-
-/** Per-USER measurement preference — `MEASUREMENT_SYSTEMS` in domain, derived here, mirrored as a pgEnum (invariant `enum-parity`). */
-export const measurementSystemSchema = z.enum(MEASUREMENT_SYSTEMS);
-export type MeasurementSystem = z.infer<typeof measurementSystemSchema>;
-
-/** A person's state inside ONE company — on the membership, never on the account. */
-export const membershipStatusSchema = z.enum(MEMBERSHIP_STATUSES);
-export type MembershipStatus = z.infer<typeof membershipStatusSchema>;
-
-/** Which platform a session was opened on; the lifetime rules differ. */
-export const platformKindSchema = z.enum(PLATFORM_KINDS);
-export type PlatformKind = z.infer<typeof platformKindSchema>;
-
-/**
- * What a record points AT — the kind half of the suite's ONE polymorphic pointer.
- * The audit entry and the notification read this same union, so a subject named on one
- * wire cannot be a subject the other has never heard of. Mirrored as a pgEnum (invariant
- * `enum-parity`).
- */
-export const subjectKindSchema = z.enum(SUBJECT_KINDS);
-export type SubjectKind = z.infer<typeof subjectKindSchema>;
-
-/** A sign-in provider beside the phone — `LOGIN_PROVIDERS` in domain; mirrored as a pgEnum (invariant `enum-parity`). */
-export const loginProviderSchema = z.enum(LOGIN_PROVIDERS);
-export type LoginProvider = z.infer<typeof loginProviderSchema>;
-
-/** How a code is delivered: SMS, or the user-initiated voice call. */
-export const otpChannelSchema = z.enum(OTP_CHANNELS);
-export type OtpChannel = z.infer<typeof otpChannelSchema>;
 
 /**
  * Our request-correlation header. The API assigns one per request before CORS and body
@@ -148,7 +102,4 @@ export type Paginated<T> = { items: T[]; totalCount: number };
  * the verified session claim on the request context (guard → repository filter → RLS
  * backstop). Contracts therefore never declare a tenantId input field on tenant-scoped
  * routes. It constrains every module still to come.
- *
- * The token's claims are `sessionClaimsSchema` in `session.ts`, beside the projection the
- * guard resolves them into; the tenant claim inside them IS `membershipSchema`.
  */

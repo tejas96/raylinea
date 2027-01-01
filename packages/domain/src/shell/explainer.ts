@@ -7,9 +7,6 @@
 /** Content needing a fourth page belongs on the screen, in an expandable section, or on a help surface. */
 export const EXPLAINER_MAX_PAGES = 3;
 
-/** One page given alone, or one to three — a fourth is a type error before it is a runtime cap. */
-export type ExplainerPages<P> = P | readonly [P] | readonly [P, P] | readonly [P, P, P];
-
 /** The words a paged ask shows, always the caller's, so a Hindi reader never meets "Next". */
 export interface ExplainerPagerWords<W = string> {
   nextLabel: W;

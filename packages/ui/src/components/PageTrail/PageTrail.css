@@ -1,7 +1,7 @@
 /* PageTrail — the way back above a page: on the desktop quiet crumbs, a chevron between them and
    this page last; in a narrow room one back. The page's acts close the row. */
 
-.hg-page-trail-row {
+.rl-page-trail-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -9,11 +9,11 @@
   min-width: 0;
 }
 
-.hg-page-trail {
+.rl-page-trail {
   min-width: 0;
 }
 
-.hg-page-trail ol {
+.rl-page-trail ol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -25,14 +25,14 @@
   list-style: none;
 }
 
-.hg-page-trail li {
+.rl-page-trail li {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-1);
   min-width: 0;
 }
 
-.hg-page-trail-crumb {
+.rl-page-trail-crumb {
   padding-inline: var(--sp-2);
   border-radius: var(--r-md);
   color: var(--text-secondary);
@@ -42,12 +42,12 @@
   overflow-wrap: anywhere;
 }
 
-.hg-page-trail-crumb:hover {
+.rl-page-trail-crumb:hover {
   color: var(--text-primary);
-  background: var(--hg-control-fill);
+  background: var(--rl-control-fill);
 }
 
-.hg-page-trail-here {
+.rl-page-trail-here {
   padding-inline: var(--sp-2);
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -57,25 +57,25 @@
   overflow-wrap: anywhere;
 }
 
-.hg-page-trail[data-one-line="true"] {
+.rl-page-trail[data-one-line="true"] {
   flex: 1;
 }
 
-.hg-page-trail[data-one-line="true"] ol {
+.rl-page-trail[data-one-line="true"] ol {
   flex-wrap: nowrap;
 }
 
-.hg-page-trail[data-one-line="true"] li {
+.rl-page-trail[data-one-line="true"] li {
   flex: 0 1 auto;
 }
 
 /* The page's own name takes what the way to it leaves, and never less than 60% if it needs that. */
-.hg-page-trail[data-one-line="true"] li:last-child:not(:only-child) {
+.rl-page-trail[data-one-line="true"] li:last-child:not(:only-child) {
   flex: 1 0 60%;
   max-width: max-content;
 }
 
-.hg-page-trail[data-one-line="true"] :is(.hg-page-trail-crumb, .hg-page-trail-here) {
+.rl-page-trail[data-one-line="true"] :is(.rl-page-trail-crumb, .rl-page-trail-here) {
   display: block;
   min-width: 0;
   overflow: hidden;
@@ -84,12 +84,12 @@
 }
 
 /* A block, so its words can end in dots; the line's height is the press's. */
-.hg-page-trail-back {
+.rl-page-trail-back {
   max-width: 100%;
   line-height: var(--touch-min);
 }
 
-.hg-page-trail-back svg {
+.rl-page-trail-back svg {
   display: inline-block;
   margin-inline-end: var(--sp-1);
   vertical-align: middle;

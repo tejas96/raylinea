@@ -7,7 +7,6 @@
  * asserted non-empty.
  */
 export const APPEND_ONLY_LEDGERS: Record<string, string> = {
-  audit_log_entry: 'the tenant’s own record of what the product performed',
   orchestration_outbox:
     'a handoff to Temporal, written in its change’s transaction; only the dispatcher marks it, on ' +
     'the admin path',

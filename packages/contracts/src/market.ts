@@ -1,4 +1,4 @@
-import { TENANT_READABLE_KEYS, type TenantReadableKey } from '@raylinea/domain';
+import { PACK_KEYS, type PackKey } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { baseError, errorEnvelope } from './error';
@@ -6,27 +6,27 @@ import { baseError, errorEnvelope } from './error';
 const c = initContract();
 
 /**
- * ISO 3166-1 alpha-2, the segment a tenant reads its market's pack under. Never tenant
- * identity: a tenant learns its own market from `GET /tenants/me` and may read any
- * published pack, because a pack is platform reference data with no tenant fact in it.
+ * ISO 3166-1 alpha-2, the segment a market's pack is read under. Never tenant identity: any
+ * published pack may be read, because a pack is platform reference data with no tenant fact in it.
  */
 export const marketCodeSchema = z.string().regex(/^[A-Z]{2}$/, 'two upper-case letters');
 
 /**
- * One tenant-readable key as the wire carries it: an OPAQUE value. The interiors are validated
+ * One key as the wire carries it: an OPAQUE value. The interiors are validated
  * in `packages/domain`, never here; the contract fixes only WHICH keys travel.
  * Optional, because an unauthored key is absent rather than null.
  */
 const opaqueKey = () => z.unknown().optional();
 
-const tenantReadableShape = Object.fromEntries(
-  TENANT_READABLE_KEYS.map((key) => [key, opaqueKey()]),
-) as Record<TenantReadableKey, ReturnType<typeof opaqueKey>>;
+const keysShape = Object.fromEntries(PACK_KEYS.map((key) => [key, opaqueKey()])) as Record<
+  PackKey,
+  ReturnType<typeof opaqueKey>
+>;
 
 /**
- * The current version of one market's pack, for tenant use: the envelope and the
- * tenant-readable keys. The shape is built from `TENANT_READABLE_KEYS`, and `.strict()` turns a
- * leaked key into a response-validation failure rather than a silently stripped field.
+ * The current version of one market's pack: the envelope and its keys. The shape is built from
+ * `PACK_KEYS`, and `.strict()` turns any other key into a response-validation failure rather than a
+ * silently stripped field.
  */
 export const marketPackReadSchema = z
   .object({
@@ -36,7 +36,7 @@ export const marketPackReadSchema = z
     publishedAt: z.string().datetime(),
     /** What an output pins: the market code and the revision as one identifier. */
     version: z.string(),
-    ...tenantReadableShape,
+    ...keysShape,
   })
   .strict();
 export type MarketPackRead = z.infer<typeof marketPackReadSchema>;

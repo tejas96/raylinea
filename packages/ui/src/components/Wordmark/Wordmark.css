@@ -1,24 +1,23 @@
-/* Wordmark — the identity: the logo's sign and name (`Wordmark.shapes.ts`), and the app icon as a
-   tile. The colours are the logo's own tokens; nothing else is drawn in them but the start
-   screen's loading line. */
+/* Wordmark — the identity: the logo's sign and name (`Wordmark.shapes.ts`). The colours are the
+   logo's own tokens; nothing else is drawn in them. */
 
-.hg-wordmark {
+.rl-wordmark {
   display: block;
   flex-shrink: 0;
 }
 
-.hg-logo-line {
+.rl-logo-line {
   fill: none;
   stroke: var(--logo-ink);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.hg-logo-name {
+.rl-logo-name {
   fill: var(--logo-ink);
   fill-rule: evenodd;
 }
 
-.hg-logo-sun {
+.rl-logo-sun {
   fill: var(--logo-sun);
 }

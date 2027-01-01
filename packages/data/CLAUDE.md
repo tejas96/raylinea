@@ -1,16 +1,9 @@
 # @raylinea/data — the only way a screen reaches the api
 
-- `.` has no framework. `./react` is the React Query adapter. No UI, navigation or business logic.
-- A repository is an interface with a factory. Its types are inferred from the contract, never written by hand.
+- `.` has no framework. `./react` is the React Query adapter.
 - A new repository is one edit: `createRepositoryRegistry` in `src/composition.ts`. An app builds only through `createDataLayer`, and passes `baseUrl`.
 - Every failure leaves as a `DataError`. A screen never sees a `ZodError` or a ts-rest class.
-- Retry is `DataError.retryable`: network, timeout and 5xx, at most twice, reads only. Never a bare `retry: N`. A write never retries.
-- A read takes an `AbortSignal` and passes it on.
-- `session/store.ts` is the one session store. It holds no credential, and domain's `sessionAfter` decides every move.
-
-## Done means
-
-- Checked on a running app with a bad body, an unknown status, a timeout, a cancel and a refused connection.
+- Retry is `DataError.retryable`: network, timeout and 5xx, at most twice, reads only. A write never retries.
 
 ## Traps
 

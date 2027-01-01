@@ -47,7 +47,7 @@ export function Explainer({
             variant="ghost"
             size="icon"
             // The press keeps its size over the words beside it.
-            className={cn(inset && '-m-[calc((var(--touch-min)-var(--sp-7))/2)]')}
+            className={cn(inset && '-m-[calc((var(--touch-min)-var(--chip-h))/2)]')}
           >
             <ShellGlyph name="info" size="md" tone="current" />
           </Button>

@@ -13,7 +13,6 @@
       "!**/node_modules",
       "!packages/contracts/openapi",
       "!packages/i18n/src/locales/**/messages.ts",
-      "!packages/ui/src/components/LottieMoment/moments",
       "!apps/site/app/_sections/hero/**/measured"
     ]
   },
@@ -266,12 +265,7 @@
     },
     {
       "path": "./packages/config/biome/read-union.grit",
-      "includes": [
-        "**/packages/data/src/react/**/*.{ts,tsx}",
-        "**/packages/ui/src/**/*.types.ts",
-        "!**/packages/ui/src/components/UnavailableNote/UnavailableNote.types.ts",
-        "!**/packages/ui/src/components/DatePicker/DatePicker.types.ts"
-      ]
+      "includes": ["**/packages/data/src/react/**/*.{ts,tsx}", "**/packages/ui/src/**/*.types.ts"]
     },
     {
       "path": "./packages/config/biome/hand-state.grit",
@@ -394,7 +388,6 @@
       "includes": [
         "**/packages/ui/src/**/*.{ts,tsx}",
         "!**/packages/ui/src/components/AppShell/ShellGlyph.icons.ts",
-        "!**/packages/ui/src/components/SolarSky/SolarSky.shapes.ts",
         "!**/packages/ui/src/components/EmptyScene/EmptyScene.shapes.ts",
         "!**/packages/ui/src/components/Wordmark/Wordmark.shapes.ts"
       ]
@@ -405,10 +398,7 @@
         "**/packages/ui/src/**/*.tsx",
         "!**/packages/ui/src/components/EmptyScene/EmptyScene.tsx",
         "!**/packages/ui/src/components/EmptyScene/SceneMarks.tsx",
-        "!**/packages/ui/src/components/MapSurface/MapVectors.tsx",
-        "!**/packages/ui/src/components/Wordmark/Wordmark.tsx",
-        "!**/packages/ui/src/components/SolarSky/SolarSky.tsx",
-        "!**/packages/ui/src/components/SolarSky/SkyScene.tsx"
+        "!**/packages/ui/src/components/Wordmark/Wordmark.tsx"
       ]
     },
     {
@@ -522,11 +512,7 @@
       }
     },
     {
-      "includes": [
-        "packages/env/src/server.ts",
-        "apps/*/lib/env.ts",
-        "tests/qa-seed/playwright.config.ts"
-      ],
+      "includes": ["packages/env/src/server.ts", "apps/*/lib/env.ts"],
       "linter": {
         "rules": {
           "style": {
@@ -564,8 +550,8 @@
               "options": {
                 "deniedGlobals": {
                   "fetch": "The wire is packages/data's, and an app that calls fetch has its own transport: no cookie mode, no timeout, no error envelope, no retry policy. Use the typed client.",
-                  "setTimeout": "A timer in a screen is flow policy — a countdown, a retry, a beat. It lives in the packages/data hook a packages/domain reducer drives (Law 11); the screen renders what that hook returns.",
-                  "setInterval": "A timer in a screen is flow policy — a countdown, a retry, a beat. It lives in the packages/data hook a packages/domain reducer drives (Law 11); the screen renders what that hook returns."
+                  "setTimeout": "A timer in a screen is flow policy — a countdown, a retry, a beat. It lives in the packages/data hook a packages/domain reducer drives; the screen renders what that hook returns.",
+                  "setInterval": "A timer in a screen is flow policy — a countdown, a retry, a beat. It lives in the packages/data hook a packages/domain reducer drives; the screen renders what that hook returns."
                 }
               }
             }
@@ -632,7 +618,7 @@
                 "paths": {
                   "react": {
                     "importNames": ["useReducer"],
-                    "message": "A state machine is a packages/domain reducer, driven by a packages/data hook (Law 11). A screen or a route keeps a purely visual fact in useState and nothing more."
+                    "message": "A state machine is a packages/domain reducer, driven by a packages/data hook. A screen or a route keeps a purely visual fact in useState and nothing more."
                   },
                   "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
                   "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",

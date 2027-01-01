@@ -84,7 +84,7 @@ export function SliderBase({
           <SliderPrimitive.Track ref={rail} className="flex h-full items-center">
             <span
               data-slot="slider-rail"
-              className="absolute -inset-x-2.5 h-1.5 rounded-full bg-input field:ring-1 field:ring-foreground"
+              className="absolute -inset-x-2.5 h-1.5 rounded-full bg-input"
             />
             <SliderPrimitive.Indicator
               data-slot="slider-fill"

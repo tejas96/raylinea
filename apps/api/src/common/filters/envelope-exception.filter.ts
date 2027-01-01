@@ -98,7 +98,7 @@ function envelopeFor(exception: unknown): Envelope {
   const status = exception.getStatus();
   if (exception instanceof ContractException) {
     // The route's contract declares this exact literal — never overwrite it with the generic
-    // base code for the status (e.g. LAST_OWNER must not become DOMAIN_RULE_VIOLATION).
+    // base code for the status.
     return {
       status,
       code: exception.code,
@@ -109,8 +109,8 @@ function envelopeFor(exception: unknown): Envelope {
   const code = genericErrorCodeByStatus[status];
   // A status no generic code names is one no framework exception produces — including the
   // 500 ts-rest raises when a handler answers with an undeclared status. Opaque, not guessed.
-  // Read from an EXPLICIT map: several codes share a status, and a reverse lookup would
-  // return whichever was declared first.
+  // Read from an EXPLICIT map: once two codes share a status, a reverse lookup would return
+  // whichever was declared first.
   if (code === undefined) return OPAQUE_INTERNAL;
   return status >= SERVER_ERROR_STATUS
     ? { status, code, message: OPAQUE_INTERNAL.message }
@@ -136,7 +136,7 @@ function safeErrorLog(exception: unknown, requestId: string): Record<string, unk
 
 /**
  * Maps everything escaping a controller to the canonical envelope
- * `{ error: { code, message, details?, requestId } }` (apps/api/CLAUDE.md). A
+ * `{ error: { code, message, details?, requestId } }`. A
  * `ContractException` carries its own code; an unknown error is opaque INTERNAL — never a stack
  * trace or SQL.
  */

@@ -16,13 +16,7 @@ export const databaseUrlSchema = z.string().url().startsWith('postgres');
 /** DDL/owner role. Optional at runtime — falls back to DATABASE_URL where an app allows it. */
 export const adminDatabaseUrlSchema = databaseUrlSchema.optional();
 
-/**
- * Secrets get a length floor and NEVER a default — a dev fallback silently ships a
- * predictable signing key to production. Absent value ⇒ the app refuses to boot.
- */
-export const secretSchema = z.string().min(32);
-
-/** Browser origin allowed by CORS and by the auth layer's trusted-origin list. */
+/** A browser origin: the web app's, allowed by CORS, and the api's own address. */
 export const originSchema = z.string().url();
 
 /**
@@ -40,7 +34,7 @@ export const portSchema = z.coerce.number().int().min(1).max(65535).default(8080
 /**
  * The port apps/api binds when nothing says otherwise. A FRAGMENT rather than a literal in each
  * schema: the api's own default and the web's dev origin are one fact, and two copies are two places
- * a moved port is half-moved. `CLAUDE.md` §5 fixes the number itself — ports are dedicated and never
+ * a moved port is half-moved. `CLAUDE.md` fixes the number itself — ports are dedicated and never
  * reassigned.
  */
 export const API_PORT_DEFAULT = 8084;
@@ -63,20 +57,3 @@ export const temporalAddressSchema = z.string().min(3);
 export const temporalNamespaceSchema = z.string().min(1);
 /** A path that must exist at boot; the caller asserts readability, the schema asserts shape. */
 export const filePathSchema = z.string().min(1);
-
-/** E.164, as the front door stores it: a plus, then seven to fifteen digits, no leading zero. */
-export const developmentPhoneSchema = z.string().regex(/^\+[1-9]\d{6,14}$/);
-/** A comma list of those numbers, each trimmed; an empty item fails the E.164 pattern. */
-export const developmentPhonesSchema = z
-  .string()
-  .transform((list) => list.split(',').map((phone) => phone.trim()))
-  .pipe(z.array(developmentPhoneSchema));
-/** One Google OAuth client id. Public: it ships in every client that signs in with it. */
-export const googleClientIdSchema = z.string().regex(/^[\w-]+\.apps\.googleusercontent\.com$/);
-/** A comma list of Google OAuth client ids, each trimmed; the ids a Google ID token may be issued for. */
-export const googleClientIdsSchema = z
-  .string()
-  .transform((list) => list.split(',').map((id) => id.trim()))
-  .pipe(z.array(googleClientIdSchema).min(1));
-/** The six digits of a sign-in code, leading zeros included. */
-export const developmentCodeSchema = z.string().regex(/^\d{6}$/);

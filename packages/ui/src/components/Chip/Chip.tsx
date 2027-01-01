@@ -21,7 +21,7 @@ export function Chip({ children, active, onClick, pick = false, glyph }: ChipPro
   );
 }
 
-/** A small tinted label. A hue takes the avatar's own mix (`hg-hue`), so a label and a face match. */
+/** A small tinted label. A hue takes the avatar's own mix (`rl-hue`), so a label and a face match. */
 export function Badge({ children, tone = 'neutral' }: BadgeProps) {
   if (tone === 'neutral')
     return (
@@ -31,12 +31,12 @@ export function Badge({ children, tone = 'neutral' }: BadgeProps) {
     );
   if (isCategoryHue(tone))
     return (
-      <BaseBadge className="hg-hue" data-hue={tone}>
+      <BaseBadge className="rl-hue" data-hue={tone}>
         {children}
       </BaseBadge>
     );
   return (
-    <BaseBadge className="hg-tone" data-tone={tone}>
+    <BaseBadge className="rl-tone" data-tone={tone}>
       {children}
     </BaseBadge>
   );

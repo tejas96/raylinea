@@ -1,1 +1,0 @@
-export { BootSplash } from './BootSplash';
