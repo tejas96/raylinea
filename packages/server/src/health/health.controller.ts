@@ -1,12 +1,13 @@
 import { Controller, HttpStatus, Inject } from '@nestjs/common';
 import { type CheckVerdict, healthContract } from '@raylinea/contracts';
-import { RouteAccessMap } from '@raylinea/server/auth/access';
-import { ENV } from '@raylinea/server/env';
-import { ContractException } from '@raylinea/server/errors/contract-exception';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
+import { RouteAccessMap } from '../auth/access';
+import { ENV } from '../env';
+import { ContractException } from '../errors/contract-exception';
 import { HealthRepository } from './health.repository';
 
-const SERVICE = 'raylinea-api';
+/** The server's name on its own health page, given by the app that mounts it. */
+export const SERVICE_NAME = Symbol('SERVICE_NAME');
 const VERSION = ENV.APP_VERSION;
 
 /**
@@ -15,8 +16,11 @@ const VERSION = ENV.APP_VERSION;
  */
 @Controller()
 export class HealthController {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
-  constructor(@Inject(HealthRepository) private readonly repo: HealthRepository) {}
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  constructor(
+    @Inject(HealthRepository) private readonly repo: HealthRepository,
+    @Inject(SERVICE_NAME) private readonly service: string,
+  ) {}
 
   @TsRestHandler(healthContract)
   @RouteAccessMap(healthContract, { liveness: 'public', readiness: 'public' })
@@ -24,7 +28,7 @@ export class HealthController {
     return tsRestHandler(healthContract, {
       liveness: async () => ({
         status: 200,
-        body: { status: 'ok', service: SERVICE, version: VERSION },
+        body: { status: 'ok', service: this.service, version: VERSION },
       }),
       readiness: async () => {
         // DATABASE_URL is required by the env schema, so there is no 'skipped' path any

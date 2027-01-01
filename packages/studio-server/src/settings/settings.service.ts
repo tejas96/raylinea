@@ -33,6 +33,8 @@ export interface ProposalSettings {
   /** The company's named payment plans, archived ones left out. */
   readonly paymentPlans: readonly TrancheTemplate[];
   readonly coverPicture: CoverPicture | null;
+  /** The company's own number, where it has one: it stands in for a person who has none. */
+  readonly companyPhone: string | null;
 }
 
 /**
@@ -146,6 +148,7 @@ export class SettingsService {
       pack,
       paymentPlans: read.settings.trancheTemplates.filter((template) => !template.archived),
       coverPicture: read.coverPicture,
+      companyPhone: read.companyPhone,
     };
   }
 

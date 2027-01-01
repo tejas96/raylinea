@@ -126,6 +126,22 @@
           ]
         }
       },
+      "app-studio-api": {
+        "dependencies": {
+          "allow": [
+            "app-studio-api",
+            "contracts",
+            "domain",
+            "db",
+            "env",
+            "i18n",
+            "server",
+            "studio-server",
+            "theme",
+            "config"
+          ]
+        }
+      },
       "server": {
         "dependencies": {
           "allow": ["server", "contracts", "domain", "db", "env", "i18n", "config"]

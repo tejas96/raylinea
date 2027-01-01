@@ -1,9 +1,16 @@
-import { Controller, Inject, NotFoundException, Req } from '@nestjs/common';
+import { Controller, Inject, Req } from '@nestjs/common';
 import { tenantContract } from '@raylinea/contracts';
 import { RouteAccessMap } from '@raylinea/server/auth/access';
 import { responseOf, setTokenCookie } from '@raylinea/server/auth/cookies';
 import { RouteBillingMap } from '@raylinea/server/auth/route-billing';
-import { actOf, sessionIdOf, sessionOf, tenantIdOf } from '@raylinea/server/auth/session-context';
+import {
+  actOf,
+  productSessionOf,
+  sessionIdOf,
+  sessionOf,
+  tenantIdOf,
+} from '@raylinea/server/auth/session-context';
+import { CompanyService } from '@raylinea/server/company';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
 import { JoinRequestService } from './tenant.join-request.service';
@@ -14,6 +21,7 @@ export class TenantController {
   // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(
     @Inject(TenantService) private readonly tenants: TenantService,
+    @Inject(CompanyService) private readonly company: CompanyService,
     @Inject(JoinRequestService) private readonly joins: JoinRequestService,
   ) {}
 
@@ -42,7 +50,7 @@ export class TenantController {
     return tsRestHandler(tenantContract, {
       create: async ({ body, headers }) => {
         const created = await this.tenants.create(
-          sessionOf(req),
+          productSessionOf(req),
           sessionIdOf(req),
           body,
           headers,
@@ -51,24 +59,20 @@ export class TenantController {
         setTokenCookie(res, created.token.token, created.token.expiresAt);
         return { status: 201, body: created.projection };
       },
-      me: async () => {
-        const body = await this.tenants.me(tenantIdOf(req));
-        if (body === null) throw new NotFoundException('This company no longer exists.');
-        return { status: 200, body };
-      },
+      me: async () => ({ status: 200, body: await this.company.me(tenantIdOf(req)) }),
       myMembership: async () => ({
         status: 200,
-        body: await this.tenants.myMembership(tenantIdOf(req), sessionOf(req).actor.userId),
+        body: await this.company.myMembership(tenantIdOf(req), sessionOf(req).actor.userId),
       }),
       updateMyMembership: async ({ body }) => ({
         status: 200,
-        body: await this.tenants.updateMyMembership(
+        body: await this.company.updateMyMembership(
           tenantIdOf(req),
           sessionOf(req).actor.userId,
           body,
         ),
       }),
-      owners: async () => ({ status: 200, body: await this.tenants.owners(tenantIdOf(req)) }),
+      owners: async () => ({ status: 200, body: await this.company.owners(tenantIdOf(req)) }),
       members: async ({ query }) => ({
         status: 200,
         body: await this.tenants.members(tenantIdOf(req), query),
@@ -79,7 +83,7 @@ export class TenantController {
       }),
       joinRequest: async ({ body }) => ({
         status: 200,
-        body: await this.joins.request(sessionOf(req), body, new Date()),
+        body: await this.joins.request(productSessionOf(req), body, new Date()),
       }),
       assignRoles: async ({ params, body }) => ({
         status: 200,

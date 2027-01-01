@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type DbTransaction, design, type TenantPool, userAccount } from '@raylinea/db/studio';
-import type { DesignMount } from '@raylinea/domain';
+import type { Coordinate, DesignMount } from '@raylinea/domain';
 import { type Reader } from '@raylinea/server/auth/reader';
 import { memberNameOf } from '@raylinea/server/db/members.repository';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
@@ -35,6 +35,13 @@ const siteColumns = {
   siteUtility: deal.siteUtility,
   supplyPhase: deal.supplyPhase,
   sanctionedLoadKw: deal.sanctionedLoadKw,
+};
+/** What only some hosts are told of a site: the numbers the power company knows it by, and a newer place. */
+const toldColumns = {
+  consumerNumber: deal.consumerNumber,
+  applicationNumber: deal.applicationNumber,
+  movedLatitude: deal.movedLatitude,
+  movedLongitude: deal.movedLongitude,
 };
 type SiteRow = Pick<typeof deal.$inferSelect, keyof typeof siteColumns>;
 
@@ -102,6 +109,10 @@ export interface DesignFacts {
     readonly supplyPhase: (typeof deal.$inferSelect)['supplyPhase'];
     readonly sanctionedLoadKw: number | null;
   };
+  readonly consumerNumber: string | null;
+  readonly applicationNumber: string | null;
+  /** Where the host says the site is since a roof was drawn; `null`: where it stands. */
+  readonly movedPin: Coordinate | null;
 }
 
 /**
@@ -143,6 +154,7 @@ export class StudioRepository {
           segment: deal.segment,
           monthlyBillMinor: deal.monthlyBillMinor,
           ...siteColumns,
+          ...toldColumns,
         })
         .from(design)
         .innerJoin(author, eq(author.id, design.createdBy))
@@ -161,6 +173,9 @@ export class StudioRepository {
         segment: row.segment,
         monthlyBillMinor: row.monthlyBillMinor,
         site: siteOf(row),
+        consumerNumber: row.consumerNumber,
+        applicationNumber: row.applicationNumber,
+        movedPin: sitePinOf(row.movedLatitude, row.movedLongitude),
       };
     });
   }

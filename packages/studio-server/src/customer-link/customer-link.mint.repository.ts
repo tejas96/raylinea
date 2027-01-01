@@ -182,7 +182,7 @@ export async function mintForCustomer(
     tx,
     deal,
     {
-      label: who.customerName ?? who.customerPhoneE164,
+      label: who.customerName ?? who.customerPhoneE164 ?? '',
       contactId: null,
       forCustomer: true,
       ...(links.length === 0 && { tokenId: deal.id }),

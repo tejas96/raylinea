@@ -1,48 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type Db, file, storageGaugeSnapshot, tenant, usageEvent } from '@raylinea/db';
-import type { LedgerMeter, SubjectKind } from '@raylinea/domain';
+import { type Db, file, storageGaugeSnapshot, tenant } from '@raylinea/db';
 import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, asc, eq, gt, inArray, isNotNull, sql } from 'drizzle-orm';
 
-/** One ledger row as its writer hands it over: the period key already derived from `occurredAt`. */
-export interface LedgerRow {
-  readonly tenantId: string;
-  readonly meter: LedgerMeter;
-  readonly quantity: number;
-  readonly billable: boolean;
-  readonly subjectKind: SubjectKind;
-  readonly subjectRef: string;
-  readonly idempotencyKey: string;
-  readonly periodKey: string;
-  readonly occurredAt: Date;
-  readonly recordedAt: Date;
-}
-
-/**
- * The ledger's two writers, across every company: the outbox step's insert and the nightly gauge.
- * Neither ever updates a row; both make a repeat a no-op on the table's own unique key.
- */
+/** The nightly gauge, across every company. It never updates a row; a repeat is a no-op on the table's own key. */
 @Injectable()
 export class UsageAdminRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
-
-  /** `true` when this call wrote the row, `false` when the ledger already held it. */
-  async record(row: LedgerRow): Promise<boolean> {
-    const written = await this.db
-      .insert(usageEvent)
-      .values(row)
-      .onConflictDoNothing({
-        target: [
-          usageEvent.tenantId,
-          usageEvent.meter,
-          usageEvent.idempotencyKey,
-          usageEvent.periodKey,
-        ],
-      })
-      .returning({ id: usageEvent.id });
-    return written.length === 1;
-  }
 
   /** One page of company ids, in id order after `after`, for the nightly gauge to weigh. */
   async companyPage(after: string | null, size: number): Promise<string[]> {

@@ -13,7 +13,7 @@ import type { Act } from '@raylinea/server/auth/session-context';
 import { type CreationKey, type Keyed, replayOf } from '@raylinea/server/creation-key';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { type TenantMoney } from '@raylinea/server/wire-parts';
-import { and, eq, max, ne } from 'drizzle-orm';
+import { and, desc, eq, max, ne } from 'drizzle-orm';
 import { dealHost } from '../deal/deal.public';
 import { copyBomRates } from './studio.bom-rates.repository';
 import { dealIdOfDesign } from './studio.design-read.repository';
@@ -26,6 +26,12 @@ export type CreateOutcome =
   | { readonly outcome: 'copy-not-found' }
   | { readonly outcome: 'refused'; readonly refusal: DesignActRefusal }
   | Keyed<string>;
+
+export type OpenOutcome =
+  | { readonly outcome: 'not-found' }
+  | { readonly outcome: 'not-yours-to-make' }
+  | { readonly outcome: 'refused'; readonly refusal: DesignActRefusal }
+  | { readonly outcome: 'opened'; readonly designId: string; readonly made: boolean };
 
 export type SaveOutcome =
   | { readonly outcome: 'saved' }
@@ -156,6 +162,30 @@ export class StudioWritesRepository {
   }
 
   /**
+   * The deal's newest design, or its first one made now where the person may make one. The deal's row
+   * lock makes two people who ask at once get the same one.
+   */
+  open(reader: Reader, dealId: string, mayMake: boolean, act: Act): Promise<OpenOutcome> {
+    const { tenantId } = reader;
+    return this.db.withTenantTransaction(tenantId, async (tx): Promise<OpenOutcome> => {
+      const held = await dealHost().hold(tx, reader, dealId);
+      if (held === null) return { outcome: 'not-found' };
+      const [newest] = await tx
+        .select({ id: design.id })
+        .from(design)
+        .where(and(eq(design.tenantId, tenantId), eq(design.dealId, dealId)))
+        .orderBy(desc(design.ordinal))
+        .limit(1);
+      if (newest !== undefined) return { outcome: 'opened', designId: newest.id, made: false };
+      if (!mayMake) return { outcome: 'not-yours-to-make' };
+      if (held.closed) return { outcome: 'refused', refusal: 'host_closed' };
+      const designId = await insertDesign(tx, { tenantId, dealId }, 'roof', null, null, act);
+      await dealHost().workedOn(tx, held);
+      return { outcome: 'opened', designId, made: true };
+    });
+  }
+
+  /**
    * Site details, saved whole. The site's facts are the deal's, so they go through the deal's own
    * edit path — each changed one a timeline entry; where the panels go is the design's. A moved pin
    * takes every design's drawing with it (`drawingsFollowPin`). Sent again with what is stored, it
@@ -175,7 +205,8 @@ export class StudioWritesRepository {
       const held = await dealHost().hold(tx, reader, dealId);
       if (held === null) return { outcome: 'not-found' };
       if (held.closed) return { outcome: 'refused', refusal: 'host_closed' };
-      const { mount, capturedAt, name, address, pin, removeRoofs, seen, ...site } = body;
+      const { mount, capturedAt, name, address, pin, removeRoofs, seen, answersMove, ...site } =
+        body;
       if (!(await stillSeen(tx, tenantId, designId, seen))) {
         return { outcome: 'refused', refusal: 'site_changed' };
       }
@@ -186,7 +217,7 @@ export class StudioWritesRepository {
         return { outcome: 'refused', refusal: 'roofs_off_site' };
       }
       const edit = { ...site, siteName: name, siteAddress: address, sitePin: pin };
-      const by = { ...act, capturedAt: new Date(capturedAt) };
+      const by = { ...act, capturedAt: new Date(capturedAt), answersMove };
       await dealHost().save(tx, reader, dealId, edit, money, by);
       await tx
         .update(design)

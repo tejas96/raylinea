@@ -13,9 +13,9 @@ import {
   platformMessage,
   type UiLanguage,
 } from '@raylinea/domain';
-import { ENV } from '@raylinea/server/env';
 import { ContractException } from '@raylinea/server/errors/contract-exception';
 import { MarketPackService } from '@raylinea/server/market';
+import { ENV } from '../../../env';
 import { type ChallengeRow, OtpAdminRepository } from './otp.admin.repository';
 
 const DECIMAL_DIGITS = 10;

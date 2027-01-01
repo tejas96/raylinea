@@ -1,10 +1,9 @@
 import 'reflect-metadata';
 import { parseArgs } from 'node:util';
-import { NestFactory } from '@nestjs/core';
 import { ENTITLEMENT_KEYS, type EntitlementKey } from '@raylinea/domain';
+import { runCommand } from '@raylinea/server/run-command';
 import { AppModule } from '../app.module';
 import { EntitlementService } from '../modules/billing/billing.public';
-import { redactCredentials } from './redact-credentials';
 
 /**
  * `pnpm --filter @raylinea/api billing:override` — support's audited override on one company.
@@ -28,7 +27,7 @@ function creditOf(text: string): { key: EntitlementKey; amount: number } {
   return { key: key as EntitlementKey, amount: Number(amount) };
 }
 
-async function main(): Promise<void> {
+runCommand(AppModule, async (app) => {
   const { values } = parseArgs({
     options: {
       tenant: { type: 'string' },
@@ -41,26 +40,12 @@ async function main(): Promise<void> {
   const { tenant, staff, reason, credit } = values;
   const extend = values['extend-trial'] === true;
   if (!tenant || !staff || !reason || (credit === undefined) === !extend) throw new Error(USAGE);
-  // `abortOnError: false` and no logger, as `publish-pack.ts` says why: a boot error is seen, redacted.
-  const app = await NestFactory.createApplicationContext(AppModule, {
-    logger: false,
-    abortOnError: false,
-  });
-  try {
-    const entitlements = app.get(EntitlementService);
-    // Taken after the boot, which takes seconds: the trial's end is judged against this moment.
-    const act = { tenantId: tenant, staffUserId: staff, reason, now: Date.now() };
-    const issued = extend
-      ? await entitlements.extendTrial(act)
-      : await entitlements.issueCredit(act, creditOf(credit ?? ''));
-    if (issued.kind === 'refused') throw new Error(`refused: ${issued.reason}`);
-    console.log(`override ${issued.overrideId} issued`);
-  } finally {
-    await app.close();
-  }
-}
-
-main().catch((error: unknown) => {
-  console.error(redactCredentials(error instanceof Error ? error.message : String(error)));
-  process.exit(1);
+  const entitlements = app.get(EntitlementService);
+  // Taken after the boot, which takes seconds: the trial's end is judged against this moment.
+  const act = { tenantId: tenant, staffUserId: staff, reason, now: Date.now() };
+  const issued = extend
+    ? await entitlements.extendTrial(act)
+    : await entitlements.issueCredit(act, creditOf(credit ?? ''));
+  if (issued.kind === 'refused') throw new Error(`refused: ${issued.reason}`);
+  console.log(`override ${issued.overrideId} issued`);
 });

@@ -16,6 +16,41 @@ export async function storedPinOf(
   return on && sitePinOf(on.siteLatitude, on.siteLongitude);
 }
 
+/** The drawing of each design of the deal. */
+async function drawnOf(
+  tx: DbTransaction,
+  { tenantId, dealId }: { readonly tenantId: string; readonly dealId: string },
+) {
+  const rows = await tx
+    .select({
+      designId: designDocument.designId,
+      body: designDocument.body,
+      version: designDocument.version,
+    })
+    .from(designDocument)
+    .innerJoin(
+      design,
+      and(eq(design.tenantId, designDocument.tenantId), eq(design.id, designDocument.designId)),
+    )
+    .where(and(eq(designDocument.tenantId, tenantId), eq(design.dealId, dealId)));
+  return rows.map(({ body, ...row }) => ({ ...row, document: studioDocumentSchema.parse(body) }));
+}
+
+/**
+ * Whether a drawing of the deal stands by its pin, so a pin moved to `after` would take it along or
+ * leave it behind: then only a person moves it. The caller holds the deal's lock.
+ */
+export async function movesWithThePin(
+  tx: DbTransaction,
+  on: { readonly tenantId: string; readonly dealId: string },
+  after: Coordinate,
+): Promise<boolean> {
+  const before = await storedPinOf(tx, on.tenantId, on.dealId);
+  const documents = (await drawnOf(tx, on)).map((row) => row.document);
+  const moved = drawingsAfterPinMove(documents, before, after, false);
+  return moved.kind === 'refused' || moved.documents.some((document) => document !== null);
+}
+
 /**
  * Every design of the deal follows its pin (`drawingsAfterPinMove`): a fix keeps each roof on its
  * house, another site clears the roofs once the person agreed. `false` when roofs would be left
@@ -34,20 +69,9 @@ export async function drawingsFollowPin(
   },
   act: Act,
 ): Promise<boolean> {
-  const { tenantId, dealId } = on;
-  const rows = await tx
-    .select({
-      designId: designDocument.designId,
-      body: designDocument.body,
-      version: designDocument.version,
-    })
-    .from(designDocument)
-    .innerJoin(
-      design,
-      and(eq(design.tenantId, designDocument.tenantId), eq(design.id, designDocument.designId)),
-    )
-    .where(and(eq(designDocument.tenantId, tenantId), eq(design.dealId, dealId)));
-  const documents = rows.map((row) => studioDocumentSchema.parse(row.body));
+  const { tenantId } = on;
+  const rows = await drawnOf(tx, on);
+  const documents = rows.map((row) => row.document);
   const after = drawingsAfterPinMove(documents, move.before, move.after, move.remove);
   if (after.kind === 'refused') return false;
   const now = new Date(act.now);

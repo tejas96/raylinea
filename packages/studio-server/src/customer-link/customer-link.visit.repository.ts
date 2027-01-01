@@ -51,7 +51,7 @@ export interface LinkVisit {
   readonly contactId: string | null;
   readonly contactName: string | null;
   readonly customerName: string | null;
-  readonly customerPhoneE164: string;
+  readonly customerPhoneE164: string | null;
   readonly preferredLanguage: UiLanguage | null;
   readonly project: ProjectPhaseFacts | null;
   readonly served: ServedVersion | null;

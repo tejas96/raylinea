@@ -1,20 +1,8 @@
 import type { MemberRef } from '@raylinea/contracts';
-import {
-  type DbTransaction,
-  membershipRole,
-  tenantMembership,
-  userAccount,
-} from '@raylinea/db/studio';
-import {
-  type Capability,
-  can,
-  FOUNDER_ROLE,
-  type Rights,
-  ROLE_PRESETS,
-  rightsOfRoles,
-  type UiLanguage,
-} from '@raylinea/domain';
-import { type AnyColumn, and, asc, eq, inArray, type SQL, sql } from 'drizzle-orm';
+import { type DbTransaction, tenantMembership, userAccount } from '@raylinea/db/studio';
+import type { Capability, Rights, UiLanguage } from '@raylinea/domain';
+import { type AnyColumn, and, asc, eq, type SQL, sql } from 'drizzle-orm';
+import { companyPeople } from './company-people';
 
 /* The people of a company as every module reads them: how one is named, and who holds what. */
 
@@ -40,7 +28,7 @@ export const loginPhoneOf = (account: { phoneE164: AnyColumn }): SQL<string> =>
   sql<string>`${account.phoneE164}`;
 
 /** The phone a person is reached on: the one they sign in with, else the one that is only shown. */
-const shownPhone = sql<
+export const shownPhone = sql<
   string | null
 >`coalesce(${userAccount.phoneE164}, ${userAccount.contactPhoneE164})`;
 
@@ -61,37 +49,20 @@ export async function activeMemberOf(
   tenantId: string,
   userId: string,
 ): Promise<ActiveMember | null> {
-  const rows = await tx
-    .select({
-      name: userAccount.name,
-      phoneE164: shownPhone,
-      role: membershipRole.rolePreset,
-    })
-    .from(membershipRole)
-    .innerJoin(tenantMembership, eq(tenantMembership.id, membershipRole.membershipId))
-    .innerJoin(userAccount, eq(userAccount.id, tenantMembership.userAccountId))
-    .where(
-      and(
-        eq(membershipRole.tenantId, tenantId),
-        eq(tenantMembership.userAccountId, userId),
-        eq(tenantMembership.status, 'active'),
-      ),
-    );
-  const [first] = rows;
-  if (first === undefined) return null;
-  return {
-    userId,
-    name: first.name,
-    phoneE164: first.phoneE164,
-    rights: rightsOfRoles(rows.map((row) => row.role)),
-  };
+  const rights = await companyPeople().rightsOf(tx, tenantId, userId);
+  if (rights === null) return null;
+  const [account] = await tx
+    .select({ name: userAccount.name, phoneE164: shownPhone })
+    .from(userAccount)
+    .where(eq(userAccount.id, userId));
+  return account === undefined ? null : { userId, ...account, rights };
 }
 
 /** An account joined in full always has a name or a number, so its name never reads null here. */
 export const memberName = sql<string>`${memberNameOf(userAccount)}`;
 
 /**
- * The company's ACTIVE members whose roles grant `capability` — a deactivated member is never
+ * The company's ACTIVE members who hold `capability` — a deactivated member is never
  * offered — by name; just the one named when `onlyUserId` is given. A list a picker shows
  * and the check its write makes read this one query, so the two cannot disagree.
  */
@@ -101,32 +72,26 @@ export async function activeMembersHolding(
   capability: Capability,
   onlyUserId?: string,
 ): Promise<MemberRef[]> {
-  const granting = ROLE_PRESETS.filter((preset) => can([preset], capability));
   return tx
     .select({ userId: userAccount.id, name: memberName })
-    .from(membershipRole)
-    .innerJoin(
-      tenantMembership,
-      and(
-        eq(tenantMembership.id, membershipRole.membershipId),
-        eq(tenantMembership.tenantId, membershipRole.tenantId),
-      ),
-    )
+    .from(tenantMembership)
     .innerJoin(userAccount, eq(userAccount.id, tenantMembership.userAccountId))
     .where(
       and(
-        eq(membershipRole.tenantId, tenantId),
-        eq(tenantMembership.status, 'active'),
-        inArray(membershipRole.rolePreset, granting),
+        activeIn(tenantId),
+        companyPeople().holds(capability),
         onlyUserId === undefined ? undefined : eq(userAccount.id, onlyUserId),
       ),
     )
-    .groupBy(userAccount.id)
     .orderBy(memberName, userAccount.id);
 }
 
+/** Over a row of `tenant_membership`: an active person of this company. */
+const activeIn = (tenantId: string) =>
+  and(eq(tenantMembership.tenantId, tenantId), eq(tenantMembership.status, 'active'));
+
 /**
- * The `epc_owner` recipient rule: the company's active EPC Owners. Either pool's
+ * The company's active owners: Raylinea's EPC Owners, or the editors of the separate studio. Either pool's
  * transaction will do, so the tenant is named in the query itself — under the admin pool it is the
  * only thing keeping one company's notice out of another's.
  */
@@ -136,16 +101,9 @@ export async function activeOwnersOf(
 ): Promise<{ readonly userId: string; readonly language: UiLanguage }[]> {
   return tx
     .select({ userId: userAccount.id, language: userAccount.interfaceLanguage })
-    .from(membershipRole)
-    .innerJoin(tenantMembership, eq(tenantMembership.id, membershipRole.membershipId))
+    .from(tenantMembership)
     .innerJoin(userAccount, eq(userAccount.id, tenantMembership.userAccountId))
-    .where(
-      and(
-        eq(membershipRole.tenantId, tenantId),
-        eq(membershipRole.rolePreset, FOUNDER_ROLE),
-        eq(tenantMembership.status, 'active'),
-      ),
-    );
+    .where(and(activeIn(tenantId), companyPeople().isOwner()));
 }
 
 /** A person of this company as a document names them: the cover's "Prepared by". */
@@ -164,7 +122,7 @@ export async function personNamed(tx: DbTransaction, userId: string): Promise<Na
 }
 
 /**
- * The company's EPC Owner — the first active one: whose number is the company's contact fact until
+ * The company's first active owner: whose number is the company's contact fact until
  * it sets its own, and who can add a company fact a rep finds missing.
  */
 export async function companyOwner(
@@ -177,16 +135,9 @@ export async function companyOwner(
       name: memberNameOf(userAccount),
       phoneE164: shownPhone,
     })
-    .from(membershipRole)
-    .innerJoin(tenantMembership, eq(tenantMembership.id, membershipRole.membershipId))
+    .from(tenantMembership)
     .innerJoin(userAccount, eq(userAccount.id, tenantMembership.userAccountId))
-    .where(
-      and(
-        eq(membershipRole.tenantId, tenantId),
-        eq(membershipRole.rolePreset, FOUNDER_ROLE),
-        eq(tenantMembership.status, 'active'),
-      ),
-    )
+    .where(and(activeIn(tenantId), companyPeople().isOwner()))
     .orderBy(asc(tenantMembership.id))
     .limit(1);
   return row === undefined ? null : { ...row, name: row.name ?? '' };

@@ -1,16 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type {
-  StorageGaugePageResult,
-  UsageRecordStepInput,
-  UsageRecordStepResult,
-} from '@raylinea/contracts/workflows';
+import type { StorageGaugePageResult } from '@raylinea/contracts/workflows';
 import {
   type BilledLedgerMeter,
   type CostLine,
-  isBilledMeter,
   type LedgerMeter,
   storageRefuses,
-  usagePeriodKey,
 } from '@raylinea/domain';
 import { EntitlementBlockedException } from '@raylinea/server/errors/entitlement-blocked';
 import { billingRefusal } from './billing-state.guard';
@@ -28,7 +22,7 @@ import {
 const GAUGE_PAGE = 200;
 
 /**
- * The usage ledger: the outbox step's write, the one rollup behind two typed doors, the
+ * The usage ledger: the one rollup behind two typed doors, the
  * nightly storage gauge and the storage gate it feeds. What a meter IS and when storage refuses
  * are domain's (`commerce/usage.ts`); this reads, writes and asks.
  */
@@ -41,19 +35,6 @@ export class UsageService {
     @Inject(EntitlementService) private readonly entitlements: EntitlementService,
     @Inject(BillingStateRepository) private readonly states: BillingStateRepository,
   ) {}
-
-  /** The `usageRecord` step: writes the row once; a repeat of the same event writes nothing. */
-  async record(event: UsageRecordStepInput, now: number): Promise<UsageRecordStepResult> {
-    const recorded = await this.admin.record({
-      ...event,
-      // A cost line never bills, whatever an event claims; the table's CHECK holds the same.
-      billable: event.billable && isBilledMeter(event.meter),
-      periodKey: usagePeriodKey(event.occurredAt),
-      occurredAt: new Date(event.occurredAt),
-      recordedAt: new Date(now),
-    });
-    return { recorded };
-  }
 
   /**
    * What a company used of each billed meter in a window, counting billable units only — the one

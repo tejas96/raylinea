@@ -4,7 +4,6 @@ import {
   membershipRole,
   type TenantPool,
   type TenantScopedDb,
-  tenant,
   tenantMembership,
 } from '@raylinea/db';
 import {
@@ -21,7 +20,6 @@ import { recordAuditEntry } from '@raylinea/server/audit';
 import type { Act } from '@raylinea/server/auth/session-context';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, count, desc, eq, sql } from 'drizzle-orm';
-import { type TenantRow, tenantColumns } from './tenant.admin.repository';
 import { type MemberRow, memberQuery, withRoles } from './tenant.members.repository';
 
 /**
@@ -54,17 +52,6 @@ type ChangeOutcome =
 export class TenantRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
-
-  async me(tenantId: string): Promise<TenantRow | null> {
-    return this.db.withTenantTransaction(tenantId, async (tx) => {
-      const [row] = await tx
-        .select(tenantColumns())
-        .from(tenant)
-        .where(eq(tenant.id, tenantId))
-        .limit(1);
-      return row ?? null;
-    });
-  }
 
   /** The roster page, most recently active first; the count runs over the SAME where. */
   async members(

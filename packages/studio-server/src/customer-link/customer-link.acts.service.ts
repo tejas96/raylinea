@@ -56,7 +56,8 @@ export class CustomerLinkActsService {
     const visit = await this.acts.visit(presented, now);
     if (visit === null) throw noSuchLink();
     const { formats } = await this.settings.packOf(presented.tenantId);
-    const customer = visit.customerName ?? formatPhone(formats, visit.customerPhoneE164);
+    const { customerName, customerPhoneE164: phone } = visit;
+    const customer = customerName ?? (phone === null ? '' : formatPhone(formats, phone));
     const facts = { ...of(visit), customer } as NoticeFacts;
     return dealHost().readyNotice(presented.tenantId, facts);
   }

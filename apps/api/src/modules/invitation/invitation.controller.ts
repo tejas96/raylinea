@@ -3,7 +3,12 @@ import { invitationContract } from '@raylinea/contracts';
 import { RouteAccessMap } from '@raylinea/server/auth/access';
 import { responseOf, setTokenCookie } from '@raylinea/server/auth/cookies';
 import { RouteBillingMap } from '@raylinea/server/auth/route-billing';
-import { actOf, sessionIdOf, sessionOf, tenantIdOf } from '@raylinea/server/auth/session-context';
+import {
+  actOf,
+  productSessionOf,
+  sessionIdOf,
+  tenantIdOf,
+} from '@raylinea/server/auth/session-context';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
 import { InvitationAnswersService } from './invitation.answers.service';
@@ -57,7 +62,7 @@ export class InvitationController {
       }),
       accept: async ({ params }) => {
         const joined = await this.invitations.accept(
-          sessionOf(req),
+          productSessionOf(req),
           sessionIdOf(req),
           params.token,
           Date.now(),

@@ -1,4 +1,6 @@
+import type { Rights } from '@raylinea/domain';
 import type { SessionProjection } from '../session';
+import type { StudioSession } from '../studio-app/session';
 
 /**
  * The port the deny-by-default guard resolves a request's identity through.
@@ -13,11 +15,17 @@ import type { SessionProjection } from '../session';
  * silence is denial.
  */
 
-/** What resolving a request yields: the projection every screen sees, and WHICH session it is. */
+/** What resolving a request yields: the session every screen sees, and what the person may do. */
 export interface ResolvedSession {
-  readonly session: SessionProjection;
-  /** The session row's id — what a sign-out revokes and a company signup binds. Never a secret. */
-  readonly sessionId: string;
+  /** A person of Raylinea, or a person of a product that connects to the separate studio. */
+  readonly session: SessionProjection | StudioSession;
+  /** What they may do in the company they act under; `null` while they have none. */
+  readonly rights: Rights | null;
+  /**
+   * The session row's id — what a sign-out revokes and a company signup binds. Never a secret.
+   * `null` where no row stands behind it: the product signs its person in and out.
+   */
+  readonly sessionId: string | null;
 }
 
 export interface SessionResolver {

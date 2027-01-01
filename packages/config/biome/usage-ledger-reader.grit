@@ -1,4 +1,5 @@
-// The usage ledger and the storage gauge are read and written only by the billing module's
+// The usage ledger has one writer, packages/server's usage-ledger.admin.repository.ts, which both
+// servers run. It and the storage gauge are read only by the billing module's
 // usage*.repository.ts files, so the usage screen, every gate, the invoice and the quotas can only
 // read one rollup of one ledger. Every other file asks UsageService.
 or {

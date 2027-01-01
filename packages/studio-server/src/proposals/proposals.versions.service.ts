@@ -7,7 +7,7 @@ import {
   proposalDocumentWorkflow,
   type RecordToPrint,
 } from '@raylinea/contracts/workflows';
-import { may, type ProposalVersionSnapshot } from '@raylinea/domain';
+import { mayFully, type ProposalVersionSnapshot } from '@raylinea/domain';
 import { proposalNumberOf, versionDiff } from '@raylinea/domain/server';
 import { type Reader } from '@raylinea/server/auth/reader';
 import { FileDocumentService } from '@raylinea/server/file';
@@ -197,7 +197,7 @@ export class ProposalsVersionsService {
    * is the customer's key: a member who may not hand it out gets a copy without it.
    */
   private async tokenFor(reader: Reader, dealId: string): Promise<string | null> {
-    if (!may(reader.rights, 'customer_link.mint_customer_link')) return null;
+    if (!mayFully(reader.rights, 'customer_link.mint_customer_link')) return null;
     return this.links.tokenOnPaper(reader.tenantId, dealId);
   }
 

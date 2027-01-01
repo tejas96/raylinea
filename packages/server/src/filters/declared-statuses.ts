@@ -1,12 +1,12 @@
-import { apiContract } from '@raylinea/contracts';
+import { apiContract, studioAppContract } from '@raylinea/contracts';
 import { type AppRouter, isAppRoute } from '@ts-rest/core';
 import type { Request } from 'express';
 import { matchedRouteKey, routeKey } from '../auth/access';
 
 /**
- * Every route's declared statuses, keyed as the guard keys a route, from the ROOT contract — the
- * one the OpenAPI is emitted from and the one carrying the shared refusals, so what the filter lets
- * through and what the spec promises cannot differ.
+ * Every route's declared statuses, keyed as the guard keys a route, from the two servers' ROOT
+ * contracts, which carry the shared refusals: what the filter lets through and what a contract
+ * promises cannot differ. A route of both reads the same in both.
  */
 function statusesByRoute(router: AppRouter): [string, ReadonlySet<number>][] {
   return Object.values(router).flatMap((entry) =>
@@ -16,9 +16,10 @@ function statusesByRoute(router: AppRouter): [string, ReadonlySet<number>][] {
   );
 }
 
-export const DECLARED: ReadonlyMap<string, ReadonlySet<number>> = new Map(
-  statusesByRoute(apiContract),
-);
+export const DECLARED: ReadonlyMap<string, ReadonlySet<number>> = new Map([
+  ...statusesByRoute(studioAppContract),
+  ...statusesByRoute(apiContract),
+]);
 
 /**
  * The matched route's key when that route does not declare `status`; otherwise `undefined` — also

@@ -1,5 +1,3 @@
-import indiaPlatformItems from './internal/in-platform-items.json';
-
 /**
  * The catalog module's export surface (apps/api/CLAUDE.md): the module, the publish service the
  * command drives, the catalog read global search reuses, the price book's steel rate the
@@ -9,7 +7,6 @@ import indiaPlatformItems from './internal/in-platform-items.json';
  * `representative`. A model whose maker does not make it is `discontinued`, never taken out: a design may
  * name it. Data, parsed at the door by the service.
  */
-export type { PlatformPublishOutcome } from './catalog.admin.repository';
 export {
   type Buyer,
   itemPricedByIn,
@@ -25,7 +22,6 @@ export {
 export { CatalogModule } from './catalog.module';
 export { CatalogPlatformService } from './catalog.platform.service';
 export { CatalogPriceBookService, type SteelRate } from './catalog.price-book.service';
+export { publishCountryRules } from './catalog.publish';
 export { CatalogService } from './catalog.service';
 export { amountAtScale } from './internal/write-checks';
-
-export const IN_PLATFORM_ITEMS: readonly unknown[] = indiaPlatformItems;

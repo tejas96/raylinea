@@ -50,7 +50,7 @@ services:
   # the api's one adapter speaks, so the same code reaches the production vendor with other
   # settings. MinIO no longer publishes images. The credentials are development values and the
   # bind is loopback only; a browser uploads to it directly, so it listens on the host.
-  # The web's origin is named because a browser sends the bytes only to a store that answers it.
+  # The two webs' origins are named because a browser sends the bytes only to a store that answers it.
   object-store:
     image: rustfs/rustfs:1.0.4
     container_name: raylinea-object-store-local
@@ -58,15 +58,16 @@ services:
     environment:
       RUSTFS_ACCESS_KEY: raylinea
       RUSTFS_SECRET_KEY: raylinea-local-secret
-      RUSTFS_CORS_ALLOWED_ORIGINS: 'http://localhost:3002'
+      RUSTFS_CORS_ALLOWED_ORIGINS: 'http://localhost:3002,http://localhost:3004'
     ports: ['127.0.0.1:9000:9000']
     volumes:
       - 'raylinea-objects:/data'
 
-  # Creates the files bucket once the store answers, then exits: a signed PUT with curl's own
+  # Creates the files bucket of the product and the one of the separate studio once the store
+  # answers, then exits: a signed PUT with curl's own
   # SigV4, so no S3 client image is needed. 200 made it and 409 means it already exists — both
   # done, so a second `infra:up` is a no-op; anything else is retried for thirty seconds. Then it
-  # sets the bucket's one store rule: what a third party answered for a place (`kept-for-a-place/`,
+  # sets each bucket's one store rule: what a third party answered for a place (`kept-for-a-place/`,
   # Google's height data) is deleted 30 days after it was kept (Solar terms §21.2).
   # Setting it again sets the same rule.
   object-store-bucket:
@@ -81,18 +82,20 @@ services:
       - >-
         printf 'machine object-store login %s password %s\n' "$$STORE_ACCESS_KEY" "$$STORE_SECRET_KEY"
         > /tmp/store.netrc;
+        for bucket in raylinea-files-local raylinea-studio-files-local; do
         for attempt in $$(seq 1 30); do
         code=$$(curl -s -o /dev/null -w '%{http_code}' --aws-sigv4 'aws:amz:us-east-1:s3'
-        --netrc-file /tmp/store.netrc -X PUT http://object-store:9000/raylinea-files-local);
+        --netrc-file /tmp/store.netrc -X PUT http://object-store:9000/$$bucket);
         case $$code in 200|409) break;; esac; sleep 1;
         done;
         case $$code in 200|409) ;; *) echo "the object store never answered"; exit 1;; esac;
         rule=$$(curl -s -o /dev/null -w '%{http_code}' --aws-sigv4 'aws:amz:us-east-1:s3'
         --netrc-file /tmp/store.netrc -X PUT -H 'Content-Type: application/xml'
         --data '<LifecycleConfiguration><Rule><ID>kept-for-a-place-30-days</ID><Filter><Prefix>kept-for-a-place/</Prefix></Filter><Status>Enabled</Status><Expiration><Days>30</Days></Expiration></Rule></LifecycleConfiguration>'
-        'http://object-store:9000/raylinea-files-local?lifecycle');
+        "http://object-store:9000/$$bucket?lifecycle");
         if [ "$$rule" != 200 ]; then echo "the 30-day rule was refused ($$rule)"; exit 1; fi;
-        echo "bucket ready ($$code), 30-day rule set"
+        echo "$$bucket ready ($$code), 30-day rule set";
+        done
 
 volumes:
   raylinea-pgdata:

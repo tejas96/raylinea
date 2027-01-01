@@ -16,6 +16,8 @@
 import { parseEnv } from './parse';
 import { type ApiEnv, apiEnvSchema } from './schema/api';
 import { type InvariantsEnv, invariantsEnvSchema } from './schema/invariants';
+import { type ServerEnv, serverEnvSchema } from './schema/server';
+import { type StudioApiEnv, studioApiEnvSchema } from './schema/studio-api';
 import {
   type StudioWorkerEnv,
   studioWorkerEnvSchema,
@@ -30,6 +32,20 @@ let apiCache: ApiEnv | undefined;
 export function loadApiEnv(): ApiEnv {
   if (!apiCache) apiCache = parseEnv(apiEnvSchema, process.env, 'apps/api');
   return apiCache;
+}
+
+let serverCache: ServerEnv | undefined;
+export function loadServerEnv(): ServerEnv {
+  if (!serverCache) serverCache = parseEnv(serverEnvSchema, process.env, 'packages/server');
+  return serverCache;
+}
+
+let studioApiCache: StudioApiEnv | undefined;
+export function loadStudioApiEnv(): StudioApiEnv {
+  if (!studioApiCache) {
+    studioApiCache = parseEnv(studioApiEnvSchema, process.env, 'apps/studio-api');
+  }
+  return studioApiCache;
 }
 
 let workerCache: WorkerEnv | undefined;
@@ -58,4 +74,6 @@ export function loadInvariantsEnv(): InvariantsEnv {
 // definition each, or `ApiEnv` would mean two different things depending on the import path.
 export type { ApiEnv } from './schema/api';
 export type { InvariantsEnv } from './schema/invariants';
+export type { ServerEnv } from './schema/server';
+export type { StudioApiEnv } from './schema/studio-api';
 export type { StudioWorkerEnv, WorkerEnv } from './schema/worker';

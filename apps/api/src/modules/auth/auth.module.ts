@@ -5,9 +5,9 @@ import {
   MESSAGE_DELIVERY,
   SESSION_RESOLVER,
 } from '@raylinea/contracts';
-import { ENV } from '@raylinea/server/env';
 import { MarketModule } from '@raylinea/server/market';
 import { PinoLogger } from 'nestjs-pino';
+import { ENV } from '../../env';
 import { BillingModule } from '../billing/billing.public';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';

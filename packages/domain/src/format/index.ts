@@ -260,6 +260,7 @@ export {
 } from './wiring-facts';
 export {
   calendarDayAfter,
+  isTimeZone,
   localDate,
   localInstant,
   localMinutes,

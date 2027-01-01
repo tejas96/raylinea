@@ -130,7 +130,7 @@ export interface DealRecord {
   readonly wonAt: Date | null;
   readonly owner: { readonly userId: string; readonly name: string } | null;
   readonly city: string | null;
-  readonly customerPhoneE164: string;
+  readonly customerPhoneE164: string | null;
   /** False when the customer is do-not-call or a wrong number: no dial offer anywhere. */
   readonly canDial: boolean;
   readonly preferredLanguage: UiLanguage | null;
@@ -173,7 +173,9 @@ export async function dealOf(
       supplyPhase: row.supplyPhase,
       monthlyBill: row.monthlyBillMinor === null ? null : minorUnits(row.monthlyBillMinor),
       clientName: row.customerName,
-      clientPhoneValid: phoneDigitsMismatch(formats, row.customerPhoneE164) === null,
+      clientPhoneValid:
+        row.customerPhoneE164 !== null &&
+        phoneDigitsMismatch(formats, row.customerPhoneE164) === null,
     },
   };
 }

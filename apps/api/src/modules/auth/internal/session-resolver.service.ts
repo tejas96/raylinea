@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { ResolvedSession, SessionResolver } from '@raylinea/contracts';
-import { admit, isSessionLive } from '@raylinea/domain';
+import { admit, isSessionLive, rightsOfRoles } from '@raylinea/domain';
 import { bearerOrTokenCookie } from '@raylinea/server/auth/cookies';
 import type { Request } from 'express';
 import { AuthAdminRepository } from './auth.admin.repository';
@@ -34,11 +34,13 @@ export class SessionResolverService implements SessionResolver {
     if (!row || !account || row.userAccountId !== account.id) return null;
     if (!isSessionLive(lifeOf(row), now)) return null;
     if (claims.membership === null) {
-      return { session: projectionOf(account, null, row), sessionId: row.id };
+      return { session: projectionOf(account, null, row), rights: null, sessionId: row.id };
     }
     const membership = await this.store.membership(account.id, claims.membership.tenantId);
     const admission = admit(claims.membership, membership);
     if (!admission.admitted) return null;
-    return { session: projectionOf(account, membership, row), sessionId: row.id };
+    const session = projectionOf(account, membership, row);
+    const rights = session.membership && rightsOfRoles(session.membership.roles);
+    return { session, rights, sessionId: row.id };
   }
 }

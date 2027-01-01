@@ -1,20 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import {
-  type FileSubjectKind,
-  type Rights,
-  type RolePreset,
-  rightsOfRoles,
-  type SubjectAnswer,
-  type SubjectKind,
-} from '@raylinea/domain';
-import type { Act } from '../auth/session-context';
+import type { FileSubjectKind, SubjectAnswer, SubjectKind } from '@raylinea/domain';
+import type { Reader } from '../auth/reader';
 import { isFileSubjectKind, isTheCaller, ruleOf } from './internal/subject-kind';
 
 /** The person a `subject` kind's own module judges. */
-export interface SubjectPerson {
+export interface SubjectPerson extends Pick<Reader, 'roles' | 'rights'> {
   readonly userId: string;
-  readonly roles: readonly RolePreset[];
-  readonly rights: Rights;
 }
 
 /** One module's answer: may this person store or read a file against this record of theirs. */
@@ -87,19 +78,17 @@ export class FileSubjectRegistry {
    * own module judges — whether that module lets this person do the act on it.
    */
   async answerFor(
-    tenantId: string,
-    roles: readonly RolePreset[],
+    { tenantId, actorId: userId, roles, rights }: Reader,
     kind: SubjectKind,
     subjectRef: string,
-    who: Pick<Act, 'actorUserId'>,
     act: 'upload' | 'read',
     fileId: string | null,
   ): Promise<SubjectAnswer> {
-    const isCaller = isTheCaller(subjectRef, who);
+    const isCaller = isTheCaller(subjectRef, userId);
     if (!isFileSubjectKind(kind)) return { isCaller, allows: false };
     const rule = ruleOf(kind);
     const judged = act === 'upload' ? rule.upload === 'subject' : rule.read === 'subject';
-    const person = { userId: who.actorUserId, roles, rights: rightsOfRoles(roles) };
+    const person = { userId, roles, rights };
     return {
       isCaller,
       allows: judged && (await this.allows(tenantId, kind, subjectRef, person, act, fileId)),

@@ -1,6 +1,6 @@
-import { ENV } from '@raylinea/server/env';
 import { TemporalActivityHost } from '@raylinea/server/temporal/temporal.activity-host';
 import { createApp } from './app';
+import { ENV } from './env';
 
 /**
  * Production's caller of the one boot path: build the app, listen, then host the workflow steps.

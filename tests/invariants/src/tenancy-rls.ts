@@ -8,6 +8,7 @@ import {
 } from './rls-armed';
 import { assertFileWritePath, seedFiles, seedMemberPhotos } from './tenancy-files';
 import { assertInvitationWritePath, seedInvitations } from './tenancy-invitations';
+import { assertRoleWritePath, seedRoles } from './tenancy-roles';
 import { assert, assertSettingsWritePath, expectFail } from './tenancy-write-paths';
 
 /**
@@ -56,7 +57,8 @@ export async function runTenancyInvariants(adminUrl: string) {
           and not exists (select 1 from pg_inherits i where i.inhrelid = c.oid)
         order by c.relname`
     ).map((r) => r.table_name as string);
-    // The studio's own database has neither; the product's without one fails schema parity.
+    // The studio's own database has none of them; the product's without one fails schema parity.
+    const hasRoles = tenantTables.includes('membership_role');
     const hasInvitations = tenantTables.includes('invitation');
     const hasMemberPhotos = tenantTables.includes('member_photo');
 
@@ -160,9 +162,8 @@ export async function runTenancyInvariants(adminUrl: string) {
         coach_marks_dismissed, authorization_version, created_at) values
       (${membershipA}, ${tenantA}, ${userA}, 'active', 0, 0, now()),
       (${membershipB}, ${tenantB}, ${userB}, 'active', 0, 0, now())`;
-    await sql`insert into membership_role (id, tenant_id, membership_id, role_preset) values
-      (${randomUUID()}, ${tenantA}, ${membershipA}, 'epc_owner'),
-      (${randomUUID()}, ${tenantB}, ${membershipB}, 'epc_owner')`;
+    const roles = { tenantA, tenantB, membershipA, membershipB };
+    if (hasRoles) await seedRoles(sql, roles);
     if (hasInvitations) await seedInvitations(sql, invites);
     // One payment-term template per tenant (migration 0006), so the settings tables are read
     // over real rows below rather than over an empty table that is isolated whatever RLS does.
@@ -233,30 +234,7 @@ export async function runTenancyInvariants(adminUrl: string) {
       assert(updated.length === 0, 'update of tenant B membership affects zero rows');
     });
 
-    // The role-set write path (migration 0003): under tenant A's pin a role row for its own
-    // membership is accepted, and the SAME insert pointed at tenant B is refused by WITH CHECK.
-    // The acceptance comes first, so a missing grant cannot pass as a policy refusal.
-    await sql.begin(async (tx) => {
-      await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
-      await tx`set local role app_user`;
-      const inserted =
-        await tx`insert into membership_role (id, tenant_id, membership_id, role_preset)
-        values (${randomUUID()}, ${tenantA}, ${membershipA}, 'sales_manager') returning id`;
-      assert(inserted.length === 1, 'membership_role: own-tenant insert accepted under RLS');
-      const removed =
-        await tx`delete from membership_role where tenant_id = ${tenantB} returning id`;
-      assert(removed.length === 0, 'membership_role: a delete aimed at tenant B touches zero rows');
-    });
-    await expectFail(
-      sql.begin(async (tx) => {
-        await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
-        await tx`set local role app_user`;
-        await tx`insert into membership_role (id, tenant_id, membership_id, role_preset)
-          values (${randomUUID()}, ${tenantB}, ${membershipB}, 'sales_manager')`;
-      }),
-      'inserting a tenant B role row from tenant A session must fail',
-    );
-
+    if (hasRoles) await assertRoleWritePath(sql, roles);
     if (hasInvitations) await assertInvitationWritePath(sql, invites);
     await assertSettingsWritePath(sql, { tenantA, tenantB, templateB });
     await assertFileWritePath(sql, { tenantA, tenantB, userA, userB, ...files });
@@ -333,7 +311,7 @@ export async function runTenancyInvariants(adminUrl: string) {
         `no partition-child grants; no RLS-bypassing views or SECURITY DEFINER functions; ` +
         `append-only proven on ${ledgerNames.join(', ')}; ` +
         `isolation behaviourally exercised on tenant, user_account, tenant_membership, ` +
-        `membership_role, ${hasInvitations ? 'invitation, invitation_role, ' : ''}tranche_template, ` +
+        `${hasRoles ? 'membership_role, ' : ''}${hasInvitations ? 'invitation, invitation_role, ' : ''}tranche_template, ` +
         `audit_log_entry, file${hasMemberPhotos ? ', member_photo' : ''}`,
     );
   } finally {

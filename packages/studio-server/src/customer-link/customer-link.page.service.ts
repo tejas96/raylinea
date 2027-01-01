@@ -118,7 +118,7 @@ export class CustomerLinkPageService {
 
   /** The company as the page dresses itself, the reader's language and the person to call. */
   private async headOf(visit: LinkVisit): Promise<PageHead> {
-    const { inForce } = await this.settings.forProposals(visit.tenantId);
+    const { inForce, companyPhone } = await this.settings.forProposals(visit.tenantId);
     const identity = inForce.companyIdentity.value;
     const branding = inForce.branding.value;
     const logo =
@@ -139,13 +139,15 @@ export class CustomerLinkPageService {
         brandColour: branding.brandColour,
         shades: branding.shades,
       },
-      person:
-        // The page names a person to call: one with no number is not named.
-        visit.person === null || visit.person.phoneE164 === null
-          ? null
-          : { name: visit.person.name, phoneE164: visit.person.phoneE164 },
+      person: personToCall(visit.person, companyPhone),
     };
   }
+}
+
+/** The page names a person to call, by the company's number where they have none; no number, no name. */
+function personToCall(person: LinkVisit['person'], companyPhone: string | null) {
+  const phoneE164 = person?.phoneE164 ?? companyPhone;
+  return person === null || phoneE164 === null ? null : { name: person.name, phoneE164 };
 }
 
 /** The honest page of a link that cannot serve: why, the company, a person — nothing else. */

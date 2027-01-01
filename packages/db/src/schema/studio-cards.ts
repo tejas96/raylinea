@@ -179,6 +179,12 @@ export const dealCard = pgTable(
     siteDistrict: text('site_district'),
     siteLatitude: numeric('site_latitude', { precision: 9, scale: 6, mode: 'number' }),
     siteLongitude: numeric('site_longitude', { precision: 9, scale: 6, mode: 'number' }),
+    /**
+     * Where the product says the site is since a roof was drawn. The drawing and its pin stay until a
+     * person in the studio moves them there, or keeps them where they are.
+     */
+    movedLatitude: numeric('moved_latitude', { precision: 9, scale: 6, mode: 'number' }),
+    movedLongitude: numeric('moved_longitude', { precision: 9, scale: 6, mode: 'number' }),
     siteUtility: text('site_utility'),
     supplyPhase: supplyPhase('supply_phase'),
     sanctionedLoadKw: numeric('sanctioned_load_kw', { precision: 8, scale: 2, mode: 'number' }),
@@ -205,6 +211,14 @@ export const dealCard = pgTable(
     check(
       'deal_card_pin_on_globe',
       sql`${table.siteLatitude} between -90 and 90 and ${table.siteLongitude} between -180 and 180`,
+    ),
+    check(
+      'deal_card_moved_whole',
+      sql`(${table.movedLatitude} is null) = (${table.movedLongitude} is null)`,
+    ),
+    check(
+      'deal_card_moved_on_globe',
+      sql`${table.movedLatitude} between -90 and 90 and ${table.movedLongitude} between -180 and 180`,
     ),
     check(
       'deal_card_district_has_its_area',

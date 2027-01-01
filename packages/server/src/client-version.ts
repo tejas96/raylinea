@@ -5,9 +5,9 @@ import {
   type ClientUpgradeRequired,
 } from '@raylinea/contracts';
 import { type ClientVersion, isBelowMinimum, parseClientVersion } from '@raylinea/domain';
+import type { ApiEnv } from '@raylinea/env';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import type { PinoLogger } from 'nestjs-pino';
-import type { ApiEnv } from './env';
 import { loggedPath } from './logging';
 
 type MinimumSettings = Pick<

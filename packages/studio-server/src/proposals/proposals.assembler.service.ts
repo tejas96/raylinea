@@ -102,7 +102,7 @@ export class ProposalsAssembler {
         identity: inForce.companyIdentity.value,
         taxRegistrations: inForce.taxRegistrations.value,
         brandColour: inForce.branding.value.brandColour,
-        phoneE164: owner?.phoneE164 ?? null,
+        phoneE164: settings.companyPhone ?? owner?.phoneE164 ?? null,
       },
       lineLabels: proposalMoneyLineWords(t, {
         taxName: pack.tax.scheme,
@@ -197,6 +197,7 @@ export class ProposalsAssembler {
     ];
     const template = context.settings.inForce.proposalTemplate;
     const ownLanguage = context.settings.inForce.locale.value.defaultLanguage;
+    const project = facts.won?.project ?? null;
     return {
       id: proposal.id,
       status: proposal.status,
@@ -258,10 +259,7 @@ export class ProposalsAssembler {
       tracking: trackingOf(facts),
       followUp: facts.followUp,
       links: facts.links,
-      project:
-        facts.project === null
-          ? null
-          : { id: facts.project.id, number: projectNumberOf(facts.project.number) },
+      project: project && { id: project.id, number: projectNumberOf(project.number) },
       shareBlockedBy: shareBlockOf(facts, context.pack),
     };
   }

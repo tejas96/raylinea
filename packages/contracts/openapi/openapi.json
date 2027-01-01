@@ -206196,7 +206196,8 @@
                               },
                               "customerPhone": {
                                 "type": "string",
-                                "pattern": "^\\+[1-9]\\d{6,14}$"
+                                "pattern": "^\\+[1-9]\\d{6,14}$",
+                                "nullable": true
                               },
                               "city": {
                                 "type": "string",
@@ -206869,7 +206870,8 @@
                                   },
                                   "customerPhone": {
                                     "type": "string",
-                                    "pattern": "^\\+[1-9]\\d{6,14}$"
+                                    "pattern": "^\\+[1-9]\\d{6,14}$",
+                                    "nullable": true
                                   },
                                   "city": {
                                     "type": "string",
@@ -207040,7 +207042,8 @@
                                   },
                                   "customerPhone": {
                                     "type": "string",
-                                    "pattern": "^\\+[1-9]\\d{6,14}$"
+                                    "pattern": "^\\+[1-9]\\d{6,14}$",
+                                    "nullable": true
                                   },
                                   "city": {
                                     "type": "string",
@@ -324308,6 +324311,31 @@
                           "type": "number",
                           "minimum": 0,
                           "exclusiveMinimum": 0
+                        },
+                        "consumerNumber": {
+                          "type": "string"
+                        },
+                        "applicationNumber": {
+                          "type": "string"
+                        },
+                        "movedPin": {
+                          "type": "object",
+                          "properties": {
+                            "latitude": {
+                              "type": "number",
+                              "minimum": -90,
+                              "maximum": 90
+                            },
+                            "longitude": {
+                              "type": "number",
+                              "minimum": -180,
+                              "maximum": 180
+                            }
+                          },
+                          "required": [
+                            "latitude",
+                            "longitude"
+                          ]
                         }
                       },
                       "required": [
@@ -325122,6 +325150,31 @@
                           "type": "number",
                           "minimum": 0,
                           "exclusiveMinimum": 0
+                        },
+                        "consumerNumber": {
+                          "type": "string"
+                        },
+                        "applicationNumber": {
+                          "type": "string"
+                        },
+                        "movedPin": {
+                          "type": "object",
+                          "properties": {
+                            "latitude": {
+                              "type": "number",
+                              "minimum": -90,
+                              "maximum": 90
+                            },
+                            "longitude": {
+                              "type": "number",
+                              "minimum": -180,
+                              "maximum": 180
+                            }
+                          },
+                          "required": [
+                            "latitude",
+                            "longitude"
+                          ]
                         }
                       },
                       "required": [
@@ -325768,6 +325821,25 @@
                       "mount"
                     ]
                   },
+                  "answersMove": {
+                    "type": "object",
+                    "properties": {
+                      "latitude": {
+                        "type": "number",
+                        "minimum": -90,
+                        "maximum": 90
+                      },
+                      "longitude": {
+                        "type": "number",
+                        "minimum": -180,
+                        "maximum": 180
+                      }
+                    },
+                    "required": [
+                      "latitude",
+                      "longitude"
+                    ]
+                  },
                   "capturedAt": {
                     "type": "string",
                     "format": "date-time"
@@ -325997,6 +326069,31 @@
                           "type": "number",
                           "minimum": 0,
                           "exclusiveMinimum": 0
+                        },
+                        "consumerNumber": {
+                          "type": "string"
+                        },
+                        "applicationNumber": {
+                          "type": "string"
+                        },
+                        "movedPin": {
+                          "type": "object",
+                          "properties": {
+                            "latitude": {
+                              "type": "number",
+                              "minimum": -90,
+                              "maximum": 90
+                            },
+                            "longitude": {
+                              "type": "number",
+                              "minimum": -180,
+                              "maximum": 180
+                            }
+                          },
+                          "required": [
+                            "latitude",
+                            "longitude"
+                          ]
                         }
                       },
                       "required": [

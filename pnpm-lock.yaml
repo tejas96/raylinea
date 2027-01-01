@@ -373,6 +373,85 @@ importers:
         specifier: 5.8.3
         version: 5.8.3
 
+  apps/studio-api:
+    dependencies:
+      '@nestjs/common':
+        specifier: 11.1.28
+        version: 11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/core':
+        specifier: 11.1.28
+        version: 11.1.28(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.28)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/platform-express':
+        specifier: 11.1.28
+        version: 11.1.28(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.28)
+      '@raylinea/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@raylinea/db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@raylinea/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
+      '@raylinea/env':
+        specifier: workspace:*
+        version: link:../../packages/env
+      '@raylinea/server':
+        specifier: workspace:*
+        version: link:../../packages/server
+      '@raylinea/studio-server':
+        specifier: workspace:*
+        version: link:../../packages/studio-server
+      '@ts-rest/core':
+        specifier: 3.52.1
+        version: 3.52.1(@types/node@22.20.1)(zod@3.25.76)
+      '@ts-rest/nest':
+        specifier: 3.52.1
+        version: 3.52.1(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.28)(@ts-rest/core@3.52.1(@types/node@22.20.1)(zod@3.25.76))(rxjs@7.8.2)(zod@3.25.76)
+      drizzle-orm:
+        specifier: 0.44.7
+        version: 0.44.7(@types/pg@8.20.0)(kysely@0.29.4)(pg@8.22.0)(postgres@3.4.9)
+      express:
+        specifier: 5.2.1
+        version: 5.2.1
+      jose:
+        specifier: 6.2.12
+        version: 6.2.12
+      nestjs-pino:
+        specifier: 4.6.1
+        version: 4.6.1(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(pino-http@11.0.0)(pino@9.14.0)(rxjs@7.8.2)
+      pino:
+        specifier: 9.14.0
+        version: 9.14.0
+      pino-http:
+        specifier: 11.0.0
+        version: 11.0.0
+      reflect-metadata:
+        specifier: 0.2.2
+        version: 0.2.2
+      rxjs:
+        specifier: 7.8.2
+        version: 7.8.2
+      zod:
+        specifier: 3.25.76
+        version: 3.25.76
+    devDependencies:
+      '@raylinea/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@types/express':
+        specifier: 5.0.6
+        version: 5.0.6
+      '@types/node':
+        specifier: 22.20.1
+        version: 22.20.1
+      tsx:
+        specifier: 4.23.1
+        version: 4.23.1
+      typescript:
+        specifier: 5.8.3
+        version: 5.8.3
+
   apps/studio-worker:
     dependencies:
       '@raylinea/env':

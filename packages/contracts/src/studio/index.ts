@@ -2,6 +2,7 @@
 export * from './basis-paper';
 export * from './bom-paper';
 export * from './bom-rates';
+export * from './connection-number';
 export * from './design';
 export * from './design-programs';
 export * from './design-sign';

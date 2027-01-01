@@ -36,13 +36,15 @@ export const deal = pgView('deal', {
   customerId: uuid('customer_id').notNull(),
   /** `null` while nobody holds it. */
   ownerUserId: uuid('owner_user_id'),
-  createdBy: uuid('created_by').notNull(),
+  /** `null` where a product sent it. */
+  createdBy: uuid('created_by'),
   stage: leadStage('stage').notNull(),
   state: leadLifecycleState('state'),
   /** When it was won; `null` until then. */
   wonAt: timestamp('won_at', { withTimezone: true, mode: 'date' }),
   customerName: text('customer_name'),
-  customerPhoneE164: text('customer_phone_e164').notNull(),
+  /** `null` only where a product sent none: a design needs it not, a proposal does. */
+  customerPhoneE164: text('customer_phone_e164'),
   city: text('city'),
   preferredLanguage: uiLanguage('preferred_language'),
   /** False when the customer is do-not-call or a wrong number: no dial offer anywhere. */
@@ -56,7 +58,13 @@ export const deal = pgView('deal', {
   siteDistrict: text('site_district'),
   siteLatitude: coordinate('site_latitude'),
   siteLongitude: coordinate('site_longitude'),
+  /** Where the host says the site is since a roof was drawn; a person moves the drawing there, or not. */
+  movedLatitude: coordinate('moved_latitude'),
+  movedLongitude: coordinate('moved_longitude'),
   siteUtility: text('site_utility'),
+  /** What the power company knows the site by, where the host was told. */
+  consumerNumber: text('consumer_number'),
+  applicationNumber: text('application_number'),
   supplyPhase: supplyPhase('supply_phase'),
   sanctionedLoadKw: numeric('sanctioned_load_kw', { precision: 8, scale: 2, mode: 'number' }),
 }).existing();
@@ -67,6 +75,8 @@ export const dealContact = pgView('deal_contact', {
   tenantId: uuid('tenant_id').notNull(),
   customerId: uuid('customer_id').notNull(),
   name: text('name').notNull(),
+  /** Their old links keep the name; no new one is offered for them. */
+  removedAt: timestamp('removed_at', { withTimezone: true, mode: 'date' }),
 }).existing();
 
 /** The join of `dealRows()` to a row that hangs on a deal. */

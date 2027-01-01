@@ -1,1 +1,2 @@
-POST /designs/{id}/signs removed `subschema #1, subschema #2` from the request body `oneOf` list
+GET /proposal-entries added `subschema #1, subschema #2` to the `rows/items/items/` response property `oneOf` list for the response status `200`
+GET /proposals the response property `rows/items/items/customerPhone` became nullable for the status `200`

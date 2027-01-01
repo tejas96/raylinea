@@ -1,5 +1,5 @@
 import { readFileSync, statSync } from 'node:fs';
-import type { ApiEnv } from './schema/api';
+import type { ServerEnv } from './schema/server';
 
 /**
  * How a process presents itself to Temporal, read in ONE place because both halves
@@ -27,7 +27,7 @@ const IDENTITY_TOKEN_REFRESH_MS = 60_000;
  * the worker's own call site, because its environment no longer satisfies what the reader takes.
  */
 export type TemporalIdentityEnv = Pick<
-  ApiEnv,
+  ServerEnv,
   | 'TEMPORAL_TLS_SERVER_NAME'
   | 'TEMPORAL_TLS_CA_FILE'
   | 'TEMPORAL_TLS_CERT_FILE'

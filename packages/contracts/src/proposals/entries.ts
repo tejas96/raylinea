@@ -32,8 +32,8 @@ export const proposalEntryDesignSchema = z.object({
   id: uuidSchema,
   leadId: uuidSchema,
   customerName: z.string().nullable(),
-  /** The lead's number: what names the row while the customer has no name. */
-  customerPhone: phoneE164Schema,
+  /** The lead's number: what names the row while the customer has no name. `null`: a product sent none. */
+  customerPhone: phoneE164Schema.nullable(),
   city: z.string().nullable(),
   /** The N of "Design N". */
   ordinal: z.number().int().positive(),

@@ -1,7 +1,5 @@
 import type { Capability } from '../authz/capabilities';
-import { holdsOutright } from '../authz/outright';
-import { can } from '../authz/policy';
-import type { RolePreset } from '../authz/roles';
+import { may, mayFully, type Rights } from '../authz/rights';
 import type { SubjectKind } from '../subject/kinds';
 import type { FileContentType } from './vocabulary';
 
@@ -232,13 +230,13 @@ export function judgeFileDeclaration(
  * answer about the record (`subject.allows`).
  */
 export function mayUploadFile(
-  roles: readonly RolePreset[],
+  rights: Rights,
   rule: FileSubjectRule,
   subject: SubjectAnswer,
 ): boolean {
   if (rule.upload === 'self') return subject.isCaller;
   if (rule.upload === 'subject') return subject.allows;
-  return holdsOutright(roles, rule.upload);
+  return mayFully(rights, rule.upload);
 }
 
 /**
@@ -246,13 +244,13 @@ export function mayUploadFile(
  * reads for whoever its own module says may see the record.
  */
 export function mayReadFile(
-  roles: readonly RolePreset[],
+  rights: Rights,
   rule: FileSubjectRule,
   subject: SubjectAnswer,
 ): boolean {
   if (rule.read === 'member') return true;
   if (rule.read === 'subject') return subject.allows;
-  return can(roles, rule.read);
+  return may(rights, rule.read);
 }
 
 /**

@@ -100,6 +100,15 @@ function incentiveOf({ segment }: DesignFacts, { subsidy }: MarketPack): SiteNee
   };
 }
 
+/** What the host was told of the site, left out where it was told nothing. */
+function toldOf({ consumerNumber, applicationNumber, movedPin }: DesignFacts) {
+  return {
+    ...(consumerNumber !== null && { consumerNumber }),
+    ...(applicationNumber !== null && { applicationNumber }),
+    ...(movedPin !== null && { movedPin }),
+  };
+}
+
 /** A design opened: the studio's two blocks, the host's subject, and the reader's right to change it. */
 export function designDetailOf(
   facts: DesignFacts,
@@ -118,6 +127,7 @@ export function designDetailOf(
       ...(facts.mayOpenDeal ? billOf(facts, pack) : {}),
       ...(facts.segment === null ? {} : { isHome: facts.segment === 'residential' }),
       ...incentiveOf(facts, pack),
+      ...toldOf(facts),
     },
     canEdit,
   };
