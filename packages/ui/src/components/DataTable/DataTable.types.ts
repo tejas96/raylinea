@@ -2,6 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
 import type { ReactNode } from 'react';
 import type { MenuItem } from '../Menu/Menu.types';
+import type { Pager, PaginationWords } from '../Pagination/Pagination.types';
 import type { ReadFrameWords } from '../ReadFrame/ReadFrame.types';
 
 /** `up` is A to Z, the smallest or the oldest first. */
@@ -35,22 +36,9 @@ export interface DataTableSort<Key extends string = string> {
   readonly way: SortWay;
 }
 
-export interface DataTablePager {
-  /** From 1. */
-  readonly page: number;
-  readonly limit: number;
-  /** Every row that matches, on all pages. */
-  readonly totalCount: number;
-  /** Also asked for by the table itself, when the last page's last row is gone. */
-  readonly onPage: (page: number) => void;
-}
-
-export interface DataTableWords extends ReadFrameWords {
+export interface DataTableWords extends ReadFrameWords, PaginationWords {
   /** A row's three dots, by the record's name. */
   readonly acts: (name: string) => TranslatedText;
-  readonly range: (from: number, to: number, total: number) => TranslatedText;
-  readonly previousPage: TranslatedText;
-  readonly nextPage: TranslatedText;
 }
 
 /** **A list of records, a column to a fact.** What it sorts, filters and pages is the caller's read. */
@@ -67,7 +55,8 @@ export interface DataTableProps<Row, Key extends string = string> {
     readonly onSort: (sort: DataTableSort<Key>) => void;
   };
   readonly acts?: (row: Row) => MenuItem[];
-  readonly pager?: DataTablePager;
+  /** The table also asks for a page itself, when the last page's last row is gone. */
+  readonly pager?: Pager;
   /** In place of the rows when there are none: an `EmptyState`. */
   readonly empty: ReactNode;
   readonly words: DataTableWords;

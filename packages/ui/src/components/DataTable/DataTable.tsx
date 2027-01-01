@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
-import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { IconButton } from '../IconButton/IconButton';
+import { Pagination } from '../Pagination/Pagination';
+import { pageBack } from '../Pagination/Pagination.logic';
 import { ReadFrame } from '../ReadFrame/ReadFrame';
-import { pageBack, pageRange } from './DataTable.logic';
-import type { DataTablePager, DataTableProps, DataTableWords } from './DataTable.types';
+import type { DataTableProps } from './DataTable.types';
 import { DataTableGrid } from './DataTableGrid';
 
 /** shadcn's table under this package's contract: the name and the acts stay as the rest slides. */
@@ -31,7 +30,13 @@ export function DataTable<Row, Key extends string>({
       {(rows, waiting) => (
         <>
           <DataTableGrid {...grid} words={words} rows={rows} waiting={waiting} page={pager?.page} />
-          {pager === undefined ? null : <Pager pager={pager} words={words} />}
+          {pager === undefined ? null : (
+            <Pagination
+              pager={pager}
+              words={words}
+              className="shrink-0 border-0 border-t border-solid border-border ps-5 pe-3"
+            />
+          )}
         </>
       )}
     </ReadFrame>
@@ -39,31 +44,3 @@ export function DataTable<Row, Key extends string>({
 }
 
 const isNone = (rows: readonly unknown[]) => rows.length === 0;
-
-function Pager({ pager, words }: { pager: DataTablePager; words: DataTableWords }) {
-  const { page, totalCount, onPage } = pager;
-  const { from, to, last } = pageRange(pager);
-  return (
-    <div className="flex h-12 shrink-0 items-center justify-end gap-1 border-0 border-t border-solid border-border px-3">
-      <span role="status" className="flex-1 ps-2 text-sm text-muted-foreground tabular-nums">
-        {words.range(from, to, totalCount)}
-      </span>
-      <IconButton
-        variant="ghost"
-        label={words.previousPage}
-        disabled={page === 1}
-        onClick={() => onPage(page - 1)}
-      >
-        <ShellGlyph name="chevron-left" size="sm" tone="current" />
-      </IconButton>
-      <IconButton
-        variant="ghost"
-        label={words.nextPage}
-        disabled={last}
-        onClick={() => onPage(page + 1)}
-      >
-        <ShellGlyph name="chevron-right" size="sm" tone="current" />
-      </IconButton>
-    </div>
-  );
-}

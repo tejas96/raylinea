@@ -18,6 +18,11 @@ msgid "{count, plural, one {# result} other {# results}}"
 msgstr "{count, plural, one {# नतीजा} other {# नतीजे}}"
 
 #. js-lingui-explicit-id
+#: src/copy/filter-bar.ts:10
+msgid "{count} chosen"
+msgstr "{count} चुने गए"
+
+#. js-lingui-explicit-id
 #: src/copy/number-field.ts:25
 msgid "{figure} can't be recorded — the amount can't be more than {max}."
 msgstr "{figure} दर्ज नहीं हो सकता — राशि {max} से ज़्यादा नहीं हो सकती।"
@@ -58,12 +63,17 @@ msgid "{figure} can't be recorded — the value is out of range."
 msgstr "{figure} दर्ज नहीं हो सकता — मान सीमा से बाहर है।"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:15
+#: src/copy/filter-bar.ts:9
+msgid "{filter}: {answers}"
+msgstr "{filter}: {answers}"
+
+#. js-lingui-explicit-id
+#: src/copy/data-table.ts:17
 msgid "{from}–{to} of {total}"
 msgstr "{total} में से {from}–{to}"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:23
+#: src/copy/data-table.ts:25
 msgid "{name} moved to {stage}"
 msgstr "{name} — अब {stage} में"
 
@@ -99,12 +109,18 @@ msgid "Choose a date"
 msgstr "तारीख चुनें"
 
 #. js-lingui-explicit-id
+#: src/copy/filter-bar.ts:8
+msgid "Clear filters"
+msgstr "फ़िल्टर हटाएँ"
+
+#. js-lingui-explicit-id
 #: src/copy/search-field.ts:6
 msgid "Clear search"
 msgstr "खोज साफ़ करें"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:20
+#: src/copy/toast.ts:6
 msgid "Close"
 msgstr "बंद करें"
 
@@ -126,9 +142,19 @@ msgid "Decrease value"
 msgstr "मान घटाएँ"
 
 #. js-lingui-explicit-id
+#: src/copy/stepper.ts:5
+msgid "Done"
+msgstr "पूरा हुआ"
+
+#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:15
 msgid "Go to the page"
 msgstr "पेज पर जाएँ"
+
+#. js-lingui-explicit-id
+#: src/copy/stepper.ts:6
+msgid "In progress"
+msgstr "अभी चल रहा है"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:11
@@ -158,7 +184,12 @@ msgid "Make the menu wide"
 msgstr "मेनू बड़ा करें"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:22
+#: src/copy/toast.ts:5
+msgid "Messages"
+msgstr "संदेश"
+
+#. js-lingui-explicit-id
+#: src/copy/data-table.ts:24
 msgid "Move to {stage}"
 msgstr "{stage} में ले जाएँ"
 
@@ -173,9 +204,14 @@ msgid "Next month"
 msgstr "अगला महीना"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:17
+#: src/copy/data-table.ts:19
 msgid "Next page"
 msgstr "अगला पेज"
+
+#. js-lingui-explicit-id
+#: src/copy/stepper.ts:7
+msgid "Not started"
+msgstr "शुरू नहीं हुआ"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:26
@@ -188,12 +224,22 @@ msgid "Open the menu"
 msgstr "मेनू खोलें"
 
 #. js-lingui-explicit-id
+#: src/copy/data-table.ts:16
+msgid "Page {page}"
+msgstr "पेज {page}"
+
+#. js-lingui-explicit-id
+#: src/copy/data-table.ts:15
+msgid "Pages"
+msgstr "पेज"
+
+#. js-lingui-explicit-id
 #: src/copy/date-picker.ts:8
 msgid "Previous month"
 msgstr "पिछला महीना"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:16
+#: src/copy/data-table.ts:18
 msgid "Previous page"
 msgstr "पिछला पेज"
 
@@ -233,12 +279,12 @@ msgid "Select an option"
 msgstr "कोई विकल्प चुनें"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:24
+#: src/copy/data-table.ts:26
 msgid "Show more ({count} left)"
 msgstr "और दिखाएँ ({count} बाकी)"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:21
+#: src/copy/data-table.ts:23
 msgid "Stages"
 msgstr "चरण"
 
@@ -253,7 +299,7 @@ msgid "The list did not come"
 msgstr "सूची नहीं आई"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:25
+#: src/copy/data-table.ts:27
 msgid "The next ones did not come."
 msgstr "आगे वाले नहीं आए।"
 

@@ -78,6 +78,37 @@ export function MenuRadioItem({
   );
 }
 
+/** One of a set that takes many: its box says so, and a press leaves the list open for the next. */
+export function MenuCheckItem({
+  className,
+  checked,
+  children,
+  ...props
+}: Styled<MenuPrimitive.CheckboxItem.Props> & { checked: boolean }) {
+  return (
+    <MenuPrimitive.CheckboxItem
+      data-slot="menu-check-item"
+      checked={checked}
+      closeOnClick={false}
+      className={cn(FLOAT_ROW, className)}
+      {...props}
+    >
+      <span
+        aria-hidden="true"
+        className={cn(
+          'grid size-4.5 shrink-0 place-items-center rounded-xs text-primary-foreground inset-ring transition-[background-color,box-shadow]',
+          checked ? 'bg-primary inset-ring-primary' : 'bg-control inset-ring-input-hover',
+        )}
+      >
+        <MenuPrimitive.CheckboxItemIndicator className="grid place-items-center">
+          <ShellGlyph name="check" size="dense" tone="current" still />
+        </MenuPrimitive.CheckboxItemIndicator>
+      </span>
+      {children}
+    </MenuPrimitive.CheckboxItem>
+  );
+}
+
 /** The tick's room, empty on a row that is an act among a set. */
 export function MenuTickColumn({ children }: { children?: ReactNode }) {
   return (

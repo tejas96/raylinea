@@ -50,8 +50,17 @@ export const LAYOUT_TOUCH = {
   'nav-row-h': 44,
 } as const satisfies Partial<Record<keyof typeof LAYOUT, number>>;
 
-/** What stands over what: the bar over a page, the skip link, a dialog or panel, a float it opens. */
-export const LAYER = { 'z-bar': 20, 'z-skip': 30, 'z-over': 60, 'z-float': 70 } as const;
+/**
+ * What stands over what: the bar over a page, the skip link, a dialog or panel, a float it opens, and
+ * the short word on what was just done, which is read over all of them.
+ */
+export const LAYER = {
+  'z-bar': 20,
+  'z-skip': 30,
+  'z-over': 60,
+  'z-float': 70,
+  'z-toast': 80,
+} as const;
 
 /** Corners, one per job, each rounder than the part it holds. */
 export const RADIUS = {

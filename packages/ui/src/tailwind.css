@@ -45,6 +45,8 @@
   --color-destructive: var(--danger-text);
   --color-destructive-soft: var(--danger-bg);
   --color-warning: var(--warning-text);
+  --color-success: var(--success-text);
+  --color-info: var(--info-text);
   --color-border: var(--line-soft);
   --color-input: var(--line-strong);
   --color-input-hover: var(--mark-subtle);
@@ -124,6 +126,7 @@
   --z-index-skip: var(--z-skip);
   --z-index-over: var(--z-over);
   --z-index-float: var(--z-float);
+  --z-index-toast: var(--z-toast);
 
   /* By job, as shadcn uses them: `sm` a part inside a control or a card, `md` and `lg` a control or a
      menu's row, `xl` a card, `2xl` a dialog, `page` the page's card in the frame. */
@@ -148,6 +151,32 @@
   --default-transition-duration: var(--dur-standard);
   --default-transition-timing-function: var(--ease-standard);
   --animate-spin: rl-spin var(--amb-spin) linear infinite;
+}
+
+/* A box that slides sideways (`useHiddenSides`): what it holds fades out at a side where more waits. */
+@utility fade-hidden {
+  --fade-start: var(--ink);
+  --fade-end: var(--ink);
+  mask-image: linear-gradient(
+    to right,
+    var(--fade-start),
+    var(--ink) var(--sp-6),
+    var(--ink) calc(100% - var(--sp-6)),
+    var(--fade-end)
+  );
+  &[data-before="true"]:dir(ltr),
+  &[data-after="true"]:dir(rtl) {
+    --fade-start: transparent;
+  }
+  &[data-after="true"]:dir(ltr),
+  &[data-before="true"]:dir(rtl) {
+    --fade-end: transparent;
+  }
+}
+
+/* Words beside a small control: their first line stands at its middle, however tall a touch screen makes it. */
+@utility py-beside-control {
+  padding-block: calc((var(--control-h-sm) - 1lh) / 2);
 }
 
 /* The shade beside a column that stays, where others slid under it: at its end, or at its start. */

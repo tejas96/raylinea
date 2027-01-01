@@ -1,6 +1,6 @@
 /**
- * What `DataTable` and `Board` (`packages/ui`) say on their own: two views of one list, so one file. A
- * column's name, a stage's name and the words of an empty list are their module's.
+ * What `DataTable`, `Board` and `Pagination` (`packages/ui`) say on their own: views of one list, so one
+ * file. A column's name, a stage's name and the words of an empty list are their module's.
  */
 import type { Translator } from '../runtime';
 
@@ -11,7 +11,9 @@ const LIST = {
   retry: /*i18n*/ { id: 'Try again' },
 } as const;
 
-const TABLE = {
+const PAGES = {
+  pages: /*i18n*/ { id: 'Pages' },
+  page: /*i18n*/ { id: 'Page {page}' },
   range: /*i18n*/ { id: '{from}–{to} of {total}' },
   previousPage: /*i18n*/ { id: 'Previous page' },
   nextPage: /*i18n*/ { id: 'Next page' },
@@ -37,14 +39,19 @@ function listWords(t: Translator['t']) {
 }
 
 /** `write` puts a count in the company's own digits and grouping. */
-export function dataTableWords(t: Translator['t'], write: Count) {
+export function paginationWords(t: Translator['t'], write: Count) {
   return {
-    ...listWords(t),
+    pages: t(PAGES.pages),
+    page: (page: number) => t(PAGES.page, { page: write(page) }),
     range: (from: number, to: number, total: number) =>
-      t(TABLE.range, { from: write(from), to: write(to), total: write(total) }),
-    previousPage: t(TABLE.previousPage),
-    nextPage: t(TABLE.nextPage),
+      t(PAGES.range, { from: write(from), to: write(to), total: write(total) }),
+    previousPage: t(PAGES.previousPage),
+    nextPage: t(PAGES.nextPage),
   };
+}
+
+export function dataTableWords(t: Translator['t'], write: Count) {
+  return { ...listWords(t), ...paginationWords(t, write) };
 }
 
 export function boardWords(t: Translator['t'], write: Count) {

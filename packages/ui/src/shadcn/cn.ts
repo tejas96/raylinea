@@ -29,6 +29,6 @@ export const cn = createCn({
         'page-narrow',
       ],
     },
-    classGroups: { z: [{ z: ['bar', 'skip', 'over', 'float'] }] },
+    classGroups: { z: [{ z: ['bar', 'skip', 'over', 'float', 'toast'] }] },
   },
 });
