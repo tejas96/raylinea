@@ -1,0 +1,45 @@
+{
+  "name": "@raylinea/jobs",
+  "version": "0.0.1",
+  "private": true,
+  "description": "The Temporal workflows the studio needs, the steps only a worker can run, and how a worker app starts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./import": {
+      "types": "./dist/import/import.public.d.ts",
+      "default": "./dist/import/import.public.js"
+    },
+    "./workflows": {
+      "types": "./dist/jobs.workflows.d.ts",
+      "default": "./dist/jobs.workflows.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@raylinea/config": "workspace:*",
+    "@types/node": "22.20.1",
+    "typescript": "5.8.3"
+  },
+  "dependencies": {
+    "@mlightcad/libredwg-web": "0.8.6",
+    "@nestjs/common": "11.1.28",
+    "@nestjs/core": "11.1.28",
+    "@raylinea/contracts": "workspace:*",
+    "@raylinea/domain": "workspace:*",
+    "@raylinea/env": "workspace:*",
+    "@temporalio/worker": "1.22.0",
+    "@temporalio/workflow": "1.22.0",
+    "nestjs-pino": "4.6.1",
+    "pino": "9.14.0",
+    "pino-http": "11.0.0",
+    "playwright": "1.62.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  }
+}

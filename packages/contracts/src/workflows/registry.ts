@@ -55,7 +55,7 @@ export interface WorkflowDefinition<
    * a workflow that starts, sits in the queue and fails every task with "no such function is
    * exported by the workflow bundle" — a dotted name does exactly that. The literal type
    * is preserved so each module can assert the two agree at compile time — see
-   * `apps/worker/src/modules/platform/platform.public.ts`.
+   * `packages/jobs/src/jobs.workflows.ts`.
    */
   readonly name: TName;
   readonly taskQueue: TaskQueue;

@@ -4,7 +4,7 @@ import {
   billingReconcileWorkflow,
   billingTimersWorkflow,
 } from '@raylinea/contracts/workflows';
-import type { TemporalWorkerRegistration } from '../../common/temporal/temporal.tokens';
+import type { TemporalWorkerRegistration } from '@raylinea/jobs';
 import * as bundledWorkflows from '../../worker.workflows';
 import * as billingWorkflows from './billing.workflows';
 

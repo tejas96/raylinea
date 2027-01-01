@@ -243,6 +243,7 @@
         "**/apps/**/*.{ts,tsx}",
         "**/packages/server/src/**/*.ts",
         "**/packages/studio-server/src/**/*.ts",
+        "**/packages/jobs/src/**/*.ts",
         "**/packages/studio/src/**/*.{ts,tsx}",
         "!**/*.d.ts",
         "!**/node_modules/**",
@@ -329,6 +330,7 @@
         "**/apps/**/*.{ts,tsx}",
         "**/packages/server/src/**/*.ts",
         "**/packages/studio-server/src/**/*.ts",
+        "**/packages/jobs/src/**/*.ts",
         "**/packages/studio/src/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.{ts,tsx}",
         "**/packages/data/src/**/*.{ts,tsx}",
@@ -393,8 +395,10 @@
       "includes": [
         "**/apps/api/src/**/*.ts",
         "**/apps/worker/src/**/*.ts",
+        "**/apps/studio-worker/src/**/*.ts",
         "**/packages/server/src/**/*.ts",
         "**/packages/studio-server/src/**/*.ts",
+        "**/packages/jobs/src/**/*.ts",
         "!**/packages/server/src/errors/entitlement-blocked.ts"
       ]
     },
@@ -454,6 +458,7 @@
         "**/packages/studio/src/**/*.{ts,tsx}",
         "**/packages/server/src/**/*.ts",
         "**/packages/studio-server/src/**/*.ts",
+        "**/packages/jobs/src/**/*.ts",
         "!**/*.repository.ts",
         "!**/packages/server/src/db/**",
         "!**/apps/*/src/scripts/**",
@@ -538,6 +543,7 @@
       "includes": [
         "**/apps/api/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/apps/worker/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
+        "**/apps/studio-worker/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/apps/mobile/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/apps/mobile/App.tsx",
         "**/apps/web/app/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
@@ -558,6 +564,7 @@
       "includes": [
         "**/apps/api/src/**/*.{css}",
         "**/apps/worker/src/**/*.{css}",
+        "**/apps/studio-worker/src/**/*.{css}",
         "**/apps/mobile/src/**/*.{css}",
         "**/apps/web/app/**/*.{css}",
         "**/apps/web/features/**/*.{css}",
@@ -575,6 +582,7 @@
       "includes": [
         "**/apps/api/src/**/*.{json}",
         "**/apps/worker/src/**/*.{json}",
+        "**/apps/studio-worker/src/**/*.{json}",
         "**/apps/mobile/src/**/*.{json}",
         "**/apps/web/app/**/*.{json}",
         "**/apps/web/features/**/*.{json}",
@@ -755,6 +763,7 @@
         "apps/**/*.tsx",
         "packages/server/src/**/*.ts",
         "packages/studio-server/src/**/*.ts",
+        "packages/jobs/src/**/*.ts",
         "packages/studio/src/**/*.ts",
         "packages/studio/src/**/*.tsx"
       ],
@@ -792,8 +801,10 @@
       "includes": [
         "apps/api/**",
         "apps/worker/**",
+        "apps/studio-worker/**",
         "packages/server/**",
-        "packages/studio-server/**"
+        "packages/studio-server/**",
+        "packages/jobs/**"
       ],
       "linter": {
         "rules": {
@@ -971,9 +982,11 @@
       "includes": [
         "apps/api/src/**",
         "apps/worker/src/**",
+        "apps/studio-worker/src/**",
         "packages/server/src/**",
         "packages/studio-server/src/**",
-        "!apps/worker/src/common/temporal/workflow-bundle.ts"
+        "packages/jobs/src/**",
+        "!packages/jobs/src/temporal/workflow-bundle.ts"
       ],
       "linter": {
         "rules": {

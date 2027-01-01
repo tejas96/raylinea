@@ -1,0 +1,22 @@
+{
+  "name": "@raylinea/studio-worker",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node ../../packages/jobs/scripts/build-workflow-bundle.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx watch --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env.studio.local src/main.ts",
+    "start": "node --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env.studio.local dist/main.js"
+  },
+  "dependencies": {
+    "@raylinea/env": "workspace:*",
+    "@raylinea/jobs": "workspace:*",
+    "@temporalio/workflow": "1.22.0"
+  },
+  "devDependencies": {
+    "@raylinea/config": "workspace:*",
+    "@types/node": "22.20.1",
+    "tsx": "4.23.1",
+    "typescript": "5.8.3"
+  }
+}

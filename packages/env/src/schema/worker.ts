@@ -4,19 +4,17 @@ import {
   databaseUrlSchema,
   filePathSchema,
   nodeEnvSchema,
+  studioTemporalNamespaceSchema,
   temporalAddressSchema,
   temporalNamespaceSchema,
 } from './fragments';
 
 /**
- * Everything apps/worker reads from the environment. Composed from the same shared
+ * What every worker reads from the environment. Composed from the same shared
  * fragments as apps/api, so a var both services use is described once.
  */
-export const workerEnvSchema = z.object({
+const temporalWorkerEnvSchema = z.object({
   NODE_ENV: nodeEnvSchema,
-
-  DATABASE_URL: databaseUrlSchema,
-  DATABASE_ADMIN_URL: adminDatabaseUrlSchema,
 
   /*
    * REDIS_URL is GONE from the worker (Track 7). It existed for BullMQ; orchestration
@@ -42,4 +40,21 @@ export const workerEnvSchema = z.object({
   TEMPORAL_TLS_SERVER_NAME: z.string().min(1).default('temporal'),
 });
 
+export type TemporalWorkerEnv = z.infer<typeof temporalWorkerEnvSchema>;
+
+/** Everything apps/worker reads from the environment. */
+export const workerEnvSchema = temporalWorkerEnvSchema.extend({
+  DATABASE_URL: databaseUrlSchema,
+  DATABASE_ADMIN_URL: adminDatabaseUrlSchema,
+});
+
 export type WorkerEnv = z.infer<typeof workerEnvSchema>;
+
+/**
+ * Everything apps/studio-worker reads. Its steps reach no database, so it asks for no address of one.
+ */
+export const studioWorkerEnvSchema = temporalWorkerEnvSchema.extend({
+  TEMPORAL_NAMESPACE: studioTemporalNamespaceSchema,
+});
+
+export type StudioWorkerEnv = z.infer<typeof studioWorkerEnvSchema>;

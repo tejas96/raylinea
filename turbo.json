@@ -148,7 +148,17 @@
       },
       "app-worker": {
         "dependencies": {
-          "allow": ["app-worker", "contracts", "domain", "db", "env", "config"]
+          "allow": ["app-worker", "jobs", "contracts", "domain", "env", "config"]
+        }
+      },
+      "app-studio-worker": {
+        "dependencies": {
+          "allow": ["app-studio-worker", "jobs", "contracts", "domain", "env", "config"]
+        }
+      },
+      "jobs": {
+        "dependencies": {
+          "allow": ["jobs", "contracts", "domain", "env", "config"]
         }
       },
       "app-invariants": {

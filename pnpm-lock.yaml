@@ -373,6 +373,31 @@ importers:
         specifier: 5.8.3
         version: 5.8.3
 
+  apps/studio-worker:
+    dependencies:
+      '@raylinea/env':
+        specifier: workspace:*
+        version: link:../../packages/env
+      '@raylinea/jobs':
+        specifier: workspace:*
+        version: link:../../packages/jobs
+      '@temporalio/workflow':
+        specifier: 1.22.0
+        version: 1.22.0
+    devDependencies:
+      '@raylinea/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@types/node':
+        specifier: 22.20.1
+        version: 22.20.1
+      tsx:
+        specifier: 4.23.1
+        version: 4.23.1
+      typescript:
+        specifier: 5.8.3
+        version: 5.8.3
+
   apps/web:
     dependencies:
       '@raylinea/contracts':
@@ -439,48 +464,18 @@ importers:
 
   apps/worker:
     dependencies:
-      '@mlightcad/libredwg-web':
-        specifier: 0.8.6
-        version: 0.8.6
-      '@nestjs/common':
-        specifier: 11.1.28
-        version: 11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2)
-      '@nestjs/core':
-        specifier: 11.1.28
-        version: 11.1.28(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.28)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@raylinea/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@raylinea/domain':
-        specifier: workspace:*
-        version: link:../../packages/domain
       '@raylinea/env':
         specifier: workspace:*
         version: link:../../packages/env
-      '@temporalio/worker':
-        specifier: 1.22.0
-        version: 1.22.0(esbuild@0.28.1)
+      '@raylinea/jobs':
+        specifier: workspace:*
+        version: link:../../packages/jobs
       '@temporalio/workflow':
         specifier: 1.22.0
         version: 1.22.0
-      nestjs-pino:
-        specifier: 4.6.1
-        version: 4.6.1(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(pino-http@11.0.0)(pino@9.14.0)(rxjs@7.8.2)
-      pino:
-        specifier: 9.14.0
-        version: 9.14.0
-      pino-http:
-        specifier: 11.0.0
-        version: 11.0.0
-      playwright:
-        specifier: 1.62.1
-        version: 1.62.1
-      reflect-metadata:
-        specifier: 0.2.2
-        version: 0.2.2
-      rxjs:
-        specifier: 7.8.2
-        version: 7.8.2
     devDependencies:
       '@raylinea/config':
         specifier: workspace:*
@@ -689,6 +684,61 @@ importers:
       react:
         specifier: 19.2.3
         version: 19.2.3
+      typescript:
+        specifier: 5.8.3
+        version: 5.8.3
+
+  packages/jobs:
+    dependencies:
+      '@mlightcad/libredwg-web':
+        specifier: 0.8.6
+        version: 0.8.6
+      '@nestjs/common':
+        specifier: 11.1.28
+        version: 11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/core':
+        specifier: 11.1.28
+        version: 11.1.28(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.28)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@raylinea/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@raylinea/domain':
+        specifier: workspace:*
+        version: link:../domain
+      '@raylinea/env':
+        specifier: workspace:*
+        version: link:../env
+      '@temporalio/worker':
+        specifier: 1.22.0
+        version: 1.22.0(esbuild@0.28.1)
+      '@temporalio/workflow':
+        specifier: 1.22.0
+        version: 1.22.0
+      nestjs-pino:
+        specifier: 4.6.1
+        version: 4.6.1(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(pino-http@11.0.0)(pino@9.14.0)(rxjs@7.8.2)
+      pino:
+        specifier: 9.14.0
+        version: 9.14.0
+      pino-http:
+        specifier: 11.0.0
+        version: 11.0.0
+      playwright:
+        specifier: 1.62.1
+        version: 1.62.1
+      reflect-metadata:
+        specifier: 0.2.2
+        version: 0.2.2
+      rxjs:
+        specifier: 7.8.2
+        version: 7.8.2
+    devDependencies:
+      '@raylinea/config':
+        specifier: workspace:*
+        version: link:../config
+      '@types/node':
+        specifier: 22.20.1
+        version: 22.20.1
       typescript:
         specifier: 5.8.3
         version: 5.8.3

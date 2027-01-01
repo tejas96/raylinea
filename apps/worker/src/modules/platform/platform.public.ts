@@ -1,5 +1,5 @@
 import { platformHealthcheckWorkflow } from '@raylinea/contracts/workflows';
-import type { TemporalWorkerRegistration } from '../../common/temporal/temporal.tokens';
+import type { TemporalWorkerRegistration } from '@raylinea/jobs';
 import * as bundledWorkflows from '../../worker.workflows';
 import { platformActivities } from './platform.activities';
 import * as platformWorkflows from './platform.workflows';

@@ -3,27 +3,16 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "build": "tsc -p tsconfig.json && node scripts/build-workflow-bundle.mjs",
+    "build": "tsc -p tsconfig.json && node ../../packages/jobs/scripts/build-workflow-bundle.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "dev": "tsx watch --env-file-if-exists=../../.env.local src/main.ts",
-    "start": "node --env-file-if-exists=../../.env.local dist/main.js",
-    "build:workflows": "node scripts/build-workflow-bundle.mjs"
+    "start": "node --env-file-if-exists=../../.env.local dist/main.js"
   },
   "dependencies": {
-    "@mlightcad/libredwg-web": "0.8.6",
-    "@nestjs/common": "11.1.28",
-    "@nestjs/core": "11.1.28",
     "@raylinea/contracts": "workspace:*",
-    "@raylinea/domain": "workspace:*",
     "@raylinea/env": "workspace:*",
-    "@temporalio/worker": "1.22.0",
-    "@temporalio/workflow": "1.22.0",
-    "nestjs-pino": "4.6.1",
-    "pino": "9.14.0",
-    "pino-http": "11.0.0",
-    "playwright": "1.62.1",
-    "reflect-metadata": "0.2.2",
-    "rxjs": "7.8.2"
+    "@raylinea/jobs": "workspace:*",
+    "@temporalio/workflow": "1.22.0"
   },
   "devDependencies": {
     "@raylinea/config": "workspace:*",

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Idempotent bootstrap: Temporal's own schema, then the namespace.
+# Idempotent bootstrap: Temporal's own schema, then the namespaces.
 #
 # Run it as many times as you like. That is not a convenience — an upgrade runs the same
 # commands against a cluster that already has data, so if this were not idempotent the
@@ -13,7 +13,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
 COMPOSE="docker compose -f ../compose.yaml"
-NAMESPACE="${TEMPORAL_NAMESPACE:-raylinea}"
+# The product's, and the studio's own (infra/temporal/README.md §4).
+NAMESPACES="${TEMPORAL_NAMESPACES:-raylinea raylinea-studio}"
 RETENTION="${TEMPORAL_RETENTION:-30d}"
 
 # The schema ships INSIDE the admin image, so it is always the set that matches the server
@@ -47,12 +48,7 @@ done
 
 say "starting the server (schema first — it refuses to boot without one)"
 $COMPOSE up -d temporal >/dev/null 2>&1
-for _ in $(seq 1 40); do
-  docker logs raylinea-temporal 2>&1 | grep -q "Temporal server started" && break
-  sleep 2
-done
 
-say "namespace: $NAMESPACE (retention $RETENTION)"
 # The operator identity is the only one that may do this; the api identity is
 # refused the same call.
 #
@@ -62,14 +58,25 @@ say "namespace: $NAMESPACE (retention $RETENTION)"
 TOKEN="$(node scripts/mint-token.mjs operator)"
 AUTH=(--grpc-meta "authorization=$TOKEN")
 
-if $COMPOSE exec -T admin temporal operator namespace describe \
-     --namespace "$NAMESPACE" "${AUTH[@]}" >/dev/null 2>&1; then
-  echo "namespace already exists — nothing to do"
-else
-  $COMPOSE exec -T admin temporal operator namespace create \
-    --namespace "$NAMESPACE" --retention "$RETENTION" "${AUTH[@]}"
-fi
+# Until the server ANSWERS: an open port comes first. One that never does is named by the call below.
+for _ in $(seq 1 40); do
+  $COMPOSE exec -T admin temporal operator cluster health "${AUTH[@]}" >/dev/null 2>&1 && break
+  sleep 2
+done
+
+for namespace in $NAMESPACES; do
+  say "namespace: $namespace (retention $RETENTION)"
+  if $COMPOSE exec -T admin temporal operator namespace describe \
+       --namespace "$namespace" "${AUTH[@]}" >/dev/null 2>&1; then
+    echo "namespace already exists — nothing to do"
+  else
+    $COMPOSE exec -T admin temporal operator namespace create \
+      --namespace "$namespace" --retention "$RETENTION" "${AUTH[@]}"
+  fi
+done
 
 say "cluster"
 $COMPOSE exec -T admin temporal operator cluster health "${AUTH[@]}"
-$COMPOSE exec -T admin temporal operator namespace describe --namespace "$NAMESPACE" "${AUTH[@]}"
+for namespace in $NAMESPACES; do
+  $COMPOSE exec -T admin temporal operator namespace describe --namespace "$namespace" "${AUTH[@]}"
+done

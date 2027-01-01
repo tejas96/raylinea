@@ -7,8 +7,8 @@
   request.
 - Rules, catalogs and market config arrive as INJECTED parameters. A module-level global is the
   specific anti-pattern this package exists to prevent.
-- **Two entries: the index every device bundles, and `./server` (`src/server.ts`) for `apps/api` and
-  `apps/worker` alone** (no device computes a money figure). A function that works
+- **Two entries: the index every device bundles, and `./server` (`src/server.ts`) for `apps/api`,
+  `packages/server` and `packages/studio-server` alone** (no device computes a money figure). A function that works
   out a NEW money figure goes on `./server` only, even one that returns just a verdict about it
   (`clearsCogsFloor`), and so does a business-identifier formatter when one is written. Its TYPES
   stay on the index, because a screen renders what the server sent. Minting the brand, reading a

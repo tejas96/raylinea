@@ -5,8 +5,8 @@ import type {
   leadImportWorkflow,
   WorkflowInput,
 } from '@raylinea/contracts/workflows';
+import { runImportPhase } from '@raylinea/jobs/import';
 import { proxyActivities } from '@temporalio/workflow';
-import { runImportPhase } from '../import/import.public';
 
 /**
  * DETERMINISTIC CODE — replayed from history (`platform.workflows.ts` says what that forbids).

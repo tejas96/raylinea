@@ -96,8 +96,8 @@ export const WEB_PORT_DEFAULT = 3002;
 export const nodeEnvSchema = z.enum(['development', 'test', 'production']).default('development');
 
 /**
- * Temporal. Shared by apps/api (which STARTS workflows) and apps/worker (which
- * EXECUTES them) — one description, two consumers, which is what this file is for.
+ * Temporal. Shared by apps/api (which STARTS workflows) and the worker apps (which
+ * EXECUTE them) — one description for all, which is what this file is for.
  *
  * The certificate paths are FILES, not inline PEM. A private key in an environment variable
  * is readable by every child process, appears in a remote shell's output and in any crash
@@ -105,6 +105,16 @@ export const nodeEnvSchema = z.enum(['development', 'test', 'production']).defau
  */
 export const temporalAddressSchema = z.string().min(3);
 export const temporalNamespaceSchema = z.string().min(1);
+/** The namespace of Raylinea itself. */
+const PRODUCT_NAMESPACE = 'raylinea';
+/**
+ * The studio's own namespace. The names of its queues are the product's too, so in the product's
+ * namespace its worker would take the product's jobs, and say nothing.
+ */
+export const studioTemporalNamespaceSchema = temporalNamespaceSchema.refine(
+  (namespace) => namespace !== PRODUCT_NAMESPACE,
+  `is the product's own ('${PRODUCT_NAMESPACE}'): the studio needs another`,
+);
 /** A path that must exist at boot; the caller asserts readability, the schema asserts shape. */
 export const filePathSchema = z.string().min(1);
 

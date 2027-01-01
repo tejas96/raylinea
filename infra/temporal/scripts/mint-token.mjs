@@ -8,10 +8,13 @@
  * `<namespace>:<role>` with role in {read, write, worker, admin}, plus the reserved
  * `temporal-system:admin` for cluster-level operations. Least privilege here means:
  *
- *   api       raylinea:write   — start and signal workflows; the role also permits polling
- *   worker    raylinea:write   — poll and complete tasks. The SAME role as api, and that
+ *   api       <namespace>:write — start and signal workflows; the role also permits polling
+ *   worker    <namespace>:write — poll and complete tasks. The SAME role as api, and that
  *                               is a finding, not a shortcut: see the measurement below.
  *   operator  temporal-system:admin — cluster administration, used by a human, never a service
+ *
+ * One local token holds both namespaces, so a product and the studio run side by side from one file.
+ * A deployed service gets a token for its own namespace alone.
  */
 import { createSign } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -20,10 +23,12 @@ import { fileURLToPath } from 'node:url';
 
 const PKI = join(dirname(fileURLToPath(import.meta.url)), '..', 'pki');
 const KEY_ID = 'raylinea-dev';
-const NAMESPACE = 'raylinea';
+/** The product's and the studio's: `bootstrap.sh` makes both. */
+const NAMESPACES = ['raylinea', 'raylinea-studio'];
+const WRITE = NAMESPACES.map((namespace) => `${namespace}:write`);
 
 const PERMISSIONS = {
-  api: [`${NAMESPACE}:write`],
+  api: WRITE,
   // MEASURED, not assumed (SDK 1.22.0 / server 1.30.6). A worker needs
   // `namespace:write`, and the results were:
   //     worker              → never starts: DescribeNamespace is refused and the SDK reports
@@ -40,7 +45,7 @@ const PERMISSIONS = {
   // The api and worker identities therefore differ by CERTIFICATE and by token subject, not
   // by privilege. Splitting them for real needs a custom Authorizer plugin or a private
   // enforcing proxy filtering by gRPC method — not built; README §3 has the measurements.
-  worker: [`${NAMESPACE}:write`],
+  worker: WRITE,
   operator: ['temporal-system:admin'],
 };
 

@@ -16,7 +16,12 @@
 import { parseEnv } from './parse';
 import { type ApiEnv, apiEnvSchema } from './schema/api';
 import { type InvariantsEnv, invariantsEnvSchema } from './schema/invariants';
-import { type WorkerEnv, workerEnvSchema } from './schema/worker';
+import {
+  type StudioWorkerEnv,
+  studioWorkerEnvSchema,
+  type WorkerEnv,
+  workerEnvSchema,
+} from './schema/worker';
 
 export type { TemporalIdentityEnv, TemporalTlsOptions } from './temporal';
 export { createIdentityTokenReader, temporalTlsFrom, watchIdentityToken } from './temporal';
@@ -33,6 +38,14 @@ export function loadWorkerEnv(): WorkerEnv {
   return workerCache;
 }
 
+let studioWorkerCache: StudioWorkerEnv | undefined;
+export function loadStudioWorkerEnv(): StudioWorkerEnv {
+  if (!studioWorkerCache) {
+    studioWorkerCache = parseEnv(studioWorkerEnvSchema, process.env, 'apps/studio-worker');
+  }
+  return studioWorkerCache;
+}
+
 let invariantsCache: InvariantsEnv | undefined;
 export function loadInvariantsEnv(): InvariantsEnv {
   if (!invariantsCache) {
@@ -45,4 +58,4 @@ export function loadInvariantsEnv(): InvariantsEnv {
 // definition each, or `ApiEnv` would mean two different things depending on the import path.
 export type { ApiEnv } from './schema/api';
 export type { InvariantsEnv } from './schema/invariants';
-export type { WorkerEnv } from './schema/worker';
+export type { StudioWorkerEnv, WorkerEnv } from './schema/worker';

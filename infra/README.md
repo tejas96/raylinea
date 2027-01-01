@@ -101,7 +101,7 @@ docker exec -i raylinea-pg-local psql -U raylinea -d raylinea_dev -v ON_ERROR_ST
 ```
 
 The four `TEMPORAL_TLS_*`/`TEMPORAL_AUTH_TOKEN_FILE` values ship as `/ABSOLUTE/PATH/TO/…`
-placeholders. They must be ABSOLUTE: `apps/api`, `apps/worker` and `tests/invariants` each run
+placeholders. They must be ABSOLUTE: `apps/api`, the worker apps and `tests/invariants` each run
 from their own directory, so no one relative value is right for all three. Run this from the repo
 root and it fills them for you:
 

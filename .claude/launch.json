@@ -60,7 +60,15 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "root=$(git rev-parse --show-toplevel); for pid in $(pgrep -f 'src/main.ts|dist/main.js'); do [ \"$(lsof -a -p $pid -d cwd -Fn | sed -n 's/^n//p')\" = \"$root/apps/worker\" ] && { echo \"a worker already runs (pid $pid): reuse it, or stop it first\"; exit 1; }; done; log=\"$root/.qa/worker.log\"; mkdir -p \"${log%/*}\"; exec > >(tee \"$log\") 2>&1; pnpm infra:token && pnpm --filter @raylinea/worker build && exec pnpm --filter @raylinea/worker dev"
+        "root=$(git rev-parse --show-toplevel); for pid in $(pgrep -f 'src/main.ts|dist/main.js'); do [ \"$(lsof -a -p $pid -d cwd -Fn | sed -n 's/^n//p')\" = \"$root/apps/worker\" ] && { echo \"a worker already runs (pid $pid): reuse it, or stop it first\"; exit 1; }; done; log=\"$root/.qa/worker.log\"; mkdir -p \"${log%/*}\"; exec > >(tee \"$log\") 2>&1; pnpm infra:token && pnpm turbo build --filter=@raylinea/worker && exec pnpm --filter @raylinea/worker dev"
+      ]
+    },
+    {
+      "name": "studio-worker",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "root=$(git rev-parse --show-toplevel); for pid in $(pgrep -f 'src/main.ts|dist/main.js'); do [ \"$(lsof -a -p $pid -d cwd -Fn | sed -n 's/^n//p')\" = \"$root/apps/studio-worker\" ] && { echo \"a studio worker already runs (pid $pid): reuse it, or stop it first\"; exit 1; }; done; log=\"$root/.qa/studio-worker.log\"; mkdir -p \"${log%/*}\"; exec > >(tee \"$log\") 2>&1; pnpm infra:token && pnpm turbo build --filter=@raylinea/studio-worker && exec pnpm --filter @raylinea/studio-worker dev"
       ]
     },
     {

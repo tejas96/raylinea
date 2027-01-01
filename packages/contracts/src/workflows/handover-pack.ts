@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { proposalDocumentWorkflow } from './proposal-document';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
@@ -12,7 +13,8 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  */
 export const handoverPackWorkflow = defineWorkflow({
   name: 'handoverPack',
-  taskQueue: 'raylinea-projects',
+  // The queue `@raylinea/jobs` registers for a proposal's PDF.
+  taskQueue: proposalDocumentWorkflow.taskQueue,
   input: z.object({
     eventId: z.string().uuid(),
     tenantId: z.string().uuid(),
