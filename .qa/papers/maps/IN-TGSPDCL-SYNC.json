@@ -569,7 +569,7 @@
   },
   {
    "label": "Total Cost (Rs.)",
-   "fact": "price.total",
+   "fact": "quote.total",
    "page": 4,
    "x": 461,
    "y": 498,

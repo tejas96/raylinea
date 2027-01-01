@@ -68,3 +68,9 @@
   color: var(--text-secondary);
   -webkit-text-fill-color: var(--text-secondary);
 }
+
+/* What the browser fills in keeps the box's own ground and ink. */
+[data-slot="input"]:autofill {
+  background-clip: text;
+  -webkit-text-fill-color: var(--text-primary);
+}

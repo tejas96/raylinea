@@ -6,6 +6,7 @@ import { Press } from '../../shadcn/press';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { Button } from '../Button';
 import { IconButton } from '../IconButton/IconButton';
+import { Menu } from '../Menu/Menu';
 import { PageTrail } from '../PageTrail/PageTrail';
 import type { TopBarProps } from './AppFrame.types';
 import { useSearchKeyCaps } from './use-search-key-caps';
@@ -72,20 +73,23 @@ export function TopBar({ bar, menu, wide }: TopBarOwnProps) {
   );
 }
 
-function MakeNew({
-  label,
-  glyph,
-  onPress,
-  wide,
-}: NonNullable<TopBarProps['make']> & { wide: boolean }) {
-  const icon = <ShellGlyph name={glyph} size="sm" tone="current" />;
-  return wide ? (
-    <Button size="sm" icon={icon} onClick={onPress}>
-      {label}
-    </Button>
-  ) : (
-    <IconButton variant="dark" label={label} onClick={onPress}>
-      {icon}
-    </IconButton>
+function MakeNew({ label, items, wide }: NonNullable<TopBarProps['make']> & { wide: boolean }) {
+  const icon = <ShellGlyph name="plus" size="sm" tone="current" />;
+  return (
+    <Menu
+      items={items}
+      label={label}
+      trigger={(opener) =>
+        wide ? (
+          <Button size="sm" variant="secondary" icon={icon} opener={opener}>
+            {label}
+          </Button>
+        ) : (
+          <IconButton variant="ghost" label={label} opener={opener}>
+            {icon}
+          </IconButton>
+        )
+      }
+    />
   );
 }

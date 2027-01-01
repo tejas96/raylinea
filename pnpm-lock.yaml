@@ -195,6 +195,67 @@ importers:
         specifier: 5.8.3
         version: 5.8.3
 
+  apps/web:
+    dependencies:
+      '@raylinea/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@raylinea/data':
+        specifier: workspace:*
+        version: link:../../packages/data
+      '@raylinea/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
+      '@raylinea/env':
+        specifier: workspace:*
+        version: link:../../packages/env
+      '@raylinea/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
+      '@raylinea/theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
+      '@raylinea/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@tanstack/react-query':
+        specifier: 5.101.4
+        version: 5.101.4(react@19.2.3)
+      next:
+        specifier: 15.5.31
+        version: 15.5.31(@playwright/test@1.62.1)(@types/node@22.20.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+      react-dom:
+        specifier: 19.2.3
+        version: 19.2.3(react@19.2.3)
+    devDependencies:
+      '@raylinea/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@tailwindcss/postcss':
+        specifier: 4.3.3
+        version: 4.3.3
+      '@types/node':
+        specifier: 22.20.1
+        version: 22.20.1
+      '@types/react':
+        specifier: 19.2.17
+        version: 19.2.17
+      '@types/react-dom':
+        specifier: 19.2.3
+        version: 19.2.3(@types/react@19.2.17)
+      postcss:
+        specifier: 8.5.35
+        version: 8.5.35
+      tailwindcss:
+        specifier: 4.3.3
+        version: 4.3.3
+      typescript:
+        specifier: 5.8.3
+        version: 5.8.3
+
   apps/worker:
     dependencies:
       '@nestjs/common':

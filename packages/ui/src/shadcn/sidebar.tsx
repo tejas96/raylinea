@@ -7,6 +7,8 @@ interface SidebarProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   className?: string;
+  /** Dark by itself, whatever the page is. */
+  scheme?: 'dark';
   children: ReactNode;
 }
 
@@ -16,12 +18,13 @@ interface SidebarProps {
  * finds its lines by `data-sidebar`; of a line it keeps the first child as the rest fades, if that is
  * an icon or has the slot `avatar`.
  */
-export function Sidebar({ open, onOpenChange, className, children }: SidebarProps) {
+export function Sidebar({ open, onOpenChange, className, scheme, children }: SidebarProps) {
   return (
     <Provider className="contents" open={open} onOpenChange={onOpenChange}>
       <Container
         data-slot="sidebar"
         data-collapsible={open ? '' : 'icon'}
+        data-scheme={scheme}
         className={cn(
           'group/sidebar w-sidebar shrink-0 overflow-hidden bg-sidebar text-sidebar-foreground data-[collapsible=icon]:w-sidebar-icon',
           className,

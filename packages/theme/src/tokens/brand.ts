@@ -6,3 +6,8 @@ const SUN = '#FF6C03';
 export const LOGO_LIGHT = { 'logo-ink': NAVY, 'logo-sun': SUN } as const;
 export const LOGO_DARK = { 'logo-ink': WHITE, 'logo-sun': SUN } as const;
 export const LOGO_TOKENS = ['logo-ink', 'logo-sun'] as const;
+
+/** A plant that makes power, and nothing else. Not the logo's: on each light ground a reader must see it. */
+export const SUN_LIGHT = { sun: '#F06000' } as const;
+export const SUN_DARK = { sun: SUN } as const;
+export const SUN_TOKENS = ['sun'] as const;

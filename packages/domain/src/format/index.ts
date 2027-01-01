@@ -89,4 +89,4 @@ export {
 export { isTimeZone, packOnTenantTime } from './tenant-pack';
 export { TRANSPORT_FAILURES, type TransportFailure } from './transport-failure';
 export { type TimeSlots, timesFor } from './typed-time';
-export { localMinutes } from './zone';
+export { localMinutes, zoneName } from './zone';

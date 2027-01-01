@@ -135,6 +135,8 @@ export function renderTokensCss(keyframes: string): string {
     untracked,
     `@media (prefers-color-scheme:dark){\n${dark(':root:not([data-theme="light"])')}}\n`,
     dark(':root[data-theme="dark"]'),
+    // One part that is dark beside a light page: the side menu, for who wants it so.
+    `@media screen{\n${dark('[data-scheme="dark"]')}}\n`,
     `@media print{\n${block(':root,:root[data-theme="dark"],:root:not([data-theme="light"])', PAPER_DECLS).replace('{\n', '{\n  color-scheme:light;\n')}}\n`,
     `@media (prefers-reduced-motion:reduce){\n${block(':root', reducedMotion)}}\n`,
     `@media (pointer:coarse){\n${block(':root', touch)}}\n`,

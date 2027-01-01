@@ -6,6 +6,7 @@ import {
   type MeasurementSystem,
   packOnTenantTime,
   type Read,
+  zoneName,
 } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
@@ -16,6 +17,7 @@ import { useKnownMe } from './seat';
 
 /** A published pack changes a few times a year. */
 const PACK_STALE_MS = 3_600_000;
+const NO_MARKETS: readonly Market[] = [];
 
 /** The countries a company can be opened in. */
 export function useMarkets(): Read<readonly Market[]> {
@@ -23,6 +25,41 @@ export function useMarkets(): Read<readonly Market[]> {
   const query = useQuery({
     queryKey: queryKeys.markets(),
     queryFn: ({ signal }) => market.list(signal),
+    staleTime: PACK_STALE_MS,
+  });
+  return readOf(query);
+}
+
+/** The country a visitor is in, as their device tells it: by its clock, else by its language. */
+function marketHere(markets: readonly Market[]): Market | null {
+  const here = zoneName();
+  const byClock = markets.find(({ timeZone }) => zoneName(timeZone) === here);
+  if (byClock !== undefined) return byClock;
+  const regions = navigator.languages.map((tag) => new Intl.Locale(tag).region);
+  return markets.find(({ marketCode }) => regions.includes(marketCode)) ?? null;
+}
+
+/**
+ * The countries, and the one the visitor is most likely in: a start for a choice, never the choice
+ * itself. `null` when the device does not say, or says one the product is not in yet.
+ */
+export function useLikelyMarket(): {
+  readonly markets: readonly Market[];
+  readonly here: Market | null;
+} {
+  const read = useMarkets();
+  const markets = read.kind === 'ready' ? read.value : NO_MARKETS;
+  const here = useMemo(() => (markets.length === 0 ? null : marketHere(markets)), [markets]);
+  return { markets, here };
+}
+
+/** How a country writes and what it calls things, before a company is opened there. */
+export function useMarketOf(marketCode: string | null): Read<MarketPack> {
+  const { market } = useRepositories();
+  const query = useQuery({
+    queryKey: queryKeys.marketPack(marketCode ?? ''),
+    queryFn: ({ signal }) => market.currentPack(marketCode ?? '', signal),
+    enabled: marketCode !== null,
     staleTime: PACK_STALE_MS,
   });
   return readOf(query);

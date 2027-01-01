@@ -57,6 +57,8 @@ export function Button({
   icon = null,
   iconRight = null,
   fullWidth = false,
+  submits = false,
+  form,
   tone,
   expanded,
   spokenName,
@@ -102,6 +104,9 @@ export function Button({
         reason !== undefined && 'off:text-muted-foreground',
         className,
       )}
+      // Out or off it sends nothing, and a form hears Enter through its own button.
+      type={submits && !held ? 'submit' : 'button'}
+      form={form}
       data-variant={variant}
       data-size={size}
       data-tone={toned}

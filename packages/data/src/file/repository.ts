@@ -3,7 +3,7 @@ import { type FileKind, fileRefusal } from '@raylinea/domain';
 import { answerOf } from '../client/answer';
 import type { ApiClient } from '../client/client';
 import { FileRefusedError } from '../errors/errors';
-import { putBytes } from '../transport/put-bytes';
+import { type PutOptions, putBytes } from '../transport/put-bytes';
 
 async function checksumOf(bytes: ArrayBuffer): Promise<string> {
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
@@ -16,7 +16,7 @@ export function createFileRepository({ file }: ApiClient) {
     /** Refused here already when its type or its size cannot be, before a byte leaves. */
     async upload(
       { kind, blob, name }: { kind: FileKind; blob: Blob; name: string },
-      signal?: AbortSignal,
+      options?: PutOptions,
     ): Promise<StoredFile> {
       const refusal = fileRefusal(kind, { type: blob.type, bytes: blob.size });
       if (refusal !== null) throw new FileRefusedError(refusal);
@@ -33,7 +33,7 @@ export function createFileRepository({ file }: ApiClient) {
         }),
         201,
       );
-      await putBytes(upload, bytes, signal);
+      await putBytes(upload, bytes, options);
       return answerOf(file.confirm({ params: { id } }), 200);
     },
     link: (id: string, signal?: AbortSignal) =>

@@ -1,8 +1,10 @@
+# python3 -I proof.py : joins out/<paper>-N.png of check.py to maps/proof/<paper>.png
 import sys,glob,re,os
 from PIL import Image
-M='/home/user/raylinea/.qa/papers/maps/'; W='/tmp/claude-0/s/934884919360/scratchpad/papers-maps/out/'
+M='/home/user/raylinea/.qa/papers/maps/'; W=os.environ.get('PAPERS_WORK','/tmp/papers')+'/out/'
 for j in sorted(glob.glob(M+'*.json')):
     p=os.path.basename(j)[:-5]; fs=sorted([f for f in glob.glob(W+p+'-*.png') if re.fullmatch(re.escape(p)+r'-\d+\.png',os.path.basename(f))],key=lambda f:int(re.search(r'-(\d+)\.png',f)[1]))
+    if not fs: continue  # only papers whose pictures lie in out/
     im=[Image.open(f).convert('RGB') for f in fs]; c=min(3,len(im)); 
     w=max(i.width for i in im); rows=[im[k:k+c] for k in range(0,len(im),c)]; hs=[max(i.height for i in r) for r in rows]
     s=Image.new('RGB',(w*c+8*(c-1),sum(hs)+8*(len(rows)-1)),(150,150,150)); y=0

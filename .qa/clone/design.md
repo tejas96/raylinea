@@ -84,7 +84,7 @@ It saves while a person types, and one line at the foot says so, with the last c
 - The company's logo and name at the top, a call button at the end. Our name only as one quiet line at the foot. The company's colour is in its logo and nowhere else.
 - First the answer in `hero`, as a sentence ("Your panels go up on Monday at 8:30."), then the line, then the **one** thing we need from the customer, then rows.
 - On a wide window: column `panel-w` (560), with the act at the end in `w-80` when there is a price to say yes to; both together are centred.
-- The door: form `w-85` at the start, the house drawn with one line, and the sun in `logo-sun`. Under `lg` only the form and the ground line.
+- The door: form `w-85` at the start, the house drawn with one line, and the sun in `logo-sun`. Under `lg` the house stands below the form if it has at least 220 px there, else only the ground line (seen in the running app: with the line alone the phone had nothing of our work).
 
 ## 3. The line
 
@@ -141,7 +141,7 @@ Part `NextStep`, on each record under the line, and on home for the first late t
 | All running text on crew and customer pages | `reading` (new: Inter 16/24, −0.01em) |
 
 - One `hero` or one `display` in view, not both. Medium is for names and figures that decide, never for a whole sentence in `body`. A line of text is at most 640 wide.
-- Figures in a column: `tabular-nums`, at the end of the cell, one form for all (`amountPlain` with `beside`). Money of the day is whole; cents only on papers and in books.
+- Figures in a column: `tabular-nums` (only there, in a `figure` and in a `hero`: in running text it makes the hyphen of "E-Mail" as wide as a digit), at the end of the cell, one form for all (`amountPlain` with `beside`). Money of the day is whole; cents only on papers and in books.
 - **Money:** `useFormat()`. Whole on a record ("₹1,92,000"), `compactMoney` on home and column heads ("₹26.4 L", "€1.2M"). Price first with its tax said. A subsidy stands below the price with its condition and is **never taken off it**.
 - **Units:** `withUnit`. kW, kWh and kWp keep their letters in all languages. Panel power kWp, inverter kW. One decimal for kWp.
 - **Days:** up to 2 days "Today", "Yesterday", "Tomorrow", with the hour. Then "18 Dec"; a year only when it is another one. A wait is in days ("11 days"), never "1w 4d". On papers `longDate`.

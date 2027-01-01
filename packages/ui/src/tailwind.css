@@ -64,6 +64,8 @@
   --color-chart: var(--chart);
   --color-chart-beside: var(--chart-beside);
   --color-chart-gridline: var(--chart-gridline);
+  /* A plant that makes power. */
+  --color-sun: var(--sun);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--on-ink);
   --color-sidebar: var(--nav);
@@ -99,6 +101,9 @@
   --text-lg: var(--fs-title);
   --text-lg--line-height: var(--lh-title);
   --text-lg--letter-spacing: var(--tr-title);
+  --text-reading: var(--fs-reading);
+  --text-reading--line-height: var(--lh-reading);
+  --text-reading--letter-spacing: var(--tr-reading);
   /* What a field holds; its label is `sm` and the note under it `xs`. */
   --text-field: var(--fs-field-value);
 

@@ -2,6 +2,7 @@
 import type { Device, Invitation, Member, Paginated } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
+import { ApiError } from '../errors/errors';
 import type { TeamListState, TeamRepository } from '../team/repository';
 import { useCompanyList, useCompanyRead } from './company-read';
 import { useRepositories } from './context';
@@ -67,15 +68,25 @@ export function useInvitationActs() {
   };
 }
 
-/** The page behind an invite link. It is asked anew for a person who just signed in. */
+/** What an invite link shows to whom. */
+export type OpenInvitation = Awaited<ReturnType<TeamRepository['readInvitation']>>;
+
+/** The page behind an invite link; `null` when the link ran out. Asked anew for a person who just signed in. */
 export function useInvitationLink(
   token: string,
   personId: string | null,
-): Read<Awaited<ReturnType<TeamRepository['readInvitation']>>> {
+): Read<OpenInvitation | null> {
   const { team } = useRepositories();
   const query = useQuery({
     queryKey: ['link', 'invite', token, personId],
-    queryFn: ({ signal }) => team.readInvitation(token, signal),
+    queryFn: async ({ signal }): Promise<OpenInvitation | null> => {
+      try {
+        return await team.readInvitation(token, signal);
+      } catch (error) {
+        if (error instanceof ApiError && error.code === 'LINK_OVER') return null;
+        throw error;
+      }
+    },
   });
   return readOf(query);
 }

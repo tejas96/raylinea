@@ -614,7 +614,7 @@
  ],
  "language": "de",
  "source": "https://assets.cdn.netze-bw.de/xytfb1vrn7of/6CJm1izzMWgwAqiMeIagwa/7ffd033592ae0556acaca2254285ba33/e3-datenblatt-und-inbetriebsetzungsprotokoll-fuer-speicher.pdf",
- "edition": "not stated",
+ "edition": "Version 4.0, 10/2024",
  "read": "2027-01-01",
  "notes": "Only for a system with a battery. Only the registered electrician signs. XFA and plain fields in one file: pdf-lib drops the XFA part, then the plain fields can be filled. The names of two fields lie: \"cos_phi[0]\" is the power of the inverter in kW and \"cos_phi[1]\" the charge and discharge power. The meter number and its readings belong in \"Bemerkungen\", as the form asks. The ticks for different fuels and different feed-in tariffs stay empty: a house with one solar plant has one of each. \"Regelenergie\" is not mapped. With a DC-coupled battery the inverter is that of the solar plant: give its name in system.batteryInverterMakeModel."
 }

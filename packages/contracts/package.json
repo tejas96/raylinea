@@ -2,6 +2,9 @@
   "name": "@raylinea/contracts",
   "version": "0.0.1",
   "private": true,
+  "sideEffects": [
+    "./dist/common.js"
+  ],
   "description": "ts-rest + Zod 3 contracts — the API review surface. Edited BEFORE any endpoint or client.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

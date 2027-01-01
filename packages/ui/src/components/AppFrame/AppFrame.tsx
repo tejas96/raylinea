@@ -5,6 +5,7 @@ import { cn } from '../../shadcn/cn';
 import { Drawer, DrawerContent } from '../../shadcn/drawer';
 import { Sidebar } from '../../shadcn/sidebar';
 import { useDesktopShell } from '../AppShell/use-desktop-shell';
+import type { MenuItem } from '../Menu';
 import type { AppFrameProps, SideMenuProps } from './AppFrame.types';
 import { SideMenu } from './SideMenu';
 import { TopBar } from './TopBar';
@@ -41,6 +42,7 @@ export function AppFrame({ menu, bar, folded, onFolded, children }: AppFrameProp
           open={!folded}
           onOpenChange={(open) => onFolded(!open)}
           className="sticky top-0 h-dvh"
+          scheme={menu.look === 'dark' ? 'dark' : undefined}
         >
           <SideMenu {...menu} folded={folded} label={t('frame.menu')} />
         </Sidebar>
@@ -53,7 +55,7 @@ export function AppFrame({ menu, bar, folded, onFolded, children }: AppFrameProp
           id={page}
           tabIndex={-1}
           className={cn(
-            'flex min-w-0 flex-1 scroll-mt-18 flex-col bg-card px-page-narrow py-6 outline-none! md:px-page',
+            'flex min-w-0 flex-1 scroll-mt-18 flex-col bg-card px-page-narrow pt-6 pb-[max(var(--sp-12),env(safe-area-inset-bottom))] outline-none! md:px-page',
             wide && 'rounded-b-page border border-t-0 border-solid border-border shadow-xs',
           )}
         >
@@ -73,20 +75,32 @@ interface MenuOverProps {
 /** The menu over a narrow page. All that is pressed in it, a press outside and a swipe put it away. */
 function MenuOver({ menu, open, onClose }: MenuOverProps) {
   const t = useT();
-  const acts = menu.account.acts.map((act) => ({
-    ...act,
-    onSelect: () => {
-      onClose();
-      act.onSelect?.();
-    },
-  }));
+  const closing = (items: readonly MenuItem[]) =>
+    items.map((item) => ({
+      ...item,
+      onSelect: () => {
+        onClose();
+        item.onSelect?.();
+      },
+    }));
+  const { account, company } = menu;
   return (
     <Drawer {...useOverlay(open, onClose)} swipeDirection="left">
       <DrawerContent side="left" aria-label={t('frame.menu')}>
-        <Sidebar open onOpenChange={onClose} className="h-full flex-1">
+        <Sidebar
+          open
+          onOpenChange={onClose}
+          className="h-full flex-1"
+          scheme={menu.look === 'dark' ? 'dark' : undefined}
+        >
           <SideMenu
             {...menu}
-            account={{ ...menu.account, acts }}
+            account={{ ...account, acts: closing(account.acts) }}
+            company={
+              company.menu === undefined
+                ? company
+                : { ...company, menu: { ...company.menu, items: closing(company.menu.items) } }
+            }
             folded={false}
             label={t('frame.menu')}
             close={{ label: t('frame.closeMenu'), onPress: onClose }}

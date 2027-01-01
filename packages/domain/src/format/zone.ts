@@ -22,3 +22,10 @@ export function localMinutes(instant: number, timeZone: string): number {
   /* `en-GB` under `hour12: false` is an h23 cycle: midnight reads 00, never 24. */
   return read('hour') * 60 + read('minute');
 }
+
+/**
+ * One name for a zone that has several: an older device says `Asia/Calcutta` where a market says
+ * `Asia/Kolkata`. With no zone, the one of the device.
+ */
+export const zoneName = (timeZone?: string): string =>
+  new Intl.DateTimeFormat('en', { timeZone }).resolvedOptions().timeZone;

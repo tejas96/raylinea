@@ -107,7 +107,7 @@
   },
   {
    "label": "6. Aadhar No",
-   "fact": "customer.aadhaar",
+   "fact": "customer.idNumber",
    "page": 1,
    "x": 360.0,
    "y": 467.5,
@@ -117,7 +117,7 @@
    "align": "start",
    "kind": "text",
    "pad": 4,
-   "rule": "show only if customer.aadhaar is known"
+   "rule": "show only if paper.showIdNumber = YES"
   },
   {
    "label": "7. PAN No.",
@@ -272,7 +272,7 @@
   },
   {
    "label": "17. RTSPV already proposed/connected in kW",
-   "fact": "system.existingKw",
+   "fact": "connection.existingSolarKw",
    "page": 1,
    "x": 360.0,
    "y": 254.9,

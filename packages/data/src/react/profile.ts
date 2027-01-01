@@ -1,5 +1,5 @@
 'use client';
-import { MUTABLE_NOTICE_KINDS, type NoticeKind } from '@raylinea/domain';
+import { MUTABLE_NOTICE_KINDS, type MutableNoticeKind } from '@raylinea/domain';
 import { useRepositories } from './context';
 import { useKnownMe } from './seat';
 import { useMeWrite, useWrite } from './write';
@@ -23,11 +23,11 @@ export function useChangePhoto() {
 export function useNoticeSwitches() {
   const muted = useKnownMe()?.member?.mutedNotices ?? [];
   const change = useChangeProfile();
-  const isOn = (kind: NoticeKind) => !muted.includes(kind);
+  const isOn = (kind: MutableNoticeKind) => !muted.includes(kind);
   return {
     switches: MUTABLE_NOTICE_KINDS.map((kind) => ({ kind, isOn: isOn(kind) })),
     change,
-    toggle: (kind: NoticeKind) =>
+    toggle: (kind: MutableNoticeKind) =>
       change.run({
         mutedNotices: MUTABLE_NOTICE_KINDS.filter((each) =>
           each === kind ? isOn(each) : !isOn(each),

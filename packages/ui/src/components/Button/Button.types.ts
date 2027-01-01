@@ -58,6 +58,10 @@ export interface ButtonProps {
   icon?: ReactNode;
   iconRight?: ReactNode;
   fullWidth?: boolean;
+  /** It sends the form that holds it, so Enter in a field does too. The form hears it, not `onClick`. */
+  submits?: boolean;
+  /** The id of that form, where the button stands outside of it: at the foot of a panel. */
+  form?: string;
   /**
    * `danger` on a `secondary` or `ghost` button: the danger words and glyph on the white button, for a
    * row's act that ends something (Deactivate). Not read on `primary` or `destructive`; the confirm

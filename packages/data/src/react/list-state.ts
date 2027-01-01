@@ -1,14 +1,14 @@
 'use client';
 import type { ColumnFilter } from '@raylinea/contracts';
-import { DEFAULT_PAGE_LIMIT } from '@raylinea/contracts';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ListState } from '../client/filters';
+import { listStateFrom, listStateText, startedList } from '../client/list-address';
 
 export interface ListControls<S extends ListState> {
   readonly state: S;
   search(text: string): void;
-  /** The same column again turns the order round. */
-  sortBy(column: NonNullable<S['sort']>): void;
+  /** Without a `way`, the same column again turns the order round. */
+  sortBy(column: NonNullable<S['sort']>, way?: ListState['direction']): void;
   /** One filter for each column; `null` takes it away. */
   filter(field: string, filter: ColumnFilter | null): void;
   /** Any value of the list's own, such as a tab. */
@@ -21,24 +21,58 @@ export interface ListControls<S extends ListState> {
 export type ListStart<S extends ListState> = Omit<S, 'page' | 'limit' | 'filters'> &
   Partial<Pick<S, 'limit' | 'filters'>>;
 
-/** The state of one list: every change but a turn of the page goes back to the first page. */
-export function useListState<S extends ListState>(start: ListStart<S>): ListControls<S> {
-  const [state, setState] = useState<S>(
-    () => ({ limit: DEFAULT_PAGE_LIMIT, filters: [], ...start, page: 1 }) as unknown as S,
+/**
+ * Where the state of a list is kept: in the page's address, so that a filtered list can be sent to
+ * somebody and is there after Back. The app hands it in, for it has the router.
+ */
+export interface ListPlace {
+  /** The part of the address after the `?`. */
+  readonly address: string;
+  /** Puts it there in place of the old one. A turn of the page is a step that Back undoes. */
+  write(address: string, isStep: boolean): void;
+}
+
+/**
+ * The state of one list: every change but a turn of the page goes back to the first page. Without a
+ * `place` it lives as long as its part: for a list in a panel.
+ */
+export function useListState<S extends ListState>(
+  start: ListStart<S>,
+  place?: ListPlace,
+): ListControls<S> {
+  const [first] = useState(() => startedList<S>(start));
+  const [own, setOwn] = useState(first);
+  const address = place?.address;
+  const placed = useMemo(
+    () => (address === undefined ? null : listStateFrom(address, first)),
+    [address, first],
   );
-  const set = useCallback(
-    (change: Partial<S>) => setState((now) => ({ ...now, page: 1, ...change })),
-    [],
+  const state = placed ?? own;
+  const now = useRef({ state, place });
+  useLayoutEffect(() => {
+    now.current = { state, place };
+  });
+  const change = useCallback(
+    (part: Partial<ListState>) => {
+      const { state: before, place: kept } = now.current;
+      const next: S = { ...before, page: 1, ...part };
+      if (kept === undefined) setOwn(next);
+      else kept.write(listStateText(next, first), part.page !== undefined);
+      // A second change in the same moment builds on this one, not on what is still drawn.
+      now.current = { state: next, place: kept };
+    },
+    [first],
   );
   return useMemo(() => {
-    const change = (shared: Partial<ListState>) => set(shared as Partial<S>);
     const { filters, sort: sorted, direction } = state;
     return {
       state,
-      set,
+      set: (part) => change(part),
       search: (search) => change({ search }),
-      sortBy: (sort) =>
-        change({ sort, direction: sorted === sort && direction === 'asc' ? 'desc' : 'asc' }),
+      sortBy: (sort, way) => {
+        const turned = sorted === sort && direction === 'asc' ? 'desc' : 'asc';
+        change({ sort, direction: way ?? turned });
+      },
       filter: (field, filter) => {
         const others = filters.filter((each) => each.field !== field);
         change({ filters: filter === null ? others : [...others, filter] });
@@ -46,5 +80,5 @@ export function useListState<S extends ListState>(start: ListStart<S>): ListCont
       goTo: (page) => change({ page }),
       clear: () => change({ search: '', filters: [] }),
     };
-  }, [state, set]);
+  }, [state, change]);
 }

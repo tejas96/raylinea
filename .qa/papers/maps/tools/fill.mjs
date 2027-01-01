@@ -1,5 +1,5 @@
 // node fill.mjs <map.json> <facts.json> <out.pdf> : writes the values, prints each drawn box as JSON
-import { PDFDocument, StandardFonts, rgb, PDFCheckBox, PDFRadioGroup, PDFTextField, PDFDropdown, PDFName } from 'pdf-lib';
+import { PDFDocument, StandardFonts, rgb, PDFCheckBox, PDFRadioGroup, PDFTextField, PDFDropdown, PDFName, PDFDict } from 'pdf-lib';
 import { readFileSync, writeFileSync } from 'node:fs';
 const [mapPath, factsPath, outPath] = process.argv.slice(2);
 const ROOT = '/home/user/raylinea/.qa/papers/';
@@ -59,6 +59,7 @@ const ruleOk = (rule) => { if (!rule) return true;
 let n = 0; const crosses = [];
 for (const f of map.fields) {
   if (!ruleOk(f.rule)) continue;
+  if (f.kind === 'strike') { doc.getPage(isForm ? f.page - 1 : map.pages.indexOf(f.page)).drawLine({ start: { x: f.x, y: f.y + f.h * 0.45 }, end: { x: f.x + f.w, y: f.y + f.h * 0.45 }, thickness: 1, color: ink }); n++; continue; }
   if (f.kind === 'table') {
     const list = facts[f.fact]; if (!list) { problems.push('no sample for ' + f.fact); continue; }
     const rh = f.h / f.rows; const per = Math.ceil(f.rows);
@@ -72,7 +73,7 @@ for (const f of map.fields) {
     if (fld instanceof PDFCheckBox) { if (f.kind === 'tick') fld.check(); n++; continue; }
     if (fld instanceof PDFRadioGroup) { const o = f.option ?? String(facts[f.fact]); if (!fld.getOptions().includes(o)) { problems.push(`radio ${f.field} has no ${o}: ${fld.getOptions()}`); continue; } fld.select(o); n++; continue; }
     const v = f.kind === 'tick' ? 'X' : shape(factOf(f), f); if (v === null) { n++; continue; } if (v === undefined) { problems.push('no sample for ' + f.fact); continue; }
-    if (fld instanceof PDFDropdown) { fld.select(v); n++; continue; }
+    if (fld instanceof PDFDropdown) { fld.select(v); const r = fld.acroField.getWidgets()[0].getRectangle(); let z = f.size ?? 9; while (z > 5 && font.widthOfTextAtSize(v, z) > r.width - 6) z -= 0.25; if (z < (f.size ?? 9)) fld.setFontSize(z); n++; continue; }
     if (fld.getMaxLength?.() && v.length > fld.getMaxLength()) problems.push(`${f.field} takes ${fld.getMaxLength()} letters`);
     if (fld.isRichFormatted?.()) fld.disableRichFormatting();
     if (!fld.acroField.getDefaultAppearance()) fld.acroField.setDefaultAppearance('/Helv 0 Tf 0 g');
@@ -96,6 +97,9 @@ if (isForm) {
   for (const x of form.getFields()) if (x.constructor.name === 'PDFSignature') { try { form.removeField(x); } catch (e) { problems.push('signature field stays: ' + x.getName()); } }
   form.updateFieldAppearances(font);
   const seen = new Set(); for (const x of form.getFields()) for (const w of x.acroField.getWidgets()) { const r = w.getRectangle(); const k = x.getName() + [r.x, r.y].map(Math.round) + (w.P()?.toString() ?? ''); if (seen.has(k)) w.setRectangle({ x: -2000, y: -2000, width: r.width, height: r.height }); else seen.add(k); }
+  // some fields have no look at all, some boxes none for "off" (Netze BW): flatten() stops there, so give them an empty one
+  const blank = () => doc.context.register(doc.context.formXObject([], { BBox: [0, 0, 1, 1] }));
+  for (const x of form.getFields()) for (const w of x.acroField.getWidgets()) { let ap = w.dict.lookup(PDFName.of('AP')); if (!ap) { ap = doc.context.obj({}); w.dict.set(PDFName.of('AP'), ap); } const n = ap.lookup(PDFName.of('N')); if (!n) ap.set(PDFName.of('N'), blank()); else if (n instanceof PDFDict && !n.has(PDFName.of('Off'))) n.set(PDFName.of('Off'), blank()); }
   const remove = form.removeField.bind(form); form.removeField = (x) => { try { remove(x); } catch { orphan++; } };
   let orphan = 0; form.flatten(); if (orphan) problems.push(`(${orphan} fields could not be removed from the form list: the pages are cut out without their form)`);
   for (const p of doc.getPages()) p.node.delete(PDFName.of('Annots'));

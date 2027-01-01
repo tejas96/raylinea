@@ -91,7 +91,7 @@ export function Dropzone({
                   {over ? t('files.letGo') : t('files.drop', { most: limits.files })}
                 </span>
                 <span className="text-xs text-pretty text-muted-foreground">
-                  {t('files.takes', { kinds: limits.kinds, size: most })}
+                  {t('files.takes', { kinds: limits.kinds, size: most, most: limits.files })}
                 </span>
               </span>
               <ChooseButton

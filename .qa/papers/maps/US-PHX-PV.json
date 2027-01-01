@@ -137,7 +137,7 @@
   },
   {
    "label": "Project Valuation: $",
-   "fact": "price.total",
+   "fact": "quote.total",
    "page": 1,
    "x": 491.3,
    "y": 620.0,

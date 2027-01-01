@@ -6,6 +6,8 @@ export interface AvatarProps {
   readonly name: string;
   /** The same for a person wherever they are drawn. */
   readonly hue: CategoryHue;
-  /** 24 in a line of words, 28 in a row or the side menu, 40 at a page's head. */
-  readonly size?: 24 | 28 | 40;
+  /** The address of their photo; their letters stand there without one. */
+  readonly photo?: string;
+  /** 24 in a line of words, 28 in a row or the side menu, 40 at a page's head, 64 where the photo is changed. */
+  readonly size?: 24 | 28 | 40 | 64;
 }

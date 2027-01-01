@@ -22,6 +22,11 @@ export type NoticeKind = keyof typeof NOTICE_KINDS;
 
 const LINES: Readonly<Record<NoticeKind, NoticeLine>> = NOTICE_KINDS;
 
+/** The kinds a person can switch off. */
+export type MutableNoticeKind = {
+  [Kind in NoticeKind]: (typeof NOTICE_KINDS)[Kind]['mutable'] extends true ? Kind : never;
+}[NoticeKind];
+
 export const ALL_NOTICE_KINDS = Object.keys(NOTICE_KINDS) as readonly NoticeKind[];
 
 export function isNoticeKind(name: string): name is NoticeKind {
@@ -29,7 +34,9 @@ export function isNoticeKind(name: string): name is NoticeKind {
 }
 
 /** The kinds a profile shows a switch for. */
-export const MUTABLE_NOTICE_KINDS = ALL_NOTICE_KINDS.filter((kind) => LINES[kind].mutable);
+export const MUTABLE_NOTICE_KINDS = ALL_NOTICE_KINDS.filter(
+  (kind): kind is MutableNoticeKind => LINES[kind].mutable,
+);
 
 export function isNoticeWanted(kind: NoticeKind, muted: readonly string[]): boolean {
   return !LINES[kind].mutable || !muted.includes(kind);

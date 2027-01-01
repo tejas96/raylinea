@@ -1,6 +1,6 @@
 'use client';
 import type { Device } from '@raylinea/contracts';
-import type { Read } from '@raylinea/domain';
+import { type DeviceName, deviceNameOf, mapRead, type Read } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import type { AuthRepository } from '../auth/repository';
 import { queryKeys } from '../cache/keys';
@@ -10,8 +10,16 @@ import { readOf } from './read';
 import { useEnter, useKnownMe } from './seat';
 import { useEntry, useWrite } from './write';
 
+/** A device with the names a person knows it by. */
+export type NamedDevice = Device & DeviceName;
+
+const named = (device: Device): NamedDevice => ({ ...device, ...deviceNameOf(device.device) });
+
 type SignIn = Parameters<AuthRepository['signIn']>[0];
-type SignInAnswer = Awaited<ReturnType<AuthRepository['signIn']>>;
+type Entered = Extract<Awaited<ReturnType<AuthRepository['signIn']>>, { kind: 'signedIn' }>;
+type SignInAnswer =
+  | Entered
+  | { readonly kind: 'deviceLimit'; readonly devices: readonly NamedDevice[] };
 
 export function useSignUp() {
   const { auth } = useRepositories();
@@ -22,9 +30,10 @@ export function useSignUp() {
 export function useSignIn(options?: ActionOptions<SignIn, SignInAnswer>) {
   const { auth } = useRepositories();
   const enter = useEnter();
-  return useAction(async (input: SignIn) => {
+  return useAction(async (input: SignIn): Promise<SignInAnswer> => {
     const answer = await auth.signIn(input);
-    if (answer.kind === 'signedIn') enter(answer.me);
+    if (answer.kind === 'deviceLimit') return { ...answer, devices: answer.devices.map(named) };
+    enter(answer.me);
     return answer;
   }, options);
 }
@@ -68,7 +77,7 @@ export function useChangePassword() {
 }
 
 /** The person's own devices, in whatever company, and in none. */
-export function useDevices(): Read<readonly Device[]> {
+export function useDevices(): Read<readonly NamedDevice[]> {
   const { auth } = useRepositories();
   const personId = useKnownMe()?.person.id;
   const query = useQuery({
@@ -76,7 +85,7 @@ export function useDevices(): Read<readonly Device[]> {
     queryFn: ({ signal }) => auth.devices(signal),
     enabled: personId !== undefined,
   });
-  return readOf(query);
+  return mapRead(readOf(query), (devices) => devices.map(named));
 }
 
 export function useSignOutDevice() {

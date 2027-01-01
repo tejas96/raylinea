@@ -72,8 +72,9 @@ export interface TypeRole {
 /**
  * The type scale. In Geist: `hero` the one figure a screen is about, `figure` a tile's figure,
  * `display` the title of a page that is one task, `title` a page's title, `heading` a panel's, a
- * dialog's, a section's and a card's. In Inter: `body` every line, option and table cell, `label` a
- * name over a thing, `caption` the small line under it. Every line leaves room for matras and conjuncts.
+ * dialog's, a section's and a card's. In Inter: `reading` a line read for itself (a letter, the part a
+ * job stands at on a phone), `body` every line, option and table cell, `label` a name over a thing,
+ * `caption` the small line under it. Every line leaves room for matras and conjuncts.
  */
 export const TYPE_ROLES = {
   hero: { size: 32, lineHeight: 40, tracking: -0.03 },
@@ -81,6 +82,7 @@ export const TYPE_ROLES = {
   display: { size: 24, lineHeight: 32, tracking: -0.03 },
   title: { size: 20, lineHeight: 26, tracking: -0.02 },
   heading: { size: 15, lineHeight: 20, tracking: -0.01 },
+  reading: { size: 16, lineHeight: 24, tracking: -0.01 },
   body: { size: 13, lineHeight: 19, tracking: -0.005 },
   label: { size: 13, lineHeight: 18, tracking: -0.005 },
   caption: { size: 12, lineHeight: 16, tracking: 0 },

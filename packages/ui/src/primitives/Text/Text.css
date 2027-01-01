@@ -1,5 +1,6 @@
 /* Text — the type scale. Values are typography tokens only. Titles and large figures are set in the
-   display face, Geist; every other word and number is Inter. */
+   display face, Geist; every other word and number is Inter. Only a figure has digits of one width: they make the
+   hyphen of a word as wide as a digit. */
 
 .rl-text {
   margin: 0;
@@ -8,13 +9,13 @@
 }
 
 .rl-text[data-variant="hero"],
-.rl-text[data-variant="figure"],
-.rl-text[data-variant="display"] {
+.rl-text[data-variant="figure"] {
   font-family: var(--font-display);
   font-weight: var(--fw-medium);
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+.rl-text[data-variant="display"],
 .rl-text[data-variant="title"],
 .rl-text[data-variant="heading"] {
   font-family: var(--font-display);
@@ -49,6 +50,12 @@
   font-size: var(--fs-heading);
   line-height: var(--lh-heading);
   letter-spacing: var(--tr-heading);
+}
+
+.rl-text[data-variant="reading"] {
+  font-size: var(--fs-reading);
+  line-height: var(--lh-reading);
+  letter-spacing: var(--tr-reading);
 }
 
 .rl-text[data-variant="body"] {

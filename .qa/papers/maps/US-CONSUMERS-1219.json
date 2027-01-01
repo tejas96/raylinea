@@ -470,7 +470,7 @@
   },
   {
    "label": "Existing generation: Aggregate Nameplate Capacity kW",
-   "fact": "system.existingKw",
+   "fact": "connection.existingSolarKw",
    "page": 2,
    "x": 40.6,
    "y": 563.8,

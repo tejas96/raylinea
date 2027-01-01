@@ -1,6 +1,6 @@
 # python3 -I check.py <map.json> [dpi]: fills, looks for values on printed text, makes pictures
-import sys,json,subprocess,os,re
-W='/tmp/claude-0/s/934884919360/scratchpad/papers-maps/'
+import sys,json,subprocess,os,re,logging; logging.disable(50)
+W=os.environ.get('PAPERS_WORK','/tmp/papers')+'/'
 import pdfplumber
 mp=sys.argv[1]; dpi=sys.argv[2] if len(sys.argv)>2 else '90'
 m=json.load(open(mp)); facts=W+'facts-'+m['market']+'.json'

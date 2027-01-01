@@ -113,6 +113,12 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
     floor: 2,
     restriction: 'WCAG 1.4.11 exempts a logo; never a mark a user must read',
   })),
+  ...(['surface', 'canvas', 'canvas-sunken'] as const).map((bg) => ({
+    fg: 'sun' as const,
+    bg,
+    role: `a plant that makes power, on --${bg} (non-text)`,
+    floor: 3,
+  })),
   { fg: 'on-nav', bg: 'nav', role: "a side menu line's words", floor: 7 },
   { fg: 'on-nav-quiet', bg: 'nav', role: "a side menu group's name", floor: 4.5 },
   { fg: 'on-nav-quiet', bg: 'nav-hover', role: 'what waits, under the pointer', floor: 4.5 },

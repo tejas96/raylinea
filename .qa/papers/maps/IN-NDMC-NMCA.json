@@ -363,5 +363,11 @@
  "source": "https://ndmc.gov.in/departments/Departments/Commercial/12.06.15%20Draft%20Agreement.pdf",
  "edition": "12 June 2015",
  "read": "2027-01-01",
- "notes": "The printed \"Mr.\" before both names stands on the paper: a person may strike it out. \"Date of connectivity\" stays empty until the plant is connected. The first line has room for four letters only: the number without the unit. Pages 2 to 4 have no blank. The stamp value is not stated on the form."
+ "notes": "The printed \"Mr.\" before both names stands on the paper: a person may strike it out. \"Date of connectivity\" stays empty until the plant is connected. The first line has room for four letters only: the number without the unit. Pages 2 to 4 have no blank. The stamp value is not stated on the form.",
+ "terms": {
+  "years": null,
+  "customerNoticeDays": 90,
+  "gridCompanyNoticeDays": 30,
+  "witnesses": 2
+ }
 }

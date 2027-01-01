@@ -11,7 +11,9 @@
 
 ## The parts that exist
 
-- The frame round a page: `AppFrame`. Search over everything: `SearchPalette`. Round the app, inside a `Suspense`: `LanguageProvider`, or `useT` and `useFormat` throw.
+- The frame round a page: `AppFrame`, and `AppFrameWait` until the person is known. The top of a page: `PageHead`. The parts of a settings page: `PartsPage`, its lines `SettingRow`, its foot `SaveBar`.
+- Before the app: `DoorFrame` with the house (`DoorScene`), `PasswordField`. In place of a whole page: `StatePage`. What to do next: `NextStep`, `FirstPage`. Notices: `NoticeBell`, `NoticeList`. Keys: `ShortcutList`. A link or a small act in a line of text: `TextLink`, `TextAct`. The way from lead to power on: `WayLine`, `WayMark`.
+- Search over everything: `SearchPalette`. Round the app, inside a `Suspense`: `LanguageProvider`, or `useT` and `useFormat` throw.
 - A list of records: `DataTable`. The same list by stage: `Board`. One row with a mark: `ListRow`. A face: `Avatar`.
 - To choose: a few, all in view: `RadioGroup` for one, `CheckboxGroup` for many. One of a short list: `Select`. Found by typing, in a long list or at the server: `Combobox`, `MultiCombobox`.
 - When: `DatePicker`, `DateRangePicker`, `TimeField`. Files: `Dropzone`. A name under a paper: `SignaturePad`; a paper prints it with `strokePath`.
@@ -37,6 +39,7 @@
 - Arrow keys in a group: `rovingTargetOf` (`primitives/press-keys.ts`).
 - A tone is the class `rl-tone` with `data-tone`, and a message's own icon is `TONE_GLYPH`. A category colour is `rl-hue` with `data-hue`.
 - No English here. A word that a part always says: `useT()`, its text in `packages/i18n/words/en.json`. A word about the caller's own thing: a `TranslatedText` prop. A fact is a `string` with a `biome-ignore` that says so.
+- Figures have one width only in a table, a `figure` and a `hero`. In running text the theme leaves them alone: a hyphen would be as wide as a digit.
 - A number, money or a date: `useFormat()`. In a word, a count goes in as a number and a date as text.
 - A part that closes or removes itself says where the focus goes: `focusAfter` with `useFocusAfter`. A row that its own menu deletes: `useFocusWhenLeaving`.
 
@@ -56,6 +59,6 @@
 - A field that reports on blur loses its edit when the same press closes the form. Commit as typed (`NumberField` `commits="as-typed"`, `Input` `onChange`).
 - A step that unmounts its field loses the edit too: hold it with `useCommitOnUnmount`.
 - Size a part from its own room (`@container`, `cqw`), never from the window: a side panel takes part of the page.
-- Open and close a layer through `useOverlay`, or Back closes the one under it.
+- Open and close a layer through `useOverlay`, or Back closes the one under it. A layer with a field that takes the keyboard also needs `finalFocus={useOpener(open)}`, or the focus returns to an older place.
 - A focus handle returns nothing, or React takes its answer for a cleanup and crashes.
 - A `transform`, `filter` or `backdrop-filter` on a host moves every `position: fixed` part in it. Put the blur on `::before` and animate by opacity.

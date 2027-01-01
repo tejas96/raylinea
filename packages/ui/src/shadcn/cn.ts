@@ -11,7 +11,7 @@ export type Styled<Props> = Omit<Props, 'className'> & { className?: string };
 export const cn = createCn({
   extend: {
     theme: {
-      text: ['field'],
+      text: ['field', 'reading'],
       radius: ['page'],
       container: ['dialog', 'palette', 'panel', 'panel-wide'],
       spacing: [

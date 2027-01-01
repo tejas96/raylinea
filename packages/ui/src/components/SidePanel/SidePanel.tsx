@@ -1,3 +1,4 @@
+import { useOpener } from '../../primitives/use-opener';
 import { useOverlay } from '../../primitives/use-overlay';
 import { Drawer, DrawerContent, DrawerTitle } from '../../shadcn/drawer';
 import { DialogHead } from '../Dialog/DialogHead';
@@ -17,6 +18,7 @@ export function SidePanel({
   children,
 }: SidePanelProps) {
   const wide = useSidePanelWide();
+  const opener = useOpener(open);
   return (
     <Drawer
       {...useOverlay(open, onClose)}
@@ -26,6 +28,7 @@ export function SidePanel({
     >
       <DrawerContent
         side={wide ? 'right' : 'bottom'}
+        finalFocus={opener}
         className={wide && size === 'wide' ? 'max-w-panel-wide' : undefined}
       >
         <div className={`shrink-0 pt-4 pb-3 md:pt-6 ${EDGE}`}>

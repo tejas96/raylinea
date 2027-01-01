@@ -1,0 +1,125 @@
+import type { PlantState, WayPart } from '@raylinea/domain';
+import { theme } from '@raylinea/theme';
+import { animate, motion, useMotionValue, useTransform } from 'motion/react';
+import { useEffect, useRef } from 'react';
+import { useReducedMotion } from '../../primitives/use-reduced-motion';
+import { cn } from '../../shadcn/cn';
+import {
+  halfRing,
+  inkPath,
+  lostPath,
+  restPath,
+  startOf,
+  sunOf,
+  type WayBox,
+} from './WayLine.shapes';
+
+interface WayDrawingProps {
+  box: WayBox;
+  width: number;
+  /** `null`: all jobs together, so no roof stands anywhere. */
+  at: WayPart | null;
+  plant: PlantState;
+  isLost?: boolean;
+  /** Nothing of it is done: the line of a page that is still empty. */
+  isEmpty?: boolean;
+}
+
+const SECOND_MS = 1_000;
+
+/** The roof goes to its new place, and its ink is drawn behind it. */
+function useWalk(start: number): ReturnType<typeof useMotionValue<number>> {
+  const calm = useReducedMotion();
+  const place = useMotionValue(start);
+  const first = useRef(true);
+  useEffect(() => {
+    const isFirst = first.current;
+    first.current = false;
+    if (isFirst || calm) {
+      place.set(start);
+      return;
+    }
+    const walk = animate(place, start, {
+      duration: theme.motion.durations.data / SECOND_MS,
+      ease: [...theme.motion.easings['in-out']],
+    });
+    return () => walk.stop();
+  }, [place, start, calm]);
+  return place;
+}
+
+/** The line itself. What it says is in the words under it, so it is hidden from a screen reader. */
+export function WayDrawing({ box, width, at, plant, isLost, isEmpty }: WayDrawingProps) {
+  const start = at === null ? width : startOf(at, width);
+  const place = useWalk(start);
+  const ink = useTransform(place, (x) => inkPath(box, x));
+  const rest = useTransform(place, (x) => restPath(box, x, width));
+  const y = box.height - 2;
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox={`0 0 ${width} ${box.height}`}
+      width={width}
+      height={box.height}
+      fill="none"
+      strokeWidth={box.stroke}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="block overflow-visible rtl:-scale-x-100"
+    >
+      {at === null ? (
+        <path
+          d={`M${box.stroke / 2} ${y}L${width - box.stroke / 2} ${y}`}
+          className="stroke-chosen"
+        />
+      ) : isLost === true ? (
+        <path d={lostPath(box, start)} className="stroke-chosen" />
+      ) : (
+        <>
+          <motion.path d={rest} className="stroke-input" />
+          <motion.path d={ink} className={isEmpty === true ? 'stroke-input' : 'stroke-chosen'} />
+        </>
+      )}
+      {isLost === true ? null : <Sun box={box} width={width} at={at} plant={plant} />}
+    </svg>
+  );
+}
+
+function Sun({ box, width, at, plant }: Pick<WayDrawingProps, 'box' | 'width' | 'at' | 'plant'>) {
+  const calm = useReducedMotion();
+  const sun = sunOf(box, width, at, plant);
+  const before = useRef(sun.kind);
+  const rises = !calm && before.current !== 'disc';
+  useEffect(() => {
+    before.current = sun.kind;
+  }, [sun.kind]);
+  if (sun.kind === 'half') {
+    return (
+      <path d={halfRing(sun, box.sun)} strokeWidth={box.ring} className="stroke-input-hover" />
+    );
+  }
+  if (sun.kind === 'ring') {
+    return (
+      <circle
+        cx={sun.x}
+        cy={sun.y}
+        r={box.sun - box.ring / 2}
+        strokeWidth={box.ring}
+        className="stroke-input-hover"
+      />
+    );
+  }
+  return (
+    <circle
+      cx={sun.x}
+      cy={sun.y}
+      r={box.sun}
+      stroke="none"
+      className={cn(
+        'fill-sun transition-[translate,opacity] duration-(--dur-scene) ease-(--ease-enter)',
+        rises && 'starting:translate-y-4 starting:opacity-0',
+      )}
+    />
+  );
+}

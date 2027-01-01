@@ -1,0 +1,76 @@
+import { motion } from 'motion/react';
+import { type CSSProperties, useEffect, useId, useRef } from 'react';
+import { isPlainPress } from '../../primitives/plain-press';
+import { cn } from '../../shadcn/cn';
+import { Glide } from '../../shadcn/glide';
+import type { PagePart, PartsPageProps } from './PartsPage.types';
+
+const FORM: CSSProperties = { maxWidth: 'var(--form-max)' };
+
+/**
+ * A page of settings: the names of its parts at the start, the part in view beside them, each with its
+ * own address. On a narrow page the names are one line that slides.
+ */
+export function PartsPage({ label, parts, current, onNavigate, children, beside }: PartsPageProps) {
+  const lit = useId();
+  return (
+    <div className="flex min-w-0 flex-1 gap-x-12 gap-y-6 max-lg:flex-col">
+      <motion.nav
+        layoutRoot
+        aria-label={label}
+        className="lg:w-48 lg:shrink-0 max-lg:-mx-page-narrow max-lg:overflow-x-auto max-lg:px-page-narrow [scrollbar-width:none]"
+      >
+        <ul className="m-0 flex list-none gap-0.5 p-0 lg:-ms-3 lg:flex-col">
+          {parts.map((part) => (
+            <Part
+              key={part.key}
+              part={part}
+              current={part.key === current}
+              lit={lit}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </ul>
+      </motion.nav>
+      <div className="min-w-0 flex-1" style={FORM}>
+        {children}
+      </div>
+      {beside === undefined ? null : <div className="min-w-0 flex-1">{beside}</div>}
+    </div>
+  );
+}
+
+interface PartProps {
+  part: PagePart;
+  current: boolean;
+  lit: string;
+  onNavigate: PartsPageProps['onNavigate'];
+}
+
+function Part({ part, current, lit, onNavigate }: PartProps) {
+  const line = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    // On a phone the line of names is longer than the page: the one in view must show.
+    if (current) line.current?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }, [current]);
+  return (
+    <li ref={line} className="relative shrink-0">
+      {current ? <Glide id={lit} className="rounded-sm bg-accent" /> : null}
+      <a
+        href={part.href}
+        aria-current={current ? 'page' : undefined}
+        onClick={(event) => {
+          if (!isPlainPress(event)) return;
+          event.preventDefault();
+          onNavigate(part);
+        }}
+        className={cn(
+          'relative flex min-h-nav-row items-center rounded-sm px-3 text-sm whitespace-nowrap no-underline',
+          current ? 'font-medium text-foreground' : 'text-muted-foreground hover:text-foreground',
+        )}
+      >
+        {part.label}
+      </a>
+    </li>
+  );
+}

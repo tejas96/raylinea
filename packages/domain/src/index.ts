@@ -33,3 +33,4 @@ export * from './shell';
 export * from './tasks';
 export * from './tax';
 export * from './terms';
+export * from './way';

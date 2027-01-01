@@ -45,3 +45,18 @@ Short: what works (seen in the running app or by a real request), what does not,
 
 The download of a company and its erasure walk all tables with `tenant_id`: a new table is in both without work.
 Never print the values of `.env.local` (no `cat`, no `grep` without `-o` of the name): your output is kept.
+
+## How a page plugs into the web app (from step 1C)
+1. **Page:** `apps/web/app/(app)/<name>/page.tsx` only takes the address apart and draws a part of `features/<name>/index.ts`. The part wraps itself in `<Page>` from `features/shell`: title, way back, acts. Example: `features/me/MePage.tsx`.
+2. **Menu:** one line in `menuGroups` (groups `day`, `sell`, `build`, `money`, `care`) or `menuFoot` in `features/shell/menu/entries.ts`, with `page` or `right` from the roles. Who may not see it gets no line. The search finds the page from the same line.
+3. **"New":** one line in `makeEntries` in the same file. The button is drawn when the first line is there.
+4. **Search and notices:** one line in `recordPlaces` (`features/shell/menu/records.ts`) says where a record opens. The api's side is its `SearchSources` entry. Until the line is there, a notice about that record opens nothing.
+5. **`/` goes to `/me`** until home exists: change `app/(app)/page.tsx`.
+6. **List:** `useRecords` and `RecordList` from `features/shared`. Search, filters, order and page stand in the address.
+7. **Form:** `useDraft` and `SaveFailure` (somebody else changed it), `useCheck` for what is missing, `useHold` while something is not saved.
+8. **Files and history:** `FileSend`, `RecordHistory`. **Links:** `AppLink` or `useGo`, never the router: they ask before typed text is lost.
+9. **A refusal of the server in words:** `useRefusal` or `<Failure>`. A new code needs its word.
+10. **Look first at** `packages/ui/CLAUDE.md` for the part. No `<button>`, `<input>` or `<a>` in the app, and no size typed by hand.
+11. **After a build of `i18n`** start `next dev` again, or the page reports a hydration error that is not there.
+12. **Side effects:** the packages now say they have none, so a build leaves out what a page does not use. A file that does something as it is imported goes in `sideEffects` of its `package.json` (contracts has one).
+13. **Door tries:** 40 from one address in 15 minutes. Keep the session in a file (`storageState`) in place of signing in again.

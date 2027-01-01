@@ -2,6 +2,7 @@
   "name": "@raylinea/i18n",
   "version": "0.0.1",
   "private": true,
+  "sideEffects": false,
   "description": "Every word the product says: one JSON file for each language, and the translator that reads them",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

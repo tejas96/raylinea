@@ -4,6 +4,7 @@ import { type CSSProperties, useId } from 'react';
 import { cn } from '../../shadcn/cn';
 import { SidebarButton, SidebarGroupLabel } from '../../shadcn/sidebar';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
+import { Menu } from '../Menu/Menu';
 import { TenantMark } from '../TenantHeader/TenantHeader';
 import type { SideMenuItem, SideMenuProps } from './AppFrame.types';
 import { SideMenuAccount } from './SideMenuAccount';
@@ -23,6 +24,56 @@ const LOGO =
 const LOGO_SIZE: CSSProperties & Record<'--rl-tenant-mark-logo-max', string> = {
   '--rl-tenant-mark-logo-max': '100%',
 };
+
+/** Whose app this is: its mark and its name. With more than one company, a press opens the list of them. */
+function Company({ company }: Pick<SideMenuProps, 'company'>) {
+  const { name, logo, menu } = company;
+  const mark = (
+    <span
+      data-slot="avatar"
+      aria-hidden="true"
+      className={cn('size-7 shrink-0', logo !== undefined && LOGO)}
+    >
+      <TenantMark
+        name={name}
+        logo={logo}
+        size={logo === undefined ? 28 : 20}
+        showName={false}
+        style={LOGO_SIZE}
+      />
+    </span>
+  );
+  if (menu === undefined) {
+    return (
+      <span
+        data-sidebar="menu-button"
+        className="flex min-w-0 flex-1 items-center gap-2.5 px-1.5 font-medium text-sidebar-strong"
+      >
+        {mark}
+        <span className="truncate text-sm">{name}</span>
+      </span>
+    );
+  }
+  return (
+    <div className="relative min-w-0 flex-1">
+      <Menu
+        items={menu.items}
+        label={menu.label}
+        align="start"
+        selection="single"
+        trigger={(opener) => (
+          <SidebarButton {...opener} className="h-10 gap-2.5 px-1.5">
+            {mark}
+            <span className="min-w-0 flex-1 truncate font-medium text-sidebar-strong">{name}</span>
+            <span className="shrink-0 pe-2">
+              <ShellGlyph name="chevrons-up-down" size="sm" tone="current" />
+            </span>
+          </SidebarButton>
+        )}
+      />
+    </div>
+  );
+}
 
 /** The company, the pages by the day's work, then the settings and the person at the foot. */
 export function SideMenu({
@@ -57,25 +108,7 @@ export function SideMenu({
       className="flex min-h-0 flex-1 flex-col"
     >
       <div className="mt-2 flex h-topbar shrink-0 items-center px-2">
-        <span
-          data-sidebar="menu-button"
-          className="flex min-w-0 flex-1 items-center gap-2.5 px-1.5 font-medium text-sidebar-strong"
-        >
-          <span
-            data-slot="avatar"
-            aria-hidden="true"
-            className={cn('size-7 shrink-0', company.logo !== undefined && LOGO)}
-          >
-            <TenantMark
-              name={company.name}
-              logo={company.logo}
-              size={company.logo === undefined ? 28 : 20}
-              showName={false}
-              style={LOGO_SIZE}
-            />
-          </span>
-          <span className="truncate text-sm">{company.name}</span>
-        </span>
+        <Company company={company} />
         {close === undefined ? null : (
           <SidebarButton
             aria-label={close.label}
