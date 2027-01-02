@@ -114,3 +114,6 @@ Facts of the website: `site-facts.md`. Facts of the whole product: `shared.md`.
 
 ## Seen in their audit log on 1 Jan 2027
 Opening the live preview of the customer portal in the settings seems to count as an opening by the customer: Client activity showed the test customer as active while only we looked (guess; try it in the walk). If true, it is a fault of theirs that we do not take over.
+
+## Score of part 1 after three rounds (2 January 2027)
+Ours 49, theirs 44, without speed. Higher: clicks, easy, look, every country. Same: nothing missing (8 to 8: no mail service, no quote, no example company yet). Lower: links (3 to 8) and automation with AI (5 to 6): there is nothing to link to before parts 2 and 3. Scored again after 2A to 2I and 3A to 3H. Small repairs that came out of it go into the repair round of 2A.

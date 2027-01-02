@@ -105,6 +105,66 @@ What to do in the lines where we are not 2 points higher, what helps most first:
 
 About the other product's points: its "clicks" line says an invite takes 3, its own table says 1 in the set-up and 5 from the user list. By the table a 7 is kind. The other points fit the notes. None was changed.
 
+### Round 3 of ours, 2 Jan 2027, save a48734580
+
+Fresh eyes: another helper than in rounds 1 and 2. Companies made through the app in India, Germany, the USA and Spain (general rules); in the Indian one four people, three open invites and 270 to-dos. 21 pages opened at 1440, 1100 and 390 px, light and dark; eleven of them in German and in Hindi. Production build; slow phone as before (1.6 Mbit/s, processor 4 times slower). Done to the end: the recovery code (made, used at the door, asked for again), a message to us with its answer, the file of all data (opened: 14 tables), the week at a glance (by the nightly command as if it were Monday 4 Jan, not by the clock itself). Not tried: a mail service, deletion to the end, a real phone number, two people in one form.
+
+| line | theirs | round 1 | round 2 | round 3 | why |
+|---|---|---|---|---|---|
+| nothing missing | 8 | 7 | 8 | 8 | New and working: a recovery code for the owner, "Write to us" with the answer in the bell, the file of all data. Not 9: no mail goes out at all (invite, new password, notice); an only owner who pressed "Later" at the code is still shut out; no example company (3H); no to-do on a lead or project (2A, 3A); no text about the company by AI (2I) |
+| number of clicks | 7 | 7 | 8 | 8 | Better in each job: the address opens over the page with only what papers need and no scroll, the GSTIN fills the state; a to-do for somebody else takes 2 (was 4), on a phone 2 (was 3). Not 9: the address panel opens with no field chosen, so what is typed at once is lost (1 more click); after a press on "For Tarun Bhosale" the line loses its place and Enter does nothing (1 more); no quote can be made (2C) |
+| easy to understand | 6 | 8 | 8 | 9 | The four faults of round 2 are gone: the first page of a seller says "You can keep a list of to-dos", the search finds "GSTIN", Home and To-dos both show 28, Ctrl K takes letters right after another panel (very fast typing still loses the first). Not 10: see the list below |
+| look | 7 | 7 | 8 | 8 | Mended: the settings are a list on the phone, the dead Mail column is gone, the colour dots have a ring, all pages end at the same edge, the team table fits. Not 9: the board by day is new and not good yet, and a title is cut in German; see the list below |
+| speed | not measured | 7 (not compared) | 8 (not compared) | 8 (not compared) | Slow phone: first words 1.0 to 1.1 s, a button answers after 2.3 to 2.6 s (was 3.0 to 3.9), new company 2.9 s. Desk: first words 0.1 to 0.5 s, page to page 60 to 105 ms, to-dos 190 to 230 ms. A page brings 550 to 785 KB, all counted 8 s after it was asked for (round 2: 560 to 890). Not 9: the goal was 2 s; a tap before about 2.5 s is lost without a sign; the first panel after a tap stands only 4.8 to 5.7 s after the page was asked for |
+| links with other modules | 8 | 3 | 3 | 3 | Not changed. No lead, quote, job, ticket or invoice to link to, "New" makes two things. Score again after 2A (lead and customer in New, search, bell, "about" of a to-do), 2C to 2E (quote, offer, approval), 3A (project), 3D and 3E (visit, job), 4A (invoice), 5B (ticket) |
+| automation and AI | 6 | 4 | 4 | 5 | New and seen: on the first working day whoever sees the team hears what is late, whose, and what is due; the person is read from the typed line, as the day is, also in German and Hindi lines. Not 6: no AI anywhere, no rule one can switch on, no example company. Score again after 2G (automations), 2I (AI: company text, typed lines, assistant), 3H (example company) |
+| works in every country | 2 | 7 | 8 | 8 | Not scored again. Seen on the way: Spain opens with the euro preset and says plainly that nobody checked its rules; a Spaniard still works in English |
+
+Sum without speed: theirs 44, ours 49 (round 1: 43, round 2: 47). Clearly higher (2 points or more): easy to understand, every country. Higher by one: clicks, look. Not higher: nothing missing (8 to 8), links (3 to 8), automation and AI (5 to 6).
+
+Steps named in rounds 1 and 2 with old letters: automations are 2G, AI and assistant are 2I, the example company is 3H.
+
+Clicks counted again:
+
+| job | theirs | round 1 | round 2 | round 3 |
+|---|---|---|---|---|
+| a · New company until a first quote | 3, all five pages 6 | 2 + 4 fields, no quote | 2 + 4 fields, no quote | **2** + 4 fields, still no quote (2C, 2D). Address and tax number: 1 more, and 1 to choose the first field, + 4 fields in India, no scroll |
+| b · Invite a colleague | 1 in the set-up page, 5 from the user list | 5 from Team, 6 from elsewhere | 3, from Team 2 | **3** + 2 fields from any page, **2** from Team and from the first steps, the same on a phone. To send it is 1 more, as no mail goes out |
+| c · A to-do for tomorrow | 3 + 1 field, from a lead | 3 + 1 field, by keys 0 | 2, by keys 0, on a phone 3 | **2** + 1 field, by keys **0**, on a phone **2**. From a lead: not there (2A) |
+| d · The same for somebody else | not seen | opens a window first | 4 | "…, Tarun" or "for Tarun: …" = **2**, by keys **0**; "Tarun: …" = **3**; in Hindi always 3 |
+
+What keeps "easy to understand" from a 10:
+
+1. "Tarun: call Mrs Kale tomorrow" and Enter: the to-do is **mine**, and the message says "Added under Tomorrow", not for whom. The day is taken by itself, the person only offered.
+2. Home of an owner whose first steps are open says "One more step, and … is ready for work" while 22 to-dos are late. A seller's home says it ("18 things are late").
+3. The way out with the code: the address typed on "Get a new password" is gone on "Use your recovery code"; after "Ask for a link" the page still speaks of the code, but the button to use it is gone.
+4. A line of the log: "Tried something that was not allowed: give a to-do to a teammate (Nandini Rao), they may not give to-dos to this person", then the name once more, and as part "Sign-in".
+5. The week at a glance is one block of four lines with names in brackets. Two short lists (late, due) would be read in a second.
+6. The role page still says "create projects, record payments" where no such page is (ends with 3A and 4A).
+7. The example in the line is stiff in two languages: "Kunden anrufen morgen um 10 Uhr", "ग्राहक को फ़ोन करना कल 10 बजे". The natural order is read just as well: show that one.
+
+What keeps "look" from a 9 (px at 1440, unless it says otherwise):
+
+1. **Board by day**: eight columns of 128 px, so a title has 56 px: 177 of 255 titles are cut ("Check the earthing at…", "sanction ed loa…"). At 1100 the columns are 144 px and 34 of 262 are cut, so the wide screen is the worse one. The goal of round 2 was 210 px. In German the sign of the person falls over the edge of the card under "Später".
+2. **The board at 1100**: five columns fit exactly, and nothing says that three more (Wednesday, Later, No day) stand to the right.
+3. **The board in dark**: "4 days late" is dark red on grey, contrast 2.4 to 1. The list beside it has the right, lighter red.
+4. **A role on a phone, in German**: the title is cut through a letter ("Vert", 40 of 72 px) by the button beside it. "Einstellungen" in the bar misses 3 px, "Wiederherstellungscode" in the first steps 9 px.
+5. **The log at 1100 and 390**: four lines for each entry, with the role on a line of its own; four to five entries fill the screen and the right half is empty.
+6. **Logo and colour at 1100 and 390**: the paper stands under the fold, so one picks a colour without seeing what it does.
+7. **The sign of an empty page**: a thin grey line with a small half circle is meant as the sun at the horizon, but looks like a slider one can pull. The door has the orange sun and the roof: use those.
+8. **Message on a phone**: a new to-do's message covers the head of the panel; opened at once, the menu loses the name of the company and "Home" under it.
+9. **One size for nearly all** (from round 2): title 20 px, the rest 13 and 15. Roles, Log and Data have nothing that is first.
+10. By keyboard: closing the address panel after the last field shows "Go to the page" over the name of the company.
+
+What to do, what helps most first:
+
+1. **Links (3 to 8):** only the next parts do it: 2A, 2C to 2E, 3A, 3D, 3E, 4A, 5B. Each adds its line to "New", search, bell, home and "about" of a to-do.
+2. **Automation and AI (5 to 8):** 2G brings ready rules one switches on, 2I the company text, lines read by AI and the assistant (a key is needed to prove it), 3H the example company. None of it can be done now in part 1.
+3. **Nothing missing (8 to 9):** a mail service (the owner chooses it; no later step does this by itself). Until then: the step of the code cannot be put off without one plain sentence on what happens, and it comes back after a week. To 10: 2A, 3A, 3H, 2I.
+4. **Look (8 to 9):** the board first (columns of 200 px that slide, a shade at the edge where more stands, the lighter red in dark), then the cut titles, the log in two lines, the sign of an empty page.
+5. **Clicks (8 to 9):** the first field of the address panel is chosen when it opens; the line keeps its place after a press on a day or a person; "Tarun: …" counts like "…, Tarun", also in Hindi. To 10: the quote (2C).
+6. **Speed (8 to 9):** a tap is kept until the page is alive, or the page is alive within 2 s; the code of the panel behind the main button comes with the page. The script is 490 KB at the door and 650 to 715 KB on each page inside: that is what the phone waits for.
+
 ## 2 Sell
 
 | line | theirs | why and proof | ours | why |

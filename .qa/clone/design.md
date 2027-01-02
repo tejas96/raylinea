@@ -256,3 +256,10 @@ Four sets of drawings show the hand at its best, and a builder reads the one of 
 - Filled = real, hollow = planned, to come or missing. Shape says it first, colour second.
 - Red ground only for a flag on a paper, the hole in the money, and a measured value over its limit.
 
+## Decided on the drawings of selling (`design/sell/`, 2 January 2027)
+- Menu: Parts and prices, and Tariffs = tabs of Quotes. Sales figures = tab of Leads. Connections, Plan and payment = in Settings. Inbox under Home.
+- A bar that does not start at zero is allowed once: the price bar of the quote (from our cost), with its two ends in words.
+- The line may be as thick as the number of people, only in automations and from lead to order.
+- The assistant stands beside the page from 1280 wide, and lies over it on smaller ones.
+- Plans are called Homes, Business, Industry and Any size. Our own names, in the plan data.
+- New parts: RangeRoof, AnswerPills, QuoteSection, PriceBar, PartShelf, TariffStairs, FlowSentence, FlowLine, TryStrip, ChangeCard, SourceList, Wire, StepGuide, PeopleLine, PlanRoofs, DayRow.
