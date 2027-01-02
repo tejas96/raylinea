@@ -94,6 +94,8 @@ export type WaitingDesignPrice = Exclude<DesignPrice, KnownDesignPrice>;
 
 /** What a document prints of the design behind it. */
 export interface PrintedDesign {
+  /** Which design it is; `null`: the document was made before its design was kept with it. */
+  readonly designId: string | null;
   /** The version of the design its figures are of. */
   readonly version: number;
   /** *Also for you*: the names, in the document's language. */

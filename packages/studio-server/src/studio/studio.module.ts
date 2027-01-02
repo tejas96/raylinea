@@ -76,6 +76,8 @@ import { StudioEnergyPaperService } from './studio.energy-paper.service';
 import { StudioEnergyStartController } from './studio.energy-start.controller';
 import { StudioEnergyStartRepository } from './studio.energy-start.repository';
 import { StudioEnergyStartService } from './studio.energy-start.service';
+import { StudioForProductRepository } from './studio.for-product.repository';
+import { StudioForProductService } from './studio.for-product.service';
 import { StudioHandoverPaperController } from './studio.handover-paper.controller';
 import { StudioHandoverPaperRepository } from './studio.handover-paper.repository';
 import { StudioHandoverPaperService } from './studio.handover-paper.service';
@@ -291,6 +293,8 @@ const buildingOutlineProvider: Provider = {
     StudioSignedFileService,
     StudioEnergyStartRepository,
     StudioEnergyStartService,
+    StudioForProductRepository,
+    StudioForProductService,
     StudioPaperActivityRegistration,
     StudioPaperFilesService,
     StudioPaperPrintAdminRepository,
@@ -319,6 +323,6 @@ const buildingOutlineProvider: Provider = {
     StudioWritesRepository,
     weatherSourcesProvider,
   ],
-  exports: [StudioService],
+  exports: [StudioForProductService, StudioService],
 })
 export class StudioModule {}

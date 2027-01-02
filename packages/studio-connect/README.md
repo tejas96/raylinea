@@ -47,6 +47,30 @@ keyboard takes half of it.
 
 Without `onExit`, × leads to the studio's own list of proposals.
 
+## Read what was made
+
+Your server asks with the same secret key. `{company}` and `{deal}` are your own ids. A design, a proposal and a
+paper have the studio's ids: read the deal first, and it names them. Each field is in
+`packages/contracts/openapi/studio-product.json`.
+
+| Call | Gives |
+|---|---|
+| `GET /v1/companies/{company}/deals/{deal}` | The site, the designs, the proposals, and what the customer asked |
+| `GET …/deals/{deal}/designs/{design}?version=` | The signs, the versions, the papers, and the energy and BOM of one version (the newest without `version`) |
+| `GET …/deals/{deal}/proposals/{proposal}` | The price, the cost and the payment parts of each version, and what the customer answered |
+| `GET …/proposals/{proposal}/pdf?version=` | The PDF of one version |
+| `GET …/designs/{design}/files/{paper}?as=` | A file of one paper. `as`: `pdf`, or `excel` for a BOM, or `dxf`, `png` with `sheet=` and `program` with `name=` for drawings |
+
+- **Keep an answer only when its `readAt` is newer than the one you have.** Two reads can cross each other.
+- **Do not show `cost` and `margin` to a viewer.** The same goes for a BOM paper with `withRates: true`.
+- **`download: null` means "not ready yet".** Ask again after some seconds. A file's address works for 5 minutes, and a
+  picture's too: keep a copy of the file, not its address.
+- **`version: null` on a proposal is a draft.** It has no price yet.
+- **Take a word that you do not know as plain text.** The lists of words grow.
+- A read changes nothing in the studio, and it works for a paused company.
+- 401: the key is wrong. 404: you have no such company, deal, design, proposal, version or file.
+  422: a person must first repair something in the studio, and the message says what. Do not ask again until then.
+
 ## For who changes this package
 
 The messages are types in `packages/contracts/src/studio-app/frame.ts`, and only types may come from there

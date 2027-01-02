@@ -285,8 +285,9 @@ export function proposalValueSetOf(
     emi: document.emi === null ? null : emiOf(document.emi, read),
     // An api of before says nothing of a design: then the document stands on none.
     // The house, the sun on it and its 3D travel as short-lived addresses (`proposalPageFactsOf`), never as file ids.
+    // Which design it is stays on the server.
     design: document.fromDesign
-      ? { ...document.fromDesign, house: null, sun: null, house3d: null }
+      ? { ...document.fromDesign, designId: null, house: null, sun: null, house3d: null }
       : null,
     pages: document.pages.filter(isProposalPage),
     basisLine: document.basisLine,

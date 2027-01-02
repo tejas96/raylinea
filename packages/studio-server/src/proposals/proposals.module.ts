@@ -12,6 +12,8 @@ import { ProposalDesignsRegistry } from './proposals.designs.registry';
 import { EnergyEstimateAdminRepository } from './proposals.energy.admin.repository';
 import { EnergyEstimateReferenceRepository } from './proposals.energy.reference.repository';
 import { ProposalsEnergyService } from './proposals.energy.service';
+import { ProposalsForProductRepository } from './proposals.for-product.repository';
+import { ProposalsForProductService } from './proposals.for-product.service';
 import { ProposalsFromDesignRepository } from './proposals.from-design.repository';
 import { ProposalsFromDesignService } from './proposals.from-design.service';
 import { ProposalsGenerateRepository } from './proposals.generate.repository';
@@ -61,6 +63,8 @@ const energySourceProvider: Provider = {
     ProposalLinksRegistry,
     ProposalsAssembler,
     ProposalsEnergyService,
+    ProposalsForProductRepository,
+    ProposalsForProductService,
     ProposalsFromDesignRepository,
     ProposalsFromDesignService,
     ProposalsGenerateRepository,
@@ -83,6 +87,7 @@ const energySourceProvider: Provider = {
     ProposalDesignsRegistry,
     ProposalLinksRegistry,
     ProposalsEnergyService,
+    ProposalsForProductService,
     ProposalsFromDesignService,
     ProposalsPicturesService,
     ProposalsPrintService,

@@ -5,4 +5,8 @@ export * from './contract';
 export * from './deals';
 export * from './frame';
 export * from './proposal-defaults';
+export type { PersonRead } from './read-parts';
+export * from './reads';
+export * from './reads-design';
+export * from './reads-proposal';
 export * from './session';

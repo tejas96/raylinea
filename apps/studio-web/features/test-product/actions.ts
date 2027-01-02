@@ -48,3 +48,16 @@ export async function sendCompany(choices: TestChoices): Promise<void> {
 export async function lendToken(person: TestPerson): Promise<string> {
   return (await calls().lend({ company: TEST_COMPANY, person })).token;
 }
+
+/** All that the studio tells the product of a customer: the deal, then each design and each proposal of it. */
+export async function readDeal(deal: TestDeal): Promise<string> {
+  const product = calls();
+  const read = await product.readDeal(TEST_COMPANY, deal);
+  const designs = await Promise.all(
+    read.designs.map(({ id }) => product.readDesign(TEST_COMPANY, deal, id)),
+  );
+  const proposals = await Promise.all(
+    read.proposals.map(({ id }) => product.readProposal(TEST_COMPANY, deal, id)),
+  );
+  return JSON.stringify({ deal: read, designs, proposals }, null, 2);
+}

@@ -61,8 +61,6 @@ const PROFILE_FACTS: readonly ((card: KeptCompanyCard) => ProfileColumns)[] = [
   // Whole details and half-typed ones are never stored together.
   ({ bankDetails }) => ({ bankDetails, ...(bankDetails !== null && { bankDetailsTyped: null }) }),
   ({ phone }) => ({ phoneE164: phone }),
-  ({ email }) => ({ email }),
-  ({ website }) => ({ website }),
 ];
 
 /**

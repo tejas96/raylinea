@@ -23,7 +23,7 @@ src/workflows/              Temporal workflow message schemas — the ./workflow
 src/ports/<capability>.ts   a provider port interface and its DI token; its implementation
                             lives with its consumer, never here
 src/scripts/                the OpenAPI emitter run by the openapi script
-openapi/openapi.json        emitted, committed, checked by `pnpm check:openapi` — never hand-edited
+openapi/*.json              the api's spec and the studio's for a product: emitted, committed, checked by `pnpm check:openapi` — never hand-edited
 ```
 
 ## Rules

@@ -2,7 +2,7 @@
 import type { StudioTheme } from '@raylinea/studio-connect';
 import { Pressable } from '@raylinea/ui';
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { openDeal, sendCompany } from './actions';
+import { openDeal, readDeal, sendCompany } from './actions';
 import { TEST_DEALS, TEST_PEOPLE, type TestDeal, type TestPerson } from './cards';
 import { LEND_ANSWERS, type LendAnswer, useStudio } from './hooks/use-studio';
 import './test-product.css';
@@ -73,6 +73,7 @@ export function TestProductScreen() {
   };
   /* `visit` makes the same address a new page: a person who changed asks for their own token. */
   const [shown, setShown] = useState<{ path: string; visit: number } | null>(null);
+  const [read, setRead] = useState<string | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [busy, start] = useTransition();
   useEffect(() => {
@@ -84,15 +85,19 @@ export function TestProductScreen() {
     onLeft: () => setShown(null),
   });
 
-  const show = (pathOf: () => Promise<string>) =>
+  const ask = (act: () => Promise<void>) =>
     start(async () => {
       try {
-        const path = await pathOf();
-        setShown((last) => ({ path, visit: (last?.visit ?? 0) + 1 }));
+        await act();
         setFailure(null);
       } catch (error) {
         setFailure(error instanceof Error ? error.message : String(error));
       }
+    });
+  const show = (pathOf: () => Promise<string>) =>
+    ask(async () => {
+      const path = await pathOf();
+      setShown((last) => ({ path, visit: (last?.visit ?? 0) + 1 }));
     });
   const openPage = (path: string) =>
     show(async () => {
@@ -148,11 +153,20 @@ export function TestProductScreen() {
             <Act key={path} name={path} onPress={() => openPage(path)} />
           ))}
           {shown === null ? null : <Act name="Close it" onPress={close} />}
-          {busy ? 'Sending…' : null}
+          {busy ? 'Waiting for the studio…' : null}
+        </div>
+        <div className="tp-row">
+          Read back
+          <Act
+            name="What was made"
+            onPress={() => ask(async () => setRead(await readDeal(deal)))}
+          />
+          {read === null ? null : <Act name="Hide it" onPress={() => setRead(null)} />}
         </div>
         {failure === null ? null : <p role="alert">{failure}</p>}
         {said.length === 0 ? null : <p className="tp-said">{said.join(' · ')}</p>}
       </div>
+      {read === null ? null : <pre className="tp-read">{read}</pre>}
       <div ref={place} className="tp-frame" hidden={shown === null} />
     </main>
   );

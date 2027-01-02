@@ -33,14 +33,20 @@ import { settingsInForceContract } from '../tenant-settings';
 import { studioCardsContract } from './cards';
 import { studioCompanyContract, studioUserContract } from './company';
 import { studioDealsContract } from './deals';
+import { studioReadsContract } from './reads';
 import { studioSessionContract } from './session';
 
 const c = initContract();
 
-/** What a product and a person of it are to the studio: the routes that only its own server has. */
+/** What a product's own server calls, with its secret key: `openapi/studio-product.json` is made from it. */
+export const studioProductContract = c.router(
+  { cards: studioCardsContract, reads: studioReadsContract },
+  ROOT_OPTIONS,
+);
+
+/** What a person of a product is to the studio: beside the product's own calls, the other routes that only the studio's server has. */
 const ownRouters = c.router(
   {
-    cards: studioCardsContract,
     company: studioCompanyContract,
     deals: studioDealsContract,
     session: studioSessionContract,
@@ -102,7 +108,8 @@ const designRouters = c.router(
   ROOT_OPTIONS,
 );
 
-export type StudioAppContract = typeof ownRouters &
+export type StudioAppContract = typeof studioProductContract &
+  typeof ownRouters &
   typeof sharedRouters &
   typeof proposalRouters &
   typeof paperRouters &
@@ -110,6 +117,7 @@ export type StudioAppContract = typeof ownRouters &
 
 /** Every route of the separate studio's server, and no other: a lead, a project or a bill is a 404 there. */
 export const studioAppContract: StudioAppContract = {
+  ...studioProductContract,
   ...ownRouters,
   ...sharedRouters,
   ...proposalRouters,

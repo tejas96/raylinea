@@ -121,10 +121,15 @@ export class StudioPaperService {
     kind: Kind,
   ): Promise<StoredPaper<Kind>> {
     await this.reached(reader, designId);
-    const paper = await this.papers.find(reader.tenantId, paperId);
-    if (paper === null || paper.designId !== designId || !isPaperOf(paper, kind)) {
-      throw new NotFoundException('No such paper.');
-    }
+    const paper = await this.found(reader.tenantId, designId, paperId);
+    if (!isPaperOf(paper, kind)) throw noPaper();
+    return paper;
+  }
+
+  /** A paper of this design, of any kind. Its caller knows that the reader reaches the design. */
+  async found(tenantId: string, designId: string, paperId: string): Promise<StoredPaper> {
+    const paper = await this.papers.find(tenantId, paperId);
+    if (paper === null || paper.designId !== designId) throw noPaper();
     return paper;
   }
 
@@ -137,3 +142,5 @@ export class StudioPaperService {
     return { ...company, logoUrl: logo?.url ?? null };
   }
 }
+
+const noPaper = () => new NotFoundException('No such paper.');

@@ -72,8 +72,6 @@ export const companyCardSchema = z
     brandColour: hexColourSchema.nullable().default(null),
     bankDetails: bankDetailsSchema.nullable().default(null),
     phone: phoneE164Schema.nullable().default(null),
-    email: z.string().trim().email().max(254).nullable().default(null),
-    website: z.string().trim().url().max(200).nullable().default(null),
     /** Without one, the tax that the company pays is a cost of its proposals. */
     taxRegistrations: z
       .array(taxRegistrationSchema)
