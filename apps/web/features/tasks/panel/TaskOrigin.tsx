@@ -5,7 +5,7 @@ import { AppLink, addressOf } from '../../shared';
 import { useT } from '../words';
 
 /** The record that a to-do belongs to, where it belongs to one. */
-export function TaskOrigin({ task: { subject } }: { task: Task }) {
+export function TaskOrigin({ subject }: Pick<Task, 'subject'>) {
   const t = useT();
   if (subject === null) return null;
   if (subject.label === null) return <Text color="secondary">{t('task.hiddenSubject')}</Text>;

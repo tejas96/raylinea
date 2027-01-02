@@ -2,9 +2,16 @@
 import { useLeadActs } from '@raylinea/data/react';
 import type { ContactChannel } from '@raylinea/domain';
 import { useChat, useSayFailure } from '../shared';
+import type { useT } from './words';
 
 /** The ways of writing that a press can open, in the order they are offered. */
 export const WRITTEN: readonly ContactChannel[] = ['whatsapp', 'sms', 'mail'];
+
+/** Why nobody can write to them: nothing is known, or they said so. */
+export const noWayOf = (
+  t: ReturnType<typeof useT>,
+  { phone, email }: Pick<Reached, 'phone' | 'email'>,
+) => t(phone === null && email === null ? 'customer.noWay' : 'customer.wantsNone');
 
 export interface Reached {
   readonly phone: string | null;
@@ -35,7 +42,7 @@ export function useReachOf(): (customer: Reached, onCalled: () => void) => Reach
       sayFailure(await talk.run({ id: leadId, kind: 'message', channel, result: 'opened' }));
     };
     return {
-      canCall: phone !== null,
+      canCall: phone !== null && ways.has('call'),
       call: (another) => {
         const number = another ?? phone;
         if (number === null) return;

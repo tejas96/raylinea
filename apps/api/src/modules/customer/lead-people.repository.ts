@@ -109,3 +109,22 @@ export async function hasLeads(tx: CompanyTx, companyId: string): Promise<boolea
     .limit(1);
   return rows.length > 0;
 }
+
+/** Their leads that nobody answered yet wait for no first answer any more. */
+export async function stopWaiting(
+  tx: CompanyTx,
+  companyId: string,
+  customerId: string,
+): Promise<void> {
+  await tx
+    .update(lead)
+    .set({ answerDueAt: null })
+    .where(
+      and(
+        eq(lead.tenantId, companyId),
+        eq(lead.customerId, customerId),
+        eq(lead.outcome, 'open'),
+        isNull(lead.triedAt),
+      ),
+    );
+}

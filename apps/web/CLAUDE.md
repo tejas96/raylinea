@@ -19,8 +19,8 @@ Next.js App Router on port 3002. The door (`app/(door)`), the frame with every p
 - Its line in `menuGroups` or `menuFoot` (`features/shell/menu/entries.ts`), on the day the page works. Search finds it from there, also by the other names in `finds`.
 - What can be made from anywhere: a line in `makeEntries`. A record with a page: a line in `recordPlaces` (`features/shared/records/places.ts`), and search and notices open it.
 - A page of the settings: a line in `settingsPlaces` (`features/shared/settings-places.ts`), and what it draws in `features/settings/parts.ts`. It is in the menu, in the search and behind any one of its `rights` at once.
-- On the first page: a step of the first days in `stepFaces`, what a line of the day says and does in `useDayLines`, something beside the day in `homeTiles` (`features/home`). A tile draws nothing while it has nothing to say.
-- In `features/shared`: a list, `useRecords` with `RecordList` (search, filters and order stand in the address). A form with a button, `useDraft` with `SaveFailure` (somebody else changed it). A form that saves as one types, `useDraft` with `useAutosave` and `SavedLine` (`features/settings`). Files, `FileSend`. What happened to a record, `RecordHistory`. A stored file opens at `/files/<id>`, which asks for a fresh link each time: never keep the link of the store.
+- On the first page: a step of the first days in `stepFaces`, what a line of the day says and does in `useDayLines`, something beside the day in `homeTiles` (`features/home`), with the `page` that it needs. A tile draws nothing while it has nothing to say.
+- In `features/shared`: a list, `useRecords` with `RecordList` (search, filters, conditions for each column and order stand in the address). A form with a button, `useDraft` with `SaveFailure` (somebody else changed it). A form that saves as one types, `useDraft` with `useAutosave` and `SavedLine` (`features/settings`). Files, `FileSend`. What happened to a record, `RecordHistory`. A stored file opens at `/files/<id>`, which asks for a fresh link each time: never keep the link of the store.
 - `useDraft` holds only what was typed, each field with the value that it started from. A save sends only the fields that were turned. An address and the like go in `inParts`. `keepAs` keeps the text on the device for when the session ends: name each password in `secret`.
 - When somebody else changed the same field meanwhile, nothing goes out by itself, also after a reload or a day later: the person sees both values and chooses. A list of ticks goes as "these on, these off", never whole.
 - A question that the page raises: a line in `helpQuestions` (`features/shared/help-questions.ts`), with the right it needs. It is on `/help` ("?" and the account menu) and in the search at once.
@@ -32,6 +32,18 @@ Next.js App Router on port 3002. The door (`app/(door)`), the frame with every p
 - One browser has one session: another window can change the company, the person or end it. `Elsewhere` (`features/shell/frame`) says so and follows, and waits while something typed is held. So a part that lets somebody type must hold it.
 - A form is `method="post"`: pressed before the page is alive, it goes out by itself, and its fields would stand in the address.
 - An address that somebody else can write goes through `ownAddress`. The secret of a link stands behind the `#` (`useHash` in `features/door`), never in a path or a query.
+
+## The customer page
+
+`features/customer` is the page that later parts hang into. What `domain` names (`packages/domain/CLAUDE.md`) gets its look here:
+
+- A next step: its sentence and its reason in `useNextWords` (`features/shared/deal`), its one button in `stepActs` (`customer/next/step-acts.ts`). The sentence stays under 90 letters in every language.
+- What stands under a part of the line: its sentence in `useWayFacts` (`features/shared/deal`).
+- A tab (a quote, a project, the money): a line in `Parts` (`CustomerPage.tsx`), its code `dynamic`. What opens beside the page: a name in `CUSTOMER_PANELS` and the panel in `CustomerPanels`; one that the list of leads opens too, in `LeadPanels`.
+- An entry of the timeline: its words in `useTimelineEntry`.
+- `useCustomerPage()` has the customer, the sale in view, the open panel and the one fact that is being changed in place.
+- The same way and the same step stand on a card of the board and on the first page. Never work one out on a screen.
+- To-dos about a record are linked by themselves when they are written on its page (`recordAt`), and stand on the customer's page (`CustomerTasks`). The title of a next call or a visit is empty: `useNamedTask` says it.
 
 ## The first opening
 

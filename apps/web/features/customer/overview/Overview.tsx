@@ -1,5 +1,7 @@
 'use client';
+import { useAccess } from '@raylinea/data/react';
 import { PageColumns } from '@raylinea/ui';
+import { CustomerTasks } from '../../tasks';
 import { useCustomerPage } from '../page-state';
 import { ContactFacts } from './ContactFacts';
 import { HouseFacts } from './HouseFacts';
@@ -13,6 +15,7 @@ import { useCustomerForm } from './use-customer-form';
 /** All that is known: what was said, what the sale is about, and beside it the person and the house. */
 export function Overview() {
   const { customer, lead } = useCustomerPage();
+  const { can, sees } = useAccess();
   const form = useCustomerForm(customer);
   const site = customer.sites.find(({ id }) => id === lead?.siteId) ?? customer.sites[0];
   return (
@@ -36,6 +39,7 @@ export function Overview() {
     >
       <div className="flex flex-col gap-(--sp-12)">
         <LastTalks />
+        {sees('tasks') && can('task.use') ? <CustomerTasks customerId={customer.id} /> : null}
         {lead === null ? null : <SaleFacts key={lead.id} lead={lead} person={form} />}
         {customer.names === null ? null : <PaperNames names={customer.names} form={form} />}
       </div>

@@ -139,12 +139,30 @@ function PinWords({ value, onChange }: PartProps) {
   const sayFailure = useSayFailure();
   const at = usePlaceAt();
   const { pin } = value;
-  const here = () =>
+  const format = useFormat();
+  const [told, setTold] = useState<{ readonly at: Pin; readonly metres: number } | null>(null);
+  const here = () => {
+    // A page without a safe line has no such question to ask.
+    if (navigator.geolocation === undefined) {
+      toast.say({ tone: 'danger', title: t('address.hereFailed') });
+      return;
+    }
     navigator.geolocation.getCurrentPosition(
-      ({ coords }) => onChange({ ...value, pin: exactly(coords) }),
-      () => toast.say({ tone: 'danger', title: t('address.hereFailed') }),
+      ({ coords }) => {
+        const spot = exactly(coords);
+        setTold({ at: spot, metres: coords.accuracy });
+        onChange({ ...value, pin: spot });
+      },
+      ({ code, PERMISSION_DENIED }) =>
+        toast.say({
+          tone: 'danger',
+          title: code === PERMISSION_DENIED ? t('address.hereRefused') : t('address.hereFailed'),
+        }),
       { enableHighAccuracy: true },
     );
+  };
+  const isTold =
+    told !== null && told.at.latitude === pin?.latitude && told.at.longitude === pin.longitude;
   const write = async () => {
     if (pin === null) return;
     const answer = await at.run({ latitude: pin.latitude, longitude: pin.longitude });
@@ -153,14 +171,16 @@ function PinWords({ value, onChange }: PartProps) {
     if (place === undefined) toast.say({ tone: 'danger', title: t('address.nothingThere') });
     else onChange({ ...value, address: { ...value.address, ...place.address } });
   };
+  const known = pin?.kind === 'exact' ? t('address.pinExact') : t('address.pinAbout');
+  const said = pin === null ? t('address.noPin') : known;
   return (
     <div className="flex flex-col gap-(--sp-1) text-sm">
       <Text color="secondary">
-        {pin === null
-          ? t('address.noPin')
-          : pin.kind === 'exact'
-            ? t('address.pinExact')
-            : t('address.pinAbout')}
+        {isTold
+          ? t('address.hereAbout', {
+              distance: format.length(Math.ceil(told.metres), undefined, 0),
+            })
+          : said}
       </Text>
       <div className="flex flex-wrap gap-x-(--sp-4) gap-y-(--sp-1)">
         <TextAct onPress={here}>{t('address.here')}</TextAct>

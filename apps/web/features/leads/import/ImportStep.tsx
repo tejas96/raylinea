@@ -1,7 +1,7 @@
 'use client';
 import type { LeadImport } from '@raylinea/contracts';
 import { useLeadImportActs } from '@raylinea/data/react';
-import { TO_NOTES, TO_NOWHERE } from '@raylinea/domain';
+import { IMPORT_PROBLEMS, TO_NOTES, TO_NOWHERE } from '@raylinea/domain';
 import { Accordion, NextStep, PageHead, Progress, TextAct, useFormat } from '@raylinea/ui';
 import { saveFile } from '../../../lib/save-file';
 import { useGo, useSayFailure } from '../../shared';
@@ -74,8 +74,6 @@ function Guessed({ of }: StepProps) {
   );
 }
 
-const PROBLEMS = ['unreadable', 'empty', 'tooLong', 'stopped'] as const;
-
 function Now({ of }: StepProps) {
   const t = useT();
   const go = useGo();
@@ -136,7 +134,7 @@ function Now({ of }: StepProps) {
         />
       );
     case 'failed': {
-      const why = PROBLEMS.find((each) => each === problem) ?? 'stopped';
+      const why = IMPORT_PROBLEMS.find((each) => each === problem) ?? 'stopped';
       return (
         <NextStep
           sentence={t(`import.problem.${why}`)}

@@ -22,12 +22,16 @@ export type StageMeaning = (typeof STAGE_MEANINGS)[number];
 /** The parts of a sale, in their order. Every stage stands in one. */
 export const STAGE_PHASES = ['enquiry', 'visit', 'offer', 'closed'] as const;
 export type StagePhase = (typeof STAGE_PHASES)[number];
+/** Where a company adds stages of its own. */
+export const OPEN_PHASES = ['enquiry', 'visit', 'offer'] as const satisfies readonly StagePhase[];
 
-export const STAGE_TONES = ['neutral', 'info', 'accent', 'success', 'warning', 'danger'] as const;
+/** Orange is kept for a plant that runs, and red for what is late or wrong. */
+export const STAGE_TONES = ['neutral', 'info', 'success', 'warning'] as const;
 export type StageTone = (typeof STAGE_TONES)[number];
 
 /** Whose turn it is while a lead stands there. */
-export type StageTurn = 'us' | 'customer' | 'nobody';
+export const STAGE_TURNS = ['us', 'customer', 'nobody'] as const;
+export type StageTurn = (typeof STAGE_TURNS)[number];
 
 interface MeaningLine {
   readonly phase: StagePhase;

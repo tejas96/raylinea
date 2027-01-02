@@ -103,6 +103,22 @@ const isMostOf = (words: string, name: string) =>
   ` ${words} `.includes(` ${name} `) &&
   (words.startsWith(name) || name.length * 2 >= words.length);
 
+/** How many rows may stand above the headings: a title, a date, an empty line. */
+const ROWS_ABOVE_MAX = 10;
+const SURE_OF_HEADINGS = 2;
+
+/** Where the headings stand: the row near the top with the most names that we know, else the first one. */
+export function headingRowOf(
+  rows: readonly (readonly string[])[],
+  known: ReadonlyMap<string, string>,
+): number {
+  const knownIn = (row: readonly string[]) =>
+    new Set(row.flatMap((cell) => known.get(plainName(cell)) ?? [])).size;
+  const counts = rows.slice(0, ROWS_ABOVE_MAX).map(knownIn);
+  const most = Math.max(0, ...counts);
+  return most < SURE_OF_HEADINGS ? 0 : counts.indexOf(most);
+}
+
 /**
  * The field that each heading means, each field once. `known` holds every name that people write for a
  * field, in all our languages, already plain. What nobody knows goes into the notes, so nothing is lost.

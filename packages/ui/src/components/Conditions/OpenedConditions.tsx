@@ -7,8 +7,7 @@ import { Press } from '../../shadcn/press';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { QuestionToggle } from '../FilterBar/QuestionToggle';
 import { ConditionEditor } from './ConditionEditor';
-import type { ConditionMenuProps } from './ConditionMenu';
-import type { ConditionColumn } from './Conditions.types';
+import type { ConditionColumn, ConditionMenuProps } from './Conditions.types';
 
 /** The columns first, then how the chosen one is asked. The list answers while one chooses. */
 export function OpenedConditions({

@@ -4,6 +4,7 @@ import {
   isFromOutside,
   OUTSIDE_PRESETS,
   PAY_RIGHTS,
+  type RolePreset,
   WORK_NEEDS,
   type WorkKindName,
 } from '@raylinea/domain';
@@ -12,6 +13,7 @@ import {
   arrayContains,
   arrayOverlaps,
   count,
+  desc,
   eq,
   inArray,
   isNotNull,
@@ -61,6 +63,7 @@ export interface MemberScope {
   readonly may?: 'actAs' | 'bringLeads';
   /** Ids with a comma between: roles whose names hold what is searched for. */
   readonly roleIds?: string;
+  readonly first?: RolePreset;
 }
 
 /** To whom the reader's role may give a to-do; themselves always. */
@@ -131,7 +134,10 @@ export async function listMembers(
       .from(membership)
       .innerJoin(role, withRole)
       .where(where)
-      .orderBy(...clauses.orderBy)
+      .orderBy(
+        ...(query.first === undefined ? [] : [desc(eq(role.preset, query.first))]),
+        ...clauses.orderBy,
+      )
       .limit(clauses.limit)
       .offset(clauses.offset),
     tx.select({ count: count() }).from(membership).innerJoin(role, withRole).where(where),

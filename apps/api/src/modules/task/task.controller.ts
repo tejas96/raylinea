@@ -23,6 +23,7 @@ export class TaskController {
     list: USES,
     counts: USES,
     people: { page: 'tasks', right: 'task.seeTeam' },
+    sees: USES,
     read: USES,
     create: USES,
     change: USES,
@@ -41,6 +42,10 @@ export class TaskController {
       list: async ({ query }) => ({ status: 200, body: await this.lists.list(actor, query) }),
       counts: async ({ query }) => ({ status: 200, body: await this.lists.counts(actor, query) }),
       people: async () => ({ status: 200, body: { items: await this.lists.people(actor) } }),
+      sees: async ({ query: { subjectKind: kind, subjectId: id, memberId } }) => ({
+        status: 200,
+        body: { sees: await this.lists.sees(actor, { kind, id }, memberId) },
+      }),
       read: async ({ params }) => ({ status: 200, body: await this.lists.read(actor, params.id) }),
       create: async ({ body, headers }) => ({
         status: 201,

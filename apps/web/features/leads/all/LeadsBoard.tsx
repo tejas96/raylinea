@@ -19,7 +19,7 @@ import {
   useLastReady,
 } from '@raylinea/ui';
 import { useState } from 'react';
-import type { LeadPanelName } from '../../customer/panels';
+import type { LeadPanelName } from '../../customer';
 import { RecordBar, useFaces, useGo, useSayFailure } from '../../shared';
 import { useT } from '../words';
 import { walkOf } from './LeadsList';

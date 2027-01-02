@@ -1,9 +1,9 @@
-import type { ImportChoice } from '@raylinea/domain';
+import type { ImportChoice, ImportRowPart } from '@raylinea/domain';
 import { answerOf } from '../client/answer';
 import type { ApiClient } from '../client/client';
 import type { PageOf } from '../event/repository';
 
-export type ImportRows = 'new' | 'update' | 'skip' | 'fail' | 'asks';
+export type ImportRows = ImportRowPart;
 
 export interface ImportChange {
   readonly id: string;

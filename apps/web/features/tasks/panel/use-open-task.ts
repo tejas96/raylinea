@@ -1,7 +1,7 @@
 'use client';
 import type { Task } from '@raylinea/contracts';
 import { useTask, useTaskActs } from '@raylinea/data/react';
-import { TASK_TITLE_MAX } from '@raylinea/domain';
+import { SUBJECT_KINDS, TASK_TITLE_MAX } from '@raylinea/domain';
 import type { ComboboxOption } from '@raylinea/ui';
 import { useState } from 'react';
 import { useCheck, useSavedForm } from '../../shared';
@@ -15,16 +15,29 @@ export interface TaskForm {
   readonly assignee: ComboboxOption | null;
   readonly dueOn: string | null;
   readonly dueTime: string | null;
+  /** The customer that it is about. */
+  readonly subject: TaskSubject | null;
 }
 
-const EMPTY: TaskForm = { title: '', note: '', assignee: null, dueOn: null, dueTime: null };
+/** `label` is `null` when the reader may not see the record. */
+export type TaskSubject = NonNullable<Task['subject']>;
 
-const formOf = ({ title, note, assignee, dueOn, dueTime }: Task): TaskForm => ({
+const EMPTY: TaskForm = {
+  title: '',
+  note: '',
+  assignee: null,
+  dueOn: null,
+  dueTime: null,
+  subject: null,
+};
+
+const formOf = ({ title, note, assignee, dueOn, dueTime, subject }: Task): TaskForm => ({
   title,
   note: note ?? '',
   assignee: { value: assignee.id, label: assignee.name },
   dueOn,
   dueTime,
+  subject,
 });
 
 /** One to-do and what is typed over it. */
@@ -44,9 +57,10 @@ export function useOpenTask(id: string) {
     isFine: ({ title }) => title.trim() !== '' && title.length <= TASK_TITLE_MAX,
     change: {
       ...change,
-      run: async ({ version, assignee, ...fields }) => {
+      run: async ({ version, assignee, subject, ...fields }) => {
         const who = assignee == null ? {} : { assigneeId: assignee.value };
-        const answer = await change.run({ id, version, ...fields, ...who });
+        const about = subject === undefined ? {} : { subject: refOf(subject) };
+        const answer = await change.run({ id, version, ...fields, ...who, ...about });
         if (answer.kind === 'done') setSavedAs(answer.output.version);
         return answer;
       },
@@ -60,7 +74,7 @@ export function useOpenTask(id: string) {
       ...form,
       // A person is known by the name.
       crossed: form.crossed.map(({ field, theirs, mine }) =>
-        field === 'assignee'
+        field === 'assignee' || field === 'subject'
           ? { field, theirs: labelOf(theirs), mine: labelOf(mine) }
           : { field, theirs, mine },
       ),
@@ -78,6 +92,11 @@ export function useOpenTask(id: string) {
   };
 }
 
-const labelOf = (person: unknown) => (person as ComboboxOption | null)?.label ?? '';
+const labelOf = (named: unknown) => (named as ComboboxOption | TaskSubject | null)?.label ?? '';
+
+const refOf = (subject: TaskSubject | null) => {
+  const kind = SUBJECT_KINDS.find((each) => each === subject?.kind);
+  return subject === null || kind === undefined ? null : { kind, id: subject.id };
+};
 
 export type OpenTask = ReturnType<typeof useOpenTask>;

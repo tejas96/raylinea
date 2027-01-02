@@ -1,9 +1,12 @@
-import { customer, lead, site } from '@raylinea/db';
-import { and, asc, eq, isNull, or, sql } from 'drizzle-orm';
+import { customer, lead, site, task } from '@raylinea/db';
+import { and, asc, eq, isNull, notExists, or, sql } from 'drizzle-orm';
 import type { CompanyTx } from '../../common/db/company-db';
 import { type Sight, seenLeads } from '../../common/deal/lead-sight.repository';
 
-/** New leads that nobody tried to reach: one's own, and those that nobody has yet. */
+/**
+ * New leads that nobody tried to reach: one's own, and those that nobody has yet. One with a day for the
+ * first word stands on that day already.
+ */
 const waiting = (tx: CompanyTx, sight: Sight) =>
   and(
     seenLeads(tx, sight),
@@ -12,6 +15,20 @@ const waiting = (tx: CompanyTx, sight: Sight) =>
     isNull(lead.triedAt),
     sql`${lead.answerDueAt} is not null`,
     or(eq(lead.ownerId, sight.memberId), isNull(lead.ownerId)),
+    notExists(
+      tx
+        .select({ id: task.id })
+        .from(task)
+        .where(
+          and(
+            eq(task.tenantId, lead.tenantId),
+            eq(task.leadId, lead.id),
+            eq(task.kind, 'followUp'),
+            isNull(task.doneAt),
+            isNull(task.archivedAt),
+          ),
+        ),
+    ),
   );
 
 export async function waitingLeads(tx: CompanyTx, sight: Sight, limit: number) {

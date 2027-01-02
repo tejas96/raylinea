@@ -61,7 +61,6 @@ export type {
 export * from './lead/lead';
 export type {
   ImportField,
-  ImportProblem,
   LeadImport,
   LeadImportRow,
 } from './lead/lead-import';

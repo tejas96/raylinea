@@ -2,7 +2,7 @@
 import type { Lead } from '@raylinea/contracts';
 import { useKnownMe, useLeadActs } from '@raylinea/data/react';
 import { type MenuItem, ShellGlyph, type ShellGlyphName, useToast } from '@raylinea/ui';
-import { type LeadPanelName, useReachOf } from '../../customer/panels';
+import { type LeadPanelName, useReachOf } from '../../customer';
 import { useDealNames, useSayFailure } from '../../shared';
 import { useT } from '../words';
 

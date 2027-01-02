@@ -1,9 +1,10 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { ListQuery, Paginated, Task, TaskCounts } from '@raylinea/contracts';
 import type { TaskSection } from '@raylinea/domain';
 import type { Actor } from '../../common/auth/actor';
 import { CompanyDb } from '../../common/db/company-db';
 import { memberFaces } from '../../common/db/versions';
+import { type SubjectRef, Subjects } from '../../common/subjects/subjects';
 import { countByPerson } from './task.home.repository';
 import { countTasks, listTasks, lockTask, type TaskScope } from './task.repository';
 import { TaskWriter, todayOf } from './task.writer';
@@ -15,6 +16,7 @@ export class TaskLists {
   constructor(
     @Inject(CompanyDb) private readonly db: CompanyDb,
     @Inject(TaskWriter) private readonly writer: TaskWriter,
+    @Inject(Subjects) private readonly subjects: Subjects,
   ) {}
 
   list(
@@ -44,6 +46,19 @@ export class TaskLists {
         const member = faces.get(memberId);
         return member === undefined ? [] : [{ member, ...count }];
       });
+    });
+  }
+
+  /** A kind that does not say who sees it is open to everybody who has its page. */
+  sees(actor: Actor, subject: SubjectRef, memberId: string): Promise<boolean> {
+    return this.db.read(actor.companyId, async (tx) => {
+      if ((await this.subjects.one(tx, actor, subject)) === null) {
+        throw new NotFoundException('There is no such record.');
+      }
+      const people = await this.subjects
+        .named(subject.kind)
+        ?.seenBy?.(tx, actor.companyId, subject.id, { withOutside: true });
+      return people === undefined || people.includes(memberId);
     });
   }
 

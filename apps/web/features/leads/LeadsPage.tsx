@@ -13,7 +13,7 @@ import {
 import dynamic from 'next/dynamic';
 import { Suspense, useState } from 'react';
 import { keepLeadLook, type LeadLook } from '../../lib/keep';
-import { type LeadPanelName, LeadPanels } from '../customer/panels';
+import { type LeadPanelName, LeadPanels } from '../customer';
 import { nextTurn, useGo, useOverPage } from '../shared';
 import { Page } from '../shell';
 import { isNarrowed, type LeadsList, useLeadsList } from './all/state';

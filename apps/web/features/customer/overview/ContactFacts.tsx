@@ -3,6 +3,7 @@ import { CUSTOMER_EMAIL_MAX, CUSTOMER_NAME_MAX, CUSTOMER_TYPES } from '@raylinea
 import { type Fact, FactList, Input, PhoneField, Select, TextAct, useFormat } from '@raylinea/ui';
 import { Languages, SaveFailure, useDealNames, useLanguageName } from '../../shared';
 import { useCustomerPage } from '../page-state';
+import { noWayOf } from '../reach';
 import { useReader } from '../words';
 import type { CustomerFormState } from './use-customer-form';
 
@@ -113,7 +114,7 @@ export function ContactFacts({ form }: { readonly form: CustomerFormState }) {
     {
       key: 'consent',
       label: t('customer.mayWeWrite'),
-      value: customer.channels.length === 0 ? t('customer.noWay') : ways,
+      value: customer.channels.length === 0 ? noWayOf(t, customer) : ways,
       onPress: () => open('consent'),
     },
   ];

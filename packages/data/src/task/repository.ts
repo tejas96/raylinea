@@ -9,7 +9,15 @@ export interface TaskScope {
   readonly view: TaskView;
   readonly subjectKind?: SubjectKind;
   readonly subjectId?: string;
+  readonly customerId?: string;
   readonly assigneeId?: string;
+}
+
+/** Whether somebody can open what a to-do is about. */
+export interface SeesAsk {
+  readonly subjectKind: SubjectKind;
+  readonly subjectId: string;
+  readonly memberId: string;
 }
 
 export interface TaskListState extends ListState, TaskScope {
@@ -26,6 +34,8 @@ export function createTaskRepository({ task }: ApiClient) {
       answerOf(task.counts({ query, fetchOptions: { signal } }), 200),
     people: async (signal?: AbortSignal) =>
       (await answerOf(task.people({ fetchOptions: { signal } }), 200)).items,
+    sees: async (query: SeesAsk, signal?: AbortSignal) =>
+      (await answerOf(task.sees({ query, fetchOptions: { signal } }), 200)).sees,
     read: (id: string, signal?: AbortSignal) =>
       answerOf(task.read({ params: { id }, fetchOptions: { signal } }), 200),
     async create(body: NewTask) {

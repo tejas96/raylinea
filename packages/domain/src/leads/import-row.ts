@@ -8,6 +8,17 @@ import type { ImportCellKind, ImportColumn } from './import-columns';
 /** A cell as the file holds it: a day is `YYYY-MM-DD`, a number a number, all else text. */
 export type Cell = string | number | null;
 
+/** Why a file is no list, or `stopped`: a step that did not get through. */
+export const IMPORT_PROBLEMS = ['unreadable', 'empty', 'tooLong', 'stopped'] as const;
+export type ImportProblem = (typeof IMPORT_PROBLEMS)[number];
+
+/** What happens to a row. What needs a look stands first. */
+export const IMPORT_RESULTS = ['fail', 'skip', 'update', 'new'] as const;
+export type ImportResult = (typeof IMPORT_RESULTS)[number];
+/** The same, and those that ask something, whatever happens to them. */
+export const IMPORT_ROW_PARTS = ['asks', ...IMPORT_RESULTS] as const;
+export type ImportRowPart = (typeof IMPORT_ROW_PARTS)[number];
+
 /** Why a row cannot be taken over. */
 export const IMPORT_FAILURES = [
   'noName',

@@ -14,6 +14,12 @@
 - Who may be given work: `WORK_NEEDS` (`rights/work.ts`), a right and a page for each kind. The picker and the server read the same line.
 - Keep `format/pack.ts` flat: `useFormat` of `packages/ui` and every stored pack read its fields as they are.
 - A catalogue is a list of permanent names, and each module adds its lines: rights and pages (`rights/`), events (`events/<area>-events.ts`), notices (`notices/`), file kinds (`files/kinds.ts`), facts (`facts/<area>-facts.ts`), kinds of numbered papers (`numbers/kinds.ts`). Each line has a word in `packages/i18n`.
+- **The customer page is where all parts of a sale meet, and it asks `domain` what to show.** A part that joins in:
+  1. its facts are a property on `DealFacts` (`next-step/facts.ts`), filled in the api by a `DealSources` entry;
+  2. its reader takes the place of `null` in `READERS` (`way/way.ts`): how far the part is, and the key of the small line under it (`WAY_SAID`);
+  3. its steps are names in `NEXT_STEPS` and rules in `RULES` (`next-step/`), at the place where they belong: the first rule that answers is the one next step;
+  4. its events say `shows` in their line (`events/`), and stand on the timeline of the customer.
+  The web app then asks for the words and the acts by type error (`apps/web/CLAUDE.md`, "The customer page").
 - A new language is one line in `LANGUAGES` (`format/languages.ts`) and its word file (`packages/i18n/CLAUDE.md`). A kind of one (`en-US` over `en`) names it in `over`; the market that reads it has it in `formats.languages`.
 - A rule that a company writes is a `Condition` (`conditions/`). It is stored as data and can be newer than the code: an unknown fact or test answers `cannotTell`, and never `yes`. Check one with `conditionProblems` before it is saved.
 - An amount is `MinorUnits`, a rate is `BasisPoints`. Only `money/` rounds: `applyRate` and `amountForQuantity`.

@@ -1,6 +1,6 @@
 import { Readable } from 'node:stream';
-import type { ImportProblem } from '@raylinea/contracts';
-import { type Cell, IMPORT_COLUMNS_MAX, IMPORT_ROWS_MAX } from '@raylinea/domain';
+import type { ImportProblem } from '@raylinea/domain';
+import { type Cell, headingRowOf, IMPORT_COLUMNS_MAX, IMPORT_ROWS_MAX } from '@raylinea/domain';
 import { type CellValue, Workbook, type Worksheet } from 'exceljs';
 
 export interface Sheet {
@@ -10,6 +10,7 @@ export interface Sheet {
 
 const DAY = 'YYYY-MM-DD'.length;
 const CELL_MAX = 2_000;
+const ROWS_LOOKED_AT = 20;
 /** How a text begins that a spreadsheet program saved as "Unicode". */
 const WIDE: Readonly<Record<string, string>> = {
   '\u00ff\u00fe': 'utf-16le',
@@ -17,29 +18,37 @@ const WIDE: Readonly<Record<string, string>> = {
 };
 const DELIMITERS = [',', ';', '\t'] as const;
 
-/** The first sheet of a file, by what a person sees in it: days as days, a formula as its answer. */
-export async function readSheet(bytes: Uint8Array, type: string): Promise<Sheet | ImportProblem> {
+/**
+ * The first sheet of a file, by what a person sees in it: days as days, a formula as its answer. `known`
+ * are the names that a heading can have: a title may stand above them.
+ */
+export async function readSheet(
+  bytes: Uint8Array,
+  type: string,
+  known: ReadonlyMap<string, string>,
+): Promise<Sheet | ImportProblem> {
   const sheet = await sheetIn(bytes, type).catch(() => undefined);
   if (sheet === undefined) return 'unreadable';
-  const rows: Sheet['rows'][number][] = [];
-  let headings: readonly string[] | null = null;
+  const all: Sheet['rows'][number][] = [];
   for (let rowNumber = 1; rowNumber <= sheet.rowCount; rowNumber += 1) {
     const { values } = sheet.getRow(rowNumber);
     const cells = Array.isArray(values)
       ? Array.from(values.slice(1, IMPORT_COLUMNS_MAX + 1), cellOf)
       : [];
     if (cells.every((cell) => cell === null)) continue;
-    if (headings === null) {
-      headings = cells.map((cell) => String(cell ?? '').trim());
-      continue;
-    }
-    rows.push({ rowNumber, cells });
-    if (rows.length > IMPORT_ROWS_MAX) return 'tooLong';
+    all.push({ rowNumber, cells });
+    if (all.length > IMPORT_ROWS_MAX + 1) return 'tooLong';
   }
-  if (headings === null || rows.length === 0) return 'empty';
+  const texts = all.slice(0, ROWS_LOOKED_AT).map(({ cells }) => cells.map(textIn));
+  const at = headingRowOf(texts, known);
+  const headings = texts[at] ?? [];
+  const rows = all.slice(at + 1);
+  if (rows.length === 0) return 'empty';
   const width = Math.max(headings.length, ...rows.map(({ cells }) => cells.length));
-  return { headings: Array.from({ length: width }, (_, at) => headings[at] ?? ''), rows };
+  return { headings: Array.from({ length: width }, (_, each) => headings[each] ?? ''), rows };
 }
+
+const textIn = (cell: Cell) => String(cell ?? '').trim();
 
 async function sheetIn(bytes: Uint8Array, type: string): Promise<Worksheet | undefined> {
   const book = new Workbook();
@@ -67,10 +76,10 @@ function textOf(bytes: Uint8Array): string {
   }
 }
 
-/** The sign that parts the headings; a German file has a semicolon. */
+/** The sign that parts the cells, by the fullest of the first lines; a German file has a semicolon. */
 function delimiterOf(text: string): string {
-  const [line = ''] = text.split('\n', 1);
-  const count = (sign: string) => line.split(sign).length;
+  const lines = text.split('\n', ROWS_LOOKED_AT);
+  const count = (sign: string) => Math.max(...lines.map((line) => line.split(sign).length));
   return [...DELIMITERS].sort((one, other) => count(other) - count(one))[0] ?? ',';
 }
 

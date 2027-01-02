@@ -44,7 +44,7 @@ export class CustomerRecords implements OnModuleInit {
           memberId: lead.ownerId,
         }));
       },
-      seenBy: (tx, companyId, id) => seenBy(tx, companyId, { leadId: id }),
+      seenBy: (tx, companyId, id, more) => seenBy(tx, companyId, { leadId: id }, more),
     });
     this.subjects.register({
       name: 'customer',
@@ -54,7 +54,7 @@ export class CustomerRecords implements OnModuleInit {
           label: name,
           customerId: id,
         })),
-      seenBy: (tx, companyId, id) => seenBy(tx, companyId, { customerId: id }),
+      seenBy: (tx, companyId, id, more) => seenBy(tx, companyId, { customerId: id }, more),
     });
     for (const name of HUNG) {
       this.subjects.register({
@@ -93,13 +93,14 @@ async function seenBy(
   tx: CompanyTx,
   companyId: string,
   of: Parameters<typeof peopleOfLeads>[2],
+  { withOutside } = { withOutside: false },
 ): Promise<readonly string[]> {
   const leads = await peopleOfLeads(tx, companyId, of);
   const sights = await sightsOf(tx, companyId);
   return sights
     .filter(
       (sight) =>
-        !sight.isFromOutside &&
+        (withOutside || !sight.isFromOutside) &&
         (sight.seesCompany ||
           leads.some(({ address, ...people }) => {
             const area = { id: '', places: sight.places ?? [], memberIds: [] };

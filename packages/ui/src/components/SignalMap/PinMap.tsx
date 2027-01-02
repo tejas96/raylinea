@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cn } from '../../shadcn/cn';
 import type { PinMapProps } from './SignalMap.types';
 import { useLand } from './use-land';
+import { WideButton } from './WideButton';
 
 const WORLD = { latitude: 20, longitude: 20 };
 const FAR = 1;
@@ -35,6 +36,7 @@ function Land({ label, tiles, at, near, isSmall = false, onPut, onBroken }: Land
     hasWheel: false,
     onBroken,
   });
+  const frame = useRef<HTMLElement>(null);
   const put = useRef(onPut);
   useLayoutEffect(() => {
     put.current = onPut;
@@ -92,11 +94,17 @@ function Land({ label, tiles, at, near, isSmall = false, onPut, onBroken }: Land
 
   return (
     <section
+      ref={frame}
       aria-label={label}
       className={cn('rl-map relative w-full overflow-hidden rounded-xl', isSmall ? 'h-48' : 'h-72')}
     >
       {map === null ? <span className="rl-skeleton absolute inset-0" /> : null}
       <div ref={host} className="size-full" />
+      {map === null ? null : (
+        <div className="absolute end-2 top-2">
+          <WideButton of={frame} />
+        </div>
+      )}
     </section>
   );
 }

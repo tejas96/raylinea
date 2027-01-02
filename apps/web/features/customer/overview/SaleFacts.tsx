@@ -179,6 +179,7 @@ function usePeopleFacts(form: SaleFormState, mayAssign: boolean): readonly Fact[
       <PersonPick
         label={t(`field.${key}`)}
         takes="lead"
+        first={key === 'designer' ? 'designer' : undefined}
         isPartner={key === 'partner'}
         value={person}
         canClear

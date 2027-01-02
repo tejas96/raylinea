@@ -60,7 +60,7 @@ import type { PageOf } from '../event/repository';
 import type { ImportRows } from '../lead/import-repository';
 import type { DoubleAsk, LeadListState, Period } from '../lead/repository';
 import type { Spot } from '../place/repository';
-import type { TaskScope } from '../task/repository';
+import type { SeesAsk, TaskScope } from '../task/repository';
 import type { OpenInvitation } from '../team/repository';
 
 declare const HOLDS: unique symbol;
@@ -146,6 +146,7 @@ export const companyReads = namedIn('company', {
   taskFiles: one<readonly TaskFile[], [id: string]>(),
   taskCounts: one<TaskCounts, [scope: TaskScope]>(),
   taskPeople: one<readonly TaskPerson[]>(),
+  taskSees: one<boolean, [ask: SeesAsk | null]>(),
   tasks: list<Task>(),
   taskSection: feed<
     Task,

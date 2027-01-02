@@ -5,7 +5,7 @@ import {
   leadImportWorkflow,
   type WorkflowInput,
 } from '@raylinea/contracts/workflows';
-import { uuidv7 } from '@raylinea/db';
+import { uuidv7 } from '@raylinea/db/uuid';
 import { guessColumns, IMPORT_ROWS_MAX } from '@raylinea/domain';
 import { ClockJobs } from '../../common/clock/clock-jobs';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
@@ -98,12 +98,13 @@ export class LeadImportSteps implements OnModuleInit {
   }
 
   private async read(companyId: string, importId: string): Promise<Round> {
-    const { state, fileId } = await this.db.read(companyId, (tx) =>
-      readImport(tx, companyId, importId),
-    );
+    const { state, fileId, known } = await this.db.read(companyId, async (tx) => {
+      const row = await readImport(tx, companyId, importId);
+      return { ...row, known: (await this.grounds.of(tx, row)).headings };
+    });
     if (state !== 'reading' || fileId === null) return DONE;
     const file = await this.files.bytesOf(companyId, fileId);
-    const sheet = file === null ? 'unreadable' : await readSheet(file.bytes, file.type);
+    const sheet = file === null ? 'unreadable' : await readSheet(file.bytes, file.type, known);
     if (typeof sheet === 'string') {
       await this.fail(companyId, importId, sheet);
       return DONE;
@@ -111,8 +112,7 @@ export class LeadImportSteps implements OnModuleInit {
     await this.db.write(companyId, async (tx) => {
       const row = await lockImport(tx, companyId, importId);
       await addRows(tx, row, sheet.rows);
-      const ground = await this.grounds.of(tx, row);
-      const targets = guessColumns(sheet.headings, ground.headings);
+      const targets = guessColumns(sheet.headings, known);
       await changeImport(tx, row, {
         fileId: null,
         state: isEnough(targets) ? 'checking' : 'matching',

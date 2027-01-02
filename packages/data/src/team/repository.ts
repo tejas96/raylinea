@@ -1,5 +1,5 @@
 import type { InviteRequest, teamContract } from '@raylinea/contracts';
-import type { WorkKindName } from '@raylinea/domain';
+import type { RolePreset, WorkKindName } from '@raylinea/domain';
 import type { ClientInferRequest } from '@ts-rest/core';
 import { answerOf } from '../client/answer';
 import type { ApiClient } from '../client/client';
@@ -16,6 +16,8 @@ export interface TeamListState extends ListState {
   readonly may?: 'actAs' | 'bringLeads';
   /** Only those with one of these roles, their ids joined by a comma. */
   readonly roleIds?: string;
+  /** Those with a role of this kind stand above the others. */
+  readonly first?: RolePreset;
 }
 
 /** The people of the company and their invites. */

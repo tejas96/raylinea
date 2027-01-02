@@ -1,15 +1,6 @@
-import type { TranslatedText } from '@raylinea/contracts';
 import { type Before, late } from '../../primitives/late';
 import { QuestionToggle } from '../FilterBar/QuestionToggle';
-import type { ConditionsProps } from './Conditions.types';
-
-export interface ConditionMenuProps extends ConditionsProps {
-  readonly question: TranslatedText;
-  /** What is asked already, in words. */
-  readonly answer: string | null;
-  /** The column that it opens on, with no way back to the others. */
-  readonly only?: string;
-}
+import type { ConditionMenuProps } from './Conditions.types';
 
 const MenuBefore: Before<ConditionMenuProps> = ({ hold, start, question, answer }) => (
   <QuestionToggle

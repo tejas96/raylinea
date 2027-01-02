@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { LeadSetUp } from '@raylinea/contracts';
-import { uuidv7 } from '@raylinea/db';
+import { uuidv7 } from '@raylinea/db/uuid';
 import {
   CHOICES_MAX,
   type ChoiceList,

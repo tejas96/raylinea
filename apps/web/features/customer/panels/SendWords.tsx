@@ -3,7 +3,7 @@ import type { ContactChannel } from '@raylinea/domain';
 import { Button, ShellGlyph, type ShellGlyphName, Text } from '@raylinea/ui';
 import { useChat, useCopy, useDealNames } from '../../shared';
 import { useCustomerPage } from '../page-state';
-import { WRITTEN } from '../reach';
+import { noWayOf, WRITTEN } from '../reach';
 import { useT } from '../words';
 
 export interface WordsToSend {
@@ -59,7 +59,7 @@ export function SendWords({ words: { link, subject, text } }: { readonly words: 
           {link === null ? t('customer.copyText') : t('customer.copyLink')}
         </Button>
       </div>
-      {ways.length === 0 ? <Text color="secondary">{t('customer.noWay')}</Text> : null}
+      {ways.length === 0 ? <Text color="secondary">{noWayOf(t, customer)}</Text> : null}
     </div>
   );
 }

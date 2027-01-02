@@ -1,4 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import type { StepUrgency } from '@raylinea/domain';
 import type { ReactNode } from 'react';
 
 export interface MapPoint {
@@ -7,7 +8,7 @@ export interface MapPoint {
 }
 
 /** What waits for somebody, what is late, and what has time. */
-export type MapSignal = 'late' | 'now' | 'later' | 'done';
+export type MapSignal = StepUrgency;
 
 export interface MapPin extends MapPoint {
   readonly key: string;

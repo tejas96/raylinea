@@ -2,18 +2,12 @@
 import type { HomeLine } from '@raylinea/contracts';
 import { useTaskDays } from '@raylinea/data/react';
 import { HOME_LINES, type HomeLineKind } from '@raylinea/domain';
-import type { NextStepProps, WorkLine } from '@raylinea/ui';
 import type { ReactNode } from 'react';
 import { addressOf, useDue, useGo, useMoment } from '../shared';
 import { useTaskAsks, useTaskDo, useTaskMoves } from '../tasks';
+import type { DayLine } from './day-line';
 import { useLeadLines } from './use-lead-lines';
 import { useT } from './words';
-
-/** A line of the day in both of its forms: a row, and the one thing to do next. */
-export interface DayLine {
-  readonly row: WorkLine;
-  readonly step: NextStepProps;
-}
 
 interface DayLines {
   /** `null` for a kind that this release does not know. */
@@ -86,7 +80,8 @@ export function useDayLines(): DayLines {
       };
     },
     'task.given': (line) => {
-      const title = line.subject.label ?? '';
+      const name = line.subject.label ?? '';
+      const title = line.subject.kind === 'lead' ? t('homeLead.visit', { name }) : name;
       const who = line.personName ?? '';
       const open = openOf(line.subject);
       return {

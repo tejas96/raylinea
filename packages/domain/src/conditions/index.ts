@@ -29,3 +29,4 @@ export {
   type OperandKind,
   operandOf,
 } from './ops';
+export { TEXT_WAYS, type TextWay } from './text-ways';

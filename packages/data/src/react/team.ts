@@ -1,7 +1,7 @@
 'use client';
 import type { Invitation, Member, Paginated } from '@raylinea/contracts';
 import { MAX_PAGE_LIMIT } from '@raylinea/contracts';
-import { mapRead, type Read, type WorkKindName } from '@raylinea/domain';
+import { mapRead, type Read, type RolePreset, type WorkKindName } from '@raylinea/domain';
 import { companyReads, pageReads } from '../cache/keys';
 import type { OpenInvitation, TeamListState } from '../team/repository';
 import { type NamedDevice, named } from './auth';
@@ -28,15 +28,15 @@ const PICKED = { page: 1, limit: MAX_PAGE_LIMIT, filters: [], state: 'on' } as c
 
 /**
  * People to choose from, by what is typed: the first ones while nothing is. `takes` leaves out who cannot
- * be given this kind of work.
+ * be given this kind of work, `first` puts one kind of role above the others.
  */
 export function useColleagues(
   search = '',
   takes?: WorkKindName,
-  options?: { readonly enabled?: boolean },
+  { first, ...options }: { readonly enabled?: boolean; readonly first?: RolePreset } = {},
 ): Read<readonly Member[]> {
   const { team } = useRepositories();
-  const picked = { ...PICKED, search, takes };
+  const picked = { ...PICKED, search, takes, first };
   const people = useCompanyList(companyReads.colleagues(), picked, team.list, options);
   return mapRead(people, ({ items }) => items);
 }

@@ -15,6 +15,7 @@ export interface TaskScope {
   readonly view: TaskView;
   readonly subjectKind?: string;
   readonly subjectId?: string;
+  readonly customerId?: string;
   readonly assigneeId?: string;
 }
 
@@ -32,10 +33,18 @@ export function seenBy(actor: Actor): SQL | undefined {
   );
 }
 
-export function inScope(actor: Actor, { view, subjectKind, subjectId, assigneeId }: TaskScope) {
+export function inScope(
+  actor: Actor,
+  { view, subjectKind, subjectId, customerId, assigneeId }: TaskScope,
+) {
   const views = {
     mine: eq(task.assigneeId, actor.memberId),
-    given: and(eq(task.giverId, actor.memberId), ne(task.assigneeId, actor.memberId)),
+    // The next word with a customer is nobody's gift: it belongs to whoever handles the lead.
+    given: and(
+      eq(task.giverId, actor.memberId),
+      ne(task.assigneeId, actor.memberId),
+      ne(task.kind, 'followUp'),
+    ),
     team: undefined,
   };
   return and(
@@ -43,6 +52,7 @@ export function inScope(actor: Actor, { view, subjectKind, subjectId, assigneeId
     views[view],
     subjectKind === undefined ? undefined : eq(task.subjectKind, subjectKind),
     subjectId === undefined ? undefined : eq(task.subjectId, subjectId),
+    customerId === undefined ? undefined : eq(task.customerId, customerId),
     assigneeId === undefined ? undefined : eq(task.assigneeId, assigneeId),
   );
 }

@@ -1,3 +1,4 @@
+import { STEP_URGENCIES } from '@raylinea/domain';
 import { z } from 'zod';
 import { amountSchema, uuidSchema } from '../common';
 import { listQuerySchema } from '../list';
@@ -51,7 +52,7 @@ export const leadPinSchema = z.object({
   /** It stands for the town or the post code, not for the house. */
   isApproximate: z.boolean(),
   stageId: uuidSchema,
-  urgency: z.enum(['late', 'now', 'later', 'done']),
+  urgency: z.enum(STEP_URGENCIES),
 });
 export type LeadPin = z.infer<typeof leadPinSchema>;
 

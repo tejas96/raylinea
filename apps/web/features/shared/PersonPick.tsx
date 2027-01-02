@@ -1,7 +1,7 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
 import { readAs, useColleagues, usePartners } from '@raylinea/data/react';
-import type { WorkKindName } from '@raylinea/domain';
+import type { RolePreset, WorkKindName } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { Combobox, type ComboboxOption } from '@raylinea/ui';
 import { useState } from 'react';
@@ -11,6 +11,8 @@ interface PersonPickProps {
   readonly value: ComboboxOption | null;
   /** Only those who can have this kind of work. */
   readonly takes?: WorkKindName;
+  /** Who does this as a rule stands above the others. */
+  readonly first?: RolePreset;
   readonly onChange: (person: ComboboxOption | null) => void;
   /** Those who bring leads from outside, in place of the team. */
   readonly isPartner?: boolean;
@@ -25,6 +27,7 @@ export function PersonPick({
   label,
   value,
   takes,
+  first,
   isPartner = false,
   onChange,
   canClear,
@@ -32,7 +35,7 @@ export function PersonPick({
 }: PersonPickProps) {
   const t = useT();
   const [query, setQuery] = useState('');
-  const team = useColleagues(query, takes, { enabled: !isPartner });
+  const team = useColleagues(query, takes, { enabled: !isPartner, first });
   const partners = usePartners(query, { enabled: isPartner });
   const found = isPartner ? partners : team;
   return (

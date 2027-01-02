@@ -46,3 +46,12 @@ export interface ConditionsProps {
   /** A column was opened: the time to read which values it holds. */
   readonly onOpen?: (column: string) => void;
 }
+
+/** One menu of it: for all columns, or for the one that is asked already. */
+export interface ConditionMenuProps extends ConditionsProps {
+  readonly question: TranslatedText;
+  /** What is asked already, in words. */
+  readonly answer: string | null;
+  /** The column that it opens on, with no way back to the others. */
+  readonly only?: string;
+}

@@ -1,4 +1,4 @@
-import { WORK_KINDS } from '@raylinea/domain';
+import { ROLE_PRESETS, WORK_KINDS } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { extensibleEnum, paginated, uuidSchema } from './common';
@@ -67,6 +67,8 @@ export const teamRoutes = c.router({
       may: z.enum(['actAs', 'bringLeads']).optional(),
       /** Besides the search: people of these roles, whose names only the reader's app knows. */
       roleIds: z.string().regex(ID_LIST).optional(),
+      /** People with a role that began as this one stand above the others. */
+      first: z.enum(ROLE_PRESETS).optional(),
     }),
     summary: 'The people of the company',
     responses: { 200: paginated(memberSchema), ...signedInRefusals },

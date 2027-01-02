@@ -20,12 +20,20 @@ export interface NoticeMailWanted {
   readonly market: CompanyMarket;
 }
 
+/** The records with a page of their own. A new one that notices speak of gets its line here. */
+const RECORD_PAGES = [
+  ['task', 'tasks'],
+  ['lead', 'leads'],
+  ['customer', 'customers'],
+  ['member', 'settings/team'],
+] as const;
+
 /** The page of the web app that a notice is about. */
 function pageOf({ kind, subjectKind, subjectId }: NoticeRow): string {
   const page = noticePageOf(kind);
   if (page !== null) return webLink(page);
-  if (subjectKind === 'task') return webLink('tasks', subjectId ?? undefined);
-  if (subjectKind === 'member') return webLink('settings/team', subjectId ?? undefined);
+  const own = RECORD_PAGES.find(([each]) => each === subjectKind)?.[1];
+  if (own !== undefined) return webLink(own, subjectId ?? undefined);
   return webLink(subjectKind === 'company' ? 'settings/company' : 'settings/team');
 }
 

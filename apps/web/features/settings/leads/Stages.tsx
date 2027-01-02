@@ -1,7 +1,7 @@
 'use client';
 import type { LeadBoard, LeadStage } from '@raylinea/contracts';
 import { mayStageGo, useLeadSetUpActs } from '@raylinea/data/react';
-import { STAGE_PHASES, STAGE_TONES, type StagePhase } from '@raylinea/domain';
+import { STAGE_PHASES, STAGE_TONES, STAGE_TURNS, type StagePhase } from '@raylinea/domain';
 import { Menu, OrderList, Text, TextAct, ToneDot } from '@raylinea/ui';
 import { useState } from 'react';
 import { later, useDealNames, useSayFailure } from '../../shared';
@@ -9,8 +9,6 @@ import { useT } from './words';
 
 const StagePanel = later(() => import('./StagePanel').then((file) => file.StagePanel));
 const MoveThen = later(() => import('./MoveThen').then((file) => file.MoveThen));
-
-const TURNS = ['us', 'customer', 'nobody'] as const;
 
 /** The stages of a board under the part of the sale that they belong to. */
 export function Stages({ board }: { readonly board: LeadBoard }) {
@@ -122,7 +120,7 @@ function StageLine({ stage, onChange, onDelete }: StageLineProps) {
         <Text variant="label">{name}</Text>
         <Text variant="caption" color="secondary">
           {usualDays === null
-            ? t(`leadSet.turn.${TURNS.find((each) => each === turn) ?? 'us'}`)
+            ? t(`leadSet.turn.${STAGE_TURNS.find((each) => each === turn) ?? 'us'}`)
             : t(turn === 'customer' ? 'leadSet.customerDays' : 'leadSet.ourDays', {
                 days: usualDays,
               })}

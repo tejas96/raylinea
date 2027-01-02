@@ -1,7 +1,8 @@
+import { STEP_URGENCIES } from '@raylinea/domain';
 import type { MapPin, MapPoint, MapSignal } from './SignalMap.types';
 
-const LOUDEST: readonly MapSignal[] = ['late', 'now', 'later', 'done'];
-const loudnessOf = (signal: MapSignal) => LOUDEST.indexOf(signal);
+/** The loudest first, as the catalogue has them. */
+const loudnessOf = (signal: MapSignal) => STEP_URGENCIES.indexOf(signal);
 
 /** One mark on the map: a house, or several that stand too near each other at this distance. */
 export interface MapMark extends MapPoint {
@@ -30,7 +31,7 @@ const middleOf = (pins: readonly MapPin[], of: 'latitude' | 'longitude') =>
   pins.reduce((sum, pin) => sum + pin[of], 0) / pins.length;
 
 const loudestOf = (pins: readonly MapPin[]): MapSignal =>
-  LOUDEST[Math.min(...pins.map(({ signal }) => loudnessOf(signal)))] ?? 'done';
+  STEP_URGENCIES[Math.min(...pins.map(({ signal }) => loudnessOf(signal)))] ?? 'done';
 
 /**
  * Puts the pins into squares of the land and makes one mark of each square, with the loudest signal of

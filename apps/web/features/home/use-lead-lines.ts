@@ -2,7 +2,7 @@
 import type { HomeLine } from '@raylinea/contracts';
 import type { HomeLineKind } from '@raylinea/domain';
 import { useDue, useGo } from '../shared';
-import type { DayLine } from './use-day-lines';
+import type { DayLine } from './day-line';
 import { useT } from './words';
 
 type LeadLineKind = Extract<HomeLineKind, `lead.${string}`>;

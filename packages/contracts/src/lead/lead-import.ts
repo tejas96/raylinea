@@ -3,6 +3,9 @@ import {
   IMPORT_COLUMNS_MAX,
   IMPORT_FAILURES,
   IMPORT_GROUPS,
+  IMPORT_PROBLEMS,
+  IMPORT_RESULTS,
+  IMPORT_ROW_PARTS,
   IMPORT_WARNINGS,
 } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
@@ -27,10 +30,6 @@ export const IMPORT_STATES = [
   'undoing',
   'undone',
 ] as const;
-
-/** Why a file is no list, or `stopped`: a step that did not get through. */
-export const IMPORT_PROBLEMS = ['unreadable', 'empty', 'tooLong', 'stopped'] as const;
-export type ImportProblem = (typeof IMPORT_PROBLEMS)[number];
 
 const importSchema = z.object({
   id: uuidSchema,
@@ -69,7 +68,7 @@ const rowSchema = z.object({
   id: uuidSchema,
   rowNumber: z.number().int(),
   cells: z.array(z.union([z.string(), z.number(), z.null()])),
-  result: extensibleEnum(['new', 'update', 'skip', 'fail']).nullable(),
+  result: extensibleEnum(IMPORT_RESULTS).nullable(),
   reasons: z.array(
     z.object({
       reason: extensibleEnum([
@@ -146,7 +145,7 @@ export const leadImportRoutes = c.router(
       path: '/:id/rows',
       pathParams: byId,
       query: paginationQuerySchema.extend({
-        result: z.enum(['new', 'update', 'skip', 'fail', 'asks']).optional(),
+        result: z.enum(IMPORT_ROW_PARTS).optional(),
       }),
       summary: 'The rows with what will happen to each',
       responses: { 200: paginated(rowSchema), ...recordRefusals },

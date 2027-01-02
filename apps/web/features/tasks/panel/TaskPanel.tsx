@@ -4,7 +4,9 @@ import { FailedRead, SidePanel, Text } from '@raylinea/ui';
 import { useRef, useState } from 'react';
 import { RecordHistory, useLeave } from '../../shared';
 import { useTaskAsks } from '../list/use-task-asks';
+import { isOfLead } from '../use-named-task';
 import { useT } from '../words';
+import { AboutField } from './AboutField';
 import { Comment } from './Comment';
 import { GiveBack } from './GiveBack';
 import { TaskFields } from './TaskFields';
@@ -103,8 +105,12 @@ function Body({ open, task }: { open: OpenTask; task: NonNullable<OpenTask['task
   return (
     <div className="flex flex-col gap-(--sp-6)">
       {task.mayChange ? <TaskFields open={open} /> : <ToRead task={task} />}
+      {task.mayChange && !isOfLead(task) ? (
+        <AboutField open={open} />
+      ) : (
+        <TaskOrigin subject={task.subject} />
+      )}
       {isGiven ? <TellPerson task={task} /> : null}
-      <TaskOrigin task={task} />
       <TaskFiles task={task} />
       <Comment id={task.id} />
       <div className="flex flex-col gap-(--sp-2)">

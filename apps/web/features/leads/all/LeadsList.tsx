@@ -3,7 +3,7 @@ import type { Lead } from '@raylinea/contracts';
 import { useAccess, useLeads } from '@raylinea/data/react';
 import { Button } from '@raylinea/ui';
 import { type ReactNode, useState } from 'react';
-import { GiveOver, keepWalk } from '../../customer/panels';
+import { GiveOver, keepWalk } from '../../customer';
 import { RecordList, useFaces } from '../../shared';
 import { useT } from '../words';
 import { addressOfLead, type LeadsList as List } from './state';

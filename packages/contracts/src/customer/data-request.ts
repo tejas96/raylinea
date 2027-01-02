@@ -1,4 +1,4 @@
-import { CONSENT_WAYS, DATA_REQUESTS } from '@raylinea/domain';
+import { CONSENT_WAYS, DATA_REQUESTS, KEPT_KINDS } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { daySchema, extensibleEnum, uuidSchema } from '../common';
@@ -32,16 +32,7 @@ const requestsSchema = z.object({ items: z.array(dataRequestSchema) });
 const keptSchema = z.object({
   items: z.array(
     z.object({
-      what: extensibleEnum([
-        'leads',
-        'sites',
-        'talks',
-        'notes',
-        'papers',
-        'files',
-        'tasks',
-        'consents',
-      ]),
+      what: extensibleEnum(KEPT_KINDS),
       count: z.number().int(),
       stays: z.boolean(),
     }),

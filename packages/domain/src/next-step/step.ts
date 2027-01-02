@@ -24,7 +24,8 @@ export const NEXT_STEPS = [
 export type NextStepName = (typeof NEXT_STEPS)[number];
 
 /** `later`: nothing to do until then. `done`: nothing at all. */
-export type StepUrgency = 'late' | 'now' | 'later' | 'done';
+export const STEP_URGENCIES = ['late', 'now', 'later', 'done'] as const;
+export type StepUrgency = (typeof STEP_URGENCIES)[number];
 
 export interface NextStep {
   readonly step: NextStepName;

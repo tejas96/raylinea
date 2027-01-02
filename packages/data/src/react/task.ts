@@ -14,7 +14,7 @@ import {
   type TaskSection,
 } from '@raylinea/domain';
 import { companyReads } from '../cache/keys';
-import type { TaskListState, TaskScope } from '../task/repository';
+import type { SeesAsk, TaskListState, TaskScope } from '../task/repository';
 import { useCompanyFeed, useCompanyList, useCompanyRead } from './company-read';
 import { useRepositories } from './context';
 import { useCompanyPack } from './market';
@@ -26,6 +26,8 @@ export function useTasks(state: TaskListState): Read<Paginated<Task>> {
   const { task } = useRepositories();
   return useCompanyList(companyReads.tasks(), state, task.list);
 }
+
+const NO_TASKS: readonly Task[] = [];
 
 type SectionScope = TaskScope & { readonly search?: string };
 
@@ -156,6 +158,29 @@ export function useTaskPeople({ enabled }: { readonly enabled: boolean }) {
     enabled,
     isEmpty: (people) => people.length === 0,
   });
+}
+
+/** The open to-dos that belong to a customer, of everybody whose to-dos the reader sees. */
+export function useCustomerTasks(customerId: string): readonly Task[] {
+  const read = useTasks({
+    ...{ view: 'team', customerId, page: 1, limit: MAX_PAGE_LIMIT, filters: [] },
+    ...{ sort: 'dueOn', direction: 'asc' },
+  });
+  // The next word and the visit stand over the page already, as its one next step.
+  return read.kind === 'ready'
+    ? read.value.items.filter(({ kind = 'todo' }) => kind === 'todo')
+    : NO_TASKS;
+}
+
+/** Whether somebody can open what a to-do for them is about; `null` while that is not known. */
+export function useSeesSubject(ask: SeesAsk | null): boolean | null {
+  const { task } = useRepositories();
+  const read = useCompanyRead(
+    companyReads.taskSees(ask),
+    async (signal) => ask === null || (await task.sees(ask, signal)),
+    { enabled: ask !== null },
+  );
+  return ask !== null && read.kind === 'ready' ? read.value : null;
 }
 
 export function useTask(id: string): Read<Task> {

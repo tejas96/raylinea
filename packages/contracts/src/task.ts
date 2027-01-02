@@ -93,6 +93,8 @@ const scopeSchema = z.object({
   view: z.enum(TASK_VIEWS).default('mine'),
   subjectKind: z.enum(SUBJECT_KINDS).optional(),
   subjectId: uuidSchema.optional(),
+  /** All that belong to a customer, whichever of their records they are about. */
+  customerId: uuidSchema.optional(),
   assigneeId: uuidSchema.optional(),
 });
 
@@ -151,6 +153,17 @@ export const taskRoutes = c.router(
         200: z.object({ items: z.array(taskPersonSchema) }),
         ...signedInRefusals,
       },
+    },
+    sees: {
+      method: 'GET',
+      path: '/sees',
+      query: z.object({
+        subjectKind: z.enum(SUBJECT_KINDS),
+        subjectId: uuidSchema,
+        memberId: uuidSchema,
+      }),
+      summary: 'Whether a person can open the record that a to-do for them is about',
+      responses: { 200: z.object({ sees: z.boolean() }), ...recordRefusals },
     },
     read: {
       method: 'GET',

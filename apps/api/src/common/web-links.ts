@@ -2,7 +2,10 @@ import type { NoticePage } from '@raylinea/domain';
 import { ENV } from '../config/env';
 
 /** The pages of the web app that a mail leads to. */
-type LinkedPage = 'tasks' | 'settings/team' | 'settings/company' | NoticePage;
+type LinkedPage =
+  | ('tasks' | 'leads' | 'customers')
+  | ('settings/team' | 'settings/company')
+  | NoticePage;
 /** The pages that somebody opens with nothing but a link. */
 type SecretPage = 'invite' | 'reset' | 'papers';
 

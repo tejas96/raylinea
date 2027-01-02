@@ -1,5 +1,4 @@
 import type { ConnectionChange, Pin } from '@raylinea/contracts';
-import type { lead } from '@raylinea/db';
 import {
   boardFor,
   type CustomerType,
@@ -26,7 +25,7 @@ import {
 } from './customer.repository';
 import { connectionColumns, siteColumns } from './customer.rules';
 import type { LeadCompany } from './lead.company';
-import { addLead, type LeadRow } from './lead.repository';
+import { addLead, type LeadPast, type LeadRow } from './lead.repository';
 import {
   boardsOf,
   changeRules,
@@ -58,21 +57,7 @@ export interface LeadSeed {
   readonly partnerId?: string | null;
   readonly stage?: StageRow;
   /** What else a list knows of it. */
-  readonly more?: Partial<
-    Pick<
-      typeof lead.$inferInsert,
-      | 'arrivedAt'
-      | 'closedAt'
-      | 'valueAmount'
-      | 'sizeKwp'
-      | 'pays'
-      | 'lender'
-      | 'lostReason'
-      | 'own'
-      | 'importId'
-      | 'triedAt'
-    >
-  >;
+  readonly more?: LeadPast;
   readonly key?: CreationKey | null;
 }
 

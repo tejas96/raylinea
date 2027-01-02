@@ -6,6 +6,7 @@ import { AnimatePresence, Button, Chip, Input, Unfold, useToast } from '@rayline
 import { type FormEvent, useState } from 'react';
 import { Failure, useHold, useKept } from '../../shared';
 import { useT } from '../words';
+import { CannotSee } from './CannotSee';
 import { LineDay } from './LineDay';
 import { LinePerson } from './LinePerson';
 import { useLineNote } from './use-line-note';
@@ -112,6 +113,9 @@ export function QuickLine({ isAsked = false, onOpen, isInView, about = null }: Q
                   {t('task.forHere')}
                 </Chip>
               )}
+            </div>
+            <div className="pt-(--sp-2) empty:hidden">
+              <CannotSee subject={subject} person={typed.person} />
             </div>
           </Unfold>
         ) : null}

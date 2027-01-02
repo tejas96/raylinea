@@ -172,7 +172,11 @@ function HowSaid({ asked, onDone }: { readonly asked: Asked; readonly onDone: ()
         }}
         options={CONSENT_WAYS.map((each) => ({ value: each, label: t(`consentWay.${each}`) }))}
       />
-      <Input label={t('customer.theirWords')} value={words} {...check.field('words', setWords)} />
+      <Input
+        label={state === 'given' ? t('customer.theirWords') : t('customer.theirStopWords')}
+        value={words}
+        {...check.field('words', setWords)}
+      />
       <Failure of={consent.failure} />
       <div className="flex flex-wrap gap-(--sp-2)">
         <Button size="sm" loading={consent.pending} onClick={() => void send(false)}>

@@ -84,7 +84,11 @@ function Requests() {
           options={SHOWN.map((each) => ({ value: each, label: t(`privacy.only.${each}`) }))}
         />
       </div>
-      {read.kind === 'empty' ? <Text color="secondary">{t('privacy.noRequests')}</Text> : null}
+      {read.kind === 'empty' ? (
+        <Text color="secondary">
+          {only === 'open' ? t('privacy.noRequests') : t('privacy.noneEver')}
+        </Text>
+      ) : null}
       {read.kind === 'ready' ? (
         <ul className="flex flex-col gap-(--sp-6)">
           {read.value.map((each) => (

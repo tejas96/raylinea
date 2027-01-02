@@ -1,7 +1,13 @@
 'use client';
 import type { LeadStage } from '@raylinea/contracts';
 import { useLeadSetUpActs } from '@raylinea/data/react';
-import { STAGE_DAYS_MAX, STAGE_NAME_MAX, STAGE_TONES, type StageTone } from '@raylinea/domain';
+import {
+  OPEN_PHASES,
+  STAGE_DAYS_MAX,
+  STAGE_NAME_MAX,
+  STAGE_TONES,
+  type StageTone,
+} from '@raylinea/domain';
 import { Input, NumberField, Select, Text } from '@raylinea/ui';
 import { useState } from 'react';
 import { FormPanel, useDealNames } from '../../shared';
@@ -22,10 +28,6 @@ interface Typed {
   readonly tone?: StageTone;
 }
 
-/** A colour has a meaning on every screen; the orange one is kept for a plant that runs. */
-const TONES = STAGE_TONES.filter((each) => each !== 'accent');
-const OPEN_PHASES = ['enquiry', 'visit', 'offer'] as const;
-
 /** What a stage is called here, how long a lead usually stays, and its colour on the board. */
 export function StagePanel({ boardId, stage, phase, open, onClose }: StagePanelProps) {
   const t = useT();
@@ -36,7 +38,7 @@ export function StagePanel({ boardId, stage, phase, open, onClose }: StagePanelP
   const act = stage === null ? addStage : changeStage;
   const name = typed.name ?? (stage === null ? '' : names.stage(stage));
   const days = typed.usualDays === undefined ? stage?.usualDays : typed.usualDays;
-  const tone = typed.tone ?? TONES.find((each) => each === stage?.tone) ?? 'neutral';
+  const tone = typed.tone ?? STAGE_TONES.find((each) => each === stage?.tone) ?? 'neutral';
   const isEnd = phase === 'closed';
   const isMissing = name.trim() === '';
   const set = (part: Typed) => setTyped((now) => ({ ...now, ...part }));
@@ -91,8 +93,8 @@ export function StagePanel({ boardId, stage, phase, open, onClose }: StagePanelP
       <Select
         label={t('leadSet.colour')}
         value={tone}
-        onChange={(next) => set({ tone: TONES.find((each) => each === next) ?? 'neutral' })}
-        options={TONES.map((each) => ({ value: each, label: t(`leadSet.tone.${each}`) }))}
+        onChange={(next) => set({ tone: STAGE_TONES.find((each) => each === next) ?? 'neutral' })}
+        options={STAGE_TONES.map((each) => ({ value: each, label: t(`leadSet.tone.${each}`) }))}
       />
       {stage !== null && !isEnd && stage.meaning !== null ? (
         <Text variant="caption" color="secondary">

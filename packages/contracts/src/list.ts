@@ -1,3 +1,4 @@
+import { TEXT_WAYS } from '@raylinea/domain';
 import { z } from 'zod';
 import { paginationQuerySchema } from './common';
 
@@ -25,7 +26,7 @@ const filterValueSchema = z.string().max(SEARCH_MAX);
 export const columnFilterSchema = z.discriminatedUnion('is', [
   z.object({
     field: z.string(),
-    is: z.enum(['contains', 'equals', 'startsWith']),
+    is: z.enum(TEXT_WAYS),
     value: filterValueSchema,
   }),
   z.object({

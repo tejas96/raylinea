@@ -8,6 +8,22 @@ import { foundOne } from '../../common/db/found-one';
 import { type Sight, seenLeads } from '../../common/deal/lead-sight.repository';
 
 export type LeadRow = typeof lead.$inferSelect;
+/** What a list can know of a lead beyond the form. */
+export type LeadPast = Partial<
+  Pick<
+    typeof lead.$inferInsert,
+    | 'arrivedAt'
+    | 'closedAt'
+    | 'valueAmount'
+    | 'sizeKwp'
+    | 'pays'
+    | 'lender'
+    | 'lostReason'
+    | 'own'
+    | 'importId'
+    | 'triedAt'
+  >
+>;
 
 /** A lead with whom and where it is about. */
 export interface LeadWhole {

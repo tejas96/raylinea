@@ -4,6 +4,7 @@ import {
   CHOICE_LISTS,
   CHOICE_NAME_MAX,
   CUSTOMER_TYPES,
+  OPEN_PHASES,
   OWN_FIELD_KINDS,
   OWN_FIELD_NAME_MAX,
   OWN_OPTIONS_MAX,
@@ -12,6 +13,7 @@ import {
   STAGE_NAME_MAX,
   STAGE_PHASES,
   STAGE_TONES,
+  STAGE_TURNS,
 } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
@@ -37,7 +39,7 @@ const stageSchema = z.object({
   tone: extensibleEnum(STAGE_TONES),
   usualDays: z.number().int().nullable(),
   /** Whose turn it is while a lead stands there. */
-  turn: extensibleEnum(['us', 'customer', 'nobody']),
+  turn: extensibleEnum(STAGE_TURNS),
   /** All leads that stand there, whoever may see them. */
   count: z.number().int(),
   version,
@@ -206,7 +208,7 @@ export const leadSetUpRoutes = c.router(
       method: 'POST',
       path: '/boards/:id/stages',
       pathParams: byId,
-      body: stageFields.extend({ phase: z.enum(['enquiry', 'visit', 'offer']) }),
+      body: stageFields.extend({ phase: z.enum(OPEN_PHASES) }),
       summary: 'Add a stage to a board',
       responses: { ...all, 404: recordRefusals[404] },
     },

@@ -6,6 +6,7 @@ import { cornersOf } from './SignalMap.logic';
 import type { SignalMapProps } from './SignalMap.types';
 import { useLand } from './use-land';
 import { NEAR_ZOOM, ROOM, useMarks } from './use-marks';
+import { WideButton } from './WideButton';
 
 /** The whole world, until the pins say where to look. */
 const WORLD = { latitude: 20, longitude: 20 };
@@ -51,10 +52,6 @@ function Land({ label, tiles, pins, onOpen, onView, onBroken }: LandProps) {
   }, [map, corners]);
   useMarks(map, pins, now);
   const frame = useRef<HTMLElement>(null);
-  const turnWide = () => {
-    if (document.fullscreenElement !== null) void document.exitFullscreen();
-    else void frame.current?.requestFullscreen?.();
-  };
   return (
     <section
       ref={frame}
@@ -65,9 +62,7 @@ function Land({ label, tiles, pins, onOpen, onView, onBroken }: LandProps) {
       <div ref={host} className="size-full" />
       {map === null ? null : (
         <div className="absolute end-2 top-2 flex flex-col gap-2">
-          <IconButton variant="surface" label={t('map.wide')} onClick={turnWide}>
-            <ShellGlyph name="expand" size="sm" />
-          </IconButton>
+          <WideButton of={frame} />
           <IconButton variant="surface" label={t('map.all')} onClick={() => showAll(!calm)}>
             <ShellGlyph name="recentre" size="sm" />
           </IconButton>

@@ -1,4 +1,5 @@
 import type { ColumnFilter } from '@raylinea/contracts';
+import { TEXT_WAYS, type TextWay } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { useEffect, useRef, useState } from 'react';
 import { Checkbox } from '../../shadcn/checkbox';
@@ -48,8 +49,6 @@ function Presence({ column: { key }, filter, onChange }: EditorProps) {
   ));
 }
 
-const TEXT_WAYS = ['contains', 'equals', 'startsWith'] as const;
-type TextWay = (typeof TEXT_WAYS)[number];
 const isTextWay = (is: string | undefined): is is TextWay => TEXT_WAYS.some((each) => each === is);
 
 /** The list waits for a pause in the typing. */

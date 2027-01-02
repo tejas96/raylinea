@@ -1,14 +1,12 @@
 'use client';
 import { useDataRequestActs, useKeptData } from '@raylinea/data/react';
+import { KEPT_KINDS } from '@raylinea/domain';
 import { Button, Input, Text } from '@raylinea/ui';
 import { useState } from 'react';
 import { saveFile } from '../../../lib/save-file';
 import { Failure, useSayFailure } from '../../shared';
 import { useCustomerPage } from '../page-state';
 import { useT } from '../words';
-
-/** In the order in which a person asks for them. */
-const KINDS = ['leads', 'sites', 'talks', 'notes', 'papers', 'files', 'tasks', 'consents'] as const;
 
 /** All that is kept of one person: to hand it over, or to take it away for good. */
 export function KeptOfPerson({ onGone }: { readonly onGone: () => void }) {
@@ -29,7 +27,7 @@ export function KeptOfPerson({ onGone }: { readonly onGone: () => void }) {
   const wipe = async () => {
     if ((await clear.run({ id: customer.id, name })).kind === 'done') onGone();
   };
-  const named = KINDS.flatMap((what) =>
+  const named = KEPT_KINDS.flatMap((what) =>
     kept.value.filter((each) => each.what === what).map((each) => ({ ...each, what })),
   );
   const goes = named.filter(({ stays }) => !stays);
