@@ -42,10 +42,23 @@ function OneToast({ toast }: { toast: ToastObject & { data?: ToastMessage } }) {
   const { close } = useToastManager();
   const { data } = toast;
   if (data === undefined) return null;
-  const { act, tone } = data;
+  const { act, tone, stays = false } = data;
+  const press =
+    act === undefined ? null : (
+      <ToastAction
+        render={<Button variant="outline" size="sm" className="shrink-0" />}
+        onClick={() => {
+          // One that stays goes when its matter is settled, and a press may not settle it.
+          if (!stays) close(toast.id);
+          act.onPress();
+        }}
+      >
+        {act.label}
+      </ToastAction>
+    );
   return (
     // The time left is drawn only where there is an act to take before it is gone.
-    <Toast toast={toast} progressBar={act !== undefined && !calm}>
+    <Toast toast={toast} progressBar={act !== undefined && !stays && !calm}>
       <ToastContent>
         <span data-slot="toast-icon" className="inline-flex h-control-sm shrink-0 items-center">
           <ToastMark key={tone} tone={tone} />
@@ -53,18 +66,10 @@ function OneToast({ toast }: { toast: ToastObject & { data?: ToastMessage } }) {
         <div className="flex min-w-0 flex-1 flex-col gap-0.5 py-beside-control text-sm">
           <ToastTitle />
           <ToastDescription />
+          {/* One that stays says more, so its act stands under the words. */}
+          {stays && press !== null ? <div className="pt-(--sp-2)">{press}</div> : null}
         </div>
-        {act === undefined ? null : (
-          <ToastAction
-            render={<Button variant="outline" size="sm" className="shrink-0" />}
-            onClick={() => {
-              close(toast.id);
-              act.onPress();
-            }}
-          >
-            {act.label}
-          </ToastAction>
-        )}
+        {stays ? null : press}
         <ToastClose
           aria-label={t('common.close')}
           render={<Button variant="ghost" size="icon" className="size-control-sm" />}

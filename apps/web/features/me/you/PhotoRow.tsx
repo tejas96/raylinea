@@ -3,8 +3,7 @@ import type { Me } from '@raylinea/contracts';
 import { useChangePhoto } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { Avatar, Button, Dialog, hueOf, SettingRow, useToast } from '@raylinea/ui';
-import { useState } from 'react';
-import { Failure, FileSend, useRefusal } from '../../shared';
+import { Failure, FileSend, useNewPicture } from '../../shared';
 import { usePicture } from '../../shell';
 
 const FACE = 64;
@@ -12,28 +11,19 @@ const FACE = 64;
 /** The face beside everything a person does, and how another one comes in. */
 export function PhotoRow({ me }: { me: Me }) {
   const t = useT();
-  const say = useRefusal();
   const toast = useToast();
   const change = useChangePhoto();
+  const { isOpen, next, setNext, open, close, use } = useNewPicture({
+    change,
+    set: change.run,
+    onDone: (fileId) =>
+      toast.say({
+        tone: 'success',
+        title: fileId === null ? t('me.photoGone') : t('me.photoDone'),
+      }),
+  });
   const photoId = me.member?.photoFileId ?? null;
   const photo = usePicture(photoId);
-  const [isOpen, setOpen] = useState(false);
-  /** Sent and not chosen yet: the person sees it first as the others will. */
-  const [next, setNext] = useState<string | null>(null);
-  const open = (isOpening: boolean) => {
-    setOpen(isOpening);
-    setNext(null);
-  };
-  const set = async (fileId: string | null): Promise<void> => {
-    const answer = await change.run(fileId);
-    if (answer.kind === 'done') {
-      open(false);
-      const title = fileId === null ? t('me.photoGone') : t('me.photoDone');
-      toast.say({ tone: 'success', title });
-    } else if (answer.kind === 'failed' && !isOpen) {
-      toast.say({ tone: 'danger', title: say(answer.error) });
-    }
-  };
   return (
     <SettingRow
       name={t('me.photo')}
@@ -52,15 +42,15 @@ export function PhotoRow({ me }: { me: Me }) {
           size="sm"
           variant="ghost"
           loading={change.pending && !isOpen}
-          onClick={() => void set(null)}
+          onClick={() => use(null)}
         >
           {t('me.photoRemove')}
         </Button>
       )}
-      <Button size="sm" variant="secondary" onClick={() => open(true)}>
+      <Button size="sm" variant="secondary" onClick={open}>
         {photoId === null ? t('me.photoAdd') : t('me.photoChange')}
       </Button>
-      <Dialog open={isOpen} onClose={() => open(false)} title={t('me.photoNew')}>
+      <Dialog open={isOpen} onClose={close} title={t('me.photoNew')}>
         <div className="flex flex-col gap-(--sp-3)">
           {next === null ? (
             <FileSend
@@ -75,7 +65,7 @@ export function PhotoRow({ me }: { me: Me }) {
               id={next}
               me={me}
               isOut={change.pending}
-              onUse={() => void set(next)}
+              onUse={() => use(next)}
               onOther={() => setNext(null)}
             />
           )}

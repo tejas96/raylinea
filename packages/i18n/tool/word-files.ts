@@ -8,7 +8,8 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { ALL_PACKS, LANGUAGES, packLabels, type UiLanguage } from '@raylinea/domain';
+import { LANGUAGES, packLabels, type UiLanguage } from '@raylinea/domain';
+import { ALL_PACKS } from '@raylinea/domain/packs';
 
 /** The word files, `words/<code>.json`: an area, then a name, then its text; and `from` at the end. */
 

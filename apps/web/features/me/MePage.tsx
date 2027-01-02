@@ -34,11 +34,13 @@ export function MePage({ part }: { part: MePart }) {
   // one's own, and nobody could tell.
   if (me.value.actingName !== null || me.value.looking !== null) {
     return (
-      <PageMessage
-        glyph="lock"
-        title={t('me.acting', { name: me.value.member?.name ?? '' })}
-        message={t('me.actingWhat')}
-      />
+      <Page title={t('shell.profile')}>
+        <PageMessage
+          glyph="lock"
+          title={t('me.acting', { name: me.value.member?.name ?? '' })}
+          message={t('me.actingWhat')}
+        />
+      </Page>
     );
   }
   return (

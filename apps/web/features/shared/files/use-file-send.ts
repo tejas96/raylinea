@@ -22,7 +22,15 @@ export function useFileSend(kind: FileKind, onSent: (file: StoredFile) => void) 
   const upload = useUpload();
   const [files, setFiles] = useState<readonly OneFile[]>([]);
   const made = useRef<string[]>([]);
-  useEffect(() => () => made.current.forEach(URL.revokeObjectURL), []);
+  /** Whoever closed this while a file was on its way does not want it any more. */
+  const isHere = useRef(true);
+  useEffect(() => {
+    isHere.current = true;
+    return () => {
+      isHere.current = false;
+      made.current.forEach(URL.revokeObjectURL);
+    };
+  }, []);
 
   const mark = (key: string, progress: FileProgress) =>
     setFiles((before) => before.map((each) => (each.key === key ? { ...each, progress } : each)));
@@ -30,6 +38,7 @@ export function useFileSend(kind: FileKind, onSent: (file: StoredFile) => void) 
   const send = async ({ key, file }: OneFile): Promise<void> => {
     mark(key, { state: 'sending', share: 0 });
     const answer = await upload.run({ kind, blob: file, name: file.name });
+    if (!isHere.current) return;
     if (answer.kind === 'done') {
       mark(key, { state: 'sent' });
       onSent(answer.output);
@@ -46,7 +55,7 @@ export function useFileSend(kind: FileKind, onSent: (file: StoredFile) => void) 
       return { key: crypto.randomUUID(), file, preview, progress: { state: 'waiting' } };
     });
     setFiles((before) => [...before, ...queue]);
-    for (const one of queue) await send(one);
+    for (const one of queue) if (isHere.current) await send(one);
   };
 
   return {

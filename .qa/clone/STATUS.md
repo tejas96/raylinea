@@ -7,7 +7,7 @@ The order is `.qa/cloud/prompt.md`. Plans: `journeys/`. Briefs of each step: `jo
 
 | Part | State |
 |---|---|
-| 1 Door and home | 1A accounts on the server: done, reviewed, repaired. 1B rules for India, Germany, USA: done. 1C web app, door, frame: being built. 1D home, to-dos, team, company: next |
+| 1 Door and home | Built: accounts, rules for India, Germany, USA, web app, door, frame, profile, home, to-dos, team, roles, company, log. 6 lines wait for a later part (see below). Now: five sides, repairs, check, score |
 | 2 to 7 | Plans and briefs are ready, nothing is built |
 
 ### How to open it on this machine
@@ -15,6 +15,9 @@ The order is `.qa/cloud/prompt.md`. Plans: `journeys/`. Briefs of each step: `jo
 
 ### Counts of the script before the first screen, 1 Jan 2027
 2283 claims · 2105 features in 26 modules, 68 of them left out with the owner's yes · 1189 links · 189 market ideas, 78 with a question still open · 116 lines belong to the studio.
+
+### Lines of part 1 that come with a later part
+PLATFORM-4-012 conditions for each column (first big list, part 2) · PLATFORM-4-020 example data (end of part 3) · PLATFORM-4-047 language of a customer (2A) · SETTINGS-4-014 limits of a plan (7A) · TODO-4-012 and 013 a to-do of a lead or a project (2A, 3A).
 
 ### Decisions of the lead, and why
 - **One event for each act.** Log, timeline, notices, automations, home and AI read the same event. So a link is never built twice.
@@ -33,6 +36,8 @@ The order is `.qa/cloud/prompt.md`. Plans: `journeys/`. Briefs of each step: `jo
 - Prices outside India are our suggestion. Germany: 55, 89 and 139 euros a month; 450, 750 and 1,150 a year. USA: 59, 99 and 149 dollars a month; 490, 790 and 1,190 a year.
 - Questions for a tax adviser or lawyer: top of `facts/open-questions.md`.
 - Keys: `.qa/keys-needed.md`.
+- `CLAUDE.md` says two things that are not true on this branch: that `.qa/` is not on GitHub, and "on its site use plain clicks only" (the site is closed to us now). I left your rules as they are: change them if you want.
+- Live set-up of the web app: a proxy in front of it must write the caller's address itself, and the api then needs `TRUSTED_PROXY_HOPS=1`. Without it all people share one limit of tries at the door.
 - The access values of the WhatsApp test account were printed once into the private chat record of this session. They are in no file. You may want to renew them.
 
 ---

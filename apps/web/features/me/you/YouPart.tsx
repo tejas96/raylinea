@@ -44,6 +44,7 @@ function NameForm({ name, role }: { name: string; role: string | null }) {
   return (
     <form
       noValidate
+      method="post"
       className="flex flex-col gap-(--sp-4) pt-(--sp-6)"
       onSubmit={(event) => {
         event.preventDefault();

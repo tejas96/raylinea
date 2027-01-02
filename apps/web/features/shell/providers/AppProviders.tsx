@@ -3,10 +3,10 @@ import type { UiLanguage } from '@raylinea/contracts';
 import { createDataLayer } from '@raylinea/data';
 import { DataProvider, useChangeProfile, useCompanyPack, useMe } from '@raylinea/data/react';
 import { LIVE_LANGUAGES, LOOKS, UI_SOURCE_LOCALE } from '@raylinea/domain';
-import { LanguageProvider, TipProvider, ToastHost } from '@raylinea/ui';
+import { LanguageProvider, TipProvider, ToastHost, useToast } from '@raylinea/ui';
 import { type ReactNode, useEffect, useState } from 'react';
 import { type Kept, keepLanguage, keepLook } from '../../../lib/keep';
-import { LeaveProvider } from '../../shared';
+import { LeaveProvider, useRefusal } from '../../shared';
 import { ReleaseContext } from './release-context';
 
 interface AppProvidersProps {
@@ -27,13 +27,7 @@ export function AppProviders({ first, release, children }: AppProvidersProps) {
   return (
     <ReleaseContext value={release}>
       <DataProvider layer={layer}>
-        <Reading language={first.language}>
-          <TipProvider>
-            <ToastHost>
-              <LeaveProvider>{children}</LeaveProvider>
-            </ToastHost>
-          </TipProvider>
-        </Reading>
+        <Reading language={first.language}>{children}</Reading>
       </DataProvider>
     </ReleaseContext>
   );
@@ -63,7 +57,23 @@ function Reading({ language, children }: { language: UiLanguage; children: React
         if (person !== null) void change.run({ language: next });
       }}
     >
-      {children}
+      <TipProvider>
+        <ToastHost>
+          <Unsaved failure={change.failure} />
+          <LeaveProvider>{children}</LeaveProvider>
+        </ToastHost>
+      </TipProvider>
     </LanguageProvider>
   );
+}
+
+/** The language that somebody chose was not kept: the page is back in the last one, and says why. */
+function Unsaved({ failure }: { failure: unknown }) {
+  const say = useRefusal();
+  const toast = useToast();
+  useEffect(() => {
+    // One message, whose words turn back with the page.
+    if (failure !== null) toast.say({ id: 'language', tone: 'danger', title: say(failure) });
+  }, [failure, say, toast]);
+  return null;
 }

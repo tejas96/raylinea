@@ -12,7 +12,7 @@
 - A set that grows with the modules is `extensibleEnum(...)` in a response, and its reader keeps a fallback. The closed `z.enum` stays for writes and the database.
 - Every route declares its errors: `signedInRefusals`, `recordRefusals` (one record) or `changeRefusals` (one with a version), and its own codes with `refusal('NOT_ACTIVE')`, in UPPER_SNAKE. What the words need (a time, a name) goes into `facts`.
 - A list takes `listQuerySchema([...])`. A day is `daySchema`.
-- A route's own entry for 400, 403 or 500 replaces the shared one: name the shared code beside it.
+- A route's own entry for 400, 403, 409 or 500 replaces the shared one: name the shared code beside it (`SEAT_MOVED` for a 409 behind the door).
 - The tenant id is never in a request's body or query. Only a workflow message carries it.
 - Money is a decimal string in the currency's minor unit, never a float, with `currencyCode` beside it.
 

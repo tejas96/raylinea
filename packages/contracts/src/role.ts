@@ -2,7 +2,7 @@ import { ALL_PAGES, ALL_RIGHTS, ROLE_NAME_MAX } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { extensibleEnum, uuidSchema } from './common';
-import { changeRefusals, recordRefusals, refusal, signedInRefusals } from './error';
+import { changeRefusals, recordRefusals, refusal, SEAT_MOVED, signedInRefusals } from './error';
 import { namesOf, roleNameSchema } from './person';
 
 const c = initContract();
@@ -49,7 +49,7 @@ export const roleContract = c.router(
       responses: {
         201: roleSchema,
         ...recordRefusals,
-        409: refusal('NAME_TAKEN'),
+        409: refusal('NAME_TAKEN', SEAT_MOVED),
         422: refusal('ROLE_CLOSED', 'BEYOND_OWN_RIGHTS'),
       },
     },
@@ -62,7 +62,7 @@ export const roleContract = c.router(
       responses: {
         200: roleSchema,
         ...changeRefusals,
-        409: refusal('CONFLICT', 'NAME_TAKEN'),
+        409: refusal('CONFLICT', 'NAME_TAKEN', SEAT_MOVED),
         422: refusal('ROLE_CLOSED', 'BEYOND_OWN_RIGHTS', 'NEEDS_RIGHT', 'NAME_MISSING'),
       },
     },

@@ -62,7 +62,13 @@ export function FormPanel({
         </div>
       }
     >
-      <form id={form} noValidate onSubmit={send} className="flex flex-col gap-(--sp-4)">
+      <form
+        id={form}
+        noValidate
+        method="post"
+        onSubmit={send}
+        className="flex flex-col gap-(--sp-4)"
+      >
         {children}
       </form>
     </SidePanel>

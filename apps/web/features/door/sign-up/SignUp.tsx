@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { AppLink, Failure, isCode, useCheck } from '../../shared';
 import { ForVisitor } from '../DoorGate';
 import { DoorPage } from '../DoorPage';
-import { useNext, withNext } from '../door-params';
+import { useAsked, withNext } from '../door-params';
 import { LoginField } from '../login/LoginField';
 import { useLogin } from '../login/use-login';
 import { usePanel } from '../panel-context';
@@ -25,7 +25,7 @@ export function SignUp() {
 function SignUpForm() {
   const { t, language } = useReader();
   const rich = useRich();
-  const next = useNext();
+  const { next } = useAsked();
   const login = useLogin();
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');

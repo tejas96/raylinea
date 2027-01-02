@@ -55,6 +55,7 @@ function DeleteForm({ onClose }: { onClose: () => void }) {
   return (
     <form
       noValidate
+      method="post"
       className="flex flex-col gap-(--sp-4)"
       onSubmit={(event) => {
         event.preventDefault();

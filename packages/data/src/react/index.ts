@@ -38,7 +38,15 @@ export { DataProvider } from './provider';
 export { readAs } from './read-as';
 export * from './role';
 export * from './search';
-export { type Access, useAccess, useKnownMe, useMe } from './seat';
+export {
+  type Access,
+  type Elsewhere,
+  useAccess,
+  useElsewhere,
+  useHasLeft,
+  useKnownMe,
+  useMe,
+} from './seat';
 export { useSettled } from './settled';
 export * from './task';
 export * from './team';

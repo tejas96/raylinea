@@ -8,7 +8,7 @@ import {
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { phoneE164Schema, uuidSchema } from './common';
-import { refusal, signedInRefusals } from './error';
+import { refusal, SEAT_MOVED, signedInRefusals } from './error';
 import { uiLanguageSchema } from './locale';
 import { meSchema, namesOf, personNameSchema, typedPasswordSchema } from './person';
 
@@ -55,7 +55,7 @@ export const profileContract = c.router(
       responses: {
         200: meSchema,
         ...signedInRefusals,
-        409: refusal('LOGIN_TAKEN'),
+        409: refusal('LOGIN_TAKEN', SEAT_MOVED),
         422: refusal('WRONG_PASSWORD', 'NO_ADDRESS'),
         429: refusal('RATE_LIMITED'),
       },

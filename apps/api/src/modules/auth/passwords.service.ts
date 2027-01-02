@@ -9,7 +9,7 @@ import { hashSecret, randomSecret } from '../../common/auth/secrets';
 import { TryLimit } from '../../common/auth/tries';
 import { refuse, refuseOver } from '../../common/errors/refuse';
 import { MAILER, type Mailer } from '../../common/mail/mail.port';
-import { webLink } from '../../common/web-links';
+import { secretLink } from '../../common/web-links';
 import { AccountsAdminRepository, type Person } from './accounts.admin.repository';
 import { AuthService, type TypedLogin } from './auth.service';
 import { SessionsAdminRepository } from './sessions.admin.repository';
@@ -53,7 +53,7 @@ export class PasswordsService {
     const secret = randomSecret();
     const expiresAt = new Date(Date.now() + RESET_LINK_LIFE_MS);
     await this.accounts.addReset(personId, hashSecret(secret), expiresAt);
-    return { link: webLink('reset', secret), expiresAt: expiresAt.toISOString() };
+    return { link: secretLink('reset', secret), expiresAt: expiresAt.toISOString() };
   }
 
   /** The mail goes to the person, if they have an address. */

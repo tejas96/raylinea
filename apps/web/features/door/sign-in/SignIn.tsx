@@ -7,25 +7,25 @@ import { useState } from 'react';
 import { AppLink, Failure, useCheck } from '../../shared';
 import { ForVisitor } from '../DoorGate';
 import { DoorPage } from '../DoorPage';
-import { useNext, withNext } from '../door-params';
+import { useAsked, withNext } from '../door-params';
 import { LoginField } from '../login/LoginField';
 import { useLogin } from '../login/use-login';
 import { DeviceLimit } from './DeviceLimit';
 
 export function SignIn() {
+  const { login } = useAsked();
   return (
     <ForVisitor>
-      <SignInForm />
+      <SignInForm key={login} known={login} />
     </ForVisitor>
   );
 }
 
-function SignInForm() {
+function SignInForm({ known }: { known: string }) {
   const t = useT();
   const rich = useRich();
-  const next = useNext();
-  const asked = useSearchParams();
-  const known = asked.get('login') ?? '';
+  const { next } = useAsked();
+  const isReset = useSearchParams().has('new-password');
   const login = useLogin(known);
   const [password, setPassword] = useState('');
   const [devices, setDevices] = useState<readonly NamedDevice[] | null>(null);
@@ -34,8 +34,8 @@ function SignInForm() {
 
   const send = async (signOutDeviceId?: string): Promise<void> => {
     const answer = await signIn.run({ ...login.sent, password, signOutDeviceId });
-    const output = answer.kind === 'done' ? answer.output : null;
-    setDevices(output?.kind === 'deviceLimit' ? output.devices : null);
+    if (answer.kind !== 'done') return;
+    setDevices(answer.output.kind === 'deviceLimit' ? answer.output.devices : null);
   };
 
   if (devices !== null) {
@@ -45,14 +45,17 @@ function SignInForm() {
         isOut={signIn.pending}
         failure={signIn.failure}
         onChoose={(id) => void send(id)}
-        onBack={() => setDevices(null)}
+        onBack={() => {
+          setDevices(null);
+          signIn.clear();
+        }}
       />
     );
   }
   return (
     <DoorPage
       title={t('door.signIn')}
-      lead={next === '/' ? undefined : t('door.signInToOpen')}
+      lead={next === null || next === '/' ? undefined : t('door.signInToOpen')}
       onSend={() => {
         const passes = check.passes([
           ['login', login.sent.login === '' ? t('door.loginMissing') : null],
@@ -65,7 +68,7 @@ function SignInForm() {
       })}
     >
       <Banner
-        open={asked.has('new-password') && signIn.failure === null}
+        open={isReset && signIn.failure === null}
         tone="success"
         title={t('door.resetDone')}
       />

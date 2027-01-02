@@ -11,7 +11,7 @@ import { TASK_TITLE_MAX } from '@raylinea/domain';
 import { useReader } from '@raylinea/i18n/react';
 import { AnimatePresence, Button, Chip, Input, Menu, Unfold, useToast } from '@raylinea/ui';
 import { type FormEvent, useState } from 'react';
-import { Failure, useDue, useKept } from '../../shared';
+import { Failure, useDue, useHold, useKept } from '../../shared';
 
 interface QuickLineProps {
   /** Takes the keyboard as it opens: for a panel that was asked for. */
@@ -21,6 +21,7 @@ interface QuickLineProps {
 }
 
 const KEEP_AS = 'task:new';
+const KEPT = { isKept: true };
 
 /**
  * **One line of text is a to-do.** "Call Ravi tomorrow at 4" sets the day and the time, which stand under
@@ -45,6 +46,7 @@ export function QuickLine({ isAsked = false, onOpen }: QuickLineProps) {
   });
   const typed = isPlain ? { title: line.trim(), dueOn: null, dueTime: null } : read(line);
   const isTyped = line.trim() !== '';
+  useHold(isTyped, KEPT);
 
   const type = (next: string) => {
     setLine(next);
@@ -74,7 +76,7 @@ export function QuickLine({ isAsked = false, onOpen }: QuickLineProps) {
   };
 
   return (
-    <form noValidate onSubmit={send}>
+    <form noValidate method="post" onSubmit={send}>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-(--sp-2)">
         <div>
           <Input

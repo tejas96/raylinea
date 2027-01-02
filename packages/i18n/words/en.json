@@ -147,6 +147,20 @@
     "today": "Today",
     "tomorrow": "Tomorrow"
   },
+  "elsewhere": {
+    "company": "You are now in {company} in another window",
+    "ended": "You were signed out",
+    "goOn": "Go on",
+    "goOnAs": "Go on as {name}",
+    "left": "You signed out in another window",
+    "openCompany": "Open {company}",
+    "person": "{name} signed in, in another window",
+    "removed": "You are no longer in {company}",
+    "seat": "You work as {name} now",
+    "signInAs": "Your password for {login}. What you typed stays as it is.",
+    "signInTitle": "Sign in and go on",
+    "stays": "What you typed here stays until you go on."
+  },
   "event": {
     "auth.actingStarted": "Started to work as this person",
     "auth.actingStopped": "Stopped working as this person",
@@ -671,6 +685,7 @@
     "roleInUse": "People have this role. Give them another one first.",
     "roleReady": "This role comes with Raylinea and cannot be deleted. You can change what it may do.",
     "samePassword": "This is the password you have now. Choose another one.",
+    "seatMoved": "Nothing was changed: this page still shows another company or person than the one you are in now.",
     "signedOut": "You were signed out. Sign in again and go on.",
     "subjectUnknown": "The record this belongs to is gone. Choose another one.",
     "timeWithoutDay": "Choose a day for this time.",

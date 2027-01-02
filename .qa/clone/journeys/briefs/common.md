@@ -19,3 +19,15 @@ Mark each line that truly works: `node .qa/clone/tools/mark.mjs built --where "â
 
 **Leave behind:** api, web and worker running on the last code (tell their job ids). No commit.
 **Answer** (short): what works, what does not and why, decisions you made, what the next step must know (names of hooks, services, events, registries), lines not built with the reason, five picture paths.
+
+## Learned from the reviews of journey 1 (do these from the start)
+- **Two people, one record**: a save sends only the fields that were changed, with the version that typing began on; a different base is asked about, never overwritten, also for text that was kept on the device. Lists (rights, lines, members) go as changes, not as a whole.
+- **Two windows**: each call carries the member id it was drawn for (the transport does it). Do not go round the transport.
+- A screen offers an act only when the **same right** that the api checks is there. Take the right's name from one place.
+- A server that does not answer is never shown as "it is gone" or "you may not".
+- Dates in words, file names and logs are days of the **company's zone**.
+- One act on many records makes **one notice**, not thirty.
+- Each list query has an index that fits its order; a picker finds people after the hundredth by search.
+- Secrets of links stand behind `#`, never in a path or query. A file for download dies after a day.
+- Say what a button does: "Mark as done", not "Done". Nothing floats over a form.
+- Do not use real-looking phone numbers in tests: a made-up number can belong to somebody. Use the numbers that a country keeps for films and tests where there are some (USA 555-0100 to 0199, Germany 030 23125 xxx), and for India let nothing be sent.

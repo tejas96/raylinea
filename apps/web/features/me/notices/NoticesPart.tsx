@@ -4,7 +4,7 @@ import { useNoticeChannels } from '@raylinea/data/react';
 import { NOTICE_CHANNELS, type NoticeChannel } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { PageHead, TickTable, useToast } from '@raylinea/ui';
-import { useRefusal } from '../../shared';
+import { useSayFailure } from '../../shared';
 
 /** Whether this browser may tell of notices: it asks the person the first time. */
 async function isBrowserWilling(): Promise<boolean> {
@@ -15,7 +15,7 @@ async function isBrowserWilling(): Promise<boolean> {
 /** What the person is told of, and by which way. Each tick is kept at once. */
 export function NoticesPart({ me }: { me: Me }) {
   const t = useT();
-  const say = useRefusal();
+  const sayFailure = useSayFailure();
   const toast = useToast();
   const { rows, toggle } = useNoticeChannels();
   const tick = async (rowKey: string, columnKey: string): Promise<void> => {
@@ -30,8 +30,7 @@ export function NoticesPart({ me }: { me: Me }) {
       });
       return;
     }
-    const answer = await toggle(row.kind, channel);
-    if (answer.kind === 'failed') toast.say({ tone: 'danger', title: say(answer.error) });
+    sayFailure(await toggle(row.kind, channel));
   };
   const offReason = (channel: NoticeChannel) =>
     channel === 'mail' && !me.services.mail ? t('me.notConnected') : undefined;

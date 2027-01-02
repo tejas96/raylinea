@@ -60,6 +60,8 @@ Never print the values of `.env.local` (no `cat`, no `grep` without `-o` of the 
 11. **After a build of `i18n`** start `next dev` again, or the page reports a hydration error that is not there.
 12. **Side effects:** the packages now say they have none, so a build leaves out what a page does not use. A file that does something as it is imported goes in `sideEffects` of its `package.json` (contracts has one).
 13. **Door tries:** 40 from one address in 15 minutes. Keep the session in a file (`storageState`) in place of signing in again.
+14. **Two windows, one session:** a part where somebody types holds its text with `useHold`, or another window takes the page away under it. Try each new form with a second window that changes the company.
+15. **Links with a secret:** `secretLink` in the api, `useHash` in the door. The address is `/<page>#<secret>`.
 
 ## What step 1D adds to plug into
 1. **Home, api:** names in `packages/domain/src/home/` (`HOME_STEPS`, `HOME_LINES`), then `HomeSteps`, `HomeLines`, `WaitingCounts` (`apps/api/src/common/home/home-sources.ts`) in `onModuleInit`. Examples: `task.home.ts`, `team.home.ts` (its queries in `team.home.repository.ts`), `company.home.ts`. A step is done when the data says so; nobody ticks it.

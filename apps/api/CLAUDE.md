@@ -36,7 +36,7 @@ A module adds itself in `onModuleInit`, and `common/` never names one. `modules/
 - Every route has an entry in its controller's `RouteAccessMap`, or the guard refuses it.
 - Tenancy has three layers: the guard, the repository filter, RLS. The tenant id comes from the session, never from the client.
 - Another company's row answers 404, never 403.
-- Throw the shared 400, 403 and 500; never return them. A status the route does not declare leaves as an opaque `INTERNAL`.
+- Throw the shared 400, 403, 409 and 500; never return them. A status the route does not declare leaves as an opaque `INTERNAL`.
 - A `details[]` path is the schema field (`phone`), never `body.phone`.
 - A route's own error code: throw `ContractException` with that code and an explicit `HttpStatus`, or the wrong code ships with no error.
 - A list takes `listQuerySchema([...])` and builds its select from `listClauses`: search, filters, order with `id` last, page. It counts `totalCount` with the same `where`.
@@ -45,7 +45,9 @@ A module adds itself in `onModuleInit`, and `common/` never names one. `modules/
 - A create route takes `createHeadersSchema` and answers a retry through `creationKeyOf`. A row unique by its content needs no key.
 - Read and write a company through `CompanyDb`. `write` starts the jobs that its events ask for after the commit; a write on the admin path calls `start(outboxIds)` itself.
 - A job that is no event's: `recordOutboxEvent(tx, …)` in the same transaction.
-- `RouteAccessMap` takes `public`, `own-password`, `signed-in`, `member`, `owner`, a right, or a page with a right. A refusal is an event too.
+- One browser has one session and many windows. The caller says in `x-member-id` whom its window shows, and the guard answers 409 `SEAT_MOVED` when that is not the session's member. `any-seat` is only for a route that moves the session.
+- The secret of a link goes through `secretLink` (`common/web-links.ts`), behind the `#`: never in a path or a query.
+- `RouteAccessMap` takes `public`, `own-password`, `any-seat`, `signed-in`, `member`, `owner`, a right, or a page with a right. A refusal is an event too.
 - What an actor does is checked with `actor.rights`, what they hand on to anybody (a role, an invite, a way into a login) with `actor.grants`. They differ while somebody works as a teammate. Who stands for a thing later (who sent it, who set it) is `ownIdOf(actor)`.
 - What changes a person's login, companies or role ends the ways into that login: `endOpenings` (`modules/auth/auth.public.ts`).
 - A field of `changes` or `facts` that holds money ends in `Amount`. Whatever shows `changes` or `facts` passes them through `withoutMoney` (`domain`) first. A password or a token in one stops the write.

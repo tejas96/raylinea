@@ -56,12 +56,7 @@ function Everywhere() {
   const [isAsked, setAsked] = useState(false);
   return (
     <div className="pt-(--sp-6)">
-      <Button
-        variant="secondary"
-        tone="danger"
-        loading={pending}
-        onClick={() => leave(() => setAsked(true))}
-      >
+      <Button variant="secondary" tone="danger" loading={pending} onClick={() => setAsked(true)}>
         {t('me.everywhere')}
       </Button>
       <ConfirmDialog
@@ -73,7 +68,7 @@ function Everywhere() {
         onCancel={() => setAsked(false)}
         onConfirm={() => {
           setAsked(false);
-          signOutEverywhere();
+          leave(signOutEverywhere);
         }}
       />
     </div>

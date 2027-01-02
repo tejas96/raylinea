@@ -53,7 +53,7 @@ const c = initContract();
 /**
  * The root API contract. A module mounts its router here — contract FIRST,
  * then implementation; the contract diff is the API review surface.
- * Every route answers in the declared statuses only, and carries the shared 400, 403 and 500.
+ * Every route answers in the declared statuses only, and carries the shared 400, 403, 409 and 500.
  */
 export const apiContract = c.router(
   {

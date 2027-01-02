@@ -17,7 +17,7 @@ import { refuse, refuseConflict, refuseOver } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
 import { MAILER, type Mailer } from '../../common/mail/mail.port';
 import { NoticeRules } from '../../common/notices/notice-rules';
-import { webLink } from '../../common/web-links';
+import { secretLink } from '../../common/web-links';
 import {
   AccountsAdminRepository,
   type NewPerson,
@@ -227,7 +227,7 @@ export class InvitationService implements OnModuleInit {
   }
 
   private async send(actor: Actor, row: InvitationRow, secret: string): Promise<SentInvitation> {
-    const link = webLink('invite', secret);
+    const link = secretLink('invite', secret);
     return {
       invitation: wireOf(row),
       secret: {

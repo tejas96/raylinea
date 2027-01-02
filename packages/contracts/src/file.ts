@@ -2,7 +2,14 @@ import { FILE_KINDS, FILE_NAME_MAX, type FileKind, UPLOAD_KINDS } from '@rayline
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { extensibleEnum, MAX_PAGE_LIMIT, uuidSchema } from './common';
-import { baseError, errorEnvelope, recordRefusals, refusal, signedInRefusals } from './error';
+import {
+  baseError,
+  errorEnvelope,
+  recordRefusals,
+  refusal,
+  SEAT_MOVED,
+  signedInRefusals,
+} from './error';
 import { namesOf } from './person';
 
 const c = initContract();
@@ -69,7 +76,7 @@ export const fileContract = c.router(
       responses: {
         200: storedFileSchema,
         ...recordRefusals,
-        409: refusal('FILE_NOT_UPLOADED'),
+        409: refusal('FILE_NOT_UPLOADED', SEAT_MOVED),
         422: refusal('FILE_TYPE_REFUSED'),
         503: storeAway,
       },

@@ -53,3 +53,17 @@ export function useIsOnline(): boolean {
     () => true,
   );
 }
+
+const onSeen = (onChange: () => void) => {
+  document.addEventListener('visibilitychange', onChange);
+  return () => document.removeEventListener('visibilitychange', onChange);
+};
+
+/** Whether the person can see this page now: its tab is open and its window is not put away. */
+export function useIsSeen(): boolean {
+  return useSyncExternalStore(
+    onSeen,
+    () => document.visibilityState === 'visible',
+    () => true,
+  );
+}

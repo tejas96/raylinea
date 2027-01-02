@@ -1,6 +1,6 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
-import { createContext } from 'react';
+import { createContext, useContext, useLayoutEffect } from 'react';
 
 export interface PageAbove {
   readonly label: TranslatedText;
@@ -14,3 +14,14 @@ export interface PagePlace {
 }
 
 export const PagePlaceContext = createContext<(place: PagePlace) => void>(() => undefined);
+
+const NONE_ABOVE: readonly PageAbove[] = [];
+
+/** Names the page in the bar. Whatever stands in place of a page does it too, or the last name stays. */
+export function usePlace(here: string, above: readonly PageAbove[] = NONE_ABOVE): void {
+  const place = useContext(PagePlaceContext);
+  // A page makes its list anew each time it is drawn, and the bar is told only of another one.
+  const key = JSON.stringify([here, above]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `key` holds both
+  useLayoutEffect(() => place({ here, above }), [place, key]);
+}

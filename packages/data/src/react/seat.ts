@@ -1,10 +1,10 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
 import type { Page, Read, Right } from '@raylinea/domain';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useCallback } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useMemo, useSyncExternalStore } from 'react';
 import { queryKeys } from '../cache/keys';
-import { useRepositories } from './context';
+import { useRepositories, useWindowSeat } from './context';
 import { readOf } from './read';
 
 /** In which company, and as which member, everything is read now. */
@@ -13,13 +13,14 @@ export interface Seat {
   readonly memberId: string;
 }
 
-const isMarket = ({ queryKey: [area] }: { readonly queryKey: readonly unknown[] }) =>
-  area === queryKeys.markets()[0];
-
 /** Who is signed in; `null` is a visitor. The frame of the app is drawn from this. */
 export function useMe(): Read<Me | null> {
   const { auth } = useRepositories();
-  const query = useQuery({ queryKey: queryKeys.me(), queryFn: ({ signal }) => auth.me(signal) });
+  const { settle } = useWindowSeat();
+  const query = useQuery({
+    queryKey: queryKeys.me(),
+    queryFn: async ({ signal }) => settle(await auth.me(signal)),
+  });
   return readOf(query);
 }
 
@@ -56,31 +57,32 @@ export function useAccess(): Access {
  * Everything read so far is read again, save what the markets publish. One rule after every write, so
  * that each link between two records shows at once and no list of keys can forget one.
  */
-export function useReread(): () => void {
-  const client = useQueryClient();
-  return useCallback(
-    () => void client.invalidateQueries({ predicate: (query) => !isMarket(query) }),
-    [client],
-  );
+export const useReread = (): (() => void) => useWindowSeat().reread;
+
+const useSession = () => {
+  const { state, subscribe } = useWindowSeat();
+  return useSyncExternalStore(subscribe, state, state);
+};
+
+/** Whether nobody is signed in because the person signed out themselves, here or in another window. */
+export const useHasLeft = (): boolean => useSession().hasLeft;
+
+export interface Elsewhere {
+  /** Who the session belongs to now; `null` when it ended. */
+  readonly me: Me | null;
+  readonly hasLeft: boolean;
+  /** An act in this window was refused for it: the person must read that before the page changes. */
+  readonly isRefused: boolean;
+  /** Shows that person or company here too. What is open here is gone then. */
+  readonly follow: () => Promise<void>;
 }
 
-/** Takes the answer `Me` of a write over at once. */
-export function useTakeMe(): (me: Me) => void {
-  const client = useQueryClient();
-  return useCallback((me: Me) => client.setQueryData(queryKeys.me(), me), [client]);
-}
-
-/** Somebody else, another company or nobody: what was read before is dropped, never shown again. */
-export function useEnter(): (me: Me | null) => void {
-  const client = useQueryClient();
-  return useCallback(
-    (me: Me | null) => {
-      const [meKey] = queryKeys.me();
-      client.removeQueries({
-        predicate: (query) => !isMarket(query) && query.queryKey[0] !== meKey,
-      });
-      client.setQueryData(queryKeys.me(), me);
-    },
-    [client],
+/** Set while the session belongs to another person, company or nobody than this window shows. */
+export function useElsewhere(): Elsewhere | null {
+  const { follow } = useWindowSeat();
+  const { moved, hasLeft, isRefused } = useSession();
+  return useMemo(
+    () => (moved === null ? null : { me: moved.me, hasLeft, isRefused, follow }),
+    [moved, hasLeft, isRefused, follow],
   );
 }

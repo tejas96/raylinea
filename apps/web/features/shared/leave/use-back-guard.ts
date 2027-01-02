@@ -1,6 +1,7 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef } from 'react';
+import type { LeaveAct } from './leave-context';
 
 const MARK = 'raylineaHeld';
 
@@ -21,7 +22,7 @@ function addStep() {
  * Back is a way out that no code can stop, so a page with something unsaved puts one step of its own on
  * top. When all is saved, Back goes over that step by itself.
  */
-export function useBackGuard(isHeld: boolean, leave: (act: () => void) => void): void {
+export function useBackGuard(isHeld: boolean, leave: (act: LeaveAct) => void): void {
   const pathname = usePathname();
   /** The address of the own step, while the page stands on one. */
   const ownStep = useRef<string | null>(null);

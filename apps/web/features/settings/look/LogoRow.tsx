@@ -3,8 +3,7 @@ import type { CompanyProfile } from '@raylinea/contracts';
 import { useChangeCompany } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { Button, Dialog, Letterhead, SettingRow, TenantMark, useToast } from '@raylinea/ui';
-import { useState } from 'react';
-import { Failure, FileSend, useRefusal } from '../../shared';
+import { Failure, FileSend, useNewPicture } from '../../shared';
 import { usePicture } from '../../shell';
 
 const MARK = 48;
@@ -12,29 +11,19 @@ const MARK = 48;
 /** The logo, and how another one comes in: it is seen first where it will stand. */
 export function LogoRow({ company }: { company: CompanyProfile }) {
   const t = useT();
-  const say = useRefusal();
   const toast = useToast();
   const change = useChangeCompany();
   const { brandName, logoFileId, version } = company;
-  const logo = usePicture(logoFileId);
-  const [isOpen, setOpen] = useState(false);
-  const [next, setNext] = useState<string | null>(null);
-  const open = (isOpening: boolean) => {
-    setOpen(isOpening);
-    setNext(null);
-  };
-  const set = async (fileId: string | null): Promise<void> => {
-    const answer = await change.run({ logoFileId: fileId, version });
-    if (answer.kind === 'done') {
-      open(false);
+  const { isOpen, next, setNext, open, close, use } = useNewPicture({
+    change,
+    set: (fileId) => change.run({ logoFileId: fileId, version }),
+    onDone: (fileId) =>
       toast.say({
         tone: 'success',
         title: fileId === null ? t('settings.logoGone') : t('settings.logoDone'),
-      });
-    } else if (answer.kind === 'failed' && !isOpen) {
-      toast.say({ tone: 'danger', title: say(answer.error) });
-    }
-  };
+      }),
+  });
+  const logo = usePicture(logoFileId);
   return (
     <SettingRow
       name={t('field.logoFileId')}
@@ -46,15 +35,15 @@ export function LogoRow({ company }: { company: CompanyProfile }) {
           size="sm"
           variant="ghost"
           loading={change.pending && !isOpen}
-          onClick={() => void set(null)}
+          onClick={() => use(null)}
         >
           {t('me.photoRemove')}
         </Button>
       )}
-      <Button size="sm" variant="secondary" onClick={() => open(true)}>
+      <Button size="sm" variant="secondary" onClick={open}>
         {logoFileId === null ? t('settings.logoAdd') : t('me.photoChange')}
       </Button>
-      <Dialog open={isOpen} onClose={() => open(false)} title={t('settings.logoNew')}>
+      <Dialog open={isOpen} onClose={close} title={t('settings.logoNew')}>
         <div className="flex flex-col gap-(--sp-4)">
           {next === null ? (
             <FileSend
@@ -69,7 +58,7 @@ export function LogoRow({ company }: { company: CompanyProfile }) {
               id={next}
               company={company}
               isOut={change.pending}
-              onUse={() => void set(next)}
+              onUse={() => use(next)}
               onOther={() => setNext(null)}
             />
           )}

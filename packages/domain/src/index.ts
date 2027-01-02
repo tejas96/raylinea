@@ -27,7 +27,6 @@ export * from './market';
 export * from './money';
 export * from './notices';
 export * from './numbers';
-export * from './packs';
 export * from './payments';
 export * from './rights';
 export * from './shell';

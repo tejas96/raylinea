@@ -42,16 +42,21 @@ export function useExportLog() {
   return useAction(event.exportLog);
 }
 
-export function useNotices(only: 'all' | 'unread') {
+export function useNotices(
+  only: 'all' | 'unread',
+  { enabled = true }: { readonly enabled?: boolean } = {},
+) {
   const { event } = useRepositories();
   const unread = useUnread();
   const count = unread.kind === 'ready' ? unread.value : null;
-  const feed = useCompanyFeed(['notice', only], (page) => event.notices({ page, limit, only }));
+  const feed = useCompanyFeed(['notice', only], (page) => event.notices({ page, limit, only }), {
+    enabled,
+  });
   const { readAgain } = feed;
   // The number on the bell is asked again by itself: when it moves, the list has missed a line.
   useEffect(() => {
-    if (count !== null) readAgain();
-  }, [count, readAgain]);
+    if (enabled && count !== null) readAgain();
+  }, [enabled, count, readAgain]);
   return feed;
 }
 

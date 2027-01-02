@@ -14,6 +14,8 @@ export interface ToastMessage {
   readonly message?: TranslatedText;
   /** The one thing to do about it: take it back, open what was made. A press also puts it away. */
   readonly act?: { readonly label: TranslatedText; readonly onPress: () => void };
+  /** It waits for the person, over whatever is open. A press does not put it away: whoever said it closes it. */
+  readonly stays?: boolean;
 }
 
 export interface ToastSay {

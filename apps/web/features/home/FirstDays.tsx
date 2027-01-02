@@ -5,7 +5,7 @@ import { HOME_STEPS, type HomeStep } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { NextStep, StepsLine, TextAct } from '@raylinea/ui';
 import { useState } from 'react';
-import { useCorner, useGo, useTour } from '../shared';
+import { useCorner, useGo, useSayFailure, useTour } from '../shared';
 import { CORNER, stepFaces } from './steps';
 
 /** The steps this person sees: theirs to do, and not put off. */
@@ -30,6 +30,7 @@ export function FirstDays({ steps }: FirstDaysProps) {
   const corner = useCorner();
   const tour = useTour();
   const away = usePutAway();
+  const sayFailure = useSayFailure();
   const [picked, setPicked] = useState<HomeStep | null>(null);
   const left = steps.filter(({ isDone }) => !isDone);
   const now = left.find(({ name }) => name === picked) ?? left[0];
@@ -55,13 +56,15 @@ export function FirstDays({ steps }: FirstDaysProps) {
         }}
         other={{
           label: t('home.stepLater'),
-          onPress: () => void away.put(now.name),
+          onPress: () => void away.put(now.name).then(sayFailure),
           isOut: away.pending,
         }}
       />
       <div className="flex flex-wrap gap-x-(--sp-6) gap-y-(--sp-2) text-sm">
         <TextAct onPress={tour.start}>{t('home.showMe')}</TextAct>
-        <TextAct onPress={() => void away.put('firstDays')}>{t('home.stepsAway')}</TextAct>
+        <TextAct onPress={() => void away.put('firstDays').then(sayFailure)}>
+          {t('home.stepsAway')}
+        </TextAct>
       </div>
     </section>
   );

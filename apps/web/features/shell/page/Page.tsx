@@ -2,9 +2,9 @@
 import { useAccess, useMe } from '@raylinea/data/react';
 import type { Page as PageName, Right } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { type ReactNode, useContext, useLayoutEffect } from 'react';
+import type { ReactNode } from 'react';
 import { PageMessage, PageTitle, useRoleName } from '../../shared';
-import { type PageAbove, PagePlaceContext } from './page-context';
+import { type PageAbove, usePlace } from './page-context';
 
 interface PageProps {
   /** The page's name, or the record's own: on the tab and in the bar. */
@@ -17,20 +17,14 @@ interface PageProps {
   readonly children: ReactNode;
 }
 
-const NONE_ABOVE: readonly PageAbove[] = [];
-
 /**
  * **Every page of a signed-in person stands in this.** It names the page on the tab and in the bar, and
  * it keeps out who may not see it, as the server does too.
  */
-export function Page({ title, above = NONE_ABOVE, page, right, children }: PageProps) {
+export function Page({ title, above, page, right, children }: PageProps) {
   const { can, sees } = useAccess();
-  const place = useContext(PagePlaceContext);
   const isOpen = (page === undefined || sees(page)) && (right === undefined || can(right));
-  // A page makes its list anew each time it is drawn, and the bar is told only of another one.
-  const key = JSON.stringify([title, above]);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `key` holds both
-  useLayoutEffect(() => place({ here: title, above }), [place, key]);
+  usePlace(title, above);
   if (!isOpen) return <NoRight />;
   return (
     <>

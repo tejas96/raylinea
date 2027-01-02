@@ -15,7 +15,7 @@ import {
   useToast,
 } from '@raylinea/ui';
 import { useState } from 'react';
-import { SaveFailure, useGo, useHold, useLeave, useRefusal, useRoleName } from '../../shared';
+import { SaveFailure, useGo, useHold, useLeave, useRoleName, useSayFailure } from '../../shared';
 import { useOpened } from '../opened';
 import { DeleteRole } from './DeleteRole';
 import { NewRole } from './NewRole';
@@ -38,23 +38,21 @@ function OpenRole({ role, roles }: { role: Role; roles: readonly Role[] }) {
   const t = useT();
   const go = useGo();
   const roleName = useRoleName();
-  const say = useRefusal();
+  const sayFailure = useSayFailure();
   const toast = useToast();
   const { leave } = useLeave();
   const look = useLookAs();
   const { reset } = useRoleActs();
   const [over, setOver] = useState<'copy' | 'delete' | null>(null);
   useOpened(roleName(role));
-  const refused = (error: unknown) => toast.say({ tone: 'danger', title: say(error) });
-  const seeAs = async (): Promise<void> => {
+  const seeAs = async (): Promise<boolean> => {
     const answer = await look.run({ kind: 'role', id: role.id });
-    if (answer.kind === 'failed') refused(answer.error);
-    if (answer.kind === 'done') go('/');
+    if (answer.kind === 'done') go('/', true);
+    return sayFailure(answer);
   };
   const resetNow = async (): Promise<void> => {
     const answer = await reset.run({ id: role.id, version: role.version });
-    if (answer.kind === 'failed') refused(answer.error);
-    if (answer.kind === 'done') toast.say({ tone: 'success', title: t('roles.isReset') });
+    if (sayFailure(answer)) toast.say({ tone: 'success', title: t('roles.isReset') });
   };
   const more: MenuItem[] = role.isOpen
     ? [
@@ -77,11 +75,7 @@ function OpenRole({ role, roles }: { role: Role; roles: readonly Role[] }) {
         lead={t('roles.people', { count: role.peopleCount })}
         act={
           role.preset === 'owner' ? null : (
-            <Button
-              variant="secondary"
-              loading={look.pending}
-              onClick={() => leave(() => void seeAs())}
-            >
+            <Button variant="secondary" loading={look.pending} onClick={() => leave(seeAs)}>
               {t('roles.lookAs')}
             </Button>
           )
@@ -130,6 +124,7 @@ function RoleForm({ role }: { role: Role }) {
   return (
     <form
       noValidate
+      method="post"
       className="flex flex-col gap-(--sp-12)"
       onSubmit={(event) => {
         event.preventDefault();

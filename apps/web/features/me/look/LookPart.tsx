@@ -3,16 +3,8 @@ import type { Me } from '@raylinea/contracts';
 import { useChangeProfile, usePutAway } from '@raylinea/data/react';
 import { LANGUAGES, LIVE_LANGUAGES, MEASUREMENT_SYSTEMS } from '@raylinea/domain';
 import { useReader, useT } from '@raylinea/i18n/react';
-import {
-  PageHead,
-  SegmentedControl,
-  Select,
-  SettingRow,
-  Switch,
-  useFormat,
-  useToast,
-} from '@raylinea/ui';
-import { useLook, useRefusal } from '../../shared';
+import { PageHead, SegmentedControl, Select, SettingRow, Switch, useFormat } from '@raylinea/ui';
+import { useLook, useSayFailure } from '../../shared';
 import { ColourRow } from './ColourRow';
 
 /** A roof as people know one, for the line that shows the units. */
@@ -28,14 +20,9 @@ export function LookPart({ me }: { me: Me }) {
   const { t, language, setLanguage } = useReader();
   const { look, choose } = useLook();
   const format = useFormat();
-  const say = useRefusal();
-  const toast = useToast();
+  const sayFailure = useSayFailure();
   const profile = useChangeProfile();
-  const failed = (error: unknown) => toast.say({ tone: 'danger', title: say(error) });
-  const change = async (next: Change): Promise<void> => {
-    const answer = await profile.run(next);
-    if (answer.kind === 'failed') failed(answer.error);
-  };
+  const change = (next: Change) => void profile.run(next).then(sayFailure);
   return (
     <div>
       <PageHead title={t('me.look')} lead={t('me.lookWhat')} />
@@ -46,7 +33,8 @@ export function LookPart({ me }: { me: Me }) {
           value={language}
           onChange={(next) => {
             const code = LIVE_LANGUAGES.find((each) => each === next);
-            if (code !== undefined) setLanguage(code).catch(failed);
+            if (code !== undefined)
+              setLanguage(code).catch((error) => sayFailure({ kind: 'failed', error }));
           }}
           options={LIVE_LANGUAGES.map((code) => ({ value: code, label: LANGUAGES[code].name }))}
         />
@@ -68,7 +56,7 @@ export function LookPart({ me }: { me: Me }) {
         <SegmentedControl
           ariaLabel={t('me.menu')}
           value={me.person.menuLook === 'dark' ? 'dark' : 'page'}
-          onChange={(menuLook) => void change({ menuLook })}
+          onChange={(menuLook) => change({ menuLook })}
           options={[
             { value: 'page', label: t('me.menuPage') },
             { value: 'dark', label: t('me.menuDark') },
@@ -88,7 +76,7 @@ export function LookPart({ me }: { me: Me }) {
           value={me.person.measurementSystem ?? AS_COMPANY}
           onChange={(next) => {
             const own = MEASUREMENT_SYSTEMS.find((each) => each === next);
-            void change({ measurementSystem: own ?? null });
+            change({ measurementSystem: own ?? null });
           }}
           options={[
             { value: AS_COMPANY, label: t('me.unitsCompany') },
@@ -106,13 +94,14 @@ export function LookPart({ me }: { me: Me }) {
 function TaskButtonRow() {
   const t = useT();
   const { isAway, put, bring } = usePutAway();
+  const sayFailure = useSayFailure();
   const isShown = !isAway('taskButton');
   return (
     <SettingRow name={t('me.taskButton')} about={t('me.taskButtonWhat')}>
       <Switch
         ariaLabel={t('me.taskButton')}
         checked={isShown}
-        onChange={(next) => void (next ? bring('taskButton') : put('taskButton'))}
+        onChange={(next) => void (next ? bring('taskButton') : put('taskButton')).then(sayFailure)}
       />
     </SettingRow>
   );

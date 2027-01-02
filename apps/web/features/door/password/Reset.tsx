@@ -6,10 +6,18 @@ import { useRouter } from 'next/navigation';
 import { AppLink, isCode, useGo } from '../../shared';
 import { DoorPage } from '../DoorPage';
 import { DoorRead } from '../DoorRead';
+import { useHash } from '../use-hash';
 import { NewPasswordForm } from './NewPasswordForm';
 
-/** The page that a link from a mail opens. The link is asked first, before anybody types. */
-export function Reset({ token }: { token: string }) {
+/** The page that a link from a mail opens. */
+export function Reset() {
+  const token = useHash();
+  if (token === null) return null;
+  return token === '' ? <LinkOver /> : <Opened key={token} token={token} />;
+}
+
+/** The link is asked first, before anybody types. */
+function Opened({ token }: { token: string }) {
   const t = useT();
   const { replace } = useRouter();
   const link = useResetLink(token);

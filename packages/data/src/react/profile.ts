@@ -1,12 +1,25 @@
 'use client';
+import type { Me, ProfileChange } from '@raylinea/contracts';
 import { MUTABLE_NOTICE_KINDS, type MutableNoticeKind, type NoticeChannel } from '@raylinea/domain';
-import { useRepositories } from './context';
+import { useRef } from 'react';
+import type { Action } from './action';
+import { useRepositories, useWindowSeat } from './context';
 import { useKnownMe } from './seat';
 import { useMeWrite, useWrite } from './write';
 
-export function useChangeProfile() {
+/**
+ * What a person sets for themselves. A choice shows at once, and no press is ever `out`: one that comes
+ * while another is on its way goes after it (`choices.ts`).
+ */
+export function useChangeProfile(): Action<ProfileChange, Me> {
   const { profile } = useRepositories();
-  return useMeWrite(profile.change);
+  const { choose } = useWindowSeat();
+  const presses = useRef(0);
+  const key = () => {
+    presses.current += 1;
+    return String(presses.current);
+  };
+  return useWrite((change: ProfileChange) => choose(change, profile.change), { key });
 }
 
 export function useChangeLogin() {
@@ -19,35 +32,38 @@ export function useChangePhoto() {
   return useMeWrite(profile.changePhoto);
 }
 
+type Member = NonNullable<Me['member']>;
+
+const LISTS = { bell: 'mutedNotices', browser: 'browserNotices', mail: 'mailNotices' } as const;
+
+/** The bell counts every kind but those on its list; the other two ways bring only what is on theirs. */
+const isOn = (member: Member | null | undefined, kind: MutableNoticeKind, channel: NoticeChannel) =>
+  (member?.[LISTS[channel]].includes(kind) ?? false) !== (channel === 'bell');
+
 /**
  * One row for each kind of notice, with its three ways: the bell counts it, the browser shows it, a mail
  * brings it. Each is kept by itself.
  */
 export function useNoticeChannels() {
   const member = useKnownMe()?.member;
+  const { shown } = useWindowSeat();
   const change = useChangeProfile();
-  const { mutedNotices = [], browserNotices = [], mailNotices = [] } = member ?? {};
-  const isOn = (kind: MutableNoticeKind, channel: NoticeChannel) => {
-    if (channel === 'bell') return !mutedNotices.includes(kind);
-    return (channel === 'browser' ? browserNotices : mailNotices).includes(kind);
-  };
-  const turned = (channel: NoticeChannel, kind: MutableNoticeKind, wanted: boolean) =>
-    MUTABLE_NOTICE_KINDS.filter((each) =>
-      each === kind ? wanted : isOn(each, channel) === (channel !== 'bell'),
-    );
   return {
     rows: MUTABLE_NOTICE_KINDS.map((kind) => ({
       kind,
-      bell: isOn(kind, 'bell'),
-      browser: isOn(kind, 'browser'),
-      mail: isOn(kind, 'mail'),
+      bell: isOn(member, kind, 'bell'),
+      browser: isOn(member, kind, 'browser'),
+      mail: isOn(member, kind, 'mail'),
     })),
     change,
     toggle: (kind: MutableNoticeKind, channel: NoticeChannel) => {
-      const next = !isOn(kind, channel);
-      if (channel === 'bell') return change.run({ mutedNotices: turned(channel, kind, !next) });
-      if (channel === 'browser') return change.run({ browserNotices: turned(channel, kind, next) });
-      return change.run({ mailNotices: turned(channel, kind, next) });
+      // As it is now: a second press can come before the page is drawn with the first.
+      const now: readonly string[] = shown()?.member?.[LISTS[channel]] ?? [];
+      const isListed = now.includes(kind);
+      const list = MUTABLE_NOTICE_KINDS.filter((each) =>
+        each === kind ? !isListed : now.includes(each),
+      );
+      return change.run({ [LISTS[channel]]: list });
     },
   };
 }

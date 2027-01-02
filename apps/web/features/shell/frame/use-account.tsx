@@ -3,8 +3,8 @@ import type { Me } from '@raylinea/contracts';
 import { useFileLink, usePutAway, useSwitchCompany } from '@raylinea/data/react';
 import { HOME_STEPS } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { hueOf, type MenuItem, ShellGlyph, type ShellGlyphName, useToast } from '@raylinea/ui';
-import { useGo, useLeave, useLook, useRefusal, useRoleName, useSignOut } from '../../shared';
+import { hueOf, type MenuItem, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
+import { useGo, useLeave, useLook, useRoleName, useSayFailure, useSignOut } from '../../shared';
 import type { SearchAct } from '../search/use-found';
 
 const iconOf = (name: ShellGlyphName) => <ShellGlyph name={name} size="sm" tone="current" />;
@@ -29,9 +29,9 @@ export function useOwnActs({
   const { isDark, choose } = useLook();
   const { signOut } = useSignOut();
   const { isAway, bring } = usePutAway();
+  const sayFailure = useSayFailure();
   const startAgain = async (): Promise<void> => {
-    await bring('firstDays', ...HOME_STEPS);
-    go('/');
+    if (sayFailure(await bring('firstDays', ...HOME_STEPS))) go('/');
   };
   return [
     {
@@ -99,15 +99,14 @@ export function useEnterCompany(): (companyId: string) => void {
   const go = useGo();
   const { leave } = useLeave();
   const enter = useSwitchCompany();
-  const say = useRefusal();
-  const toast = useToast();
-  const switchTo = async (companyId: string): Promise<void> => {
+  const sayFailure = useSayFailure();
+  const switchTo = async (companyId: string): Promise<boolean> => {
     const answer = await enter.run(companyId);
-    if (answer.kind === 'failed') toast.say({ tone: 'danger', title: say(answer.error) });
     // What was open belongs to the other company.
-    if (answer.kind === 'done') go('/');
+    if (answer.kind === 'done') go('/', true);
+    return sayFailure(answer);
   };
-  return (companyId) => leave(() => void switchTo(companyId));
+  return (companyId) => leave(() => switchTo(companyId));
 }
 
 /** The company in hand, the person's others, and a way to one more. */

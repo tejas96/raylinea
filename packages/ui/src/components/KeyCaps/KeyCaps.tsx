@@ -1,5 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import { useSyncExternalStore } from 'react';
+import { useIsApple } from '../../primitives/use-is-apple';
 import { Keys } from '../../shadcn/kbd';
 
 /** One thing a keyboard does by itself. */
@@ -10,13 +10,10 @@ export interface Shortcut {
   readonly keys: readonly string[];
 }
 
-const never = () => () => {};
-const isApple = () => /mac|iphone|ipad/i.test(navigator.userAgent);
-
 /** What the keyboard can do here, each with its keys as this person's keyboard prints them. */
 export function ShortcutList({ shortcuts }: { shortcuts: readonly Shortcut[] }) {
-  const apple = useSyncExternalStore(never, isApple, () => false);
-  const printed = (key: string) => (key !== 'mod' ? key : apple ? '⌘' : 'Ctrl');
+  const isApple = useIsApple();
+  const printed = (key: string) => (key !== 'mod' ? key : isApple ? '⌘' : 'Ctrl');
   return (
     <dl className="m-0 flex flex-col">
       {shortcuts.map(({ key, does, keys }) => (

@@ -5,8 +5,8 @@ import type { ToastMessage } from './Toast.types';
  * How long it stays, in ms; 0 is until the person puts it away. What went wrong is never taken from
  * them, and what is still being done stays until its end is told.
  */
-export function stayOf({ tone, act }: ToastMessage, turn: number): number {
-  if (tone === 'working' || tone === 'danger') return 0;
+export function stayOf({ tone, act, stays }: ToastMessage, turn: number): number {
+  if (stays || tone === 'working' || tone === 'danger') return 0;
   const stay = act === undefined ? theme.motion.toastStayMs.told : theme.motion.toastStayMs.act;
   return stay + (turn % 2);
 }

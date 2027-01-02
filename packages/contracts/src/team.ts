@@ -1,7 +1,7 @@
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { extensibleEnum, paginated, phoneE164Schema, uuidSchema } from './common';
-import { changeRefusals, recordRefusals, refusal, signedInRefusals } from './error';
+import { changeRefusals, recordRefusals, refusal, SEAT_MOVED, signedInRefusals } from './error';
 import { listQuerySchema } from './list';
 import { uiLanguageSchema } from './locale';
 import {
@@ -221,7 +221,7 @@ export const teamContract = c.router({
     responses: {
       200: sentInvitationSchema,
       ...recordRefusals,
-      409: refusal('ALREADY_MEMBER'),
+      409: refusal('ALREADY_MEMBER', SEAT_MOVED),
       422: refusal('NO_ADDRESS', 'BEYOND_OWN_RIGHTS', 'OWNER_STAYS'),
     },
   },
@@ -277,7 +277,7 @@ export const teamContract = c.router({
     summary: 'Join the company, as the signed-in person or with a new account',
     responses: {
       200: meSchema,
-      409: refusal('LOGIN_TAKEN'),
+      409: refusal('LOGIN_TAKEN', SEAT_MOVED),
       410: refusal('LINK_OVER'),
       422: refusal('PASSWORD_MISSING'),
     },

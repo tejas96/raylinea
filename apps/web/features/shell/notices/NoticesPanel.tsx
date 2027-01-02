@@ -14,7 +14,7 @@ import {
   useFormat,
 } from '@raylinea/ui';
 import { useState } from 'react';
-import { AppLink, addressOf, useGo } from '../../shared';
+import { AppLink, addressOf, useGo, useSayFailure } from '../../shared';
 import { useNoticeFace } from './notice-words';
 
 interface NoticesPanelProps {
@@ -35,9 +35,10 @@ export function NoticesPanel({ open, onClose }: NoticesPanelProps) {
   const go = useGo();
   const face = useNoticeFace();
   const [only, setOnly] = useState<'all' | 'unread'>('all');
-  const feed = useNotices(only);
+  const feed = useNotices(only, { enabled: open });
   const unread = useUnread();
   const { markRead, markAllRead } = useNoticeActs();
+  const sayFailure = useSayFailure();
   const hasNew = unread.kind === 'ready' && unread.value > 0;
 
   const lineOf = (notice: Notice): NoticeLine => ({
@@ -46,7 +47,7 @@ export function NoticesPanel({ open, onClose }: NoticesPanelProps) {
     when: whenOf(format, notice.at),
     isRead: notice.isRead,
     onPress: () => {
-      if (!notice.isRead) void markRead.run(notice.id);
+      if (!notice.isRead) void markRead.run(notice.id).then(sayFailure);
       const address = addressOf(notice.subject.kind, notice.subject.id);
       if (address === null) return;
       onClose();
@@ -75,14 +76,18 @@ export function NoticesPanel({ open, onClose }: NoticesPanelProps) {
               size="sm"
               variant="ghost"
               loading={markAllRead.pending}
-              onClick={() => void markAllRead.run(undefined)}
+              onClick={() => void markAllRead.run(undefined).then(sayFailure)}
             >
               {t('notices.readAll')}
             </Button>
           ) : null}
         </div>
       }
-      footer={<AppLink href="/me/notices">{t('notices.choose')}</AppLink>}
+      footer={
+        <AppLink href="/me/notices" onLeave={onClose}>
+          {t('notices.choose')}
+        </AppLink>
+      }
     >
       <ReadFrame
         read={feed.read}

@@ -21,7 +21,11 @@ Next.js App Router on port 3002. The door (`app/(door)`), the frame with every p
 - On the first page: a step of the first days in `stepFaces`, what a line of the day says and does in `useDayLines`, something beside the day in `homeTiles` (`features/home`). A tile draws nothing while it has nothing to say.
 - In `features/shared`: a list, `useRecords` with `RecordList` (search, filters and order stand in the address). A form with a button, `useDraft` with `SaveFailure` (somebody else changed it). A form that saves as one types, `useDraft` with `useAutosave` and `SavedLine` (`features/settings`). Files, `FileSend`. What happened to a record, `RecordHistory`.
 - `useDraft` holds only what was typed, over what is saved. What two people typed in two places both stays; in one place the second is asked. An address and the like go in `inParts`. `keepAs` keeps the text on the device for when the session ends: name each password in `secret`.
-- Anything typed and not sent asks before it is lost: `useHold`. Move with `AppLink` or `useGo`, never with the router, or nobody is asked.
+- Anything typed and not sent asks before it is lost: `useHold` (`isKept` when it stays on the device). Move with `AppLink` or `useGo`, never with the router, or nobody is asked. An act in `leave` that can fail answers whether it worked, or the text is given up for nothing.
+- An act whose failure has no place on the page: `useSayFailure`. A `void call.run()` alone says nothing.
+- One browser has one session: another window can change the company, the person or end it. `Elsewhere` (`features/shell/frame`) says so and follows, and waits while something typed is held. So a part that lets somebody type must hold it.
+- A form is `method="post"`: pressed before the page is alive, it goes out by itself, and its fields would stand in the address.
+- An address that somebody else can write goes through `ownAddress`. The secret of a link stands behind the `#` (`useHash` in `features/door`), never in a path or a query.
 
 ## Traps
 

@@ -7,6 +7,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { MEMBER_HEADER, SEAT_MOVED } from '@raylinea/contracts';
 import type { Request } from 'express';
 import { CompanyDb } from '../db/company-db';
 import { ContractException } from '../errors/contract-exception';
@@ -69,10 +70,11 @@ export class AccessGuard implements CanActivate {
     if (signedIn === null) throw new UnauthorizedException('Sign in to continue.');
     if (access === 'own-password') return true;
     if (signedIn.mustChoosePassword) throw refusal('Choose your own password first.', 'password');
+    if (access !== 'any-seat') refuseMovedSeat(req, signedIn.actor);
     if (signedIn.actor?.looking != null && !READS.includes(req.method) && !SENDS.test(req.path)) {
       throw refusal('You only look at the app now.', 'looking');
     }
-    if (access === 'signed-in') return true;
+    if (access === 'any-seat' || access === 'signed-in') return true;
     // 403 and not 401: the person is signed in, and belongs to no company (now).
     if (signedIn.actor === null) throw refusal('This needs a company.', 'company');
     await this.refuseLacking(access, signedIn.actor, matchedRouteKey(req) ?? '');
@@ -91,6 +93,21 @@ export class AccessGuard implements CanActivate {
     );
     throw refusal('Your role does not allow this.', right);
   }
+}
+
+/**
+ * A window goes on showing the company it was drawn for, while another window of the same browser moved
+ * the session. What it sends would land in the wrong company, so the caller says whom it shows. A caller
+ * that says nothing is an older app, and is let through.
+ */
+function refuseMovedSeat(req: Request, actor: Actor | null): void {
+  const shown = req.headers[MEMBER_HEADER];
+  if (shown === undefined || shown === actor?.memberId) return;
+  throw new ContractException(
+    SEAT_MOVED,
+    'You are in another company now. Nothing was done.',
+    HttpStatus.CONFLICT,
+  );
 }
 
 const refusal = (message: string, right: string) =>

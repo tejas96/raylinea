@@ -5,9 +5,10 @@ import { useQuery } from '@tanstack/react-query';
 import type { AuthRepository } from '../auth/repository';
 import { queryKeys } from '../cache/keys';
 import { type ActionOptions, useAction } from './action';
-import { useRepositories } from './context';
+import { useRepositories, useWindowSeat } from './context';
+import { isLinkOver } from './link';
 import { readOf } from './read';
-import { useEnter, useKnownMe } from './seat';
+import { useKnownMe } from './seat';
 import { useEntry, useWrite } from './write';
 
 /** A device with the names a person knows it by. */
@@ -32,11 +33,14 @@ export function useSignUp() {
 /** Signs in, or answers with the devices to choose from when the company allows no more. */
 export function useSignIn(options?: ActionOptions<SignIn, SignInAnswer>) {
   const { auth } = useRepositories();
-  const enter = useEnter();
+  const { arrive, waitingCompany } = useWindowSeat();
   return useAction(async (input: SignIn): Promise<SignInAnswer> => {
     const answer = await auth.signIn(input);
     if (answer.kind === 'deviceLimit') return { ...answer, devices: answer.devices.map(named) };
-    enter(answer.me);
+    const { me } = answer;
+    const back = waitingCompany(me);
+    // When this fails they are in the other company, and the window says so.
+    arrive(back === null ? me : await auth.switchCompany(back).catch(() => me));
     return answer;
   }, options);
 }
@@ -64,14 +68,25 @@ export function useResetLink(token: string): Read<boolean> {
   const { auth } = useRepositories();
   const query = useQuery({
     queryKey: ['link', 'reset', token],
-    queryFn: () => auth.isResetOpen(token),
+    queryFn: async () => {
+      try {
+        return await auth.isResetOpen(token);
+      } catch (error) {
+        if (isLinkOver(error)) return false;
+        throw error;
+      }
+    },
   });
   return readOf(query);
 }
 
+/** A new password ends every session of its person, also the one of this browser. */
 export function useReset() {
   const { auth } = useRepositories();
-  return useAction(auth.reset);
+  return useEntry(async (input: Parameters<AuthRepository['reset']>[0]) => {
+    await auth.reset(input);
+    return null;
+  });
 }
 
 export function useChangePassword() {

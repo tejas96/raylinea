@@ -1,5 +1,6 @@
 import { createRepositoryRegistry, type Repositories } from './composition';
 import type { ReaderLanguage } from './transport/transport';
+import { NOBODY_SHOWN, type ShownSeat } from './transport/window-seat';
 
 export type { Repositories } from './composition';
 
@@ -11,6 +12,8 @@ export interface DataLayerConfig {
 
 export interface DataLayer {
   repositories: Repositories;
+  /** From now on each call says whom this window shows. */
+  showsSeat: (seat: ShownSeat) => void;
 }
 
 /**
@@ -18,5 +21,15 @@ export interface DataLayer {
  * transport themselves — they supply only what is genuinely their own.
  */
 export function createDataLayer(config: DataLayerConfig): DataLayer {
-  return { repositories: createRepositoryRegistry(config) };
+  let shown = NOBODY_SHOWN;
+  const seat: ShownSeat = {
+    memberId: () => shown.memberId(),
+    onMoved: (isWrite) => shown.onMoved(isWrite),
+  };
+  return {
+    repositories: createRepositoryRegistry({ ...config, seat }),
+    showsSeat: (next) => {
+      shown = next;
+    },
+  };
 }

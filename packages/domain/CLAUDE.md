@@ -4,7 +4,7 @@
 - **A market fact is a value on `MarketPack` (`market/pack.ts`), never a constant.**
 - A fact of a key that exists goes into that key: its `pack.ts`, its `pack-schema.ts` and each market's values (`packs/<code>/<key>.ts`).
 - **Each value has a line in `packs/<code>/sources.ts`**: where it was read and when, or why it is `unproven`. `factsToConfirm` lists those.
-- A new market is a folder in `packs/`, its line in `ALL_PACKS` and its code in `market/code.ts`, then `pack:publish`. Its labels are English in the pack, and their translations words (`packLabels`).
+- A new market is a folder in `packs/`, its line in `ALL_PACKS` (`@raylinea/domain/packs`, an entry of its own, so that no browser gets every market) and its code in `market/code.ts`, then `pack:publish`. Its labels are English in the pack, and their translations words (`packLabels`).
 - A new key comes with the module that needs it: its folder beside `format/`, its property on `MarketPack`, its name in `PACK_KEYS`.
 - A stored pack is older than the code: a new field gets a `.default()`, a new key `orStart` (`market/stored-values.ts`), or every stored pack is refused and the app stops.
 - Keep `format/pack.ts` flat: `useFormat` of `packages/ui` and every stored pack read its fields as they are.

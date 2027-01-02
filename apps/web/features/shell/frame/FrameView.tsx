@@ -14,6 +14,7 @@ import { type PagePlace, PagePlaceContext } from '../page/page-context';
 import { Search } from '../search/Search';
 import type { SearchAct } from '../search/use-found';
 import { Banners } from './Banners';
+import { Elsewhere } from './Elsewhere';
 import { FrameTour } from './FrameTour';
 import { KeysDialog } from './KeysDialog';
 import { useAccount, useCompanyMenu, useOwnActs } from './use-account';
@@ -116,6 +117,7 @@ export function FrameView({ me, isFolded, children }: FrameViewProps) {
       <KeysDialog open={over === 'keys'} onClose={close} make={make} pages={pages} />
       <FrameTour open={over === 'tour'} onEnd={close} />
       <BrowserNotices />
+      <Elsewhere shown={me} />
     </PagePlaceContext>
   );
 }

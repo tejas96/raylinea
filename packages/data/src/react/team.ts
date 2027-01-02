@@ -3,11 +3,11 @@ import type { Invitation, Member, Paginated } from '@raylinea/contracts';
 import { MAX_PAGE_LIMIT } from '@raylinea/contracts';
 import { mapRead, type Read } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
-import { ApiError } from '../errors/errors';
 import type { TeamListState, TeamRepository } from '../team/repository';
 import { type NamedDevice, named } from './auth';
 import { useCompanyList, useCompanyRead } from './company-read';
 import { useRepositories } from './context';
+import { isLinkOver } from './link';
 import { readOf } from './read';
 import { useEntry, useMeWrite, useWrite } from './write';
 
@@ -97,7 +97,7 @@ export function useInvitationLink(
       try {
         return await team.readInvitation(token, signal);
       } catch (error) {
-        if (error instanceof ApiError && error.code === 'LINK_OVER') return null;
+        if (isLinkOver(error)) return null;
         throw error;
       }
     },

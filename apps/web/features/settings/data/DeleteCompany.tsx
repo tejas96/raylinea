@@ -46,6 +46,7 @@ export function DeleteCompany({ name }: { name: string }) {
       <Dialog open={isOpen} onClose={() => open(false)} title={t('settings.deleteAsk', { name })}>
         <form
           noValidate
+          method="post"
           className="flex flex-col gap-(--sp-4)"
           onSubmit={(event) => void send(event)}
         >

@@ -2,7 +2,8 @@
 import type { Me } from '@raylinea/contracts';
 import { ApiError } from '../errors/errors';
 import { type Action, type ActionOptions, useAction } from './action';
-import { useEnter, useReread, useTakeMe } from './seat';
+import { useWindowSeat } from './context';
+import { useReread } from './seat';
 
 /** Refusals that say: what this screen shows is no longer so. */
 const STALE = [401, 403, 404, 409, 410];
@@ -31,28 +32,27 @@ export function useWrite<Input, Output>(
   }, options);
 }
 
-/** A write that answers with the person anew: their name, look or notices. */
+/** A write that answers with the person anew: their login or their photo. */
 export function useMeWrite<Input>(
   send: (input: Input) => Promise<Me>,
   options?: ActionOptions<Input, Me>,
 ): Action<Input, Me> {
-  const take = useTakeMe();
-  return useWrite(async (input: Input) => {
-    const me = await send(input);
-    take(me);
-    return me;
-  }, options);
+  const { takeFrom } = useWindowSeat();
+  return useWrite((input: Input) => takeFrom(() => send(input)), options);
 }
 
-/** A write after which somebody else, or the same person elsewhere, looks at the screen. */
+/**
+ * A write after which somebody else, or the same person elsewhere, looks at the screen: here, and in every
+ * other window of the browser. `null` is for who signed out themselves.
+ */
 export function useEntry<Input>(
   send: (input: Input) => Promise<Me | null>,
   options?: ActionOptions<Input, Me | null>,
 ): Action<Input, Me | null> {
-  const enter = useEnter();
+  const { enter } = useWindowSeat();
   return useAction(async (input: Input) => {
     const me = await send(input);
-    enter(me);
+    enter(me, me === null);
     return me;
   }, options);
 }

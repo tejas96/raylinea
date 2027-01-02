@@ -2,7 +2,7 @@
 import type { Home, Waiting } from '@raylinea/contracts';
 import { HOME_LINES_SHOWN, PUT_AWAY, type PutAway, type Read } from '@raylinea/domain';
 import { useCompanyRead } from './company-read';
-import { useRepositories } from './context';
+import { useRepositories, useWindowSeat } from './context';
 import { useChangeProfile } from './profile';
 import { useKnownMe } from './seat';
 
@@ -25,14 +25,17 @@ export function useWaiting(): Read<readonly Waiting[]> {
 /** What the person took off the first page and the frame, and how it goes away and comes back. */
 export function usePutAway() {
   const away = useKnownMe()?.member?.putAway ?? [];
+  const { shown } = useWindowSeat();
   const change = useChangeProfile();
-  const isAway = (name: PutAway) => away.includes(name);
-  const write = (names: readonly PutAway[], goes: boolean) =>
-    change.run({
-      putAway: PUT_AWAY.filter((each) => (names.includes(each) ? goes : isAway(each))),
+  const write = (names: readonly PutAway[], goes: boolean) => {
+    // As it is now: a second press can come before the page is drawn with the first.
+    const now: readonly string[] = shown()?.member?.putAway ?? [];
+    return change.run({
+      putAway: PUT_AWAY.filter((each) => (names.includes(each) ? goes : now.includes(each))),
     });
+  };
   return {
-    isAway,
+    isAway: (name: PutAway) => away.includes(name),
     put: (...names: PutAway[]) => write(names, true),
     bring: (...names: PutAway[]) => write(names, false),
     pending: change.pending,

@@ -61,6 +61,7 @@ const WORDS: Readonly<Record<string, Say>> = {
   FILE_STORE_AWAY: (t) => t('refusal.filesAway'),
   FILE_STORE_ABSENT: (t) => t('refusal.filesAbsent'),
   CONFLICT: changedOf,
+  SEAT_MOVED: (t) => t('refusal.seatMoved'),
   NOT_FOUND: (t) => t('refusal.gone'),
   FORBIDDEN: (t, { right }) =>
     right === 'looking' ? t('refusal.onlyLooking') : t('refusal.notAllowed'),

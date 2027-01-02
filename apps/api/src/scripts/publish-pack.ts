@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
-import { ALL_PACKS } from '@raylinea/domain';
+import { ALL_PACKS } from '@raylinea/domain/packs';
 import { AppModule } from '../app.module';
 import { MarketPackService, type PublishOutcome } from '../modules/market/market.public';
 import { redactCredentials } from './redact-credentials';

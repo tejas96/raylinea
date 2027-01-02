@@ -1,7 +1,8 @@
 /**
  * The query keys that no company owns. A company's read is keyed by `useCompanyRead`: the company, then
- * the person who reads, then the module's own words. So nothing is ever shown to another company, or to
- * somebody with other rights.
+ * the member who reads, then the module's own words. Each call carries that member too, and the api
+ * refuses one that the session has left (`transport/transport.ts`): so an answer under a key is always that
+ * company's, also when another window of the browser went on to another one.
  */
 export const queryKeys = {
   /** A market's published pack: reference data with no company's fact in it, so keyed by market alone. */

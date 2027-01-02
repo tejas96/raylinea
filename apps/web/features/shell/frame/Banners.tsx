@@ -10,7 +10,7 @@ import {
 } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { Banner, Button, useFormat, useToast } from '@raylinea/ui';
-import { useLeave, useRefusal, useRoleName } from '../../shared';
+import { useLeave, useRoleName, useSayFailure } from '../../shared';
 import { Newer } from './Newer';
 
 /** What stands over every page until it is settled. Most days there is none of it, and no room for it. */
@@ -27,15 +27,17 @@ export function Banners({ me }: { me: Me }) {
 }
 
 /** One press that settles a banner, and what is said when it is done or refused. */
-function useSettle(call: Action<undefined, unknown>, done?: TranslatedText): () => void {
-  const say = useRefusal();
+function useSettle(
+  call: Action<undefined, unknown>,
+  done?: TranslatedText,
+): () => Promise<boolean> {
+  const sayFailure = useSayFailure();
   const toast = useToast();
-  const settle = async (): Promise<void> => {
-    const answer = await call.run(undefined);
-    if (answer.kind === 'failed') toast.say({ tone: 'danger', title: say(answer.error) });
-    if (answer.kind === 'done' && done !== undefined) toast.say({ tone: 'success', title: done });
+  return async () => {
+    const isDone = sayFailure(await call.run(undefined));
+    if (isDone && done !== undefined) toast.say({ tone: 'success', title: done });
+    return isDone;
   };
-  return () => void settle();
 }
 
 /** Somebody works as a teammate, or only looks at the app as another person or a role sees it. */
@@ -98,7 +100,12 @@ function CompanyDeletion({ me }: { me: Me }) {
       message={t('shell.companyDeletionWhat')}
       act={
         can('company.edit') ? (
-          <Button size="sm" variant="secondary" loading={keep.pending} onClick={keepNow}>
+          <Button
+            size="sm"
+            variant="secondary"
+            loading={keep.pending}
+            onClick={() => void keepNow()}
+          >
             {t('shell.keepCompany')}
           </Button>
         ) : undefined
@@ -119,7 +126,7 @@ function AccountDeletion({ me }: { me: Me }) {
       tone="warning"
       title={t('shell.deletionTitle', { day: deletesAt === null ? '' : format.date(deletesAt) })}
       act={
-        <Button size="sm" variant="secondary" loading={keep.pending} onClick={keepNow}>
+        <Button size="sm" variant="secondary" loading={keep.pending} onClick={() => void keepNow()}>
           {t('shell.keepAccount')}
         </Button>
       }

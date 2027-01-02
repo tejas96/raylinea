@@ -30,6 +30,7 @@ import {
   useLeave,
   useRefusal,
   useRoleName,
+  useSayFailure,
   useWhen,
 } from '../../shared';
 import { useOpened } from '../opened';
@@ -166,8 +167,7 @@ function RoleRow({ member, mayChange }: { member: Member; mayChange: boolean }) 
 function SeeAs({ member }: { member: Member }) {
   const t = useT();
   const go = useGo();
-  const say = useRefusal();
-  const toast = useToast();
+  const sayFailure = useSayFailure();
   const { leave } = useLeave();
   const { can } = useAccess();
   const look = useLookAs();
@@ -176,10 +176,10 @@ function SeeAs({ member }: { member: Member }) {
   if (!member.isOn || member.isMe || isNested) return null;
   const mayLook = can('role.manage') && !member.isOwner;
   if (!mayLook && !member.may.actAs) return null;
-  const start = async (run: () => ReturnType<typeof act.run>): Promise<void> => {
+  const start = async (run: () => ReturnType<typeof act.run>): Promise<boolean> => {
     const answer = await run();
-    if (answer.kind === 'failed') toast.say({ tone: 'danger', title: say(answer.error) });
-    if (answer.kind === 'done') go('/');
+    if (answer.kind === 'done') go('/', true);
+    return sayFailure(answer);
   };
   return (
     <SettingRow name={t('team.seeAs')} about={t('team.seeAsWhat')}>
@@ -188,7 +188,7 @@ function SeeAs({ member }: { member: Member }) {
           size="sm"
           variant="secondary"
           loading={look.pending}
-          onClick={() => leave(() => void start(() => look.run({ kind: 'member', id: member.id })))}
+          onClick={() => leave(() => start(() => look.run({ kind: 'member', id: member.id })))}
         >
           {t('team.lookAs')}
         </Button>
@@ -198,7 +198,7 @@ function SeeAs({ member }: { member: Member }) {
           size="sm"
           variant="secondary"
           loading={act.pending}
-          onClick={() => leave(() => void start(() => act.run(member.id)))}
+          onClick={() => leave(() => start(() => act.run(member.id)))}
         >
           {t('team.actAs')}
         </Button>

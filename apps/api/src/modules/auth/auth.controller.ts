@@ -31,17 +31,17 @@ export class AuthController {
     signIn: 'public',
     me: 'public',
     signOut: 'public',
-    signOutEverywhere: 'signed-in',
+    signOutEverywhere: 'any-seat',
     devices: 'signed-in',
     signOutDevice: 'signed-in',
-    switchCompany: 'signed-in',
+    switchCompany: 'any-seat',
     forgot: 'public',
     readReset: 'public',
     reset: 'public',
     changePassword: 'own-password',
     actAs: 'member',
     lookAs: 'member',
-    stopActing: 'signed-in',
+    stopActing: 'any-seat',
   })
   handler(@Req() req: Request) {
     return tsRestHandler(authContract, {

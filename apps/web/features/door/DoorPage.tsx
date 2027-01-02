@@ -33,7 +33,8 @@ export function DoorPage({ title, lead, children, onSend, other }: DoorPageProps
       {onSend === undefined ? (
         body
       ) : (
-        <form noValidate onSubmit={send}>
+        // Sent before the page is alive, a form goes out by itself: `post` keeps a password off the address.
+        <form noValidate method="post" onSubmit={send}>
           {body}
         </form>
       )}
