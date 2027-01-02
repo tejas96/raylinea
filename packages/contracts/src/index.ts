@@ -1,20 +1,24 @@
 import { initContract } from '@ts-rest/core';
-import { authContract } from './auth';
-import { companyContract } from './company';
+import { accountRoutes } from './account';
+import { authRoutes } from './auth';
+import { companyRoutes } from './company';
 import { sharedRefusals } from './error';
-import { eventContract, noticeContract } from './event';
-import { factContract } from './fact';
-import { fileContract } from './file';
+import { eventRoutes, noticeRoutes } from './event';
+import { factRoutes } from './fact';
+import { fileRoutes } from './file';
 import { healthContract } from './health';
-import { homeContract } from './home';
-import { marketPackContract } from './market';
-import { numberContract } from './number';
-import { profileContract } from './profile';
-import { roleContract } from './role';
-import { searchContract } from './search';
-import { taskContract } from './task';
-import { teamContract } from './team';
+import { homeRoutes } from './home';
+import { marketPackContract, marketRoutes } from './market';
+import { numberRoutes } from './number';
+import { profileRoutes } from './profile';
+import { registrationRoutes } from './registration';
+import { roleRoutes } from './role';
+import { searchRoutes } from './search';
+import { taskRoutes } from './task';
+import { teamRoutes } from './team';
 
+// Where the company is paid.
+export * from './account';
 // Sign-in, the company, its people and their rights.
 export * from './auth';
 export * from './common';
@@ -41,6 +45,7 @@ export * from './person';
 // Where a stored file's bytes go.
 export * from './ports/object-store';
 export * from './profile';
+export * from './registration';
 export * from './role';
 export * from './search';
 export * from './task';
@@ -51,28 +56,57 @@ export type { TranslatedText } from './translated-text';
 const c = initContract();
 
 /**
- * The root API contract. A module mounts its router here — contract FIRST,
- * then implementation; the contract diff is the API review surface.
+ * Every route stands under `/v2`, because the live app on `main` answers in another shape at addresses we
+ * use too. Two stay where they are: what other systems ask by a fixed address (`health`), and what both
+ * answer alike (`marketPack`).
+ */
+const v2 = c.router(
+  {
+    auth: authRoutes,
+    company: companyRoutes,
+    registration: registrationRoutes,
+    account: accountRoutes,
+    team: teamRoutes,
+    role: roleRoutes,
+    profile: profileRoutes,
+    market: marketRoutes,
+    file: fileRoutes,
+    event: eventRoutes,
+    notice: noticeRoutes,
+    task: taskRoutes,
+    search: searchRoutes,
+    fact: factRoutes,
+    number: numberRoutes,
+    home: homeRoutes,
+  },
+  { pathPrefix: '/v2' },
+);
+
+// What a controller serves: the same routes, at their whole address.
+export const authContract = v2.auth;
+export const companyContract = v2.company;
+export const registrationContract = v2.registration;
+export const accountContract = v2.account;
+export const teamContract = v2.team;
+export const roleContract = v2.role;
+export const profileContract = v2.profile;
+export const marketContract = v2.market;
+export const fileContract = v2.file;
+export const eventContract = v2.event;
+export const noticeContract = v2.notice;
+export const taskContract = v2.task;
+export const searchContract = v2.search;
+export const factContract = v2.fact;
+export const numberContract = v2.number;
+export const homeContract = v2.home;
+
+/**
+ * The root API contract. A module adds its routes to `v2` above — contract FIRST, then implementation;
+ * the contract diff is the API review surface.
  * Every route answers in the declared statuses only, and carries the shared 400, 403, 409 and 500.
  */
 export const apiContract = c.router(
-  {
-    health: healthContract,
-    marketPack: marketPackContract,
-    auth: authContract,
-    company: companyContract,
-    team: teamContract,
-    role: roleContract,
-    profile: profileContract,
-    file: fileContract,
-    event: eventContract,
-    notice: noticeContract,
-    task: taskContract,
-    search: searchContract,
-    fact: factContract,
-    number: numberContract,
-    home: homeContract,
-  },
+  { health: healthContract, marketPack: marketPackContract, ...v2 },
   { strictStatusCodes: true, commonResponses: sharedRefusals },
 );
 export type ApiContract = typeof apiContract;

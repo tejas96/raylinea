@@ -1,7 +1,7 @@
 import { SUBJECT_KINDS } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
-import { extensibleEnum, uuidSchema } from './common';
+import { daySchema, extensibleEnum, uuidSchema } from './common';
 import { signedInRefusals } from './error';
 
 const c = initContract();
@@ -10,13 +10,15 @@ const foundSchema = z.object({
   kind: extensibleEnum(SUBJECT_KINDS),
   id: uuidSchema,
   label: z.string(),
-  /** One more fact that tells two alike apart: a role, a town, a day. */
+  /** One more fact that tells two alike apart: a town, an address. */
   detail: z.string().nullable(),
+  /** The day it is for. The reader's app writes it as it writes every day. */
+  day: daySchema.nullable(),
 });
 export type Found = z.infer<typeof foundSchema>;
 
 /** One box over every record the reader may see. Pages and acts are found in the app itself. */
-export const searchContract = c.router({
+export const searchRoutes = c.router({
   find: {
     method: 'GET',
     path: '/search',

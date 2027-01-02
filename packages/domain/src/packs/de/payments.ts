@@ -24,6 +24,17 @@ export const DE_PAYMENTS: PaymentsPack = {
       check: 'none',
     },
     {
+      name: 'bank',
+      label: { en: 'Bank' },
+      example: 'Sparkasse KölnBonn',
+      isRequired: false,
+      isHidden: false,
+      keepsCase: false,
+      pattern: null,
+      format: null,
+      check: 'none',
+    },
+    {
       name: 'iban',
       label: { en: 'IBAN' },
       example: 'DE89 3704 0044 0532 0130 00',

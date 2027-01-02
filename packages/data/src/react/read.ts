@@ -1,10 +1,13 @@
 'use client';
 import type { Read, ReadFailure } from '@raylinea/domain';
 import type { UseQueryResult } from '@tanstack/react-query';
-import { DataError } from '../errors/errors';
+import { ApiError, DataError } from '../errors/errors';
+
+const NOT_FOUND = 404;
 
 /** Why a failed request has no value: the transport's reason, else the server refused it. */
 export function readFailureOf(error: unknown): ReadFailure {
+  if (error instanceof ApiError && error.status === NOT_FOUND) return 'gone';
   return error instanceof DataError && error.failure !== null ? error.failure : 'refused';
 }
 

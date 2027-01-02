@@ -1,45 +1,54 @@
 'use client';
-import { ApiError } from '@raylinea/data';
 import { useT } from '@raylinea/i18n/react';
-import { Banner, Button } from '@raylinea/ui';
+import { Banner, Button, CompareTable } from '@raylinea/ui';
 import { Failure } from '../Failure';
-import { isCode } from '../refusal';
+import { useChangeWords } from '../history/change-words';
+import type { Sending } from './use-sending';
 
 interface SaveFailureProps {
-  readonly of: unknown;
-  /** Saves what is typed here over what the other person saved. */
-  readonly onKeepMine: () => void;
-  /** Drops what is typed here (`Draft.reset`). */
-  readonly onTakeTheirs: () => void;
+  readonly of: Pick<Sending, 'crossed' | 'failure' | 'keepMine' | 'takeTheirs'>;
+  /** Who changed the record last. */
+  readonly by?: string | null;
 }
 
 /**
- * Why a save did not work. When somebody else saved the same record first, both versions are still
- * there, and the person says which one stays.
+ * Why something typed is not saved. Where somebody else wrote in the same place, both words stand beside
+ * each other, and nothing is saved until the person says which one stays.
  */
-export function SaveFailure({ of, onKeepMine, onTakeTheirs }: SaveFailureProps) {
+export function SaveFailure({ of, by = null }: SaveFailureProps) {
   const t = useT();
-  if (!isCode(of, 'CONFLICT')) return <Failure of={of} />;
-  const who = of instanceof ApiError ? of.facts.changedBy : undefined;
+  const wordsOf = useChangeWords();
+  const { crossed, failure, keepMine, takeTheirs } = of;
+  if (crossed.length === 0) return <Failure of={failure} />;
+  const lines = wordsOf(
+    crossed.map(({ field, theirs, mine }) => ({
+      field,
+      from: theirs as string | null,
+      to: mine as string | null,
+    })),
+  );
   return (
-    <Banner
-      tone="warning"
-      title={
-        who === undefined
-          ? t('save.changedTitleSomebody')
-          : t('save.changedTitle', { who: String(who) })
-      }
-      message={t('save.changedWhat')}
-      act={
-        <>
-          <Button size="sm" variant="secondary" onClick={onTakeTheirs}>
-            {t('save.takeTheirs')}
-          </Button>
-          <Button size="sm" variant="secondary" onClick={onKeepMine}>
-            {t('save.keepMine')}
-          </Button>
-        </>
-      }
-    />
+    <div className="flex flex-col gap-(--sp-3)">
+      <Banner
+        tone="warning"
+        title={by === null ? t('save.changedTitleSomebody') : t('save.changedTitle', { who: by })}
+        message={t('save.changedWhat')}
+      />
+      <CompareTable
+        label={t('save.both')}
+        before={t('save.theirs')}
+        after={t('save.mine')}
+        lines={lines.map(({ key, field, from, to }) => ({ key, name: field, from, to }))}
+      />
+      <div className="flex flex-wrap gap-(--sp-2)">
+        <Button size="sm" variant="secondary" onClick={takeTheirs}>
+          {t('save.takeTheirs')}
+        </Button>
+        <Button size="sm" variant="secondary" onClick={keepMine}>
+          {t('save.keepMine')}
+        </Button>
+      </div>
+      <Failure of={failure} />
+    </div>
   );
 }

@@ -30,6 +30,17 @@ export const US_PAYMENTS: PaymentsPack = {
       check: 'none',
     },
     {
+      name: 'bank',
+      label: { en: 'Bank' },
+      example: 'Your bank',
+      isRequired: false,
+      isHidden: false,
+      keepsCase: false,
+      pattern: null,
+      format: null,
+      check: 'none',
+    },
+    {
       name: 'routingNumber',
       label: { en: 'Routing number' },
       example: '021000021',

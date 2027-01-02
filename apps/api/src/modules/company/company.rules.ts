@@ -9,10 +9,13 @@ import {
   isSecretNumber,
   isTimeZone,
   type MarketPack,
+  type NumberBook,
+  numberDoubts,
   type OfficialNumber,
   type PlainValue,
 } from '@raylinea/domain';
 import { ContractException } from '../../common/errors/contract-exception';
+import { refuse } from '../../common/errors/refuse';
 
 type Values = Readonly<Record<string, string>>;
 type Fields = Omit<CompanyChange, 'version'>;
@@ -84,6 +87,42 @@ export function storedFields(pack: MarketPack, sent: Fields): Fields {
   );
 }
 
+/** The numbers that the market knows a company by, and the regions whose offices give them. */
+export const numberBookOf = ({ tax, identity, address }: MarketPack): NumberBook => ({
+  specs: [...tax.registrationTypes, ...identity.companyNumbers],
+  regions: address.regions,
+});
+
+interface Numbered {
+  readonly address: Values;
+  readonly taxRegistrations: Values;
+  readonly companyNumbers: Values;
+}
+
+const NUMBER_FIELDS = ['taxRegistrations', 'companyNumbers', 'answeredDoubts', 'hasNoTaxNumber'];
+/** The fields that are the numbers of the company: `company.numbers` is their right. */
+export const isNumberField = (field: string): boolean => NUMBER_FIELDS.includes(field);
+
+/**
+ * The answers that still have a question, after a refusal of numbers that do not fit together and were not
+ * answered for: a wrong one stands on every invoice and costs the customer their tax back.
+ */
+export function answersFor(
+  pack: MarketPack,
+  { address, taxRegistrations, companyNumbers }: Numbered,
+  answered: readonly string[],
+): string[] {
+  const numbers = { ...taxRegistrations, ...companyNumbers };
+  const doubts = numberDoubts(numberBookOf(pack), { numbers, region: address.region ?? null });
+  const open = doubts.find(({ key }) => !answered.includes(key));
+  if (open !== undefined) {
+    refuse('NUMBERS_DIFFER', 'These numbers do not fit together. Say that they are right.', {
+      type: open.type,
+    });
+  }
+  return doubts.map(({ key }) => key);
+}
+
 /** A company's numbers for who may not edit them, and for the log: a person's own shows its last signs. */
 export function shownNumbers(pack: MarketPack, numbers: Values): Record<string, string> {
   const specs = pack.identity.companyNumbers;
@@ -101,8 +140,9 @@ const isValues = (value: PlainValue): value is Values =>
 
 /** The changes as the log may keep them. */
 export function loggedChanges(pack: MarketPack, changes: EventChanges): EventChanges {
-  const { companyNumbers, ...others } = changes;
-  if (companyNumbers === undefined) return changes;
+  // An answer repeats the numbers themselves, and the change of the numbers says enough.
+  const { companyNumbers, answeredDoubts: _, ...others } = changes;
+  if (companyNumbers === undefined) return others;
   const shown = (value: PlainValue) => (isValues(value) ? shownNumbers(pack, value) : value);
   return {
     ...others,

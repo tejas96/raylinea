@@ -47,11 +47,22 @@ function printedLine(line: string, readPart: (name: string) => string): string {
   return printed;
 }
 
-/** The address as the post of the country wants it, line by line, without the empty ones. */
+/**
+ * The address as the post of the country wants it, line by line, without the empty ones. A place that two
+ * parts name, as a town and its district, is printed once.
+ */
 export function addressLines(pack: AddressPack, address: Address): readonly string[] {
-  const readPart = (name: string) => {
-    if (name !== 'regionName') return address[name] ?? '';
+  const printed = new Set<string>();
+  const givenIn = (name: string) => {
+    if (name !== 'regionName') return address[name]?.trim() ?? '';
     return pack.regions.find(({ code }) => code === address.region)?.name ?? '';
+  };
+  const readPart = (name: string) => {
+    const value = givenIn(name);
+    const place = value.toLowerCase();
+    if (printed.has(place)) return '';
+    printed.add(place);
+    return value;
   };
   return pack.printed.map((line) => printedLine(line, readPart)).filter((line) => line !== '');
 }

@@ -14,6 +14,11 @@ interface FilterBase {
   /** What is asked about: the stage, the person, the city. */
   readonly label: TranslatedText;
   readonly options: readonly FilterOption[];
+  /** A list too long to send whole: the server finds in it what is typed over the options. */
+  readonly finds?: {
+    readonly placeholder: TranslatedText;
+    readonly onQuery: (query: string) => void;
+  };
 }
 
 /** One that takes many answers, or one with a single answer and a first line that asks for none. */

@@ -1,4 +1,5 @@
 import { useT } from '@raylinea/i18n/react';
+import { useState } from 'react';
 import { cn } from '../../shadcn/cn';
 import {
   Menu,
@@ -12,6 +13,7 @@ import type { OpenerProps } from '../../shadcn/opener';
 import { Toggle } from '../../shadcn/toggle';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { useFormat } from '../LanguageProvider/use-format';
+import { SearchField } from '../SearchField/SearchField';
 import { answersOf, toggled } from './FilterBar.logic';
 import type { Filter, FilterOption } from './FilterBar.types';
 
@@ -49,9 +51,38 @@ export function FilterButton({ filter }: { filter: Filter }) {
         )}
       />
       <MenuContent aria-labelledby={undefined} aria-label={filter.label} className="min-w-52">
+        {filter.finds === undefined ? null : <Finder {...filter.finds} />}
         <Options filter={filter} />
       </MenuContent>
     </Menu>
+  );
+}
+
+const LEAVES_FIELD: ReadonlySet<string> = new Set(['ArrowDown', 'ArrowUp', 'Escape', 'Tab']);
+
+/** Letters typed here are for the field: the menu would jump to the option that begins with them. */
+function Finder({ placeholder, onQuery }: NonNullable<Filter['finds']>) {
+  const [query, setQuery] = useState('');
+  const type = (next: string) => {
+    setQuery(next);
+    onQuery(next);
+  };
+  return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: it keeps the field's letters from the menu
+    <div
+      className="p-1"
+      onKeyDown={(event) => {
+        if (!LEAVES_FIELD.has(event.key)) event.stopPropagation();
+      }}
+    >
+      <SearchField
+        autoFocus
+        value={query}
+        onChange={type}
+        onClear={() => type('')}
+        placeholder={placeholder}
+      />
+    </div>
   );
 }
 

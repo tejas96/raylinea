@@ -80,6 +80,12 @@ const apiEnvObject = z.object({
   MAIL_FROM: z.string().min(3).optional(),
 
   /**
+   * Where an only owner writes who cannot sign in: nobody in their company can help them. Without it the
+   * page names no address.
+   */
+  SUPPORT_EMAIL: z.string().email().optional(),
+
+  /**
    * How many proxies stand in front of the api — a load balancer, a CDN. A request's
    * address (`req.ip`) comes from the forwarded header those hops add, and only from them: 0 (the
    * default) trusts none, so a forged header from a direct caller is ignored. Behind a proxy left at 0, every caller shares the proxy's one address.

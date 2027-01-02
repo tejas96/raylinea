@@ -19,8 +19,9 @@ export const IN_FORMATS: FormatPack = {
     { from: 1e7, divisor: 1e7, suffix: ' Cr' },
     { from: 1e5, divisor: 1e5, suffix: 'L' },
   ],
-  clock: '24h',
+  clock: '12h',
   timeZone: 'Asia/Kolkata',
+  timeZones: ['Asia/Kolkata'],
   firstDayOfWeek: 7,
   taxIdLabel: 'GSTIN',
   phone: {

@@ -7,6 +7,8 @@ export interface SelectOption {
   value: string;
   // biome-ignore lint/plugin/copy-prop-type: an option's name — words, or a fact such as a file's sheet
   label: string;
+  /** What choosing it means, as the row's second line. */
+  about?: TranslatedText;
   disabled?: boolean;
   /** **Why it cannot be picked** — the row's **second line, under its label**, never a tooltip. */
   disabledReason?: TranslatedText;

@@ -28,10 +28,10 @@ export function useOwnActs({
   const { leave } = useLeave();
   const { isDark, choose } = useLook();
   const { signOut } = useSignOut();
-  const { isAway, bring } = usePutAway();
+  const { isAway, bring, mayPut } = usePutAway();
   const sayFailure = useSayFailure();
   const startAgain = async (): Promise<void> => {
-    if (sayFailure(await bring('firstDays', ...HOME_STEPS))) go('/');
+    if (sayFailure(await bring('firstDays', 'ready', ...HOME_STEPS))) go('/');
   };
   return [
     {
@@ -54,7 +54,7 @@ export function useOwnActs({
       act: () => go('/me/look'),
       isPage: true,
     },
-    ...(isAway('firstDays')
+    ...(mayPut && isAway('firstDays')
       ? [
           {
             key: 'first-days',

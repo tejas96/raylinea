@@ -32,6 +32,7 @@ export function readInvitations(db: CompanyTx | AnyTx | Db) {
       invitation,
       role,
       companyName: companyProfile.brandName,
+      logoFileId: companyProfile.logoFileId,
       sender: membership,
       senderRole,
     })

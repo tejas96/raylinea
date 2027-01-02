@@ -9,9 +9,14 @@ export interface PageAccess {
   readonly right?: Right;
 }
 
+/** A route for whoever has one of several rights; its service looks at which. */
+export interface AnyRightAccess {
+  readonly anyOf: readonly Right[];
+}
+
 /**
  * What a route needs before its handler runs: nothing, a signed-in person, a member of a company, its
- * owner, one right, or a page that the role does not hide. `own-password` is open to a signed-in person
+ * owner, one right, one of several, or a page that the role does not hide. `own-password` is open to a signed-in person
  * who has still to choose their own password; everything else but `public` is shut to them. `any-seat` is
  * for what moves the session itself to another company or person: only there may the caller still show
  * the one before. Declared per route, beside the contract it serves, as a COMPLETE map — a route the map
@@ -20,6 +25,7 @@ export interface PageAccess {
 export type RouteAccess =
   | Right
   | PageAccess
+  | AnyRightAccess
   | 'public'
   | 'own-password'
   | 'any-seat'

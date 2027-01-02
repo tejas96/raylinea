@@ -55,13 +55,16 @@ const marketSchema = z.object({
 });
 export type Market = z.infer<typeof marketSchema>;
 
-export const marketPackContract = c.router({
+export const marketRoutes = c.router({
   list: {
     method: 'GET',
     path: '/market-packs',
     summary: 'The countries the product works in',
     responses: { 200: z.object({ items: z.array(marketSchema) }) },
   },
+});
+
+export const marketPackContract = c.router({
   current: {
     method: 'GET',
     path: '/market-packs/:marketCode',

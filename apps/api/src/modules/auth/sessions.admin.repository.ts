@@ -79,6 +79,7 @@ export class SessionsAdminRepository {
       .set({
         activeTenantId: companyId,
         actingMembershipId: null,
+        lookingMembershipId: null,
         lookingRoleId: null,
         isLooking: false,
       })
@@ -100,7 +101,12 @@ export class SessionsAdminRepository {
   ): Promise<void> {
     await this.db
       .update(session)
-      .set({ actingMembershipId: memberId, lookingRoleId: roleId, isLooking })
+      .set({
+        actingMembershipId: isLooking ? null : memberId,
+        lookingMembershipId: isLooking ? memberId : null,
+        lookingRoleId: roleId,
+        isLooking,
+      })
       .where(eq(session.id, sessionId));
   }
 }

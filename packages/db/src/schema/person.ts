@@ -50,7 +50,8 @@ export const session = pgTable(
     activeTenantId: uuid('active_tenant_id').references(() => tenant.id),
     /** The teammate as whom the person works now. */
     actingMembershipId: uuid('acting_membership_id').references(() => membership.id),
-    /** The role whose app the person looks at now. */
+    /** The teammate, or the role, whose app the person looks at now. */
+    lookingMembershipId: uuid('looking_membership_id').references(() => membership.id),
     lookingRoleId: uuid('looking_role_id').references(() => role.id, { onDelete: 'set null' }),
     /** They only look, as the teammate or the role: nothing can be written. */
     isLooking: boolean('is_looking').notNull().default(false),
@@ -65,6 +66,7 @@ export const session = pgTable(
     index('session_person_idx').on(table.personId),
     index('session_active_tenant_idx').on(table.activeTenantId),
     index('session_expires_idx').on(table.expiresAt),
+    index('session_looking_role_idx').on(table.lookingRoleId).where(isNotNull(table.lookingRoleId)),
   ],
 );
 

@@ -1,5 +1,5 @@
 /** `pack.payments`: the ways to pay, the code a bank reads and the form for a bank account. */
-export { type AccountCheck, type AccountProblem, checkAccount } from './account';
+export { type AccountCheck, type AccountProblem, checkAccount, shownAccount } from './account';
 export {
   type AccountField,
   type CashRule,

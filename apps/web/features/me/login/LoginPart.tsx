@@ -3,6 +3,7 @@ import type { Me } from '@raylinea/contracts';
 import { useT } from '@raylinea/i18n/react';
 import { Button, PageHead, SettingRow, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
+import { DeleteAccount } from './DeleteAccount';
 import { LoginPanel } from './LoginPanel';
 import { PasswordPanel } from './PasswordPanel';
 
@@ -30,6 +31,9 @@ export function LoginPart({ me }: { me: Me }) {
       <SettingRow name={t('me.password')} about={t('me.passwordWhat')}>
         <ChangeButton of={t('me.password')} onPress={() => setOpen('password')} />
       </SettingRow>
+      <div className="pt-(--sp-12)">
+        <DeleteAccount />
+      </div>
       <LoginPanel
         key={`${email} ${phoneE164}`}
         me={me}

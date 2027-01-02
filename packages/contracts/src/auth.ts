@@ -18,7 +18,15 @@ const c = initContract();
 const tooMany = errorEnvelope(baseError('RATE_LIMITED'));
 
 /** The door: accounts, sessions and passwords. A session is a cookie that the api sets and reads alone. */
-export const authContract = c.router(
+const signInHelpSchema = z.object({
+  /** Whether a link can be mailed. Without it a colleague who manages the team is told. */
+  isMailSet: z.boolean(),
+  /** Where to write when nobody in the company can help. */
+  supportEmail: z.string().nullable(),
+});
+export type SignInHelp = z.infer<typeof signInHelpSchema>;
+
+export const authRoutes = c.router(
   {
     signUp: {
       method: 'POST',
@@ -91,12 +99,18 @@ export const authContract = c.router(
       summary: 'Work in another company',
       responses: { 200: meSchema, ...recordRefusals },
     },
+    readHelp: {
+      method: 'GET',
+      path: '/help',
+      summary: 'What a person who cannot sign in can do in this installation',
+      responses: { 200: signInHelpSchema },
+    },
     forgot: {
       method: 'POST',
       path: '/forgot',
       body: loginFieldsSchema,
-      summary: 'Ask for a reset link; the same answer for every login',
-      responses: { 200: z.object({ isMailSet: z.boolean() }), 429: tooMany },
+      summary: 'Ask for a reset link, or a colleague for one; the same answer for every login',
+      responses: { 200: signInHelpSchema, 429: tooMany },
     },
     readReset: {
       method: 'POST',
@@ -109,8 +123,8 @@ export const authContract = c.router(
       method: 'POST',
       path: '/reset',
       body: z.object({ token: linkTokenSchema, password: passwordSchema }),
-      summary: 'Choose a new password by a link; every device is signed out',
-      responses: { 204: c.noBody(), 410: refusal('LINK_OVER') },
+      summary: 'Choose a new password by a link; every other device is signed out',
+      responses: { 200: meSchema, 410: refusal('LINK_OVER') },
     },
     changePassword: {
       method: 'PUT',

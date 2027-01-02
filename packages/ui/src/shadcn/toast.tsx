@@ -6,14 +6,17 @@ export const ToastProvider = ToastPrimitive.Provider;
 export const useToastManager = ToastPrimitive.useToastManager;
 export type ToastObject = ToastPrimitive.Root.ToastObject;
 
-/** The corner they stand in: the page's end, or the whole foot of a narrow window. */
+/**
+ * The corner they stand in: the page's end, or the whole foot of a narrow window. Where a panel or a page
+ * has a foot with its buttons (`data-foot`), they stand above it.
+ */
 export function ToastViewport({ className, ...props }: Styled<ToastPrimitive.Viewport.Props>) {
   return (
     <ToastPrimitive.Portal>
       <ToastPrimitive.Viewport
         data-slot="toast-viewport"
         className={cn(
-          'fixed inset-x-4 bottom-4 z-toast mb-[env(safe-area-inset-bottom)] outline-none md:start-auto md:end-6 md:bottom-6 md:w-96',
+          'fixed inset-x-4 bottom-4 z-toast mb-[env(safe-area-inset-bottom)] outline-none md:start-auto md:end-6 md:bottom-6 md:w-96 [:root:has([data-foot])_&]:bottom-24',
           className,
         )}
         {...props}

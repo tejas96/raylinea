@@ -49,6 +49,7 @@ export const FORMAT_PACK_SCHEMA: z.ZodType<FormatPack, z.ZodTypeDef, unknown> = 
   compactSteps: z.array(z.object({ from: packWhole, divisor: packWhole, suffix: z.string() })),
   clock: z.enum(['24h', '12h']),
   timeZone: z.string(),
+  timeZones: z.array(z.string()).default([]),
   firstDayOfWeek: oneOf([1, 2, 3, 4, 5, 6, 7]),
   taxIdLabel: z.string(),
   phone: phoneFormats,

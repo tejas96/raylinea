@@ -20,6 +20,7 @@ export const IN_SOURCES = [
     'formats.phone.nsnLength',
     'https://www.trai.gov.in/sites/default/files/2025-02/Recommendation_06022025.pdf',
   ),
+  unproven('formats.clock', null, 'CLDR writes en-IN, hi-IN and mr-IN as “9:00 am”.'),
   proven('tax.rates', RATES),
   proven('tax.mixes.solarSystem', RATES, 'Explanation to entry 437 of rate notification 9/2025.'),
   unproven(
@@ -38,6 +39,17 @@ export const IN_SOURCES = [
   proven(
     'identity.companyNumbers.IN_PAN',
     'https://www.incometaxindia.gov.in/w/how-pan-is-formed-and-how-it-gets-its-unique-identity-',
+  ),
+  unproven(
+    'identity.companyNumbers.printedOn',
+    null,
+    'Companies Act 2013, section 12: the CIN on letters. Udyam and PAN on invoices by use.',
+  ),
+  unproven('tax.registrationTypes.IN_GST.printedOn', null, 'The CIN and GSTIN on every letter.'),
+  unproven(
+    'identity.registrations',
+    null,
+    'How long a vendor registration lasts differs by network company.',
   ),
   unproven('identity.companyNumbers.IN_TAN', null, 'The shape in common use.'),
   unproven('identity.companyNumbers.IN_CIN', null, 'The shape in common use.'),
@@ -67,6 +79,11 @@ export const IN_SOURCES = [
   proven(
     'company.keepTimes.invoice',
     'https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter8/section36_v1.00.html',
+  ),
+  proven(
+    'company.logTime',
+    'https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter8/section36_v1.00.html',
+    '72 months after the due date of the yearly return, which is 31 December.',
   ),
   unproven(
     'company.withdrawal',

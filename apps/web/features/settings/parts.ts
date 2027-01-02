@@ -7,6 +7,7 @@ import { DataPart } from './data/DataPart';
 import { LogPart } from './log/LogPart';
 import { LookPart } from './look/LookPart';
 import { NumbersPart } from './numbers/NumbersPart';
+import { PaidPart } from './paid/PaidPart';
 import type { SettingsPartProps } from './part-props';
 import { RolesPart } from './roles/RolesPart';
 import { TeamPart } from './team/TeamPart';
@@ -16,8 +17,8 @@ export interface SettingsPart {
   readonly key: string;
   readonly group: 'company' | 'people' | 'safety';
   readonly label: (t: Translate) => TranslatedText;
-  /** Who may open it; without one everybody. */
-  readonly right?: Right;
+  /** Any one of them opens it; without one everybody does. */
+  readonly rights?: readonly Right[];
   readonly Body: ComponentType<SettingsPartProps>;
   /** What the part shows beside its form (`Beside`), or a list over the whole width. */
   readonly shape?: 'beside' | 'wide';
@@ -32,7 +33,7 @@ export const settingsParts: readonly SettingsPart[] = [
     key: 'company',
     group: 'company',
     label: (t) => t('settings.company'),
-    right: 'company.edit',
+    rights: ['company.edit', 'company.numbers'],
     Body: CompanyPart,
     shape: 'beside',
   },
@@ -40,7 +41,7 @@ export const settingsParts: readonly SettingsPart[] = [
     key: 'look',
     group: 'company',
     label: (t) => t('settings.look'),
-    right: 'company.edit',
+    rights: ['company.edit'],
     Body: LookPart,
     shape: 'beside',
   },
@@ -48,8 +49,15 @@ export const settingsParts: readonly SettingsPart[] = [
     key: 'numbers',
     group: 'company',
     label: (t) => t('settings.numbers'),
-    right: 'company.edit',
+    rights: ['company.numbers'],
     Body: NumbersPart,
+  },
+  {
+    key: 'paid',
+    group: 'company',
+    label: (t) => t('settings.paid'),
+    rights: ['books.see'],
+    Body: PaidPart,
   },
   {
     key: 'team',
@@ -62,7 +70,7 @@ export const settingsParts: readonly SettingsPart[] = [
     key: 'roles',
     group: 'people',
     label: (t) => t('settings.roles'),
-    right: 'role.manage',
+    rights: ['role.manage'],
     Body: RolesPart,
     shape: 'wide',
   },
@@ -70,7 +78,7 @@ export const settingsParts: readonly SettingsPart[] = [
     key: 'log',
     group: 'safety',
     label: (t) => t('settings.log'),
-    right: 'log.see',
+    rights: ['log.see'],
     Body: LogPart,
     shape: 'wide',
   },
@@ -78,7 +86,7 @@ export const settingsParts: readonly SettingsPart[] = [
     key: 'data',
     group: 'safety',
     label: (t) => t('settings.data'),
-    right: 'company.edit',
+    rights: ['company.edit'],
     Body: DataPart,
   },
 ];

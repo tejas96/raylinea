@@ -76,7 +76,6 @@
   --color-sidebar-hover: var(--nav-hover);
   --color-sidebar-accent: var(--nav-active);
   --color-sidebar-accent-foreground: var(--on-nav-active);
-  --color-sidebar-logo-tile: var(--nav-logo-tile);
   /* A control's fill, and the fill of one that is off (primitives/Ground). */
   --color-control: var(--rl-control-fill);
   --color-control-off: var(--rl-control-fill-disabled);

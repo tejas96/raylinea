@@ -63,11 +63,18 @@ export class ProfileService implements OnModuleInit {
     const lists = Object.entries({ mutedNotices, browserNotices, mailNotices, putAway }).flatMap(
       ([list, names]) => (names === undefined ? [] : [[list, [...new Set<string>(names)]]]),
     );
-    if (lists.length > 0 && actor !== null && ownMemberId !== null) {
-      await this.db.write(actor.companyId, (tx) =>
-        changeOwn(tx, actor.companyId, ownMemberId, Object.fromEntries(lists)),
+    if (lists.length === 0 || actor === null || ownMemberId === null) return;
+    // What the screen shows then is the teammate's list: saved, it would take the place of one's own.
+    if (actor.acting !== null) {
+      throw new ContractException(
+        'FORBIDDEN',
+        'Work as yourself to change this.',
+        HttpStatus.FORBIDDEN,
       );
     }
+    await this.db.write(actor.companyId, (tx) =>
+      changeOwn(tx, actor.companyId, ownMemberId, Object.fromEntries(lists)),
+    );
   }
 
   async changeLogin(
@@ -106,7 +113,7 @@ export class ProfileService implements OnModuleInit {
       if (own.photoFileId === fileId) return null;
       if (fileId !== null) {
         const subject = { kind: 'member', id: memberId } as const;
-        await hangFile(tx, companyId, { fileId, kind: 'photo', subject });
+        await hangFile(tx, companyId, { fileId, kind: 'photo', subject, by: actor.memberId });
       }
       await changeOwn(tx, companyId, memberId, {
         photoFileId: fileId,

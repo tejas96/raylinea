@@ -39,6 +39,10 @@ export const companyProfile = pgTable(
       .$type<Readonly<Record<string, string>>>()
       .notNull()
       .default({}),
+    /** The company said that it has none, so nobody asks again. */
+    hasNoTaxNumber: boolean('has_no_tax_number').notNull().default(false),
+    /** Doubts about its numbers that somebody answered with a clear yes (`NumberDoubt.key`). */
+    answeredDoubts: text('answered_doubts').array().notNull().default([]),
     phoneE164: text('phone_e164'),
     email: text('email'),
     website: text('website'),

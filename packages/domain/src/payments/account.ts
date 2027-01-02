@@ -1,5 +1,6 @@
 import type { PackLabel } from '../format/languages';
 import { passesCheck } from '../identity/check-digits';
+import { hiddenNumber } from '../identity/number-check';
 import type { AccountField, PaymentsPack } from './pack';
 
 export type AccountProblem =
@@ -30,6 +31,20 @@ function problemOf(field: AccountField, value: string): AccountProblem | null {
     return { field: name, reason: 'malformed', format };
   }
   return passesCheck(check, value) ? null : { field: name, reason: 'wrongCheck', format };
+}
+
+/** An account for who may not read its number: the hidden fields show their last signs. */
+export function shownAccount(
+  pack: PaymentsPack,
+  values: Readonly<Record<string, string>>,
+): Readonly<Record<string, string>> {
+  const hidden = pack.accountFields.filter(({ isHidden }) => isHidden).map(({ name }) => name);
+  return Object.fromEntries(
+    Object.entries(values).map(([name, value]) => [
+      name,
+      hidden.includes(name) ? hiddenNumber(value) : value,
+    ]),
+  );
 }
 
 /** A bank account as its market writes one: what is stored, and what is wrong with it. */

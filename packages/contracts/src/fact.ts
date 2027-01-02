@@ -19,7 +19,7 @@ const knownFactSchema = z.object({
 export const factBookSchema = z.record(knownFactSchema);
 export type FactBookRead = z.infer<typeof factBookSchema>;
 
-export const factContract = c.router(
+export const factRoutes = c.router(
   {
     read: {
       method: 'GET',

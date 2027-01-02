@@ -23,7 +23,7 @@ export class CompanyController {
   @RouteAccessMap(companyContract, {
     create: 'signed-in',
     read: 'member',
-    change: 'company.edit',
+    change: { anyOf: ['company.edit', 'company.numbers'] },
     changeMarket: 'owner',
     download: 'owner',
     askDownload: 'owner',
@@ -33,7 +33,7 @@ export class CompanyController {
   handler(@Req() req: Request) {
     return tsRestHandler(companyContract, {
       create: async ({ body }) => {
-        await this.companies.create(signedInOf(req), body.name, body.marketCode);
+        await this.companies.create(signedInOf(req), body);
         const signedIn = await this.sessions.reread(sessionSecretOf(req), traceOf(req));
         return { status: 201, body: await this.me.of(signedIn) };
       },

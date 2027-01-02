@@ -2,9 +2,9 @@
 import type { Invitation, SecretLink } from '@raylinea/contracts';
 import { useInvitationActs, useInvitations } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
-import { Button, Dialog, Menu, SettingRow, Text, useFormat, useToast } from '@raylinea/ui';
+import { Button, Dialog, Menu, SettingRow, Text, useToast } from '@raylinea/ui';
 import { useState } from 'react';
-import { useRefusal, useRoleName, useWhen } from '../../shared';
+import { useMoment, useRefusal, useRoleName } from '../../shared';
 import { SendLink } from './SendLink';
 
 /** Who was asked and has not come yet. A link is shown once, so another one is made to send it again. */
@@ -40,14 +40,13 @@ interface InvitationRowProps {
 
 function InvitationRow({ invitation, onSent }: InvitationRowProps) {
   const t = useT();
-  const format = useFormat();
-  const whenOf = useWhen();
+  const { dayOf, momentOf } = useMoment();
   const roleName = useRoleName();
   const say = useRefusal();
   const toast = useToast();
   const { renew, revoke } = useInvitationActs();
   const { id, name, role, sentAt, expiresAt, isExpired } = invitation;
-  const values = { role: roleName(role), when: whenOf(sentAt) };
+  const values = { role: roleName(role), when: momentOf(sentAt, 'inText') };
   const again = async (): Promise<void> => {
     const answer = await renew.run(id);
     if (answer.kind === 'failed') toast.say({ tone: 'danger', title: say(answer.error) });
@@ -65,7 +64,7 @@ function InvitationRow({ invitation, onSent }: InvitationRowProps) {
       about={
         isExpired
           ? t('team.inviteOver', values)
-          : t('team.inviteOpen', { ...values, day: format.date(expiresAt) })
+          : t('team.inviteOpen', { ...values, day: dayOf(expiresAt, 'inText') })
       }
     >
       <Button

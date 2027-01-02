@@ -3,16 +3,26 @@ import type { Notice, TranslatedText } from '@raylinea/contracts';
 import { ALL_NOTICE_KINDS, type NoticeKind } from '@raylinea/domain';
 import { noticeText } from '@raylinea/i18n';
 import { useT } from '@raylinea/i18n/react';
-import { type ShellGlyphName, useFormat } from '@raylinea/ui';
+import type { ShellGlyphName } from '@raylinea/ui';
+import { useMoment } from '../../shared';
 
 const GLYPHS: Readonly<Record<NoticeKind, ShellGlyphName>> = {
   'task.given': 'check',
   'task.due': 'clock',
   'task.teamDue': 'clock',
   'task.done': 'circle-check',
+  'task.commented': 'comment',
+  'task.fileAdded': 'document',
+  'task.moved': 'calendar',
+  'task.returned': 'undo',
+  'task.deleted': 'trash',
   'team.joined': 'user-plus',
   'team.inviteExpired': 'send',
   'team.roleGiven': 'shield',
+  'team.workHandedOver': 'check',
+  'auth.passwordForgotten': 'lock',
+  'company.accountChanged': 'wallet',
+  'company.registrationEnding': 'clock',
   'company.downloadReady': 'download',
   'company.deletionAsked': 'alert-triangle',
 };
@@ -23,7 +33,7 @@ export function useNoticeFace(): (notice: Notice) => {
   readonly title: TranslatedText;
 } {
   const t = useT();
-  const format = useFormat();
+  const { dayOf } = useMoment();
   return ({ kind, subject, actorName, facts }) => {
     const known = ALL_NOTICE_KINDS.find((each) => each === kind);
     return {
@@ -34,7 +44,7 @@ export function useNoticeFace(): (notice: Notice) => {
           who: actorName ?? '',
           label: subject.label ?? '',
           facts,
-          writeDay: (day) => format.date(day),
+          writeDay: (day) => dayOf(day, 'inText'),
         }) ?? t('history.unknown'),
     };
   };

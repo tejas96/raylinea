@@ -2,9 +2,11 @@
 import type { MarketRules } from '@raylinea/data/react';
 import { MEASUREMENT_SYSTEMS } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { SegmentedControl, Select, SettingRow, useFormat } from '@raylinea/ui';
+import { Combobox, SegmentedControl, Select, SettingRow, useFormat } from '@raylinea/ui';
+import { useState } from 'react';
 import { FormSection } from './FormSection';
 import type { CompanyForm } from './use-company-form';
+import { placeOfZone } from './zone-place';
 
 interface CompanyWaysProps {
   readonly value: CompanyForm;
@@ -16,7 +18,6 @@ interface CompanyWaysProps {
 export function CompanyWays({ value, set, rules }: CompanyWaysProps) {
   const t = useT();
   const format = useFormat();
-  const zones = Intl.supportedValuesOf('timeZone');
   return (
     <FormSection name={t('settings.ways')}>
       <div>
@@ -52,15 +53,60 @@ export function CompanyWays({ value, set, rules }: CompanyWaysProps) {
           ) : null}
         </SettingRow>
         <SettingRow name={t('field.timeZone')} about={t('settings.timeZoneWhat')}>
-          <Select
-            ariaLabel={t('field.timeZone')}
-            density="functional"
+          <ZoneSelect
             value={value.timeZone}
             onChange={(timeZone) => set({ timeZone })}
-            options={zones.includes(value.timeZone) ? zones : [value.timeZone, ...zones]}
+            own={rules.pack.formats.timeZones}
           />
         </SettingRow>
       </div>
     </FormSection>
+  );
+}
+
+/** No zone is called so. */
+const OTHER = 'other';
+
+interface ZoneSelectProps {
+  readonly value: string;
+  readonly onChange: (zone: string) => void;
+  /** The zones of the country, which stand first. */
+  readonly own: readonly string[];
+}
+
+/** The zones of the country, and behind "Another one" all of the world, found by typing. */
+function ZoneSelect({ value, onChange, own }: ZoneSelectProps) {
+  const t = useT();
+  const [isAll, setAll] = useState(false);
+  const near = own.includes(value) ? own : [value, ...own];
+  if (isAll) {
+    return (
+      <Combobox
+        label={t('settings.zoneAny')}
+        placeholder={t('settings.zoneType')}
+        value={null}
+        onChange={(zone) => {
+          if (zone === null) return;
+          onChange(zone.value);
+          setAll(false);
+        }}
+        options={Intl.supportedValuesOf('timeZone').map((zone) => ({
+          value: zone,
+          label: zone.replaceAll('_', ' '),
+        }))}
+      />
+    );
+  }
+  return (
+    <Select
+      ariaLabel={t('field.timeZone')}
+      density="functional"
+      value={value}
+      onChange={(zone) => (zone === OTHER ? setAll(true) : onChange(zone))}
+      options={[
+        ...near.map((zone) => ({ value: zone, label: placeOfZone(zone) })),
+        { value: OTHER, label: t('settings.zoneOther') },
+      ]}
+    />
   );
 }

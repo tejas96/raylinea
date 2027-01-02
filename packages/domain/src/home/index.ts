@@ -15,8 +15,18 @@ export type HomeLineKind = (typeof HOME_LINES)[number];
 export const HOME_GROUPS = ['late', 'today', 'others'] as const;
 export type HomeGroup = (typeof HOME_GROUPS)[number];
 
-/** What a person can put away for good: the first days, one step of them, the tour, the to-do button. */
-export const PUT_AWAY = ['firstDays', 'tour', 'taskButton', ...HOME_STEPS] as const;
+/**
+ * What a person can put away for good: the first days, one step of them, the line that says they are over,
+ * the welcome of somebody who was asked in, the tour, the to-do button.
+ */
+export const PUT_AWAY = [
+  'firstDays',
+  'ready',
+  'welcome',
+  'tour',
+  'taskButton',
+  ...HOME_STEPS,
+] as const;
 export type PutAway = (typeof PUT_AWAY)[number];
 
 /** As many as a person reads in one look; the rest stand behind "all". */

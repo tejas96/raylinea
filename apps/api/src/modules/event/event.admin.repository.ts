@@ -1,12 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { companyProfile, type Db, event, notice } from '@raylinea/db';
-import { and, eq, exists, sql } from 'drizzle-orm';
+import { companyProfile, type Db, event, notice, tenant } from '@raylinea/db';
+import { PROOF_EVENT_TYPES } from '@raylinea/domain';
+import { and, eq, exists, lt, notInArray, or, sql } from 'drizzle-orm';
 import { systemActor } from '../../common/auth/actor';
 import { ADMIN_DB } from '../../common/db/admin.token';
 import { recordEvent } from '../../common/events/event.repository';
 
-const isOver = (now: Date) =>
-  sql`${event.at} < ${now.toISOString()}::timestamptz - make_interval(days => ${companyProfile.logDays})`;
+const isProof = [...PROOF_EVENT_TYPES];
 
 /** The log only grows for everybody else: its old lines go by this path alone. */
 @Injectable()
@@ -15,6 +15,7 @@ export class EventAdminRepository {
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
   async withOld(now: Date): Promise<string[]> {
+    const isOver = sql`${event.at} < ${now.toISOString()}::timestamptz - make_interval(days => ${companyProfile.logDays})`;
     const rows = await this.db
       .select({ id: companyProfile.tenantId })
       .from(companyProfile)
@@ -23,14 +24,31 @@ export class EventAdminRepository {
           this.db
             .select({ id: event.id })
             .from(event)
-            .where(and(eq(event.tenantId, companyProfile.tenantId), isOver(now))),
+            .where(and(eq(event.tenantId, companyProfile.tenantId), isOver)),
         ),
       );
     return rows.map(({ id }) => id);
   }
 
-  /** Deletes what is older than the company keeps, and writes down how much it was. */
-  async clear(companyId: string, now: Date): Promise<void> {
+  async companyOf(companyId: string) {
+    const [row] = await this.db
+      .select({
+        marketCode: tenant.marketCode,
+        timeZone: companyProfile.timeZone,
+        moneyYearStartMonth: companyProfile.moneyYearStartMonth,
+      })
+      .from(tenant)
+      .innerJoin(companyProfile, eq(companyProfile.tenantId, tenant.id))
+      .where(eq(tenant.id, companyId));
+    if (row === undefined) throw new Error('a company has no profile');
+    return row;
+  }
+
+  /**
+   * Deletes what is older than the company keeps, and writes down how much it was. A line about money or a
+   * paper also has to be older than `provenSince`: the law asks for it longer than most companies choose.
+   */
+  async clear(companyId: string, now: Date, provenSince: Date): Promise<void> {
     await this.db.transaction(async (tx) => {
       const [profile] = await tx
         .select({ logDays: companyProfile.logDays, name: companyProfile.brandName })
@@ -43,7 +61,13 @@ export class EventAdminRepository {
         .where(and(eq(notice.tenantId, companyId), sql`${notice.createdAt} < ${before}`));
       const { count } = await tx
         .delete(event)
-        .where(and(eq(event.tenantId, companyId), sql`${event.at} < ${before}`));
+        .where(
+          and(
+            eq(event.tenantId, companyId),
+            sql`${event.at} < ${before}`,
+            or(notInArray(event.type, isProof), lt(event.at, provenSince)),
+          ),
+        );
       if (count === 0) return;
       await recordEvent(tx, systemActor(companyId), {
         type: 'log.cleared',

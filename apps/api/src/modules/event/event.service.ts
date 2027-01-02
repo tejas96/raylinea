@@ -12,9 +12,12 @@ import {
   deviceNameOf,
   type EventType,
   formatClockAt,
+  instantOf,
   isEventType,
+  LOG_FILE_LINES_MAX,
   type PlainValue,
   packOnTenantTime,
+  provenFrom,
   type Right,
   withoutMoney,
 } from '@raylinea/domain';
@@ -33,8 +36,6 @@ import { type EventRow, readLog, readLogPortion, readTimeline } from './event.re
 const LOG_ONLY: readonly string[] = ['company', 'member', 'role', 'invitation', 'session'];
 
 const PORTION = 1_000;
-/** More rows than any spreadsheet is read with; a narrower filter gets the rest. */
-const ROWS_MAX = 50_000;
 
 function timelineWire(row: EventRow, reader: ReadonlySet<Right>): TimelineEvent {
   const changes = withoutMoney(row.changes, reader);
@@ -98,8 +99,21 @@ export class EventService implements OnModuleInit {
       name: 'log.clear',
       every: 'day',
       due: (now) => this.all.withOld(now),
-      run: (companyId, now) => this.all.clear(companyId, now),
+      run: async (companyId, now) =>
+        this.all.clear(companyId, now, await this.provenSince(companyId, now)),
     });
+  }
+
+  /** From here on a line about money or a paper stays, whatever the company chose. */
+  private async provenSince(companyId: string, now: Date): Promise<Date> {
+    const { marketCode, timeZone, moneyYearStartMonth } = await this.all.companyOf(companyId);
+    const market = await this.markets.packOf(marketCode);
+    // Without the country's rule nothing is thrown away that it could ask for.
+    if (market === null) return new Date(0);
+    const { company, tax } = market.pack;
+    const opens = moneyYearStartMonth ?? tax.fiscalYearStartMonth;
+    const day = provenFrom(company.logTime, dayAt({ timeZone }, now), opens);
+    return new Date(instantOf({ timeZone }, day, 0));
   }
 
   timeline(
@@ -131,16 +145,18 @@ export class EventService implements OnModuleInit {
     const lines: string[][] = [];
     await this.db.write(companyId, async (tx) => {
       let last: EventRow | null = null;
-      while (lines.length < ROWS_MAX) {
+      while (lines.length < LOG_FILE_LINES_MAX) {
         const portion: EventRow[] = await readLogPortion(tx, actor, filter, last, PORTION);
         for (const row of portion) lines.push(write.line(row));
         last = portion.at(-1) ?? null;
         if (portion.length < PORTION) break;
       }
+      const count = lines.length;
+      if (count >= LOG_FILE_LINES_MAX) lines.push([write.end]);
       await recordEvent(tx, actor, {
         type: 'log.exported',
         subject: { id: companyId, label: null },
-        facts: { count: lines.length },
+        facts: { count },
       });
     });
     return { name: write.name, csv: csvOf([write.head, ...lines]) };
@@ -169,6 +185,7 @@ export class EventService implements OnModuleInit {
     };
     return {
       name: `${t('log.file', { day: dayAt(pack, Date.now()) })}.csv`,
+      end: t('log.fileEnds', { count: LOG_FILE_LINES_MAX }),
       head: [
         t('log.when'),
         t('log.who'),

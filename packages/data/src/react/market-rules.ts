@@ -6,16 +6,29 @@ import {
   type AddressProblem,
   addressLines,
   addressProblems,
+  type CompanyPaper,
   checkAccount,
   checkOfficialNumber,
+  checkRegistration,
+  companyPaper,
+  dayAt,
   isPhone,
+  isRegistrationOver,
   type MarketPack,
   missingAddressParts,
+  type NumberBook,
   type NumberCheck,
+  type NumberDoubt,
+  type NumberedFirm,
+  numberDoubts,
   type OfficialNumber,
   type PackLabel,
   type Read,
+  type Registration,
+  type RegistrationProblem,
   type TermName,
+  type ToldByNumbers,
+  toldByNumbers,
 } from '@raylinea/domain';
 import { useMemo } from 'react';
 import { useCompanyPack } from './market';
@@ -25,6 +38,8 @@ export interface MarketTerm {
   readonly label: PackLabel;
   readonly name: string;
 }
+
+type Values = Readonly<Record<string, string>>;
 
 /** What a form asks of the company's market while a person types. The server asks the same again. */
 export interface MarketRules {
@@ -36,10 +51,29 @@ export interface MarketRules {
   readonly missingAddressParts: (address: Address) => readonly AddressPart[];
   readonly addressLines: (address: Address) => readonly string[];
   readonly isPhone: (e164: string) => boolean;
-  readonly checkAccount: (typed: Readonly<Record<string, string>>) => AccountCheck;
+  readonly checkAccount: (typed: Values) => AccountCheck;
+  /** What the numbers of a firm say by themselves: its state, its PAN, and what kind of holder it is. */
+  readonly toldByNumbers: (numbers: Values) => ToldByNumbers;
+  /** What does not fit together in them and was not answered for. A person is asked about each. */
+  readonly numberDoubts: (
+    firm: NumberedFirm,
+    answered: readonly string[],
+  ) => readonly NumberDoubt[];
+  readonly registrationProblems: (typed: Registration) => readonly RegistrationProblem[];
+  /** Whether its last day is over, on the company's clock. */
+  readonly isOver: (registration: Pick<Registration, 'validUntil'>) => boolean;
+  /** Which numbers stand where on a paper of the company. */
+  readonly paperOf: (company: Parameters<typeof companyPaper>[1]) => CompanyPaper;
 }
 
+const bookOf = ({ tax, identity, address }: MarketPack): NumberBook => ({
+  specs: [...tax.registrationTypes, ...identity.companyNumbers],
+  regions: address.regions,
+});
+
 function rulesOf(pack: MarketPack): MarketRules {
+  const book = bookOf(pack);
+  const today = () => dayAt(pack.formats, Date.now());
   return {
     pack,
     term: (name) => {
@@ -52,6 +86,12 @@ function rulesOf(pack: MarketPack): MarketRules {
     addressLines: (address) => addressLines(pack.address, address),
     isPhone: (e164) => isPhone(pack.formats, e164),
     checkAccount: (typed) => checkAccount(pack.payments, typed),
+    toldByNumbers: (numbers) => toldByNumbers(book, numbers),
+    numberDoubts: (firm, answered) => numberDoubts(book, firm, answered),
+    registrationProblems: (typed) =>
+      checkRegistration(pack.identity.registrations, pack.address.regions, typed).problems,
+    isOver: (registration) => isRegistrationOver(registration, today()),
+    paperOf: (company) => companyPaper(pack, company, today()),
   };
 }
 

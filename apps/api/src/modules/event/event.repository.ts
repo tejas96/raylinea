@@ -1,7 +1,7 @@
 import type { LogFilter, PaginationQuery } from '@raylinea/contracts';
 import { event } from '@raylinea/db';
 import { eventTypesOf, type SubjectKind } from '@raylinea/domain';
-import { and, desc, eq, inArray, or, type SQL, sql } from 'drizzle-orm';
+import { and, eq, inArray, or, type SQL, sql } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import type { Actor } from '../../common/auth/actor';
 import type { CompanyTx } from '../../common/db/company-db';
@@ -9,7 +9,8 @@ import { holdsText } from '../../common/db/list-clauses';
 
 export type EventRow = typeof event.$inferSelect;
 
-const newestFirst = [desc(event.at), desc(event.id)];
+/** As the index `event_tenant_at_idx` has it, or a big log is sorted whole for each page. */
+const newestFirst = [sql`${event.at} desc nulls last`, sql`${event.id} desc nulls last`];
 
 /** The records whose history is more than their own events: what hangs on them is in it too. */
 const BRANCHES: Readonly<Partial<Record<SubjectKind, AnyPgColumn>>> = {
@@ -54,7 +55,7 @@ export function readTimeline(
 }
 
 function logWhere({ companyId, timeZone }: Actor, filter: LogFilter): SQL | undefined {
-  const { search, memberId, subjectKind, subjectId, area, action, from, to } = filter;
+  const { search, fields, memberId, subjectKind, subjectId, area, action, from, to } = filter;
   const midnight = (day: string) => sql`(${day}::date::timestamp at time zone ${timeZone})`;
   const types =
     area === undefined && action === undefined ? null : [...eventTypesOf({ area, action })];
@@ -62,7 +63,12 @@ function logWhere({ companyId, timeZone }: Actor, filter: LogFilter): SQL | unde
     eq(event.tenantId, companyId),
     search === undefined || search === ''
       ? undefined
-      : holdsText([event.subjectLabel, event.actorName, event.actingName], search),
+      : or(
+          holdsText([event.subjectLabel, event.actorName, event.actingName], search),
+          fields === undefined
+            ? undefined
+            : sql`${event.changes} ?| string_to_array(${fields}, ',')`,
+        ),
     memberId === undefined
       ? undefined
       : or(eq(event.actorId, memberId), eq(event.actingId, memberId)),

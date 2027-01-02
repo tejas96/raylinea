@@ -20,7 +20,7 @@ A module adds itself in `onModuleInit`, and `common/` never names one. `modules/
 - `Subjects`: how another module reads your record's name, and whether the actor may see it. To-dos, files and histories ask it.
 - `SearchSources`: the search box. `OpenWork`: what is handed over when a person leaves.
 - `makeTask` (`modules/task/task.public.ts`): a to-do that a rule writes, once for each `sourceKey`.
-- `hangFile` (`modules/file/file.public.ts`): ties an uploaded file to your record.
+- `hangFile` (`modules/file/file.public.ts`): ties an uploaded file to your record. Only the person who sent it can hang it (`by`). A kind with `lifeMs` is taken away by itself.
 - `HomeSteps`, `HomeLines`, `WaitingCounts` (`common/home`): a step of the first days, what a person has to do today, and the count behind a page's line in the menu. Their names are lines in `packages/domain/src/home/`.
 - `FactSources` (`common/facts`): what is known of your record, for conditions, prices and templates. The names are lines in `packages/domain/src/facts/`; `GET /facts/…` shows them, without those of a right the reader lacks.
 - `NumberService.giver` (`modules/number/number.public.ts`): the next number of a paper, without a gap. Ask for it before the transaction, call it inside, before you lock a row. Your table has a unique key of company, kind and number.
@@ -47,7 +47,7 @@ A module adds itself in `onModuleInit`, and `common/` never names one. `modules/
 - A job that is no event's: `recordOutboxEvent(tx, …)` in the same transaction.
 - One browser has one session and many windows. The caller says in `x-member-id` whom its window shows, and the guard answers 409 `SEAT_MOVED` when that is not the session's member. `any-seat` is only for a route that moves the session.
 - The secret of a link goes through `secretLink` (`common/web-links.ts`), behind the `#`: never in a path or a query.
-- `RouteAccessMap` takes `public`, `own-password`, `any-seat`, `signed-in`, `member`, `owner`, a right, or a page with a right. A refusal is an event too.
+- `RouteAccessMap` takes `public`, `own-password`, `any-seat`, `signed-in`, `member`, `owner`, a right, `anyOf` some rights, or a page with a right. Who holds a right now: `rightHolders` (`common/db`). A refusal is an event too.
 - What an actor does is checked with `actor.rights`, what they hand on to anybody (a role, an invite, a way into a login) with `actor.grants`. They differ while somebody works as a teammate. Who stands for a thing later (who sent it, who set it) is `ownIdOf(actor)`.
 - What changes a person's login, companies or role ends the ways into that login: `endOpenings` (`modules/auth/auth.public.ts`).
 - A field of `changes` or `facts` that holds money ends in `Amount`. Whatever shows `changes` or `facts` passes them through `withoutMoney` (`domain`) first. A password or a token in one stops the write.

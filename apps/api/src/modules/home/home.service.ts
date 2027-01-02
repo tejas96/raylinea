@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Home, HomeCounts, Waiting } from '@raylinea/contracts';
-import { HOME_GROUPS, HOME_STEPS, type HomeGroup, inHomeOrder } from '@raylinea/domain';
+import { HOME_GROUPS, HOME_STEPS, inHomeOrder } from '@raylinea/domain';
 import type { Actor } from '../../common/auth/actor';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
 import {
@@ -8,6 +8,7 @@ import {
   HomeLines,
   HomeSteps,
   WaitingCounts,
+  Welcomes,
 } from '../../common/home/home-sources';
 
 /** The first page. What stands on it each part of the product says itself. */
@@ -19,11 +20,13 @@ export class HomeService {
     @Inject(HomeSteps) private readonly steps: HomeSteps,
     @Inject(HomeLines) private readonly lines: HomeLines,
     @Inject(WaitingCounts) private readonly counts: WaitingCounts,
+    @Inject(Welcomes) private readonly welcomes: Welcomes,
   ) {}
 
   read(actor: Actor, limit: number): Promise<Home> {
     return this.db.read(actor.companyId, async (tx) => ({
       steps: await this.stepsOf(tx, actor),
+      welcome: await this.welcomeOf(tx, actor),
       ...(await this.linesOf(tx, actor, limit)),
     }));
   }
@@ -41,6 +44,14 @@ export class HomeService {
     });
   }
 
+  private async welcomeOf(tx: CompanyTx, actor: Actor): Promise<Home['welcome']> {
+    for (const source of this.welcomes.all()) {
+      const welcome = await source.read(tx, actor);
+      if (welcome !== null) return welcome;
+    }
+    return null;
+  }
+
   /** In the order of the list, whichever module started first. */
   private async stepsOf(tx: CompanyTx, actor: Actor): Promise<Home['steps']> {
     const found: Home['steps'] = [];
@@ -55,11 +66,14 @@ export class HomeService {
   private async linesOf(tx: CompanyTx, actor: Actor, limit: number) {
     const answers: Awaited<ReturnType<HomeLineSource['read']>>[] = [];
     for (const source of this.lines.all()) answers.push(await source.read(tx, actor, limit));
-    const sumOf = (group: HomeGroup) => answers.reduce((sum, { counts }) => sum + counts[group], 0);
+    const sumOf = (group: keyof HomeCounts) =>
+      answers.reduce((sum, { counts }) => sum + counts[group], 0);
     const counts: HomeCounts = {
       late: sumOf('late'),
       today: sumOf('today'),
       others: sumOf('others'),
+      tomorrow: sumOf('tomorrow'),
+      noDay: sumOf('noDay'),
     };
     const placed = answers.flatMap(({ lines }) =>
       lines.map((line) => ({

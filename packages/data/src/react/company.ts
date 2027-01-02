@@ -1,6 +1,6 @@
 'use client';
 import type { CompanyDownload, CompanyProfile } from '@raylinea/contracts';
-import { BRAND_COLOUR_PATTERN, isPaleOnPaper, type Read } from '@raylinea/domain';
+import { BRAND_COLOUR_PATTERN, isPaleOnPaper, type Read, zoneName } from '@raylinea/domain';
 import { useCompanyRead } from './company-read';
 import { useRepositories } from './context';
 import { useEntry, useWrite } from './write';
@@ -12,10 +12,12 @@ export function useCompany(): Read<CompanyProfile> {
   return useCompanyRead(['company'], company.read);
 }
 
-/** Makes a company and enters it. */
+/** Makes a company and enters it. Its clock starts as the founder's device has it, where the country has that zone. */
 export function useCreateCompany() {
   const { company } = useRepositories();
-  return useEntry(company.create);
+  return useEntry((typed: { readonly name: string; readonly marketCode: string }) =>
+    company.create({ ...typed, timeZone: zoneName() }),
+  );
 }
 
 export function useChangeCompany() {

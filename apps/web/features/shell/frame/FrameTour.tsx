@@ -13,9 +13,11 @@ export function FrameTour({ open, onEnd }: { open: boolean; onEnd: () => void })
       skip={t('tour.skip')}
       done={t('tour.done')}
       steps={[
+        // On a phone the lines of the menu stand behind one button, so the button is the part to know.
+        { key: 'menu', places: ['menu-button'], title: t('tour.menu'), text: t('tour.menuWhat') },
         {
           key: 'home',
-          places: ['menu-home', 'menu-button'],
+          places: ['menu-home'],
           title: t('tour.home'),
           text: t('tour.homeWhat'),
         },

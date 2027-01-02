@@ -44,6 +44,9 @@ export function isVouched(invite: {
   );
 }
 
+/** When a colleague was here last is for who looks after the team, and no news for everybody. */
+const mayWatch = (actor: Actor, isMe: boolean) => isMe || actor.rights.has('team.manage');
+
 export function memberWire(actor: Actor, { member, role }: Seat): Member {
   const { rights } = permissionsOf(role, member.isOwner);
   const isMe = member.id === actor.memberId;
@@ -58,7 +61,8 @@ export function memberWire(actor: Actor, { member, role }: Seat): Member {
     isMe,
     isOn: member.offAt === null,
     joinedAt: member.joinedAt.toISOString(),
-    lastSeenAt: member.lastSeenAt?.toISOString() ?? null,
+    lastSeenAt: mayWatch(actor, isMe) ? (member.lastSeenAt?.toISOString() ?? null) : null,
+    showsLastSeen: mayWatch(actor, isMe),
     version: member.version,
     may: {
       change:

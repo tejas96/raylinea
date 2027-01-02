@@ -1,6 +1,7 @@
 /** One person's login: how it is named, its password, and how long links and sessions live. */
 export { type DeviceName, deviceNameOf } from './device';
 export { emailOf, type Login, loginOf } from './login';
+export { mailMeant } from './mail-slips';
 export {
   DELETION_WAIT_MS,
   INVITE_LINK_LIFE_MS,

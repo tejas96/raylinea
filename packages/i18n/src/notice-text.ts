@@ -20,16 +20,46 @@ function roleIn(t: Translate, { role }: ToldNotice['facts']): string {
   return ready === undefined ? String(role ?? '') : t(`role.${ready}`);
 }
 
+const SHORT = 120;
+
+/** What somebody wrote, as far as one line of a list holds it. */
+function shortOf(text: unknown): string {
+  const whole = String(text ?? '');
+  return whole.length > SHORT ? `${whole.slice(0, SHORT).trimEnd()}…` : whole;
+}
+
 const SENTENCES: Readonly<Record<NoticeKind, (t: Translate, told: ToldNotice) => TranslatedText>> =
   {
     'task.given': (t, { who, label }) => t('notice.task.given', { who, label }),
     'task.due': (t, { label }) => t('notice.task.due', { label }),
     'task.teamDue': (t, { label }) => t('notice.task.teamDue', { label }),
     'task.done': (t, { who, label }) => t('notice.task.done', { who, label }),
+    'task.commented': (t, { who, label, facts }) =>
+      t('notice.task.commented', { who, label, text: shortOf(facts.text) }),
+    'task.fileAdded': (t, { who, label, facts }) =>
+      t('notice.task.fileAdded', { who, label, count: Number(facts.count ?? 1) }),
+    'task.moved': (t, { who, label, facts, writeDay }) =>
+      typeof facts.day === 'string'
+        ? t('notice.task.moved', { who, label, day: writeDay(facts.day) })
+        : t('notice.task.movedAway', { who, label }),
+    'task.returned': (t, { who, label, facts }) =>
+      t('notice.task.returned', { who, label, text: shortOf(facts.text) }),
+    'task.deleted': (t, { who, label }) => t('notice.task.deleted', { who, label }),
+    'team.workHandedOver': (t, { label, facts }) =>
+      t('notice.team.workHandedOver', { label, count: Number(facts.count ?? 0) }),
     'team.joined': (t, { who }) => t('notice.team.joined', { who }),
     'team.inviteExpired': (t, { label }) => t('notice.team.inviteExpired', { label }),
     'team.roleGiven': (t, { who, facts }) =>
       t('notice.team.roleGiven', { who, role: roleIn(t, facts) }),
+    'auth.passwordForgotten': (t, { label }) => t('notice.auth.passwordForgotten', { label }),
+    'company.accountChanged': (t, { who, label, facts }) =>
+      t('notice.company.accountChanged', { who, label, account: String(facts.account ?? '') }),
+    'company.registrationEnding': (t, { label, facts, writeDay }) =>
+      t('notice.company.registrationEnding', {
+        label,
+        number: String(facts.number ?? ''),
+        day: writeDay(String(facts.day ?? '')),
+      }),
     'company.downloadReady': (t) => t('notice.company.downloadReady'),
     'company.deletionAsked': (t, { who, label, facts, writeDay }) =>
       t('notice.company.deletionAsked', { who, label, day: writeDay(String(facts.day ?? '')) }),

@@ -11,21 +11,18 @@ const STEPS = [
   { unit: 'minute', ms: MINUTE_MS },
 ] as const;
 
-/**
- * How long ago something was, in the reader's words: "3 days ago". It needs no market, so the door can
- * say it too, where no company is known yet.
- */
+/** How long ago something was, in the reader's words: "3 days ago". The door knows no company yet, so no clock of one. */
 export function useWhen(): (at: string) => string {
-  const { language } = useReader();
+  const { t, language } = useReader();
   return useCallback(
     (at: string) => {
       const words = new Intl.RelativeTimeFormat(`${language}-u-nu-latn`, { numeric: 'auto' });
       const ago = Date.parse(at) - Date.now();
       const step = STEPS.find(({ ms }) => Math.abs(ago) >= ms);
       return step === undefined
-        ? words.format(0, 'minute')
+        ? t('moment.now')
         : words.format(Math.trunc(ago / step.ms), step.unit);
     },
-    [language],
+    [t, language],
   );
 }

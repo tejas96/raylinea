@@ -1,9 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Task } from '@raylinea/contracts';
-import { dayAt, mayChangeTask, taskSection } from '@raylinea/domain';
+import { dayAt, mayChangeTask, mayDeleteTask, mayReturnTask, taskSection } from '@raylinea/domain';
 import type { Actor } from '../../common/auth/actor';
 import type { CompanyTx } from '../../common/db/company-db';
 import { memberFaces } from '../../common/db/versions';
+import { countOfSubjects } from '../../common/events/event.repository';
 import { type SubjectRef, Subjects } from '../../common/subjects/subjects';
 import type { TaskRow } from './task.repository';
 
@@ -38,6 +39,12 @@ export class TaskWriter {
       actor,
       rows.flatMap((row) => subjectOf(row) ?? []),
     );
+    const comments = await countOfSubjects(
+      tx,
+      actor.companyId,
+      'task.commented',
+      rows.map(({ id }) => id),
+    );
     const face = (id: string | null) => faces.get(id ?? '') ?? null;
     return rows.map((row) => {
       const subject = subjectOf(row);
@@ -57,7 +64,10 @@ export class TaskWriter {
         updatedAt: row.updatedAt.toISOString(),
         updatedByName: face(row.updatedBy)?.name ?? null,
         version: row.version,
+        commentCount: comments.get(row.id) ?? 0,
         mayChange: mayChangeTask(actor, row),
+        mayDelete: mayDeleteTask(actor, row),
+        mayReturn: mayReturnTask(actor, { ...row, isDone: row.doneAt !== null }),
       };
     });
   }

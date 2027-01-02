@@ -16,7 +16,7 @@ export interface MarketRepository {
 export function createMarketRepository(api: ApiClient): MarketRepository {
   return {
     list: async (signal) =>
-      (await answerOf(api.marketPack.list({ fetchOptions: { signal } }), 200)).items,
+      (await answerOf(api.market.list({ fetchOptions: { signal } }), 200)).items,
     async currentPack(marketCode, signal) {
       const { market, revision, publishedAt, version, ...pack } = await answerOf(
         api.marketPack.current({ params: { marketCode }, fetchOptions: { signal } }),

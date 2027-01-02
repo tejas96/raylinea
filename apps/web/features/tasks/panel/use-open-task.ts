@@ -1,9 +1,11 @@
 'use client';
 import type { Task } from '@raylinea/contracts';
 import { useTask, useTaskActs } from '@raylinea/data/react';
+import { TASK_TITLE_MAX } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { type ComboboxOption, useToast } from '@raylinea/ui';
-import { useCheck, useDraft } from '../../shared';
+import type { ComboboxOption } from '@raylinea/ui';
+import { useState } from 'react';
+import { useCheck, useSavedForm } from '../../shared';
 
 /** A to-do as its form holds it. */
 export interface TaskForm {
@@ -27,41 +29,53 @@ const formOf = ({ title, note, assignee, dueOn, dueTime }: Task): TaskForm => ({
 /** One to-do and what is typed over it. */
 export function useOpenTask(id: string) {
   const t = useT();
-  const toast = useToast();
   const read = useTask(id);
   const { change } = useTaskActs();
   const check = useCheck<'title'>();
   const task = read.kind === 'ready' ? read.value : null;
-  const draft = useDraft<TaskForm>(task === null ? EMPTY : formOf(task), { keepAs: `task:${id}` });
-
-  const send = async (version: number): Promise<void> => {
-    const { assignee, ...fields } = draft.changes;
-    const sent = { ...fields, ...(assignee == null ? {} : { assigneeId: assignee.value }) };
-    const answer = await change.run({ id, version, ...sent });
-    if (answer.kind !== 'done') return;
-    draft.reset();
-    toast.say({ tone: 'success', title: t('save.saved') });
-  };
+  /** The change that this person saved last, for the one quiet word about it. */
+  const [savedAs, setSavedAs] = useState<number | null>(null);
+  const form = useSavedForm<TaskForm>({
+    saved: task === null ? EMPTY : formOf(task),
+    version: task?.version ?? 0,
+    keepAs: `task:${id}`,
+    isFine: ({ title }) => title.trim() !== '' && title.length <= TASK_TITLE_MAX,
+    change: {
+      ...change,
+      run: async ({ version, assignee, ...fields }) => {
+        const who = assignee == null ? {} : { assigneeId: assignee.value };
+        const answer = await change.run({ id, version, ...fields, ...who });
+        if (answer.kind === 'done') setSavedAs(answer.output.version);
+        return answer;
+      },
+    },
+  });
   return {
     task,
-    /** It was deleted, or this person may no longer see it. */
-    isGone: read.kind === 'failed',
-    draft,
-    titleField: check.field<string>('title', (title) => draft.set({ title })),
-    failure: change.failure,
-    isSaving: change.pending,
-    /** After a clash it goes over what the other person saved: their version is read by then. */
+    /** Why it is not here; `null` while it is, or is still on its way. */
+    missing: read.kind === 'failed' ? read : null,
+    form: {
+      ...form,
+      // A person is known by the name.
+      crossed: form.crossed.map(({ field, theirs, mine }) =>
+        field === 'assignee'
+          ? { field, theirs: labelOf(theirs), mine: labelOf(mine) }
+          : { field, theirs, mine },
+      ),
+    },
+    isSaved: !form.isDirty && savedAs !== null && savedAs === task?.version,
+    titleField: check.field<string>('title', (title) => form.set({ title })),
     save: () => {
-      const isEmpty = draft.value.title.trim() === '';
-      const passes = check.passes([['title', isEmpty ? t('task.titleMissing') : null]]);
-      if (passes && task !== null) void send(task.version);
+      const isEmpty = form.value.title.trim() === '';
+      if (check.passes([['title', isEmpty ? t('task.titleMissing') : null]])) void form.save();
     },
     undo: () => {
-      draft.reset();
-      change.clear();
+      form.reset();
       check.forget('title');
     },
   };
 }
+
+const labelOf = (person: unknown) => (person as ComboboxOption | null)?.label ?? '';
 
 export type OpenTask = ReturnType<typeof useOpenTask>;

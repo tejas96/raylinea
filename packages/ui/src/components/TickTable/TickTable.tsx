@@ -2,7 +2,7 @@ import { useT } from '@raylinea/i18n/react';
 import { Checkbox } from '../../shadcn/checkbox';
 import type { TickTableProps } from './TickTable.types';
 
-const CELL = 'w-20 px-1 text-center sm:w-28';
+const CELL = 'w-20 px-1 text-center md:w-28';
 
 /** A row to a thing and a column to a way. Each box says both names to a screen reader. */
 export function TickTable({ label, columns, rows, onTick }: TickTableProps) {

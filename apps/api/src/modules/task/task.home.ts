@@ -1,6 +1,6 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import type { HomeLine } from '@raylinea/contracts';
-import { dayAt } from '@raylinea/domain';
+import { dayAt, mayTakeWork } from '@raylinea/domain';
 import type { Actor } from '../../common/auth/actor';
 import type { CompanyTx } from '../../common/db/company-db';
 import { memberNames } from '../../common/db/versions';
@@ -8,9 +8,8 @@ import { HomeLines, HomeSteps, WaitingCounts } from '../../common/home/home-sour
 import { dueTasks, hasTasks } from './task.home.repository';
 import { countTasks, type TaskRow } from './task.repository';
 
-const uses = ({ rights, hiddenPages }: Actor) =>
-  rights.has('task.use') && !hiddenPages.has('tasks');
-const NONE = { late: 0, today: 0, others: 0 };
+const uses = (actor: Actor) => mayTakeWork('task', actor);
+const NONE = { late: 0, today: 0, others: 0, tomorrow: 0, noDay: 0 };
 
 /** What the first page and the menu know of to-dos. */
 @Injectable()
@@ -45,7 +44,7 @@ export class TaskHome implements OnModuleInit {
   }
 }
 
-/** My own that are late or due today, and the ones I gave that somebody else is late with. */
+/** My own that are late or due today, and the same of those that I gave to somebody else. */
 async function linesOf(tx: CompanyTx, actor: Actor, limit: number) {
   const today = dayAt(actor, Date.now());
   const own = await dueTasks(tx, actor, 'mine', today, limit);
@@ -79,6 +78,12 @@ async function linesOf(tx: CompanyTx, actor: Actor, limit: number) {
         personName: nameOf(row.assigneeId),
       })),
     ],
-    counts: { late: mine.late, today: mine.today, others: others.late + others.today },
+    counts: {
+      late: mine.late,
+      today: mine.today,
+      others: others.late + others.today,
+      tomorrow: mine.tomorrow,
+      noDay: mine.noDate,
+    },
   };
 }

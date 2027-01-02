@@ -27,3 +27,13 @@ export function ownInvitations(tx: CompanyTx, actor: Actor) {
     )
     .orderBy(asc(invitation.renewedAt), asc(invitation.id));
 }
+
+/** The invite by which a person came in; `null` for who made the company. */
+export async function takenInvitation(tx: CompanyTx, { companyId, memberId }: Actor) {
+  const [row] = await tx
+    .select({ invitedBy: invitation.invitedBy })
+    .from(invitation)
+    .where(and(eq(invitation.tenantId, companyId), eq(invitation.acceptedBy, memberId)))
+    .limit(1);
+  return row ?? null;
+}

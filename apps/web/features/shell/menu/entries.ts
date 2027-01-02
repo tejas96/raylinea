@@ -13,6 +13,8 @@ export interface MenuEntry {
   readonly page?: Page;
   /** The right that opens it; of several, any one does. */
   readonly right?: Right | readonly Right[];
+  /** Only for who has teammates to see. */
+  readonly isForTeam?: true;
   /** What the api's `WaitingSources` count for it. Without it the line shows no number. */
   readonly waiting?: 'home' | Page;
   /** The letter after `G` that goes there. */
@@ -67,6 +69,7 @@ export const menuFoot: readonly MenuEntry[] = [
     label: (t) => t('menu.team'),
     glyph: 'people',
     href: '/settings/team',
+    isForTeam: true,
     letter: 'p',
   },
   {

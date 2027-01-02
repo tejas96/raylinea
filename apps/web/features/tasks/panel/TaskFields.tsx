@@ -1,36 +1,37 @@
 'use client';
-import { readAs, useAccess, useColleagues, useWillRemind } from '@raylinea/data/react';
-import { TASK_NOTE_MAX, TASK_TITLE_MAX } from '@raylinea/domain';
+import { useAccess, useKnownMe, useWillRemind } from '@raylinea/data/react';
+import { TASK_NOTE_MAX } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { Combobox, DatePicker, Input, TextAct, Textarea, TimeField } from '@raylinea/ui';
+import { DatePicker, Text, TextAct, Textarea, TimeField } from '@raylinea/ui';
 import { useState } from 'react';
+import { PersonPick } from '../person/PersonPick';
 import type { OpenTask } from './use-open-task';
 
 const NOTE_ROWS = 3;
 
-/** What is to be done, by whom and by when. */
-export function TaskFields({ open: { draft, titleField } }: { open: OpenTask }) {
+/** The note, by whom and by when. What is to be done is the title of the panel. */
+export function TaskFields({ open: { form } }: { open: OpenTask }) {
   const t = useT();
   const willRemind = useWillRemind();
-  const { value, set } = draft;
+  const { can } = useAccess();
+  const { value, set } = form;
   const { dueOn, dueTime } = value;
-  const isOver = draft.isDirty && dueTime !== null && !willRemind({ dueOn, dueTime });
+  const isOver = form.isDirty && dueTime !== null && !willRemind({ dueOn, dueTime });
   return (
     <div className="flex flex-col gap-(--sp-4)">
-      <Input
-        label={t('field.title')}
-        value={value.title}
-        maxLength={TASK_TITLE_MAX}
-        {...titleField}
-      />
-      <Textarea
-        label={t('field.note')}
-        rows={NOTE_ROWS}
-        value={value.note}
-        maxLength={TASK_NOTE_MAX}
-        onChange={(note) => set({ note })}
-      />
-      <Assignee value={value.assignee} onChange={(assignee) => set({ assignee })} />
+      <Note value={value.note} onChange={(note) => set({ note })} />
+      {can('task.give') ? (
+        <PersonPick
+          label={t('field.assignee')}
+          value={value.assignee}
+          // Nobody at all is no answer: the last one then stays.
+          onChange={(assignee) => {
+            if (assignee !== null) set({ assignee });
+          }}
+        />
+      ) : (
+        <ForWhom value={value.assignee} />
+      )}
       <div className="grid grid-cols-2 gap-(--sp-4)">
         <DatePicker
           label={t('field.dueOn')}
@@ -54,30 +55,36 @@ export function TaskFields({ open: { draft, titleField } }: { open: OpenTask }) 
   );
 }
 
-type Person = OpenTask['draft']['value']['assignee'];
-
-function Assignee({ value, onChange }: { value: Person; onChange: (person: Person) => void }) {
+/** An empty field asks for words that most to-dos do not need, so it opens with a press. */
+function Note({ value, onChange }: { value: string; onChange: (note: string) => void }) {
   const t = useT();
-  const { can } = useAccess();
-  const [query, setQuery] = useState('');
-  const found = useColleagues(query);
+  const [isOpen, setOpen] = useState(false);
+  if (value === '' && !isOpen) {
+    return (
+      <div className="text-sm">
+        <TextAct onPress={() => setOpen(true)}>{t('task.addNote')}</TextAct>
+      </div>
+    );
+  }
   return (
-    <Combobox
-      label={t('field.assignee')}
-      placeholder={t('task.whoPlaceholder')}
+    <Textarea
+      label={t('field.note')}
+      rows={NOTE_ROWS}
       value={value}
-      // Nobody at all is no answer: the last one then stays.
-      onChange={(person) => {
-        if (person !== null) onChange(person);
-      }}
-      options={{
-        onQuery: setQuery,
-        found: readAs(found, (people) =>
-          people.filter(({ isOn }) => isOn).map(({ id, name }) => ({ value: id, label: name })),
-        ),
-      }}
-      disabled={!can('task.give')}
-      helper={can('task.give') ? undefined : t('task.onlyMe')}
+      maxLength={TASK_NOTE_MAX}
+      onChange={onChange}
     />
+  );
+}
+
+/** Who may not give work to others reads whose it is. */
+function ForWhom({ value }: { value: OpenTask['form']['value']['assignee'] }) {
+  const t = useT();
+  const me = useKnownMe()?.member?.id;
+  if (value === null) return null;
+  return (
+    <Text color="secondary">
+      {value.value === me ? t('task.forMe') : t('task.forPerson', { who: value.label })}
+    </Text>
   );
 }

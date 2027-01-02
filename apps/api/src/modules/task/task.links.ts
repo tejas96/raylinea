@@ -27,6 +27,8 @@ import {
 
 const idOf = (fact: EventFacts[string] | undefined) => (typeof fact === 'string' ? fact : null);
 
+const dayIn = (value: unknown) => (typeof value === 'string' ? value : null);
+
 /** Everything that ties to-dos to the rest: the bell, the clock, the search, a person who leaves. */
 @Injectable()
 export class TaskLinks implements OnModuleInit {
@@ -63,7 +65,8 @@ export class TaskLinks implements OnModuleInit {
           kind: 'task',
           id,
           label: title,
-          detail: dueOn,
+          detail: null,
+          day: dueOn,
         }));
       },
     });
@@ -90,8 +93,11 @@ export class TaskLinks implements OnModuleInit {
       name: 'task.given',
       kind: 'task.given',
       types: ['task.created', 'task.changed'],
+      // Work that was handed over as a whole is told of once (`team.workHandedOver`).
       to: async ({ type, changes, facts }) =>
-        type === 'task.created' || changes.assignee !== undefined ? [idOf(facts.assigneeId)] : [],
+        (type === 'task.created' || changes.assignee !== undefined) && facts.isHandedOver !== true
+          ? [idOf(facts.assigneeId)]
+          : [],
     });
     this.notices.register({
       name: 'task.due',
@@ -110,6 +116,39 @@ export class TaskLinks implements OnModuleInit {
       kind: 'task.done',
       types: ['task.done'],
       to: async ({ facts }) => [idOf(facts.giverId)],
+    });
+    // Who gave a job and who does it hear what the other does with it.
+    const both = async ({ facts }: StoredEvent) => [idOf(facts.giverId), idOf(facts.assigneeId)];
+    this.notices.register({
+      name: 'task.commented',
+      kind: 'task.commented',
+      types: ['task.commented'],
+      to: both,
+    });
+    this.notices.register({
+      name: 'task.fileAdded',
+      kind: 'task.fileAdded',
+      types: ['task.fileAdded'],
+      to: both,
+    });
+    this.notices.register({
+      name: 'task.moved',
+      kind: 'task.moved',
+      types: ['task.moved', 'task.changed'],
+      to: async (event) => (event.changes.dueOn === undefined ? [] : both(event)),
+      facts: ({ changes }) => ({ day: dayIn(changes.dueOn?.to) }),
+    });
+    this.notices.register({
+      name: 'task.returned',
+      kind: 'task.returned',
+      types: ['task.returned'],
+      to: async ({ facts }) => [idOf(facts.giverId)],
+    });
+    this.notices.register({
+      name: 'task.deleted',
+      kind: 'task.deleted',
+      types: ['task.deleted'],
+      to: both,
     });
   }
 
@@ -133,10 +172,11 @@ export class TaskLinks implements OnModuleInit {
     actor: EventActor,
     fromId: string,
     toId: string,
-  ): Promise<void> {
+  ): Promise<number> {
     const { companyId } = actor;
     const names = await memberNames(tx, companyId, [fromId, toId]);
-    for (const row of await lockOpenOf(tx, companyId, fromId)) {
+    const rows = await lockOpenOf(tx, companyId, fromId);
+    for (const row of rows) {
       await changeTask(tx, companyId, row.id, { assigneeId: toId, ...nextVersion(row, actor) });
       await recordEvent(tx, actor, {
         type: 'task.changed',
@@ -147,9 +187,10 @@ export class TaskLinks implements OnModuleInit {
         changes: {
           assignee: { from: names.get(fromId) ?? null, to: names.get(toId) ?? null },
         },
-        facts: { assigneeId: toId },
+        facts: { assigneeId: toId, giverId: row.giverId, isHandedOver: true },
       });
     }
+    return rows.length;
   }
 
   /** Nine o'clock is another moment after a move to another time zone. */

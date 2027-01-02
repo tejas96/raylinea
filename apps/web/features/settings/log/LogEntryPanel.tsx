@@ -1,7 +1,7 @@
 'use client';
 import type { NamedLogEntry } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
-import { CompareTable, SettingRow, SidePanel, Text, useFormat } from '@raylinea/ui';
+import { CompareTable, SettingRow, SidePanel, Text } from '@raylinea/ui';
 import { useState } from 'react';
 import {
   AppLink,
@@ -9,6 +9,7 @@ import {
   useChangeWords,
   useDeviceName,
   useEventWords,
+  useMoment,
   useRecordName,
 } from '../../shared';
 
@@ -34,12 +35,12 @@ export function LogEntryPanel({
 
 function Entry({ entry }: { entry: NamedLogEntry }) {
   const t = useT();
-  const format = useFormat();
+  const { exactOf } = useMoment();
   const nameOf = useDeviceName();
   const { personOf, roleOf } = useEventWords();
   const changes = useChangeWords()(entry.changes);
   const { subject, actor, at, address, device } = entry;
-  const record = useRecordName()(subject);
+  const record = useRecordName()(subject, entry.facts);
   const href = addressOf(subject.kind, subject.id);
   const facts = [
     {
@@ -55,7 +56,7 @@ function Entry({ entry }: { entry: NamedLogEntry }) {
     ...(actor.role === null ? [] : [{ name: t('log.roleThen'), about: roleOf(actor.role) }]),
     {
       name: t('log.when'),
-      about: t('log.at', { day: format.date(at), time: format.clockAt(at) }),
+      about: exactOf(at),
     },
     ...(device === null ? [] : [{ name: t('log.device'), about: nameOf(device) }]),
     ...(address === null ? [] : [{ name: t('log.address'), about: address }]),

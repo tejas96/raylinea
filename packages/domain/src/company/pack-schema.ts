@@ -19,5 +19,15 @@ export const COMPANY_PACK_SCHEMA: z.ZodType<CompanyPack, z.ZodTypeDef, unknown> 
       })
       .nullable(),
     invoiceNumber: z.object({ maxLength: packWhole, pattern: z.string() }).nullable(),
+    numberLetters: z.record(z.string()).default({}),
+    logTime: z
+      .object({
+        months: packWhole,
+        from: z.enum(['event', 'calendarYear', 'moneyYear']),
+        delayMonths: packWhole,
+        said: packLabel,
+        law: z.string(),
+      })
+      .default(NO_COMPANY_RULES.logTime),
   }),
 );

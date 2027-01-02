@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { SecretLink } from '@raylinea/contracts';
+import type { SecretLink, SignInHelp } from '@raylinea/contracts';
 import { isUiLanguage, RESET_LINK_LIFE_MS, UI_SOURCE_LOCALE } from '@raylinea/domain';
 import { createTranslator } from '@raylinea/i18n';
 import { PinoLogger } from 'nestjs-pino';
@@ -10,10 +10,11 @@ import { TryLimit } from '../../common/auth/tries';
 import { refuse, refuseOver } from '../../common/errors/refuse';
 import { MAILER, type Mailer } from '../../common/mail/mail.port';
 import { secretLink } from '../../common/web-links';
+import { ENV } from '../../config/env';
 import { AccountsAdminRepository, type Person } from './accounts.admin.repository';
 import { AuthService, type TypedLogin } from './auth.service';
 import { SessionsAdminRepository } from './sessions.admin.repository';
-import { SessionsService } from './sessions.service';
+import { type OpenedSession, SessionsService } from './sessions.service';
 
 /** A forgotten, a changed and a checked password. */
 @Injectable()
@@ -31,21 +32,31 @@ export class PasswordsService {
     this.logger.setContext(PasswordsService.name);
   }
 
+  help(): SignInHelp {
+    return { isMailSet: this.mailer.isSet, supportEmail: ENV.SUPPORT_EMAIL ?? null };
+  }
+
   /** Answers before it looks: neither the words nor the time say whether there is an account. */
-  async forgot(typed: TypedLogin, trace: RequestTrace): Promise<{ isMailSet: boolean }> {
+  async forgot(typed: TypedLogin, trace: RequestTrace): Promise<SignInHelp> {
     const login = await this.auth.loginOf(typed);
     const account = login?.value ?? typed.login.toLowerCase();
     const attempt = { act: 'forgot', account, address: trace.address } as const;
     await this.tries.take(attempt);
-    if (login !== null && this.mailer.isSet) {
+    if (login !== null) {
       void this.accounts
         .byLogin(login)
-        .then(async (person) =>
-          person?.email == null ? undefined : this.mailLink(person, await this.makeLink(person.id)),
-        )
+        .then((person) => (person === null ? undefined : this.helpPerson(person, trace)))
         .catch((error: unknown) => this.logger.error({ err: error }, 'a reset link was not made'));
     }
-    return { isMailSet: this.mailer.isSet };
+    return this.help();
+  }
+
+  /** A link by mail, or else a word to those who can make one. */
+  private async helpPerson(person: Person, trace: RequestTrace): Promise<void> {
+    if (person.email === null || !this.mailer.isSet) {
+      return this.opener.noteForgotten(person, trace);
+    }
+    await this.mailLink(person, await this.makeLink(person.id));
   }
 
   /** A new one-time link; the last one ends. */
@@ -65,7 +76,8 @@ export class PasswordsService {
     return this.accounts.isResetOpen(hashSecret(secret));
   }
 
-  async reset(secret: string, password: string, trace: RequestTrace): Promise<void> {
+  /** Who chose it is in: they proved both, so nobody asks for it once more. */
+  async reset(secret: string, password: string, trace: RequestTrace): Promise<OpenedSession> {
     const tokenHash = hashSecret(secret);
     // Before the slow hash, so a wrong link costs nothing.
     if (!(await this.accounts.isResetOpen(tokenHash))) return refuseOver();
@@ -75,6 +87,7 @@ export class PasswordsService {
     await this.accounts.setPassword(personId, passwordHash);
     await this.sessions.endAll(personId);
     await this.opener.noteInEach(personId, 'auth.passwordReset', trace);
+    return this.opener.open(personId, trace);
   }
 
   /** Who came with a temporary password has just typed it, and is not asked for it again. */

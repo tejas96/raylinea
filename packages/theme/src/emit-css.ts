@@ -167,7 +167,11 @@ export function renderTokensCss(keyframes: string): string {
 
 /** `dist/breakpoints.css`: a media query cannot read a custom property, so Tailwind gets the numbers. */
 export function renderBreakpointsCss(): string {
-  const steps = { md: LAYOUT['bp-tablet'], lg: LAYOUT['bp-desktop'] };
+  const steps = {
+    md: LAYOUT['bp-tablet'],
+    lg: LAYOUT['bp-desktop'],
+    xl: LAYOUT['bp-wide'],
+  };
   const lines = Object.entries(steps).map(
     ([step, width]) => `  --breakpoint-${step}:${px(width)};`,
   );

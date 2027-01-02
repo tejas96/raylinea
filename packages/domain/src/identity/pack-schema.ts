@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { orStart, packLabel } from '../market/stored-values';
-import { checkRule, officialNumber } from './number-schema';
+import { checkRule, officialNumber, registrationKind } from './number-schema';
 import { type IdentityPack, KEPT_COPIES, KEPT_NUMBERS, NO_IDENTITY } from './pack';
 
 /** `pack.identity` as a row stores it, validated whole. */
@@ -8,6 +8,7 @@ export const IDENTITY_PACK_SCHEMA: z.ZodType<IdentityPack, z.ZodTypeDef, unknown
   NO_IDENTITY,
   z.object({
     companyNumbers: z.array(officialNumber),
+    registrations: z.array(registrationKind).default([]),
     personalPapers: z.array(
       z.object({
         type: z.string(),

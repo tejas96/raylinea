@@ -25,6 +25,22 @@ export const US_FORMATS: FormatPack = {
   clock: '12h',
   /** One of several: a company sets its own, and a site's comes from its place on the map. */
   timeZone: 'America/New_York',
+  timeZones: [
+    'America/New_York',
+    'America/Chicago',
+    'America/Denver',
+    'America/Los_Angeles',
+    'America/Phoenix',
+    'America/Detroit',
+    'America/Indiana/Indianapolis',
+    'America/Kentucky/Louisville',
+    'America/Boise',
+    'America/Anchorage',
+    'Pacific/Honolulu',
+    'America/Puerto_Rico',
+    'Pacific/Guam',
+    'Pacific/Pago_Pago',
+  ],
   firstDayOfWeek: 7,
   taxIdLabel: 'EIN',
   phone: {

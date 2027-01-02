@@ -1,7 +1,8 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
-import { useReader } from '@raylinea/i18n/react';
-import { AnimatePresence, Input, Select, Unfold } from '@raylinea/ui';
+import { useMailMeant, useSettled } from '@raylinea/data/react';
+import { useReader, useRich } from '@raylinea/i18n/react';
+import { AnimatePresence, Input, Select, TextAct, Unfold } from '@raylinea/ui';
 import { useMarketName } from '../../shared';
 import type { Login } from './use-login';
 
@@ -18,7 +19,12 @@ interface LoginFieldProps {
 /** An email address or a phone number. Typed as bare digits, it asks for the country under it. */
 export function LoginField({ of: login, isNew = false, ...field }: LoginFieldProps) {
   const { t } = useReader();
+  const rich = useRich();
   const nameOf = useMarketName();
+  const meantBy = useMailMeant();
+  const resting = useSettled(login.typed, 'save');
+  // Only for a new account: who has one already is told by the server that it is another.
+  const meant = isNew && resting === login.typed ? meantBy(login.typed) : null;
   const { typed, needsCountry, markets, marketCode, setMarketCode } = login;
   return (
     <div>
@@ -32,6 +38,16 @@ export function LoginField({ of: login, isNew = false, ...field }: LoginFieldPro
         {...field}
       />
       <AnimatePresence initial={false}>
+        {meant === null ? null : (
+          <Unfold key="meant">
+            <span aria-live="polite" className="text-sm">
+              {rich('door.mailMeant', {
+                mail: meant,
+                link: (words) => <TextAct onPress={() => field.onChange(meant)}>{words}</TextAct>,
+              })}
+            </span>
+          </Unfold>
+        )}
         {needsCountry ? (
           <Unfold key="country">
             <div className="pt-(--sp-2)">

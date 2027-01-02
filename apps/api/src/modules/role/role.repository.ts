@@ -1,6 +1,6 @@
 import { invitation, membership, role } from '@raylinea/db';
 import type { RolePreset } from '@raylinea/domain';
-import { and, asc, count, desc, eq, isNull, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, isNotNull, isNull, or, sql } from 'drizzle-orm';
 import type { CompanyTx } from '../../common/db/company-db';
 import { foundOne } from '../../common/db/found-one';
 
@@ -91,7 +91,7 @@ export async function changeRole(
   return foundOne(rows);
 }
 
-/** Whether anybody still hangs on a role: a person, switched off or not, or an invite of any state. */
+/** Whether anybody still hangs on a role: a person, switched off or not, or an invite that can be used. */
 export async function isInUse(tx: CompanyTx, companyId: string, id: string): Promise<boolean> {
   const [person, invite] = await Promise.all([
     tx
@@ -132,6 +132,16 @@ export async function moveToRole(
     .where(and(eq(invitation.tenantId, companyId), eq(invitation.roleId, fromId)));
 }
 
+/** With the invites that are over: they name the role, and nobody can use them any more. */
 export async function deleteRole(tx: CompanyTx, companyId: string, id: string): Promise<void> {
+  await tx
+    .delete(invitation)
+    .where(
+      and(
+        eq(invitation.tenantId, companyId),
+        eq(invitation.roleId, id),
+        or(isNotNull(invitation.acceptedAt), isNotNull(invitation.revokedAt)),
+      ),
+    );
   await tx.delete(role).where(and(eq(role.tenantId, companyId), eq(role.id, id)));
 }

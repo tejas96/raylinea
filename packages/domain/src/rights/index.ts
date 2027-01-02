@@ -11,10 +11,11 @@ export {
   startRightsOf,
 } from './catalogue';
 export { ALL_PAGES, isPage, PAGES, type Page, startHiddenPagesOf } from './pages';
-export { isRoleOpen, ROLE_NAME_MAX, ROLE_PRESETS, type RolePreset } from './roles';
+export { isFromOutside, isRoleOpen, ROLE_NAME_MAX, ROLE_PRESETS, type RolePreset } from './roles';
 export {
   brokenNeed,
   mayActAs,
+  mayLookAs,
   type Permissions,
   pagesShown,
   permissionsAs,
@@ -25,3 +26,4 @@ export {
   withDependents,
   withNeeds,
 } from './rules';
+export { mayTakeWork, WORK_KINDS, WORK_NEEDS, type WorkKindName } from './work';

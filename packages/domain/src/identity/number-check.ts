@@ -3,9 +3,15 @@ import { passesCheck } from './check-digits';
 import type { OfficialNumber } from './pack';
 
 export type NumberCheck =
-  /** `isUnusual`: of the right shape, but none like it was given out so far. Ask, and take the answer. */
-  | { readonly ok: true; readonly value: string; readonly isUnusual: boolean }
-  | { readonly ok: false; readonly reason: 'malformed' | 'wrongCheck'; readonly format: PackLabel };
+  /** With a doubt it has the right shape, and may be right all the same. Ask, and take the answer. */
+  | { readonly ok: true; readonly value: string; readonly doubt: 'unusual' | 'wrongCheck' | null }
+  | {
+      readonly ok: false;
+      readonly reason: 'malformed' | 'wrongCheck';
+      readonly format: PackLabel;
+      /** How many characters were typed, where the number has always as many as `signs`, and these are not. */
+      readonly typedSigns: number | null;
+    };
 
 function plainOf(typed: string, ignores: string): string {
   const signs = [...typed.normalize('NFKC').toUpperCase()];
@@ -27,13 +33,26 @@ function storedOf(spec: OfficialNumber, typed: string, plain: string): string {
 export function checkOfficialNumber(spec: OfficialNumber, typed: string): NumberCheck {
   const plain = plainOf(typed, spec.ignores);
   if (!new RegExp(spec.pattern).test(plain)) {
-    return { ok: false, reason: 'malformed', format: spec.format };
+    const count = [...plain].length;
+    const isCount = spec.signs !== null && count !== spec.signs;
+    return {
+      ok: false,
+      reason: 'malformed',
+      format: spec.format,
+      typedSigns: isCount ? count : null,
+    };
   }
-  if (!passesCheck(spec.check, plain)) {
-    return { ok: false, reason: 'wrongCheck', format: spec.format };
+  const failsCheck = !passesCheck(spec.check, plain);
+  if (failsCheck && !spec.mayFailCheck) {
+    return { ok: false, reason: 'wrongCheck', format: spec.format, typedSigns: null };
   }
   const isUnusual = spec.usual !== null && !new RegExp(spec.usual).test(plain);
-  return { ok: true, value: storedOf(spec, typed, plain), isUnusual };
+  const unusual = isUnusual ? 'unusual' : null;
+  return {
+    ok: true,
+    value: storedOf(spec, typed, plain),
+    doubt: failsCheck ? 'wrongCheck' : unusual,
+  };
 }
 
 const LAST_SHOWN = 4;

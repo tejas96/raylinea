@@ -2,8 +2,8 @@
 import type { SecretLink, TranslatedText } from '@raylinea/contracts';
 import { useKnownMe } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
-import { Button, ShellGlyph, type ShellGlyphName, Text, useFormat } from '@raylinea/ui';
-import { useCopy } from '../../shared';
+import { Button, ShellGlyph, type ShellGlyphName, Text } from '@raylinea/ui';
+import { useChat, useCopy, useMoment } from '../../shared';
 
 interface SendLinkProps {
   readonly use: 'invite' | 'reset';
@@ -25,15 +25,15 @@ interface Way {
 /** A link for one person, and the ways to bring it to them from one's own phone or mail. It is shown once. */
 export function SendLink({ use, to, secret }: SendLinkProps) {
   const t = useT();
-  const format = useFormat();
+  const { momentOf } = useMoment();
   const copy = useCopy();
+  const chat = useChat();
   const company = useKnownMe()?.company?.name ?? '';
   const { name, email, phoneE164 } = to;
   const { link, expiresAt, isMailed } = secret;
   const values = { name, company, link };
   const text = use === 'invite' ? t('team.inviteMessage', values) : t('team.resetMessage', values);
   const subject = use === 'invite' ? t('team.inviteSubject', { company }) : t('team.resetSubject');
-  const chat = `https://wa.me/${phoneE164?.replace('+', '') ?? ''}?text=${encodeURIComponent(text)}`;
   const mail = `mailto:${email ?? ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
   const ways: readonly Way[] = [
     { key: 'copy', glyph: 'copy', label: t('team.copyLink'), act: () => copy(link) },
@@ -41,7 +41,7 @@ export function SendLink({ use, to, secret }: SendLinkProps) {
       key: 'chat',
       glyph: 'chat',
       label: t('team.byChat'),
-      act: () => window.open(chat, '_blank', 'noopener'),
+      act: () => chat(phoneE164, text),
     },
     { key: 'mail', glyph: 'send', label: t('team.byMail'), act: () => location.assign(mail) },
   ];
@@ -64,7 +64,7 @@ export function SendLink({ use, to, secret }: SendLinkProps) {
           </Button>
         ))}
       </div>
-      <Text color="secondary">{t('team.linkUntil', { day: format.date(expiresAt) })}</Text>
+      <Text color="secondary">{t('team.linkUntil', { when: momentOf(expiresAt, 'inText') })}</Text>
     </div>
   );
 }

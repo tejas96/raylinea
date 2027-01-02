@@ -1,16 +1,10 @@
 'use client';
-import {
-  type TaskListState,
-  useAccess,
-  useColleagues,
-  useTaskCounts,
-  useTasks,
-} from '@raylinea/data/react';
+import { type TaskListState, useAccess, useTaskCounts, useTasks } from '@raylinea/data/react';
 import { TASK_SECTIONS, TASK_VIEWS, type TaskView } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { FilterBar, NextStep, PageColumns, PageHead, SegmentedControl } from '@raylinea/ui';
 import { usePathname } from 'next/navigation';
-import { useLeave, useRecords } from '../shared';
+import { useLeave, usePersonFilter, useRecords } from '../shared';
 import { Page } from '../shell';
 import { QuickLine } from './line/QuickLine';
 import { FoundTasks } from './list/FoundTasks';
@@ -56,7 +50,13 @@ function Tasks() {
     <>
       <PageColumns>
         <Head scope={scope} />
-        <QuickLine onOpen={show} />
+        <QuickLine
+          onOpen={show}
+          // A new one stands in the list below, unless another view is open.
+          isInView={({ assignee, giver }) =>
+            !isFinding && (view === 'mine') === (giver?.id === assignee.id)
+          }
+        />
         <div className="flex flex-wrap items-center gap-(--sp-3) py-(--sp-6)">
           <SegmentedControl
             ariaLabel={t('task.views')}
@@ -100,26 +100,19 @@ interface TaskFiltersProps {
 
 function TaskFilters({ list, isTeam }: TaskFiltersProps) {
   const t = useT();
-  const people = useColleagues();
   const { assigneeId = '', search = '' } = list.state;
+  const person = usePersonFilter({
+    label: t('field.assignee'),
+    any: t('task.anybody'),
+    chosen: assigneeId,
+    onChange: (id) => list.set({ assigneeId: id ?? undefined }),
+    takes: 'task',
+  });
   return (
     <FilterBar
       label={t('page.tasks')}
       search={{ value: search, onChange: list.search, placeholder: t('task.search') }}
-      filters={
-        isTeam && people.kind === 'ready'
-          ? [
-              {
-                key: 'person',
-                label: t('field.assignee'),
-                chosen: assigneeId === '' ? null : assigneeId,
-                any: t('task.anybody'),
-                onChange: (id) => list.set({ assigneeId: id ?? undefined }),
-                options: people.value.map(({ id, name }) => ({ value: id, label: name })),
-              },
-            ]
-          : []
-      }
+      filters={isTeam ? [person] : []}
       onClear={() => list.set({ search: '', assigneeId: undefined })}
     />
   );

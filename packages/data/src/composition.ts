@@ -1,5 +1,9 @@
 import { type AuthRepository, createAuthRepository } from './auth/repository';
 import { createApiClient } from './client/client';
+import {
+  type CompanyPapersRepository,
+  createCompanyPapersRepository,
+} from './company/papers-repository';
 import { type CompanyRepository, createCompanyRepository } from './company/repository';
 import { createEventRepository, type EventRepository } from './event/repository';
 import { createFactRepository, type FactRepository } from './fact/repository';
@@ -18,6 +22,7 @@ import { createTransport, type TransportConfig } from './transport/transport';
 export interface Repositories {
   auth: AuthRepository;
   company: CompanyRepository;
+  companyPapers: CompanyPapersRepository;
   event: EventRepository;
   fact: FactRepository;
   file: FileRepository;
@@ -41,6 +46,7 @@ export function createRepositoryRegistry(config: TransportConfig): Repositories 
   return {
     auth: createAuthRepository(api),
     company: createCompanyRepository(api),
+    companyPapers: createCompanyPapersRepository(api),
     event: createEventRepository(api),
     fact: createFactRepository(api),
     file: createFileRepository(api),

@@ -43,7 +43,7 @@ const numberSeriesChangeSchema = z.object({
 });
 export type NumberSeriesChange = z.infer<typeof numberSeriesChangeSchema>;
 
-export const numberContract = c.router(
+export const numberRoutes = c.router(
   {
     list: {
       method: 'GET',

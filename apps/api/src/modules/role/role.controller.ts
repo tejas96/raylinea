@@ -12,7 +12,7 @@ export class RoleController {
 
   @TsRestHandler(roleContract)
   @RouteAccessMap(roleContract, {
-    // Whoever invites a person chooses a role too.
+    // Its service gives the names alone to who gives no roles.
     list: 'member',
     create: 'role.manage',
     change: 'role.manage',

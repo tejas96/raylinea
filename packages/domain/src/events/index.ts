@@ -8,6 +8,8 @@ export {
   eventLineOf,
   eventTypesOf,
   isEventType,
+  LOG_FILE_LINES_MAX,
+  PROOF_EVENT_TYPES,
 } from './catalogue';
 export {
   changesBetween,

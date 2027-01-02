@@ -19,10 +19,16 @@ export interface JoinProps {
 }
 
 /** What every page of an invite says first: which company, who asked, and as what. */
-export function useInviteHead({ companyName, invitedByName, role }: OpenInvitation) {
+export function useInviteHead({
+  companyName,
+  companyLogoUrl,
+  invitedByName,
+  role,
+}: OpenInvitation) {
   const t = useT();
   const roleName = useRoleName();
   return {
+    logo: companyLogoUrl === null ? undefined : { url: companyLogoUrl, name: companyName },
     title: t('door.inviteTo', { company: companyName }),
     lead: t('door.inviteFrom', { who: invitedByName, role: roleName(role) }),
   };

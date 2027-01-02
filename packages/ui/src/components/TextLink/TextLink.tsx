@@ -4,8 +4,11 @@ import { cn } from '../../shadcn/cn';
 
 export interface TextLinkProps {
   readonly href: string;
-  /** The app's own way to go there. A press with a key held, or the middle button, is the browser's. */
-  readonly onNavigate: (href: string) => void;
+  /**
+   * The app's own way to go there. A press with a key held, or the middle button, is the browser's.
+   * Without one the browser does it all: a mail address.
+   */
+  readonly onNavigate?: (href: string) => void;
   /** `ink` for the name of a record in a list: a page of blue names is hard to read. */
   readonly tone?: 'link' | 'ink';
   readonly children: ReactNode;
@@ -19,7 +22,7 @@ export function TextLink({ href, onNavigate, tone = 'link', children, ref }: Tex
       ref={ref}
       href={href}
       onClick={(event) => {
-        if (!isPlainPress(event)) return;
+        if (onNavigate === undefined || !isPlainPress(event)) return;
         event.preventDefault();
         onNavigate(href);
       }}

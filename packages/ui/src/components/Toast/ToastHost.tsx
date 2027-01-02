@@ -1,5 +1,4 @@
 import { useT } from '@raylinea/i18n/react';
-import { useReducedMotion } from '../../primitives/use-reduced-motion';
 import { Button } from '../../shadcn/button';
 import { Spinner } from '../../shadcn/spinner';
 import {
@@ -18,11 +17,14 @@ import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { TONE_GLYPH, TONE_INK } from '../AppShell/tone-glyph';
 import type { ToastHostProps, ToastMessage, ToastTone } from './Toast.types';
 
+/** One at a time: the newest says what was just done, and an older one is read already. */
+const SHOWN = 1;
+
 /** Holds the app, and the corner its messages come up in. */
 export function ToastHost({ children }: ToastHostProps) {
   const t = useT();
   return (
-    <ToastProvider>
+    <ToastProvider limit={SHOWN}>
       {children}
       <ToastViewport aria-label={t('toast.region')}>
         <Toasts />
@@ -38,7 +40,6 @@ function Toasts() {
 
 function OneToast({ toast }: { toast: ToastObject & { data?: ToastMessage } }) {
   const t = useT();
-  const calm = useReducedMotion();
   const { close } = useToastManager();
   const { data } = toast;
   if (data === undefined) return null;
@@ -57,8 +58,7 @@ function OneToast({ toast }: { toast: ToastObject & { data?: ToastMessage } }) {
       </ToastAction>
     );
   return (
-    // The time left is drawn only where there is an act to take before it is gone.
-    <Toast toast={toast} progressBar={act !== undefined && !stays && !calm}>
+    <Toast toast={toast} progressBar={false}>
       <ToastContent>
         <span data-slot="toast-icon" className="inline-flex h-control-sm shrink-0 items-center">
           <ToastMark key={tone} tone={tone} />

@@ -64,3 +64,11 @@ export async function activeMemberIds(tx: CompanyTx, companyId: string): Promise
     .where(and(eq(membership.tenantId, companyId), isNull(membership.offAt)));
   return rows.map(({ id }) => id);
 }
+
+export async function ownerIds(tx: CompanyTx, companyId: string): Promise<string[]> {
+  const rows = await tx
+    .select({ id: membership.id })
+    .from(membership)
+    .where(and(eq(membership.tenantId, companyId), eq(membership.isOwner, true)));
+  return rows.map(({ id }) => id);
+}

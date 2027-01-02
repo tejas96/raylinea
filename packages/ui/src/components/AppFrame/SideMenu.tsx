@@ -1,7 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { motion } from 'motion/react';
-import { type CSSProperties, useId } from 'react';
-import { cn } from '../../shadcn/cn';
+import { useId } from 'react';
 import { SidebarButton, SidebarGroupLabel } from '../../shadcn/sidebar';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { Menu } from '../Menu/Menu';
@@ -18,29 +17,15 @@ type SideMenuBodyProps = SideMenuProps & {
   close?: { label: TranslatedText; onPress: () => void };
 };
 
-/** A company's logo is drawn for paper, so it stands on a light tile, never past its edge. */
-const LOGO =
-  'grid place-items-center overflow-hidden rounded-sm bg-sidebar-logo-tile p-1 ring ring-sidebar-border';
-const LOGO_SIZE: CSSProperties & Record<'--rl-tenant-mark-logo-max', string> = {
-  '--rl-tenant-mark-logo-max': '100%',
-};
+/** As high as two lines of the menu, in px. */
+const MARK = 28;
 
 /** Whose app this is: its mark and its name. With more than one company, a press opens the list of them. */
 function Company({ company }: Pick<SideMenuProps, 'company'>) {
   const { name, logo, menu } = company;
   const mark = (
-    <span
-      data-slot="avatar"
-      aria-hidden="true"
-      className={cn('size-7 shrink-0', logo !== undefined && LOGO)}
-    >
-      <TenantMark
-        name={name}
-        logo={logo}
-        size={logo === undefined ? 28 : 20}
-        showName={false}
-        style={LOGO_SIZE}
-      />
+    <span data-slot="avatar" aria-hidden="true" className="size-7 shrink-0">
+      <TenantMark name={name} logo={logo} size={MARK} showName={false} isSquare />
     </span>
   );
   if (menu === undefined) {

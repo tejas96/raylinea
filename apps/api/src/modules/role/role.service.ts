@@ -107,20 +107,21 @@ export class RoleService implements OnModuleInit {
 
   change(actor: Actor, id: string, change: RoleChange): Promise<Role> {
     const changed = this.write(actor, id, 'role.changed', change.version, async (tx, row) => {
-      const { name = row.name, rights, hiddenPages } = change;
-      if ((rights !== undefined || hiddenPages !== undefined) && !isRoleOpen(row.preset)) {
+      const { name = row.name, rights: turned, pages } = change;
+      if ((turned !== undefined || pages !== undefined) && !isRoleOpen(row.preset)) {
         return refuseClosed();
       }
+      const rights = withTurned(row.rights, turned?.on, turned?.off);
       if (name === null && !row.isReady) {
         return refuse('NAME_MISSING', 'A role of your own needs a name.');
       }
       if (name !== null && (await isNameTaken(tx, actor.companyId, name, id))) return refuseName();
-      if (rights !== undefined) refuseBroken(rights);
-      refuseBeyond(actor, [...row.rights, ...(rights ?? [])]);
+      if (turned !== undefined) refuseBroken(rights.filter(isRight));
+      refuseBeyond(actor, [...row.rights, ...rights]);
       return {
         name,
-        rights: rights ?? row.rights,
-        hiddenPages: hiddenPages ?? row.hiddenPages,
+        rights,
+        hiddenPages: withTurned(row.hiddenPages, pages?.hidden, pages?.shown),
       };
     });
     return unlessTaken(changed, refuseName);
@@ -225,21 +226,30 @@ export class RoleService implements OnModuleInit {
       actor.companyId,
       rows.map((row) => row.updatedBy),
     );
+    // Who gives no roles reads their names, for the faces of the team; what each may do is not theirs to know.
+    const seesAll = actor.rights.has('role.manage') || actor.rights.has('team.manage');
     return rows.map((row) => ({
       id: row.id,
       name: row.name,
       preset: row.preset,
       isReady: row.isReady,
       isOpen: isRoleOpen(row.preset),
-      rights: row.rights.filter(isRight),
-      hiddenPages: row.hiddenPages.filter(isPage),
-      peopleCount: people.get(row.id) ?? 0,
+      rights: seesAll ? row.rights.filter(isRight) : [],
+      hiddenPages: seesAll ? row.hiddenPages.filter(isPage) : [],
+      peopleCount: seesAll ? (people.get(row.id) ?? 0) : 0,
       version: row.version,
       updatedAt: row.updatedAt.toISOString(),
       updatedByName: names.get(row.updatedBy ?? '') ?? null,
     }));
   }
 }
+
+/** The stored names with these on and those off. */
+const withTurned = (
+  stored: readonly string[],
+  on: readonly string[] = [],
+  off: readonly string[] = [],
+) => [...new Set([...stored.filter((each) => !off.includes(each)), ...on])];
 
 function refuseBroken(rights: readonly Right[]): void {
   const broken = brokenNeed(rights);

@@ -7,6 +7,9 @@
 - A new market is a folder in `packs/`, its line in `ALL_PACKS` (`@raylinea/domain/packs`, an entry of its own, so that no browser gets every market) and its code in `market/code.ts`, then `pack:publish`. Its labels are English in the pack, and their translations words (`packLabels`).
 - A new key comes with the module that needs it: its folder beside `format/`, its property on `MarketPack`, its name in `PACK_KEYS`.
 - A stored pack is older than the code: a new field gets a `.default()`, a new key `orStart` (`market/stored-values.ts`), or every stored pack is refused and the app stops.
+- A number that an office gave (`identity/`): its form, its check digit, what else it tells (`tells`: a state, another number) and where it is printed (`printedOn`) stand in the pack. `checkOfficialNumber`, `numberDoubts` and `toldByNumbers` read them for the company now, and for customers and suppliers later: never write a second check. A doubt needs a clear yes before it is saved.
+- Words for days that people say or write (`format/spoken-days.ts`) and dates in figures (`format/figure-date.ts`, in the market's order) serve every typed line. A figure that looks like a date and is none sets no day, and the line says so.
+- Who may be given work: `WORK_NEEDS` (`rights/work.ts`), a right and a page for each kind. The picker and the server read the same line.
 - Keep `format/pack.ts` flat: `useFormat` of `packages/ui` and every stored pack read its fields as they are.
 - A catalogue is a list of permanent names, and each module adds its lines: rights and pages (`rights/`), events (`events/<area>-events.ts`), notices (`notices/`), file kinds (`files/kinds.ts`), facts (`facts/<area>-facts.ts`), kinds of numbered papers (`numbers/kinds.ts`). Each line has a word in `packages/i18n`.
 - A new language is one line in `LANGUAGES` (`format/languages.ts`) and its word file (`packages/i18n/CLAUDE.md`).

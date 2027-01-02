@@ -1,7 +1,7 @@
 'use client';
 import type { Invitation, Member, Paginated } from '@raylinea/contracts';
 import { MAX_PAGE_LIMIT } from '@raylinea/contracts';
-import { mapRead, type Read } from '@raylinea/domain';
+import { mapRead, type Read, type WorkKindName } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import type { TeamListState, TeamRepository } from '../team/repository';
 import { type NamedDevice, named } from './auth';
@@ -25,10 +25,18 @@ export function useMember(id: string): Read<Member> {
 
 const PICKED = { page: 1, limit: MAX_PAGE_LIMIT, filters: [], state: 'on' } as const;
 
-/** People to choose from, by what is typed: the first ones while nothing is. */
-export function useColleagues(search = ''): Read<readonly Member[]> {
+/**
+ * People to choose from, by what is typed: the first ones while nothing is. `takes` leaves out who cannot
+ * be given this kind of work.
+ */
+export function useColleagues(
+  search = '',
+  takes?: WorkKindName,
+  options?: { readonly enabled?: boolean },
+): Read<readonly Member[]> {
   const { team } = useRepositories();
-  const people = useCompanyList(['member', 'pick'], { ...PICKED, search }, team.list);
+  const picked = { ...PICKED, search, takes };
+  const people = useCompanyList(['member', 'pick'], picked, team.list, options);
   return mapRead(people, ({ items }) => items);
 }
 

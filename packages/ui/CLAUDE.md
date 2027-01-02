@@ -11,27 +11,27 @@
 
 ## The parts that exist
 
-- The frame round a page: `AppFrame`, and `AppFrameWait` until the person is known. The top of a page: `PageHead`. The parts of a settings page: `PartsPage` (its menu in groups, `wide` for a list), its lines `SettingRow`, its foot `SaveBar`. A form with what it makes beside it: `PageColumns`.
+- The frame round a page: `AppFrame`, and `AppFrameWait` until the person is known. The top of a page: `PageHead`. The parts of a settings page: `PartsPage` (its menu in groups, `wide` for a list), its lines `SettingRow`, its foot `SaveBar`, or `SavedFoot` when it saves by itself. The same names as a page, for a phone: `PartsList`. A form with what it makes beside it: `PageColumns`.
 - Before the app: `DoorFrame` with the house (`DoorScene`), `PasswordField`. In place of a whole page: `StatePage`. What to do next: `NextStep`, `FirstPage`. Steps that tick themselves: `StepsLine`. A walk over the real screen: `Tour`. Notices: `NoticeBell`, `NoticeList`. Keys: `ShortcutList`. A link or a small act in a line of text: `TextLink`, `TextAct`. The way from lead to power on: `WayLine`, `WayMark`.
 - Search over everything: `SearchPalette`. Round the app, inside a `Suspense`: `LanguageProvider`, or `useT` and `useFormat` throw.
-- A list of records: `DataTable`. The same list by stage: `Board`. One row with a mark: `ListRow`. Work to tick off, each with its one act: `WorkList`. People with one fact each: `PeopleList`. Old beside new: `CompareTable`. Ticks in rows and columns: `TickTable`. A face: `Avatar`.
+- A list of records: `DataTable`. The same list by stage: `Board`. One row with a mark: `ListRow`. Work to tick off, each with its one act: `WorkList`. People with one fact each: `PeopleList`. Lines under the name of their day: `DayList`, with `PagerFoot`. Old beside new: `CompareTable`. Ticks in rows and columns: `TickTable`. A face: `Avatar`.
 - To choose: a few, all in view: `RadioGroup` for one, `CheckboxGroup` for many. One of a short list: `Select`. Found by typing, in a long list or at the server: `Combobox`, `MultiCombobox`.
-- When: `DatePicker`, `DateRangePicker`, `TimeField`. A colour: `ColourChoice` for one of ours, `ColourField` for any. Files: `Dropzone`. The head of a company's papers: `Letterhead`. A name under a paper: `SignaturePad`; a paper prints it with `strokePath`.
+- When: `DatePicker`, `DateRangePicker`, `TimeField`. A colour: `ColourChoice` for one of ours, `ColourField` for any. Files: `Dropzone` to send, `FileList` with `FileRow` for what is stored. The head of a company's papers: `Letterhead`. A name under a paper: `SignaturePad`; a paper prints it with `strokePath`.
 - What a list is asked, over it: `FilterBar`, with `other` for a field of its own (`DateRangePicker` with `inBar`). Its foot, with the pages: `Pagination`, which `DataTable` has.
 - What was just done: `useToast` (one `ToastHost` round the app). What stands until it is settled: `Banner`. How far a thing has come: `Progress`. A part that comes into the page and leaves it: `Unfold`.
 - The parts of one thing, one in view: `Tabs`; two looks of one list: `SegmentedControl`. Rows that open in place: `Accordion`. A way walked in order: `Stepper`.
 - What happened, newest first: `Timeline`. Photos: `PhotoGallery`, and `PhotoRow` for a few in a line; both open the same full window.
 - Waiting, empty or failed: `ReadFrame`. A waiting box: the class `rl-skeleton`. An empty place: `EmptyScene`. The next part of a long list: `MoreButton`.
-- To read or choose: `Dialog`. Before something is lost: `ConfirmDialog`. A form beside the page: `SidePanel`. Over the whole window: `DialogScreen` (`shadcn/dialog.tsx`). Behind an "i": `Explainer`.
+- To read or choose: `Dialog`. Before something is lost: `ConfirmDialog`. A form beside the page: `SidePanel`; a name that is changed where it stands is its `head`, a `TitleField`. Over the whole window: `DialogScreen` (`shadcn/dialog.tsx`). Behind an "i": `Explainer`.
 - Over time: `ColumnChart`. Side by side: `RankedBars`. One figure: `FigureTile`.
-- The logo: `Wordmark`. Why a control is off, or its name: `Tip`, which `Button`, `IconButton` and an icon-only `SegmentedControl` already have.
+- Our logo: `Wordmark`. A company's: `TenantMark`, with `isSquare` where a wide one would be cut. Why a control is off, or its name: `Tip`, which `Button`, `IconButton` and an icon-only `SegmentedControl` already have.
 - The fill that slides along a list: `Glide`. A scrolling box whose children move: `SlideBox`. A list or bubble over the page: `shadcn/float.ts`.
 
 ## Rules
 
 - Sizes and corners come from the theme: control `control-h-*` and `r-control`, a side menu's line `r-md`, card or menu `r-card`, sheet or dialog `r-panel`, a badge is a pill. A press is at least `touch-min`, which grows under a finger.
 - Lint stops a value typed by hand, in a part and on a screen: a colour, a size, a corner, a weight, a time, a layer (`z-50`), or one inside a class (`p-[13px]`). If a name is missing, add it to the theme.
-- A width is `max-w-dialog`, `max-w-panel`. A layer is `z-bar`, `z-over`, `z-float`, `z-toast`. The window's steps are `md:` and `lg:`, and `useWindowStep` in code.
+- A width is `max-w-dialog`, `max-w-panel`. A layer is `z-bar`, `z-over`, `z-float`, `z-toast`. The window's steps are `md:`, `lg:` and `xl:` (any other, as `sm:`, does nothing and says nothing), and `useWindowStep` in code.
 - Write `start` and `end`, never `left` and `right` (`ms-`, `text-start`), so a language read from the right works. An icon that points along the line joins `GLYPH_TURNS`. Code that counts from a side or hears a side arrow asks `primitives/along-line.ts`. A phone, a code or keys take `dir="ltr"`.
 - A field's box is `FieldBox`. Every other control takes its fill from `Ground` (`--rl-control-fill`): the card colour, so a hairline must draw its edge (`ring-edge`).
 - An icon is a name in `SHELL_GLYPHS`, drawn by `ShellGlyph`. Its move is in `GLYPH_MOVES`.

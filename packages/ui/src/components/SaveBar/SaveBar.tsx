@@ -30,14 +30,14 @@ export function SaveBar({ open, saving, onUndo, onSave, failure, save }: SaveBar
       <AnimatePresence initial={false}>
         {open ? (
           <Unfold key="save">
-            <div className="flex flex-col gap-3 py-4">
+            <div data-foot="" className="flex flex-col gap-3 py-4">
               {failure}
-              <div className="flex flex-wrap items-center gap-2">
-                <Button submits={onSave === undefined} loading={saving} onClick={onSave}>
-                  {save ?? t('save.changes')}
-                </Button>
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <Button variant="ghost" disabled={saving} onClick={onUndo}>
                   {t('save.undo')}
+                </Button>
+                <Button submits={onSave === undefined} loading={saving} onClick={onSave}>
+                  {save ?? t('save.changes')}
                 </Button>
               </div>
             </div>

@@ -1,25 +1,14 @@
 'use client';
 import type { Role } from '@raylinea/contracts';
-import { useLookAs, useRoleActs, useRoleDraft } from '@raylinea/data/react';
-import { ROLE_NAME_MAX } from '@raylinea/domain';
+import { useLookAs, useRoleActs } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
-import {
-  Accordion,
-  Button,
-  CheckboxGroup,
-  Input,
-  type MenuItem,
-  PageHead,
-  SaveBar,
-  Text,
-  useToast,
-} from '@raylinea/ui';
+import { Button, type MenuItem, PageHead, Text, useToast } from '@raylinea/ui';
 import { useState } from 'react';
-import { SaveFailure, useGo, useHold, useLeave, useRoleName, useSayFailure } from '../../shared';
+import { useGo, useLeave, useRoleName, useSayFailure } from '../../shared';
 import { useOpened } from '../opened';
 import { DeleteRole } from './DeleteRole';
 import { NewRole } from './NewRole';
-import { useRoleSentences } from './use-role-words';
+import { RoleRights } from './RoleRights';
 
 interface RolePageProps {
   readonly id: string;
@@ -86,7 +75,7 @@ function OpenRole({ role, roles }: { role: Role; roles: readonly Role[] }) {
             : { label: t('list.acts', { name: roleName(role) }), items: more }
         }
       />
-      <RoleForm role={role} />
+      <RoleRights role={role} />
       <NewRole open={over === 'copy'} roles={roles} from={role.id} onClose={() => setOver(null)} />
       <DeleteRole
         open={over === 'delete'}
@@ -95,132 +84,5 @@ function OpenRole({ role, roles }: { role: Role; roles: readonly Role[] }) {
         onClose={() => setOver(null)}
       />
     </div>
-  );
-}
-
-function RoleForm({ role }: { role: Role }) {
-  const t = useT();
-  const toast = useToast();
-  const roleName = useRoleName();
-  const sentences = useRoleSentences();
-  const { change } = useRoleActs();
-  const draft = useRoleDraft(role);
-  const { groups, pages, isDirty } = draft;
-  useHold(isDirty);
-  const on = groups
-    .flatMap(({ rights }) => rights.filter(({ isOn }) => isOn))
-    .map(({ right }) => right);
-  const { can, cannot } = sentences(on);
-  const save = async (version: number): Promise<void> => {
-    const answer = await change.run({ ...draft.change, version });
-    if (answer.kind !== 'done') return;
-    draft.settle(answer.output.version);
-    toast.say({ tone: 'success', title: t('roles.saved') });
-  };
-  const undo = () => {
-    draft.reset();
-    change.clear();
-  };
-  return (
-    <form
-      noValidate
-      method="post"
-      className="flex flex-col gap-(--sp-12)"
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (isDirty) void save(role.version);
-      }}
-    >
-      <div className="flex flex-col gap-(--sp-2)">
-        {can === null ? null : <Text>{can}</Text>}
-        {cannot === null ? null : <Text color="secondary">{cannot}</Text>}
-      </div>
-      <Input
-        label={t('roles.name')}
-        maxLength={ROLE_NAME_MAX}
-        placeholder={roleName({ ...role, name: null })}
-        value={draft.name ?? ''}
-        onChange={(name) => draft.setName(name.trim() === '' && role.isReady ? null : name)}
-        helper={role.isReady ? t('roles.nameReady') : undefined}
-      />
-      {role.isOpen ? (
-        <>
-          <Accordion
-            rows={groups.map(({ group, rights }) => ({
-              key: group,
-              title: t(`rightGroup.${group}`),
-              fact: t('roles.ofAll', {
-                count: rights.filter(({ isOn }) => isOn).length,
-                all: rights.length,
-              }),
-              body: (
-                <CheckboxGroup
-                  label={t(`rightGroup.${group}`)}
-                  value={rights.filter(({ isOn }) => isOn).map(({ right }) => right)}
-                  onChange={(next) => {
-                    const turned = rights.find(({ right, isOn }) => next.includes(right) !== isOn);
-                    if (turned !== undefined) draft.toggleRight(turned.right);
-                  }}
-                  options={rights.map(({ right, needs, canGive }) => ({
-                    value: right,
-                    label: t(`right.${right}`),
-                    about:
-                      needs.length === 0
-                        ? undefined
-                        : t('roles.needs', {
-                            rights: needs.map((need) => t(`right.${need}`)).join(', '),
-                          }),
-                    disabled: !canGive,
-                    disabledReason: canGive ? undefined : t('roles.beyond'),
-                  }))}
-                />
-              ),
-            }))}
-          />
-          <Accordion
-            rows={[
-              {
-                key: 'pages',
-                title: t('roles.pages'),
-                fact: t('roles.ofAll', {
-                  count: pages.filter(({ isHidden }) => !isHidden).length,
-                  all: pages.length,
-                }),
-                body: (
-                  <CheckboxGroup
-                    label={t('roles.pages')}
-                    helper={t('roles.pagesWhat')}
-                    value={pages.filter(({ isHidden }) => !isHidden).map(({ page }) => page)}
-                    onChange={(next) => {
-                      const turned = pages.find(
-                        ({ page, isHidden }) => next.includes(page) === isHidden,
-                      );
-                      if (turned !== undefined) draft.togglePage(turned.page);
-                    }}
-                    options={pages.map(({ page }) => ({ value: page, label: t(`page.${page}`) }))}
-                  />
-                ),
-              },
-            ]}
-          />
-        </>
-      ) : (
-        <Text color="secondary">
-          {role.preset === 'owner' ? t('roles.ownerFixed') : t('roles.partnerFixed')}
-        </Text>
-      )}
-      <SaveBar
-        open={isDirty}
-        saving={change.pending}
-        onUndo={undo}
-        failure={
-          <SaveFailure
-            of={change.failure}
-            onKeepMine={() => void save(role.version)}
-            onTakeTheirs={undo}
-          />
-        }
-      />
-    </form>
   );
 }

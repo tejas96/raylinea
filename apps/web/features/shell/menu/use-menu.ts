@@ -29,10 +29,11 @@ export interface Menu {
 export function useMenu(): Menu {
   const t = useT();
   const pathname = usePathname();
-  const { can, sees } = useAccess();
+  const { can, sees, seesTeam } = useAccess();
   const waiting = useWaiting();
-  const isFor = ({ page, right = [] }: MenuEntry) => {
+  const isFor = ({ page, right = [], isForTeam }: MenuEntry) => {
     const rights = [right].flat();
+    if (isForTeam === true && !seesTeam) return false;
     return (page === undefined || sees(page)) && (rights.length === 0 || rights.some(can));
   };
   const waitingOf = ({ waiting: place }: MenuEntry): SideMenuItem['waiting'] => {

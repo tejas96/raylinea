@@ -22,6 +22,12 @@ export function eventLineOf(type: EventType): EventLine {
   return LINES[type];
 }
 
+/** The lines that stay as long as the market's law asks, whatever a company chose for its log. */
+export const PROOF_EVENT_TYPES = ALL_EVENT_TYPES.filter((type) => LINES[type].isProof === true);
+
+/** More lines than any table program is read with; fewer days give the rest. */
+export const LOG_FILE_LINES_MAX = 50_000;
+
 /** The part before the dot: what the log's area filter groups by. */
 export function eventAreaOf(type: string): string {
   return type.slice(0, type.indexOf('.'));

@@ -1,6 +1,6 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
-import type { Page, Read, Right } from '@raylinea/domain';
+import { isFromOutside, type Page, type Read, type Right } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useSyncExternalStore } from 'react';
 import { queryKeys } from '../cache/keys';
@@ -42,6 +42,8 @@ export interface Access {
   can(right: Right): boolean;
   /** Whether the role shows the page. */
   sees(page: Page): boolean;
+  /** Whether there are teammates to see: nobody shows them to a partner from outside. */
+  readonly seesTeam: boolean;
 }
 
 /** For a button or a menu line that only some roles get. Before the answer is there nothing is allowed. */
@@ -50,6 +52,7 @@ export function useAccess(): Access {
   return {
     can: (right) => member?.rights.includes(right) ?? false,
     sees: (page) => member != null && !member.hiddenPages.includes(page),
+    seesTeam: member != null && !isFromOutside(member.role.preset),
   };
 }
 

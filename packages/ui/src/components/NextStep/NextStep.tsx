@@ -1,5 +1,6 @@
 import { Text } from '../../primitives/Text';
 import { Button } from '../Button';
+import { TextLink } from '../TextLink';
 import { EmptyLine } from '../WayLine';
 import type { FirstPageProps, NextAct, NextStepProps } from './NextStep.types';
 
@@ -7,7 +8,7 @@ import type { FirstPageProps, NextAct, NextStepProps } from './NextStep.types';
  * **What to do now**, in big words, with its act at the end of the row. No box, no icon and no label:
  * the sentence is the one thing to read. Without an act it is one quiet line.
  */
-export function NextStep({ sentence, note, act, other }: NextStepProps) {
+export function NextStep({ sentence, open, note, act, other }: NextStepProps) {
   if (act === undefined && other === undefined) {
     return (
       <div className="flex max-w-prose flex-col gap-1">
@@ -17,10 +18,17 @@ export function NextStep({ sentence, note, act, other }: NextStepProps) {
     );
   }
   return (
-    <div className="flex flex-wrap items-start justify-between gap-x-12 gap-y-4 md:flex-nowrap">
-      <div className="flex max-w-160 min-w-0 flex-col gap-2">
+    // The acts go under the sentence where it would have less than its `basis`: by the room, not the window.
+    <div className="flex flex-wrap items-start justify-between gap-x-12 gap-y-4">
+      <div className="flex max-w-160 min-w-0 shrink grow basis-100 flex-col gap-2">
         <Text variant="display" as="h2">
-          {sentence}
+          {open === undefined ? (
+            sentence
+          ) : (
+            <TextLink tone="ink" href={open.href} onNavigate={open.onOpen}>
+              {sentence}
+            </TextLink>
+          )}
         </Text>
         {note === undefined ? null : <Text color="secondary">{note}</Text>}
       </div>

@@ -25,6 +25,7 @@ import {
   SessionsAdminRepository,
   SessionsService,
 } from '../auth/auth.public';
+import { FileService } from '../file/file.public';
 import { lockRole, refuseBeyond, roleLabel } from '../role/role.public';
 import { InvitationAdminRepository } from './invitation.admin.repository';
 import {
@@ -60,6 +61,7 @@ export class InvitationService implements OnModuleInit {
     @Inject(MAILER) private readonly mailer: Mailer,
     @Inject(NoticeRules) private readonly notices: NoticeRules,
     @Inject(ClockJobs) private readonly clock: ClockJobs,
+    @Inject(FileService) private readonly files: FileService,
   ) {}
 
   onModuleInit(): void {
@@ -171,11 +173,12 @@ export class InvitationService implements OnModuleInit {
   async open(token: string, signedIn: SignedIn | null) {
     const found = await this.invites.byToken(hashSecret(token), new Date());
     if (found === null) return refuseOver();
-    const { invitation, role, companyName, sender } = found;
+    const { invitation, role, companyName, logoFileId, sender } = found;
     const hasAccount = await this.accounts.isTaken(invitation);
     const withoutSession = hasAccount ? ('signIn' as const) : ('choosePassword' as const);
     return {
       companyName,
+      companyLogoUrl: await this.files.shownUrl(invitation.tenantId, logoFileId),
       invitedByName: sender.name,
       name: invitation.name,
       email: invitation.email,

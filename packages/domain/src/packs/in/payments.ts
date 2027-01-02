@@ -35,6 +35,13 @@ export const IN_PAYMENTS: PaymentsPack = {
       isRequired: true,
     },
     {
+      ...TEXT,
+      name: 'bank',
+      label: { en: 'Bank' },
+      example: 'State Bank of India',
+      isRequired: false,
+    },
+    {
       name: 'accountNumber',
       label: { en: 'Account number' },
       example: '002701234567',

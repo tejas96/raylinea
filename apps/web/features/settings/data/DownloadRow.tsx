@@ -2,13 +2,13 @@
 import { useAskDownload, useCompanyDownload } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { Button, SettingRow, useToast } from '@raylinea/ui';
-import { useRefusal, useWhen } from '../../shared';
+import { useMoment, useRefusal } from '../../shared';
 import { usePicture } from '../../shell';
 
 /** All data of the company as one file. It is made in the background, and the bell tells when it is there. */
 export function DownloadRow() {
   const t = useT();
-  const whenOf = useWhen();
+  const { momentOf } = useMoment();
   const say = useRefusal();
   const toast = useToast();
   const read = useCompanyDownload();
@@ -23,7 +23,7 @@ export function DownloadRow() {
   const about = () => {
     if (isRunning) return t('settings.downloadRunning');
     if (last?.state === 'ready' && last.askedAt !== null) {
-      return t('settings.downloadReady', { when: whenOf(last.askedAt) });
+      return t('settings.downloadReady', { when: momentOf(last.askedAt, 'inText') });
     }
     return t('settings.downloadWhat');
   };

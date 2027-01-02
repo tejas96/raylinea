@@ -11,7 +11,10 @@ export class NumberController {
   constructor(@Inject(NumberService) private readonly numbers: NumberService) {}
 
   @TsRestHandler(numberContract)
-  @RouteAccessMap(numberContract, { list: 'member', change: 'company.edit' })
+  @RouteAccessMap(numberContract, {
+    list: 'company.numbers',
+    change: 'company.numbers',
+  })
   handler(@CurrentActor() actor: Actor) {
     return tsRestHandler(numberContract, {
       list: async () => ({ status: 200, body: { items: await this.numbers.list(actor) } }),

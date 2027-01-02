@@ -13,4 +13,13 @@ export const US_COMPANY: CompanyPack = {
     law: '16 CFR Part 429',
   },
   invoiceNumber: null,
+  numberLetters: {},
+  /* The tax office can look back three years, six after a large mistake, seven for a bad debt. */
+  logTime: {
+    months: 84,
+    from: 'event',
+    delayMonths: 0,
+    said: { en: '7 years' },
+    law: 'IRS',
+  },
 };

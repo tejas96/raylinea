@@ -1,6 +1,6 @@
 'use client';
-import type { Device } from '@raylinea/contracts';
-import { type DeviceName, deviceNameOf, mapRead, type Read } from '@raylinea/domain';
+import type { Device, SignInHelp } from '@raylinea/contracts';
+import { type DeviceName, deviceNameOf, mailMeant, mapRead, type Read } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import type { AuthRepository } from '../auth/repository';
 import { queryKeys } from '../cache/keys';
@@ -58,6 +58,19 @@ export function useSwitchCompany() {
   return useEntry(auth.switchCompany);
 }
 
+/** What this installation can do for who cannot sign in: whether a mail goes out, and where to write. */
+export function useSignInHelp(): Read<SignInHelp> {
+  const { auth } = useRepositories();
+  return readOf(
+    useQuery({ queryKey: queryKeys.signInHelp(), queryFn: ({ signal }) => auth.help(signal) }),
+  );
+}
+
+/** The address that was most likely meant by one with a slip of the finger in it, or `null`. */
+export function useMailMeant(): (typed: string) => string | null {
+  return mailMeant;
+}
+
 export function useForgot() {
   const { auth } = useRepositories();
   return useAction(auth.forgot);
@@ -83,10 +96,7 @@ export function useResetLink(token: string): Read<boolean> {
 /** A new password ends every session of its person, also the one of this browser. */
 export function useReset() {
   const { auth } = useRepositories();
-  return useEntry(async (input: Parameters<AuthRepository['reset']>[0]) => {
-    await auth.reset(input);
-    return null;
-  });
+  return useEntry(auth.reset);
 }
 
 export function useChangePassword() {

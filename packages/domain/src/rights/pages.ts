@@ -2,7 +2,8 @@ import type { RolePreset } from './roles';
 
 const SELLERS = ['admin', 'sales', 'designer', 'projectManager'] as const;
 const OFFICE_MONEY = ['admin', 'projectManager', 'accounts'] as const;
-const EVERYONE = [...SELLERS, 'fieldTechnician', 'accounts', 'channelPartner'] as const;
+const STAFF = [...SELLERS, 'fieldTechnician', 'accounts'] as const;
+const EVERYONE = [...STAFF, 'channelPartner'] as const;
 
 /**
  * The pages a role can hide, each with the ready roles that see it on the first day. The owner sees
@@ -22,17 +23,18 @@ export const PAGES = {
   subsidy: ['admin', 'sales', 'projectManager', 'accounts'],
   stock: OFFICE_MONEY,
   purchases: OFFICE_MONEY,
-  payments: OFFICE_MONEY,
-  invoices: OFFICE_MONEY,
+  // A seller takes the first payment and writes the draft of its invoice.
+  payments: [...OFFICE_MONEY, 'sales'],
+  invoices: [...OFFICE_MONEY, 'sales'],
   partners: OFFICE_MONEY,
   service: ['admin', 'sales', 'projectManager', 'fieldTechnician'],
   monitoring: ['admin', 'projectManager', 'fieldTechnician'],
   customerActivity: ['admin', 'sales', 'projectManager'],
-  tasks: EVERYONE,
-  automations: EVERYONE,
-  officeExpenses: EVERYONE,
-  books: EVERYONE,
-  people: EVERYONE,
+  tasks: STAFF,
+  automations: ['admin'],
+  officeExpenses: ['admin', 'accounts'],
+  books: ['admin', 'accounts'],
+  people: STAFF,
 } as const satisfies Readonly<Record<string, readonly Exclude<RolePreset, 'owner'>[]>>;
 
 export type Page = keyof typeof PAGES;

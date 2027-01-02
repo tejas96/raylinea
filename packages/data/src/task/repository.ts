@@ -42,8 +42,16 @@ export function createTaskRepository({ task }: ApiClient) {
         ? answerOf(task.finish({ params: { id } }), 200)
         : answerOf(task.reopen({ params: { id } }), 200),
     remove: (id: string) => answerOf(task.remove({ params: { id } }), 204),
+    giveBack: ({ id, reason }: { id: string; reason: string }) =>
+      answerOf(task.giveBack({ params: { id }, body: { reason } }), 204),
     comment: ({ id, text }: { id: string; text: string }) =>
       answerOf(task.comment({ params: { id }, body: { text } }), 204),
+    files: async (id: string, signal?: AbortSignal) =>
+      (await answerOf(task.files({ params: { id }, fetchOptions: { signal } }), 200)).items,
+    addFiles: async ({ id, fileIds }: { id: string; fileIds: string[] }) =>
+      (await answerOf(task.addFiles({ params: { id }, body: { fileIds } }), 200)).items,
+    removeFile: ({ id, fileId }: { id: string; fileId: string }) =>
+      answerOf(task.removeFile({ params: { id, fileId } }), 204),
   };
 }
 export type TaskRepository = ReturnType<typeof createTaskRepository>;

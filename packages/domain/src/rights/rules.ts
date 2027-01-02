@@ -59,7 +59,12 @@ export function pagesShown(before: readonly string[], after: readonly string[]):
 }
 
 /** What changes who may do what, and for whom the company speaks. */
-const KEY_RIGHTS: readonly Right[] = ['team.manage', 'role.manage', 'company.edit'];
+const KEY_RIGHTS: readonly Right[] = [
+  'team.manage',
+  'role.manage',
+  'company.edit',
+  'company.numbers',
+];
 
 /**
  * What a person may do while they work as a teammate: all that the teammate may, but a key only with the
@@ -81,6 +86,14 @@ export function permissionsShared(own: Permissions, teammate: Permissions): Perm
 }
 
 const PAY_RIGHTS: readonly Right[] = ['salary.see', 'payroll.run', 'payroll.approve'];
+
+/** To look at the app as somebody else sees it changes nothing, and who writes the roles has to check them. */
+export function mayLookAs(
+  actor: ReadonlySet<Right>,
+  teammate: { readonly isOwner: boolean },
+): boolean {
+  return !teammate.isOwner && actor.has('role.manage');
+}
 
 /** Never as the owner, and never as somebody with pay rights that one lacks. */
 export function mayActAs(

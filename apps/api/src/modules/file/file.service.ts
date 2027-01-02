@@ -21,6 +21,7 @@ import {
   holdsType,
   isFileKind,
   READ_LINK_SECONDS,
+  SHORT_LIVED_KINDS,
   UNFINISHED_FILE_LIFE_MS,
   UPLOAD_LINK_SECONDS,
 } from '@raylinea/domain';
@@ -73,6 +74,19 @@ export class FileService implements OnModuleInit {
         for (const { id, companyId } of await this.all.unfinished(before)) {
           await this.store.removeAll(keyOf({ id, tenantId: companyId }));
           await this.all.forget(id);
+        }
+      },
+    });
+    this.clock.register({
+      name: 'file.removeOld',
+      every: 'hour',
+      sweep: async (now) => {
+        for (const { kind, lifeMs } of SHORT_LIVED_KINDS) {
+          for (const { id, companyId } of await this.all.tooOld(kind, new Date(+now - lifeMs))) {
+            // The bytes first: a row without them is found again, and bytes without a row never.
+            await this.store.removeAll(keyOf({ id, tenantId: companyId }));
+            await this.all.drop(id);
+          }
         }
       },
     });
@@ -166,6 +180,20 @@ export class FileService implements OnModuleInit {
     );
     const expiresAt = new Date(Date.now() + READ_LINK_SECONDS * SECOND_MS).toISOString();
     return { id: row.id, url, expiresAt };
+  }
+
+  /**
+   * The address of a picture on a page that works without it, for who is in no company yet: `null` when
+   * there is none or the store is away. Check the right first.
+   */
+  async shownUrl(companyId: string, id: string | null): Promise<string | null> {
+    if (id === null || ENV.OBJECT_STORE_PROVIDER === undefined) return null;
+    const [row] = await this.db.read(companyId, (tx) => readFiles(tx, companyId, [id]));
+    if (row === undefined || row.uploadedAt === null) return null;
+    return this.linkTo(row).then(
+      ({ url }) => url,
+      () => null,
+    );
   }
 
   /** Stores what the product made itself. Give the same `id` again, and nothing is made twice. */
@@ -263,7 +291,7 @@ function refuseType(): never {
   return refuse('FILE_TYPE_REFUSED', 'This kind of file cannot be stored here.');
 }
 
-function wireOf(row: FileRow): StoredFile {
+export function wireOf(row: FileRow): StoredFile {
   return {
     id: row.id,
     kind: row.kind,

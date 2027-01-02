@@ -1,13 +1,21 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { Device } from '@raylinea/contracts';
 import type { EventType } from '@raylinea/domain';
-import type { EventActor, RequestTrace, SignedIn } from '../../common/auth/actor';
+import {
+  type EventActor,
+  type RequestTrace,
+  type SignedIn,
+  systemActor,
+} from '../../common/auth/actor';
 import { hashSecret, randomSecret } from '../../common/auth/secrets';
 import { SessionReader } from '../../common/auth/session-reader';
 import { CompanyDb } from '../../common/db/company-db';
-import { recordEvent } from '../../common/events/event.repository';
-import { AccountsAdminRepository } from './accounts.admin.repository';
+import { hadSince, recordEvent } from '../../common/events/event.repository';
+import { AccountsAdminRepository, type Person } from './accounts.admin.repository';
 import { type Session, SessionsAdminRepository } from './sessions.admin.repository';
+
+/** Asked twice in an hour, the team is told once. */
+const ASKED_AGAIN_MS = 3_600_000;
 
 /** A session just opened: its secret goes into the cookie and nowhere else. */
 export interface OpenedSession {
@@ -90,6 +98,25 @@ export class SessionsService {
     await this.db.write(actor.companyId, (tx) =>
       recordEvent(tx, actor, { type, subject: { id: actor.memberId, label: actor.name }, facts }),
     );
+  }
+
+  /**
+   * Somebody asks for a new password and no mail can go to them. Nobody has proved yet who asks, so it is
+   * no act of the person; an owner is left out, because nobody else in a company opens their login.
+   */
+  async noteForgotten(person: Person, trace: RequestTrace): Promise<void> {
+    for (const { id, memberId, isOwner } of await this.accounts.companiesOf(person.id)) {
+      if (isOwner) continue;
+      await this.db.write(id, async (tx) => {
+        const since = new Date(Date.now() - ASKED_AGAIN_MS);
+        if (await hadSince(tx, id, 'auth.passwordForgotten', memberId, since)) return;
+        await recordEvent(
+          tx,
+          { ...systemActor(id), trace },
+          { type: 'auth.passwordForgotten', subject: { id: memberId, label: person.name } },
+        );
+      });
+    }
   }
 
   /** The same for somebody who is not signed in: a line in each of their companies. */

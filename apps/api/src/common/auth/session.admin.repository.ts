@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { companyProfile, type Db, membership, person, role, session, tenant } from '@raylinea/db';
-import { and, eq, gt, isNull, lt } from 'drizzle-orm';
+import { and, eq, gt, isNull, lt, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { ADMIN_DB } from '../db/admin.token';
 
@@ -52,7 +52,10 @@ export class SessionAdminRepository {
         actingMember,
         and(
           eq(actingMember.tenantId, membership.tenantId),
-          eq(actingMember.id, session.actingMembershipId),
+          eq(
+            actingMember.id,
+            sql`coalesce(${session.lookingMembershipId}, ${session.actingMembershipId})`,
+          ),
           isNull(actingMember.offAt),
         ),
       )

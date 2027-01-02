@@ -1,8 +1,7 @@
 'use client';
 import { type NamedDevice, useSignIn } from '@raylinea/data/react';
 import { useRich, useT } from '@raylinea/i18n/react';
-import { Banner, Button, PasswordField } from '@raylinea/ui';
-import { useSearchParams } from 'next/navigation';
+import { Button, PasswordField } from '@raylinea/ui';
 import { useState } from 'react';
 import { AppLink, Failure, useCheck } from '../../shared';
 import { ForVisitor } from '../DoorGate';
@@ -25,7 +24,6 @@ function SignInForm({ known }: { known: string }) {
   const t = useT();
   const rich = useRich();
   const { next } = useAsked();
-  const isReset = useSearchParams().has('new-password');
   const login = useLogin(known);
   const [password, setPassword] = useState('');
   const [devices, setDevices] = useState<readonly NamedDevice[] | null>(null);
@@ -67,11 +65,6 @@ function SignInForm({ known }: { known: string }) {
         link: (words) => <AppLink href={withNext('/sign-up', next)}>{words}</AppLink>,
       })}
     >
-      <Banner
-        open={isReset && signIn.failure === null}
-        tone="success"
-        title={t('door.resetDone')}
-      />
       <LoginField of={login} {...check.field('login', login.setTyped, known === '')} />
       <PasswordField
         label={t('door.password')}

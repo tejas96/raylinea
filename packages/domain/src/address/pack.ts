@@ -22,13 +22,15 @@ export interface AddressPart {
   readonly format: PackLabel | null;
 }
 
-/** A state, a Land. Its name is its own and is never translated. */
+/** A state, a Land. Its name is its own; where languages of the country write it differently, it is a word. */
 export interface Region {
   /** The part of ISO 3166-2 after the country: `MH`, `BY`, `CA`. */
   readonly code: string;
   readonly name: string;
   /** The digits its offices use: the first two of a GSTIN, of a municipality key. `null` where none are. */
   readonly officeCode: string | null;
+  /** The IANA zone of the whole region; `null` where it has several or the country has one. */
+  readonly timeZone: string | null;
 }
 
 export interface AddressPack {
@@ -40,7 +42,14 @@ export interface AddressPack {
    */
   readonly printed: readonly string[];
   readonly regions: readonly Region[];
+  /** Whether the names of the regions are words (`market.IN.region.MH`): written in several scripts. */
+  readonly hasRegionWords: boolean;
 }
 
 /** What a pack stored before this key is read with. */
-export const NO_ADDRESS_FORM: AddressPack = { parts: [], printed: [], regions: [] };
+export const NO_ADDRESS_FORM: AddressPack = {
+  parts: [],
+  printed: [],
+  regions: [],
+  hasRegionWords: false,
+};

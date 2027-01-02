@@ -6,7 +6,6 @@ import { useT } from '@raylinea/i18n/react';
 import { Input, PageHead, SaveBar, useToast } from '@raylinea/ui';
 import { Failure, useCheck, useDraft, useRoleName } from '../../shared';
 import { Companies } from './Companies';
-import { DeleteAccount } from './DeleteAccount';
 import { PhotoRow } from './PhotoRow';
 
 /** What the team sees of a person. */
@@ -24,7 +23,6 @@ export function YouPart({ me }: { me: Me }) {
         />
       </div>
       <Companies me={me} />
-      <DeleteAccount />
     </div>
   );
 }

@@ -50,16 +50,14 @@ export function RecordHistory({ kind, id }: RecordHistoryProps) {
       const title = t('history.wrote', { who });
       return { key, at, glyph: 'chat', title, note: String(facts.text ?? '') };
     }
+    const files = Array.isArray(facts.files) ? facts.files.map(String) : [];
     const changes = changesOf(event.changes);
     return {
       key,
       at,
-      glyph: glyphOf(type),
+      glyph: files.length > 0 ? 'document' : glyphOf(type),
       title: t('history.line', { what: sentenceOf(type), who }),
-      note:
-        changes.length === 0
-          ? undefined
-          : changes.map((each) => t('history.change', each)).join('\n'),
+      note: [...files, ...changes.map((each) => t('history.change', each))].join('\n') || undefined,
     };
   };
   return (

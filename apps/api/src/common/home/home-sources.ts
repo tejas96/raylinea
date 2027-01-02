@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { HomeCounts, HomeLine } from '@raylinea/contracts';
+import type { Home, HomeCounts, HomeLine } from '@raylinea/contracts';
 import type { HomeStep, Page } from '@raylinea/domain';
 import type { Actor } from '../auth/actor';
 import type { CompanyTx } from '../db/company-db';
@@ -30,6 +30,12 @@ export interface WaitingSource {
   read(tx: CompanyTx, actor: Actor): Promise<{ readonly count: number; readonly isLate: boolean }>;
 }
 
+/** How a person came into the company, for the first line they read here. */
+export interface WelcomeSource {
+  readonly name: string;
+  read(tx: CompanyTx, actor: Actor): Promise<Home['welcome']>;
+}
+
 /** The lists of the first page. A module registers its entries in `onModuleInit`. */
 @Injectable()
 export class HomeSteps extends Registry<HomeStepSource> {}
@@ -37,3 +43,5 @@ export class HomeSteps extends Registry<HomeStepSource> {}
 export class HomeLines extends Registry<HomeLineSource> {}
 @Injectable()
 export class WaitingCounts extends Registry<WaitingSource> {}
+@Injectable()
+export class Welcomes extends Registry<WelcomeSource> {}

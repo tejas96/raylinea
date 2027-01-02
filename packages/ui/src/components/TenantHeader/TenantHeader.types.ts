@@ -15,6 +15,8 @@ export interface TenantMarkProps {
   size?: number;
   /** Set false for the mark alone — a phone bar that already carries a screen title. */
   showName?: boolean;
+  /** In a square, also where the name beside it is drawn by somebody else. */
+  isSquare?: boolean;
   /** One line of micro text under the name — a plan, a city, a reference. */
   meta?: string;
   radius?: number;

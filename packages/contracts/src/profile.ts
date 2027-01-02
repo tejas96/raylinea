@@ -34,7 +34,7 @@ export const profileChangeSchema = z.object({
 export type ProfileChange = z.infer<typeof profileChangeSchema>;
 
 /** What a person sets for themselves. */
-export const profileContract = c.router(
+export const profileRoutes = c.router(
   {
     change: {
       method: 'PATCH',

@@ -70,6 +70,7 @@ export const SHELL_GLYPHS = {
   cog: Lucide.SettingsIcon,
   columns: Lucide.Columns2Icon,
   command: Lucide.CommandIcon,
+  comment: Lucide.MessageSquareIcon,
   copy: Lucide.CopyIcon,
   'credit-card': Lucide.CreditCardIcon,
   document: Lucide.FileTextIcon,

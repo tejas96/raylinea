@@ -67,7 +67,7 @@ export function CountryRow({ company }: { company: CompanyProfile }) {
           />
           <Failure of={change.failure} />
           <div className="flex flex-wrap justify-end gap-(--sp-2)">
-            <Button variant="ghost" onClick={() => setOpen(false)}>
+            <Button variant="secondary" onClick={() => setOpen(false)}>
               {t('save.cancel')}
             </Button>
             <Button

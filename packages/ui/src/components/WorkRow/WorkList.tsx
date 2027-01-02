@@ -13,11 +13,19 @@ export function WorkList({ label, groups }: WorkListProps) {
   const list = useRef<HTMLElement>(null);
   const shown = groups.filter(({ lines }) => lines.length > 0);
   return (
-    <section ref={list} aria-label={label} tabIndex={-1} className="flex flex-col outline-none">
+    // The room under a group is inside it, so it closes with the group and nothing jumps at the end.
+    <section
+      ref={list}
+      aria-label={label}
+      tabIndex={-1}
+      className="-mb-8 flex flex-col outline-none"
+    >
       <AnimatePresence initial={false}>
         {shown.map((group) => (
-          <Unfold key={group.key} className="not-last:pb-8">
-            <Group group={group} list={list} />
+          <Unfold key={group.key}>
+            <div className="pb-8">
+              <Group group={group} list={list} />
+            </div>
           </Unfold>
         ))}
       </AnimatePresence>

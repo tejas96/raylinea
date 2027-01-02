@@ -34,6 +34,14 @@ export function useFileLink(id: string | null): Read<string> {
   });
 }
 
+/** The picture itself, for a page that reads its colours. */
+export function useFileBytes(id: string | null): Read<Blob> {
+  const { file } = useRepositories();
+  return useCompanyRead(['file', id, 'bytes'], (signal) => file.bytes(id ?? '', signal), {
+    enabled: id !== null,
+  });
+}
+
 /** The same for all pictures of a list in one request, by file id. One that cannot be read is missing. */
 export function useFileLinks(ids: readonly (string | null)[]): Read<ReadonlyMap<string, string>> {
   const { file } = useRepositories();

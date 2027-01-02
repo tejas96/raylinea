@@ -16,6 +16,8 @@ export type NumberFormatProblem =
   | 'noNumber'
   | 'wrongSign'
   | 'tooLong'
+  /** More signs than the market's rule for a tax paper takes. */
+  | 'longerThanAllowed'
   /** Numbers that start again each year need the year, or one would come twice. */
   | 'noYear'
   /** The market's rule for the number of a tax paper does not take it. */
@@ -50,6 +52,40 @@ export function numberFormatProblem(
   if (restarts === 'moneyYear' && !pattern.includes(YEAR)) return 'noYear';
   if (rule === null) return null;
   const written = paperNumber(format, next.running, next.year);
-  const isTaken = written.length <= rule.maxLength && new RegExp(rule.pattern).test(written);
-  return isTaken ? null : 'notAllowed';
+  if (written.length > rule.maxLength) return 'longerThanAllowed';
+  return new RegExp(rule.pattern).test(written) ? null : 'notAllowed';
+}
+
+/** What may stand between the parts of a number. */
+export const NUMBER_SIGNS = ['/', '-', ''] as const;
+export type NumberSign = (typeof NUMBER_SIGNS)[number];
+
+/** A pattern as a person sets it: its first letters, and the sign between its parts. */
+export interface NumberLook {
+  readonly letters: string;
+  readonly sign: NumberSign;
+}
+
+export function numberLookOf({ pattern }: Pick<NumberFormat, 'pattern'>): NumberLook {
+  const [ahead = ''] = pattern.split('{');
+  const between = pattern
+    .replace(/\{\w+\}/gu, ' ')
+    .trim()
+    .slice(-1);
+  const sign = NUMBER_SIGNS.find((each) => each !== '' && each === (ahead.slice(-1) || between));
+  return { letters: sign === undefined ? ahead : ahead.slice(0, -1), sign: sign ?? '' };
+}
+
+/** The year stands in it where the numbers start again each year, or one would come twice. */
+export function numberPatternOf(
+  { letters, sign }: NumberLook,
+  restarts: NumberFormat['restarts'],
+): string {
+  const parts = [letters, restarts === 'moneyYear' ? YEAR : '', NUMBER];
+  return parts.filter((part) => part !== '').join(sign);
+}
+
+/** Whether two kinds of paper could carry the same number: their letters and signs are the same. */
+export function areNumbersAlike(one: NumberFormat, other: NumberFormat): boolean {
+  return one.pattern.toUpperCase() === other.pattern.toUpperCase();
 }

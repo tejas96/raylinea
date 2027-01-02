@@ -3,6 +3,7 @@ import type { MarketRules } from '@raylinea/data/react';
 import type { AddressPart } from '@raylinea/domain';
 import { useReader } from '@raylinea/i18n/react';
 import { Combobox, Input } from '@raylinea/ui';
+import { useRegions } from '../../shared';
 
 type Address = Readonly<Record<string, string>>;
 
@@ -17,6 +18,7 @@ interface AddressFieldsProps {
 /** An address by the form of the company's country: its parts, in the order people write them there. */
 export function AddressFields({ value, onChange, rules, isResting }: AddressFieldsProps) {
   const { t, marketWords } = useReader();
+  const regions = useRegions();
   const { market, address } = rules.pack;
   const problems = isResting ? rules.addressProblems(value) : [];
   const set = (part: string, typed: string) => onChange({ ...value, [part]: typed });
@@ -31,7 +33,7 @@ export function AddressFields({ value, onChange, rules, isResting }: AddressFiel
       : marketWords(format, `market.${market}.address.${name}.format`);
   };
   return (
-    <div className="grid grid-cols-1 gap-(--sp-4) sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-(--sp-4) md:grid-cols-2">
       {address.parts
         .filter(({ isAsked }) => isAsked)
         .map((part, at) => (
@@ -39,10 +41,10 @@ export function AddressFields({ value, onChange, rules, isResting }: AddressFiel
             {part.kind === 'region' ? (
               <Combobox
                 label={nameOf(part)}
-                value={regionOf(value[part.name], address.regions)}
+                value={regions.options.find((each) => each.value === value[part.name]) ?? null}
                 onChange={(region) => set(part.name, region?.value ?? '')}
                 placeholder={t('settings.regionPlaceholder')}
-                options={address.regions.map(({ code, name }) => ({ value: code, label: name }))}
+                options={regions.options}
               />
             ) : (
               <Input
@@ -58,9 +60,4 @@ export function AddressFields({ value, onChange, rules, isResting }: AddressFiel
         ))}
     </div>
   );
-}
-
-function regionOf(code: string | undefined, regions: MarketRules['pack']['address']['regions']) {
-  const region = regions.find((each) => each.code === code);
-  return region === undefined ? null : { value: region.code, label: region.name };
 }

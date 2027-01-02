@@ -1,46 +1,30 @@
 import { ForbiddenException, Inject, Injectable } from '@nestjs/common';
 import {
   type CreateHeaders,
-  type ListQuery,
   type NewTask,
-  type Paginated,
   type Task,
   type TaskChange,
-  type TaskCounts,
   taskContract,
 } from '@raylinea/contracts';
 import {
   changesBetween,
   type EventType,
   mayChangeTask,
+  mayDeleteTask,
   mayGiveTaskTo,
-  type TaskSection,
+  mayReturnTask,
   taskRemindAt,
 } from '@raylinea/domain';
 import type { Actor } from '../../common/auth/actor';
 import { CreationReplies, creationKeyOf } from '../../common/creation-key';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
-import {
-  firstVersion,
-  isActiveMember,
-  memberFaces,
-  nextVersion,
-  refuseStale,
-} from '../../common/db/versions';
+import { firstVersion, memberFaces, nextVersion, refuseStale } from '../../common/db/versions';
 import { refuse } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
 import { type Subject, type SubjectRef, Subjects } from '../../common/subjects/subjects';
-import { countByPerson } from './task.home.repository';
-import {
-  addTask,
-  changeTask,
-  countTasks,
-  listTasks,
-  lockTask,
-  type TaskRow,
-  type TaskScope,
-} from './task.repository';
-import { subjectOf, TaskWriter, todayOf } from './task.writer';
+import { refuseNoTaker } from '../../common/work/work-taker';
+import { addTask, changeTask, lockTask, type TaskRow } from './task.repository';
+import { subjectOf, TaskWriter } from './task.writer';
 
 /** What the log compares: the assignee and the record by their names, as a person reads them. */
 interface Said {
@@ -52,6 +36,7 @@ interface Said {
   readonly subject: string | null;
 }
 
+/** What a person does with a to-do. */
 @Injectable()
 export class TaskService {
   // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
@@ -61,42 +46,6 @@ export class TaskService {
     @Inject(CreationReplies) private readonly replies: CreationReplies,
     @Inject(TaskWriter) private readonly writer: TaskWriter,
   ) {}
-
-  list(
-    actor: Actor,
-    query: ListQuery & TaskScope & { readonly section?: TaskSection },
-  ): Promise<Paginated<Task>> {
-    return this.db.read(actor.companyId, async (tx) => {
-      const { rows, totalCount } = await listTasks(tx, actor, query, todayOf(actor));
-      return { items: await this.writer.all(tx, actor, rows), totalCount };
-    });
-  }
-
-  counts(actor: Actor, scope: TaskScope): Promise<TaskCounts> {
-    return this.db.read(actor.companyId, (tx) => countTasks(tx, actor, scope, todayOf(actor)));
-  }
-
-  /** Who of the team has something up to today. */
-  people(actor: Actor) {
-    return this.db.read(actor.companyId, async (tx) => {
-      const counts = await countByPerson(tx, actor, todayOf(actor));
-      const faces = await memberFaces(
-        tx,
-        actor.companyId,
-        counts.map(({ memberId }) => memberId),
-      );
-      return counts.flatMap(({ memberId, ...count }) => {
-        const member = faces.get(memberId);
-        return member === undefined ? [] : [{ member, ...count }];
-      });
-    });
-  }
-
-  read(actor: Actor, id: string): Promise<Task> {
-    return this.db.read(actor.companyId, async (tx) =>
-      this.writer.one(tx, actor, await lockTask(tx, actor, id)),
-    );
-  }
 
   async create(actor: Actor, sent: NewTask, headers: CreateHeaders): Promise<Task> {
     const { companyId, memberId } = actor;
@@ -124,7 +73,7 @@ export class TaskService {
       );
       const row = this.replies.rowOf(keyed, route, companyId);
       if (keyed.outcome === 'created') {
-        await this.note(tx, actor, row, 'task.created', { facts: { assigneeId } });
+        await this.note(tx, actor, row, 'task.created', { facts: peopleOf(row) });
       }
       return this.writer.one(tx, actor, row);
     });
@@ -170,7 +119,7 @@ export class TaskService {
         ...nextVersion(row, actor),
       });
       await this.note(tx, actor, changed, isDone ? 'task.done' : 'task.reopened', {
-        facts: { giverId: row.giverId },
+        facts: peopleOf(row),
       });
       return this.writer.one(tx, actor, changed);
     });
@@ -178,12 +127,20 @@ export class TaskService {
 
   async remove(actor: Actor, id: string): Promise<void> {
     await this.db.write(actor.companyId, async (tx) => {
-      const row = await this.lockOwn(tx, actor, id);
+      const row = await lockTask(tx, actor, id);
+      if (!mayDeleteTask(actor, row)) {
+        throw new ForbiddenException('Only who gave this to-do can delete it.');
+      }
       await changeTask(tx, actor.companyId, id, {
         archivedAt: new Date(),
         ...nextVersion(row, actor),
       });
-      await this.note(tx, actor, row, 'task.deleted', {});
+      // The record is gone from every list, so the log says whose it was and for when.
+      const gone = { assignee: null, dueOn: null };
+      await this.note(tx, actor, row, 'task.deleted', {
+        changes: changesBetween({ ...(await this.said(tx, actor, row)) }, gone),
+        facts: peopleOf(row),
+      });
     });
   }
 
@@ -191,7 +148,29 @@ export class TaskService {
   async comment(actor: Actor, id: string, text: string): Promise<void> {
     await this.db.write(actor.companyId, async (tx) => {
       const row = await lockTask(tx, actor, id);
-      await this.note(tx, actor, row, 'task.commented', { facts: { text } });
+      await this.note(tx, actor, row, 'task.commented', { facts: { text, ...peopleOf(row) } });
+    });
+  }
+
+  /** "I cannot do this": it goes back to who gave it, who then reads why. */
+  async giveBack(actor: Actor, id: string, reason: string): Promise<void> {
+    const { companyId } = actor;
+    await this.db.write(companyId, async (tx) => {
+      const row = await lockTask(tx, actor, id);
+      const { giverId } = row;
+      if (giverId === null || !mayReturnTask(actor, { ...row, isDone: row.doneAt !== null })) {
+        throw new ForbiddenException('Nobody gave you this to-do.');
+      }
+      await refuseNoTaker(tx, companyId, giverId, 'task');
+      const names = await memberFaces(tx, companyId, [giverId]);
+      const changed = await changeTask(tx, companyId, id, {
+        assigneeId: giverId,
+        ...nextVersion(row, actor),
+      });
+      await this.note(tx, actor, changed, 'task.returned', {
+        changes: { assignee: { from: actor.name, to: names.get(giverId)?.name ?? null } },
+        facts: { text: reason, giverId },
+      });
     });
   }
 
@@ -205,9 +184,7 @@ export class TaskService {
     if (!mayGiveTaskTo(actor, assigneeId)) {
       refuse('MAY_NOT_GIVE', 'You can write to-dos for yourself only.', { right: 'task.give' });
     }
-    if (!(await isActiveMember(tx, actor.companyId, assigneeId))) {
-      refuse('NOT_ACTIVE', 'This person is not in the company now.');
-    }
+    await refuseNoTaker(tx, actor.companyId, assigneeId, 'task');
   }
 
   /** The record a to-do is about, and the customer, lead and project in whose history it then stands. */
@@ -250,7 +227,7 @@ export class TaskService {
     });
     await this.note(tx, actor, changed, type, {
       changes,
-      facts: { assigneeId: changed.assigneeId },
+      facts: peopleOf(changed),
     });
     return this.writer.one(tx, actor, changed);
   }
@@ -286,6 +263,9 @@ export class TaskService {
     });
   }
 }
+
+/** Whom the bell tells. */
+const peopleOf = ({ assigneeId, giverId }: TaskRow) => ({ assigneeId, giverId });
 
 function remindOf(
   { timeZone }: Actor,

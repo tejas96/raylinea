@@ -28,13 +28,13 @@ import {
   useFaces,
   useGo,
   useLeave,
+  useMoment,
   useRefusal,
+  useRoleAbout,
   useRoleName,
   useSayFailure,
-  useWhen,
 } from '../../shared';
 import { useOpened } from '../opened';
-import { useRoleAbout } from '../roles/use-role-words';
 import { MemberAccess } from './MemberAccess';
 import { MemberLogin } from './MemberLogin';
 
@@ -46,7 +46,14 @@ export function MemberPage({ id }: { id: string }) {
   const member = useMember(id);
   return (
     <div className="flex max-w-panel flex-col">
-      <ReadFrame read={member} isNone={() => false} empty={null} failed={t('team.gone')}>
+      <ReadFrame
+        read={member}
+        isNone={() => false}
+        empty={null}
+        failed={
+          member.kind === 'failed' && member.failure === 'gone' ? t('team.gone') : t('list.failed')
+        }
+      >
         {(value) => (value === null ? null : <Opened member={value} />)}
       </ReadFrame>
     </div>
@@ -56,10 +63,10 @@ export function MemberPage({ id }: { id: string }) {
 function Opened({ member }: { member: Member }) {
   const t = useT();
   const format = useFormat();
-  const whenOf = useWhen();
+  const { dayOf, momentOf } = useMoment();
   const { can } = useAccess();
   const faceOf = useFaces([member]);
-  const { id, name, isOn, email, phoneE164, joinedAt, lastSeenAt } = member;
+  const { id, name, isOn, email, phoneE164, joinedAt, lastSeenAt, showsLastSeen } = member;
   // Not `member.isMe`: that was read before the app was opened as this person.
   const isMe = useKnownMe()?.member?.id === id;
   const mayChange = member.may.change && can('team.manage') && !isMe;
@@ -78,10 +85,13 @@ function Opened({ member }: { member: Member }) {
             title={name}
             lead={
               isOn
-                ? t('team.since', {
-                    day: format.date(joinedAt),
-                    when: lastSeenAt === null ? t('team.neverSeen') : whenOf(lastSeenAt),
-                  })
+                ? showsLastSeen
+                  ? t('team.since', {
+                      day: dayOf(joinedAt, 'inText'),
+                      when:
+                        lastSeenAt === null ? t('team.neverSeen') : momentOf(lastSeenAt, 'inText'),
+                    })
+                  : t('team.sinceOnly', { day: dayOf(joinedAt, 'inText') })
                 : t('team.isOff')
             }
           />

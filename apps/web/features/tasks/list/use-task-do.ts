@@ -2,6 +2,7 @@
 import { useTaskActs } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { useToast } from '@raylinea/ui';
+import { useState } from 'react';
 import { useDue, useRefusal } from '../../shared';
 
 /** As much of a to-do as an act on it needs: a line of the first page has no more. */
@@ -18,10 +19,16 @@ export function useTaskDo() {
   const say = useRefusal();
   const due = useDue();
   const { setDone, move, remove } = useTaskActs();
+  /** What was pressed, by to-do: the circle fills with the press, not with the answer. */
+  const [pressed, setPressed] = useState<Readonly<Record<string, boolean>>>({});
   const refused = (error: unknown) => toast.say({ tone: 'danger', title: say(error) });
+  const takeBack = (id: string) => setPressed(({ [id]: _, ...others }) => others);
 
   const tick = async (task: TaskInHand, isDone: boolean): Promise<void> => {
+    if (setDone.isOut(task.id)) return;
+    setPressed((before) => ({ ...before, [task.id]: isDone }));
     const answer = await setDone.run({ id: task.id, isDone });
+    if (answer.kind !== 'done') takeBack(task.id);
     if (answer.kind === 'failed') refused(answer.error);
     if (answer.kind !== 'done') return;
     toast.say({
@@ -62,6 +69,9 @@ export function useTaskDo() {
     tick: (task: TaskInHand, isDone: boolean) => void tick(task, isDone),
     moveTo: (task: TaskInHand, dueOn: string) => void moveTo(task, dueOn),
     drop,
-    isOut: (id: string) => setDone.pendingFor(id) || move.pendingFor(id),
+    /** How the circle stands: as it was pressed, until the list is read again and says the same. */
+    isDone: (id: string, isSaved: boolean) => (pressed[id] === !isSaved ? !isSaved : isSaved),
+    isTicking: (id: string) => setDone.pendingFor(id),
+    isMoving: (id: string) => move.pendingFor(id),
   };
 }

@@ -27,6 +27,9 @@ function lacking(access: RouteAccess, actor: Actor): string | null {
   if (typeof access === 'string') {
     return actor.rights.has(access as never) ? null : access;
   }
+  if ('anyOf' in access) {
+    return access.anyOf.some((right) => actor.rights.has(right)) ? null : access.anyOf.join(' ');
+  }
   if (actor.hiddenPages.has(access.page)) return `page.${access.page}`;
   return access.right === undefined ? null : lacking(access.right, actor);
 }
@@ -68,12 +71,13 @@ export class AccessGuard implements CanActivate {
     if (signedIn !== null) attachSignedIn(req, signedIn);
     if (access === 'public') return true;
     if (signedIn === null) throw new UnauthorizedException('Sign in to continue.');
-    if (access === 'own-password') return true;
-    if (signedIn.mustChoosePassword) throw refusal('Choose your own password first.', 'password');
-    if (access !== 'any-seat') refuseMovedSeat(req, signedIn.actor);
+    // Before every kind of access: the own password is not changed from behind a look either.
     if (signedIn.actor?.looking != null && !READS.includes(req.method) && !SENDS.test(req.path)) {
       throw refusal('You only look at the app now.', 'looking');
     }
+    if (access === 'own-password') return true;
+    if (signedIn.mustChoosePassword) throw refusal('Choose your own password first.', 'password');
+    if (access !== 'any-seat') refuseMovedSeat(req, signedIn.actor);
     if (access === 'any-seat' || access === 'signed-in') return true;
     // 403 and not 401: the person is signed in, and belongs to no company (now).
     if (signedIn.actor === null) throw refusal('This needs a company.', 'company');

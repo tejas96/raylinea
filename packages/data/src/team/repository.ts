@@ -1,4 +1,5 @@
 import type { InviteRequest, teamContract } from '@raylinea/contracts';
+import type { WorkKindName } from '@raylinea/domain';
 import type { ClientInferRequest } from '@ts-rest/core';
 import { answerOf } from '../client/answer';
 import type { ApiClient } from '../client/client';
@@ -9,6 +10,8 @@ type Sent = ClientInferRequest<typeof teamContract>;
 export interface TeamListState extends ListState {
   readonly sort?: 'name' | 'joinedAt' | 'lastSeenAt';
   readonly state: 'on' | 'off' | 'all';
+  /** Only those who can be given this kind of work. */
+  readonly takes?: WorkKindName;
 }
 
 /** The people of the company and their invites. */

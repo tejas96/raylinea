@@ -24,7 +24,7 @@ function Opened({ token }: { token: string }) {
   const reset = useReset();
   const save = async (password: string): Promise<void> => {
     const answer = await reset.run({ token, password });
-    if (answer.kind === 'done') replace('/sign-in?new-password');
+    if (answer.kind === 'done') replace('/');
   };
   return (
     <DoorRead read={link}>

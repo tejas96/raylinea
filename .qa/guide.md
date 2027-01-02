@@ -76,3 +76,14 @@ Never print the values of `.env.local` (no `cat`, no `grep` without `-o` of the 
 10. **Database calls only in `*.repository.ts`**, also for the first page: dependency-cruiser stops the rest.
 11. **Checks that take a minute and find much:** `pnpm exec depcruise --config .dependency-cruiser.cjs apps packages tests`, the static invariants, `pnpm check:dupes`, `pnpm words check`.
 12. **`pnpm words`** says which translations to look at again after the English changed: `pnpm words checked all <name>`.
+
+## What the repairs of journey 1 add
+1. **Addresses:** every route stands under `/v2`, written once in `packages/contracts/src/index.ts` (`pathPrefix`). A module mounts its router there and writes its path without `/v2`. By hand: `curl localhost:8084/v2/…`, in the browser `/api/v2/…`. `pnpm check:openapi` must stay green without a new line in `accepted-breaks.txt`.
+2. **Text that two people write:** the rule stands in `apps/web/CLAUDE.md`. A new form takes `useDraft`, or `useDraft` with `useAutosave`; a list of ticks sends "on" and "off" (`roles`, `useTurnRight`). Try each new form as two people at once: two fields, the same field, without a net, after a reload.
+3. **Official numbers:** `identity` in the pack. A customer's GSTIN goes through the same `toldByNumbers` and `numberDoubts` as the company's. On the web see `features/settings/company/use-told-numbers.ts`: it fills only what is empty, and never changes silently what stood there.
+4. **The company on paper:** `printedOn` says head, foot or invoice only; `CompanyPaper.tsx` with `Letterhead` draws it. Licences with an end: `registration` in the contract. A licence that is over stands on no paper.
+5. **The bank account on an invoice:** `GET /v2/company/accounts` gives it masked. The one with `isOnInvoices` is for part 4. Each change tells the owners.
+6. **Files on a record:** `TaskFiles` in the api and `features/tasks/panel/TaskFiles.tsx` with `FileSend` and `FileList` are the example: several at once, each with who sent it, removed by that person or who looks after the record.
+7. **The giver hears:** a notice goes to who gave the work, never to who did the act. One act on many records is one notice.
+8. **Window steps** are 768 (`md:`), 968 (`lg:`) and 1280 (`xl:`). `sm:` does nothing. What stands beside a form goes under it below 1280.
+9. **Somebody without the rights for a page** gets no button for it. Look at home as a channel partner after each new act there.

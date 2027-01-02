@@ -1,9 +1,11 @@
 import { type RefObject, useRef } from 'react';
 import { useFocusWhenLeaving } from '../../primitives/FocusAfter';
 import { isPlainPress } from '../../primitives/plain-press';
+import { Text } from '../../primitives/Text';
 import { Checkbox } from '../../shadcn/checkbox';
 import { cn } from '../../shadcn/cn';
 import { Unfold } from '../../shadcn/unfold';
+import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { Avatar } from '../Avatar';
 import { Button } from '../Button';
 import { Menu } from '../Menu';
@@ -22,7 +24,7 @@ const CIRCLE =
 export function WorkRow({ line, list }: WorkRowProps) {
   const row = useRef<HTMLDivElement>(null);
   useFocusWhenLeaving(row, list);
-  const { title, open, about, tick, when, who, act, more } = line;
+  const { title, open, about, comments, tick, when, who, act, more } = line;
   const isDone = tick?.isDone === true;
   return (
     <Unfold as="li" className="border-0 border-b border-solid border-border last:border-b-0">
@@ -47,8 +49,17 @@ export function WorkRow({ line, list }: WorkRowProps) {
               </span>
             )}
           </div>
+          {comments === undefined ? null : (
+            <span className="flex shrink-0 items-center gap-1 text-sm text-muted-foreground tabular-nums max-md:order-last">
+              <ShellGlyph name="comment" size="sm" tone="current" />
+              <span aria-hidden="true">{comments.count}</span>
+              <Text as="span" spokenOnly>
+                {comments.label}
+              </Text>
+            </span>
+          )}
           {when === undefined && who === undefined ? null : (
-            <span className="flex shrink-0 items-center gap-3 text-sm max-sm:order-last">
+            <span className="flex shrink-0 items-center gap-3 text-sm max-md:order-last">
               {when === undefined ? null : (
                 <span
                   className={when.isLate === true ? 'text-destructive' : 'text-muted-foreground'}
@@ -60,7 +71,7 @@ export function WorkRow({ line, list }: WorkRowProps) {
             </span>
           )}
           {act === undefined ? null : (
-            <span className="shrink-0 max-sm:order-last max-sm:ms-auto">
+            <span className="shrink-0 max-md:order-last max-md:ms-auto">
               <Button size="sm" variant="secondary" loading={act.isOut} onClick={act.onPress}>
                 {act.label}
               </Button>

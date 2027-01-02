@@ -13,7 +13,8 @@ interface PageProps {
   readonly above?: readonly PageAbove[];
   /** The page's own name in the roles, when a role can hide it. */
   readonly page?: PageName;
-  readonly right?: Right;
+  /** Any one of them opens it. */
+  readonly right?: Right | readonly Right[];
   readonly children: ReactNode;
 }
 
@@ -23,7 +24,8 @@ interface PageProps {
  */
 export function Page({ title, above, page, right, children }: PageProps) {
   const { can, sees } = useAccess();
-  const isOpen = (page === undefined || sees(page)) && (right === undefined || can(right));
+  const rights = typeof right === 'string' ? [right] : right;
+  const isOpen = (page === undefined || sees(page)) && (rights === undefined || rights.some(can));
   usePlace(title, above);
   if (!isOpen) return <NoRight />;
   return (

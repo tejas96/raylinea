@@ -1,4 +1,5 @@
 import type { FormatPack } from './pack';
+import { zoneName } from './zone';
 
 /**
  * The pack a TENANT is read by.
@@ -33,4 +34,12 @@ export function isTimeZone(timeZone: string): boolean {
 export function packOnTenantTime(pack: FormatPack, timeZone: string): FormatPack {
   if (timeZone === pack.timeZone || !isTimeZone(timeZone)) return pack;
   return { ...pack, timeZone };
+}
+
+/** The zone a new company starts on: its founder's own, where the market has it, or else the market's. */
+export function startZone(pack: FormatPack, device: string | undefined): string {
+  if (device === undefined || !isTimeZone(device)) return pack.timeZone;
+  // A zone has more than one name: `Asia/Calcutta` is `Asia/Kolkata`.
+  const here = zoneName(device);
+  return pack.timeZones.find((zone) => zoneName(zone) === here) ?? pack.timeZone;
 }

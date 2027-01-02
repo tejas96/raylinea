@@ -1,21 +1,17 @@
 'use client';
-import type { NumberSeries } from '@raylinea/contracts';
 import { useNumberSeries } from '@raylinea/data/react';
-import { ALL_NUMBER_KINDS } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { Button, PageHead, ReadFrame, SettingRow } from '@raylinea/ui';
 import { useState } from 'react';
 import { NumberPanel } from './NumberPanel';
+import { useNumberWords } from './use-number-words';
 
 /** How each kind of paper is numbered. */
 export function NumbersPart() {
   const t = useT();
   const series = useNumberSeries();
   const [open, setOpen] = useState<string | null>(null);
-  const nameOf = ({ kind }: NumberSeries) => {
-    const known = ALL_NUMBER_KINDS.find((each) => each === kind);
-    return known === undefined ? kind : t(`numberKind.${known}`);
-  };
+  const { nameOf } = useNumberWords();
   return (
     <div>
       <PageHead title={t('settings.numbers')} lead={t('settings.numbersWhat')} />
@@ -25,13 +21,13 @@ export function NumbersPart() {
             {all?.map((each) => (
               <SettingRow
                 key={each.kind}
-                name={nameOf(each)}
+                name={nameOf(each.kind)}
                 about={t('settings.numberNext', { number: each.preview })}
               >
                 <Button
                   size="sm"
                   variant="secondary"
-                  spokenName={t('me.changeOf', { name: nameOf(each) })}
+                  spokenName={t('me.changeOf', { name: nameOf(each.kind) })}
                   onClick={() => setOpen(each.kind)}
                 >
                   {t('me.change')}
@@ -40,9 +36,9 @@ export function NumbersPart() {
             ))}
             {all?.map((each) => (
               <NumberPanel
-                key={`${each.kind} ${each.version}`}
+                key={each.kind}
                 series={each}
-                name={nameOf(each)}
+                all={all}
                 open={open === each.kind}
                 onClose={() => setOpen(null)}
               />

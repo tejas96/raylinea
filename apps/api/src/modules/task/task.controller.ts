@@ -3,14 +3,20 @@ import { taskContract } from '@raylinea/contracts';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import { RouteAccessMap } from '../../common/auth/access';
 import { type Actor, CurrentActor } from '../../common/auth/actor';
+import { TaskFiles } from './task.files';
+import { TaskLists } from './task.lists';
 import { TaskService } from './task.service';
 
 const USES = { page: 'tasks', right: 'task.use' } as const;
 
 @Controller()
 export class TaskController {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
-  constructor(@Inject(TaskService) private readonly tasks: TaskService) {}
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
+  constructor(
+    @Inject(TaskService) private readonly tasks: TaskService,
+    @Inject(TaskLists) private readonly lists: TaskLists,
+    @Inject(TaskFiles) private readonly files: TaskFiles,
+  ) {}
 
   @TsRestHandler(taskContract)
   @RouteAccessMap(taskContract, {
@@ -24,14 +30,18 @@ export class TaskController {
     finish: USES,
     reopen: USES,
     remove: USES,
+    giveBack: USES,
     comment: USES,
+    files: USES,
+    addFiles: USES,
+    removeFile: USES,
   })
   handler(@CurrentActor() actor: Actor) {
     return tsRestHandler(taskContract, {
-      list: async ({ query }) => ({ status: 200, body: await this.tasks.list(actor, query) }),
-      counts: async ({ query }) => ({ status: 200, body: await this.tasks.counts(actor, query) }),
-      people: async () => ({ status: 200, body: { items: await this.tasks.people(actor) } }),
-      read: async ({ params }) => ({ status: 200, body: await this.tasks.read(actor, params.id) }),
+      list: async ({ query }) => ({ status: 200, body: await this.lists.list(actor, query) }),
+      counts: async ({ query }) => ({ status: 200, body: await this.lists.counts(actor, query) }),
+      people: async () => ({ status: 200, body: { items: await this.lists.people(actor) } }),
+      read: async ({ params }) => ({ status: 200, body: await this.lists.read(actor, params.id) }),
       create: async ({ body, headers }) => ({
         status: 201,
         body: await this.tasks.create(actor, body, headers),
@@ -56,8 +66,24 @@ export class TaskController {
         await this.tasks.remove(actor, params.id);
         return { status: 204, body: undefined };
       },
+      giveBack: async ({ params, body }) => {
+        await this.tasks.giveBack(actor, params.id, body.reason);
+        return { status: 204, body: undefined };
+      },
       comment: async ({ params, body }) => {
         await this.tasks.comment(actor, params.id, body.text);
+        return { status: 204, body: undefined };
+      },
+      files: async ({ params }) => ({
+        status: 200,
+        body: { items: await this.files.list(actor, params.id) },
+      }),
+      addFiles: async ({ params, body }) => ({
+        status: 200,
+        body: { items: await this.files.add(actor, params.id, body.fileIds) },
+      }),
+      removeFile: async ({ params }) => {
+        await this.files.remove(actor, params.id, params.fileId);
         return { status: 204, body: undefined };
       },
     });

@@ -11,6 +11,7 @@ export function SidePanel({
   open,
   onClose,
   title,
+  head,
   subtitle,
   meta,
   footer,
@@ -33,7 +34,16 @@ export function SidePanel({
       >
         <div className={`shrink-0 pt-4 pb-3 md:pt-6 ${EDGE}`}>
           <DialogHead
-            title={<DrawerTitle>{title}</DrawerTitle>}
+            title={
+              head === undefined ? (
+                <DrawerTitle>{title}</DrawerTitle>
+              ) : (
+                <>
+                  <DrawerTitle className="rl-spoken-only">{title}</DrawerTitle>
+                  {head}
+                </>
+              )
+            }
             subtitle={subtitle}
             onClose={onClose}
           />
@@ -43,7 +53,10 @@ export function SidePanel({
           {children}
         </div>
         {footer === undefined ? null : (
-          <div className={`shrink-0 border-0 border-t border-solid border-border py-4 ${EDGE}`}>
+          <div
+            data-foot=""
+            className={`shrink-0 border-0 border-t border-solid border-border py-4 ${EDGE}`}
+          >
             {footer}
           </div>
         )}

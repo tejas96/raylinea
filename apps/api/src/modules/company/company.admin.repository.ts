@@ -1,6 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import {
+  companyAccount,
   companyProfile,
+  companyRegistration,
   type Db,
   membership,
   numberFormat,
@@ -11,7 +13,7 @@ import {
   uuidv7,
 } from '@raylinea/db';
 import { addressIn, isTypedName, LOG_DAYS_START, type MarketPack } from '@raylinea/domain';
-import { and, eq, isNotNull, lte, sql } from 'drizzle-orm';
+import { and, eq, isNotNull, isNull, lte, ne, or, sql } from 'drizzle-orm';
 import type { EventActor, RequestTrace } from '../../common/auth/actor';
 import { ADMIN_DB } from '../../common/db/admin.token';
 import type { AnyTx } from '../../common/db/company-db';
@@ -35,7 +37,7 @@ export class CompanyAdminRepository {
   /** A second send of the same name by the same person finds the company that the first one made. */
   async create(
     owner: Person,
-    name: string,
+    start: { readonly name: string; readonly timeZone: string },
     pack: MarketPack,
     trace: RequestTrace,
   ): Promise<Founded> {
@@ -46,16 +48,16 @@ export class CompanyAdminRepository {
         .from(membership)
         .innerJoin(companyProfile, eq(companyProfile.tenantId, membership.tenantId))
         .where(and(eq(membership.personId, owner.id), eq(membership.isOwner, true)));
-      const same = own.find((company) => isTypedName(name, company.name));
+      const same = own.find((company) => isTypedName(start.name, company.name));
       if (same !== undefined) return { companyId: same.companyId, outboxIds: [] };
-      return this.found(tx, owner, name, pack, trace);
+      return this.found(tx, owner, start, pack, trace);
     });
   }
 
   private async found(
     tx: AnyTx,
     owner: Person,
-    name: string,
+    { name, timeZone }: { readonly name: string; readonly timeZone: string },
     { market, formats }: MarketPack,
     trace: RequestTrace,
   ): Promise<Founded> {
@@ -90,7 +92,7 @@ export class CompanyAdminRepository {
       brandName: name,
       address: {},
       taxRegistrations: {},
-      timeZone: formats.timeZone,
+      timeZone,
       measurementSystem: formats.measurementSystem,
       logDays: LOG_DAYS_START,
       version: 1,
@@ -131,6 +133,8 @@ export class CompanyAdminRepository {
       // None is given yet, and a format can break the new market's rule for an invoice.
       await tx.delete(numberFormat).where(eq(numberFormat.tenantId, companyId));
       await tx.delete(numberSeries).where(eq(numberSeries.tenantId, companyId));
+      await tx.delete(companyRegistration).where(eq(companyRegistration.tenantId, companyId));
+      await tx.delete(companyAccount).where(eq(companyAccount.tenantId, companyId));
       const [own] = await tx
         .select({ address: companyProfile.address })
         .from(companyProfile)
@@ -144,6 +148,8 @@ export class CompanyAdminRepository {
           // A number of the old market's offices means nothing in the new one, and nor does its money year.
           taxRegistrations: {},
           companyNumbers: {},
+          hasNoTaxNumber: false,
+          answeredDoubts: [],
           moneyYearStartMonth: null,
           address: addressIn(pack.address, own?.address ?? {}),
           version: sql`${companyProfile.version} + 1`,
@@ -162,6 +168,24 @@ export class CompanyAdminRepository {
       });
       return outboxIdsOf(tx);
     });
+  }
+
+  /** The companies with a licence that ends up to a day and that nobody was told of yet. */
+  async withEndingRegistration(upTo: string): Promise<string[]> {
+    const rows = await this.db
+      .selectDistinct({ id: companyRegistration.tenantId })
+      .from(companyRegistration)
+      .where(
+        and(
+          isNotNull(companyRegistration.validUntil),
+          lte(companyRegistration.validUntil, upTo),
+          or(
+            isNull(companyRegistration.remindedFor),
+            ne(companyRegistration.remindedFor, companyRegistration.validUntil),
+          ),
+        ),
+      );
+    return rows.map(({ id }) => id);
   }
 
   async dueForDeletion(now: Date): Promise<string[]> {
@@ -191,7 +215,7 @@ export class CompanyAdminRepository {
       await tx.execute(sql`set constraints all deferred`);
       await tx
         .update(session)
-        .set({ activeTenantId: null, actingMembershipId: null })
+        .set({ activeTenantId: null, actingMembershipId: null, lookingMembershipId: null })
         .where(eq(session.activeTenantId, companyId));
       const tables = (await tx.execute(sql`
         select c.table_name as name

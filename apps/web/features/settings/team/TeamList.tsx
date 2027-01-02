@@ -3,7 +3,7 @@ import type { Member } from '@raylinea/contracts';
 import { type TeamListState, useAccess, useTeam } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { Avatar, Button, FirstPage, PageHead, useFormat } from '@raylinea/ui';
-import { RecordList, useFaces, useRecords, useRoleName, useWhen } from '../../shared';
+import { RecordList, useFaces, useMoment, useRecords, useRoleName } from '../../shared';
 import { Invitations } from './Invitations';
 
 const FACE = 28;
@@ -12,7 +12,7 @@ const FACE = 28;
 export function TeamList({ onInvite }: { onInvite: () => void }) {
   const t = useT();
   const format = useFormat();
-  const whenOf = useWhen();
+  const { momentOf } = useMoment();
   const roleName = useRoleName();
   const { can } = useAccess();
   const list = useRecords<TeamListState>({ state: 'on' });
@@ -29,6 +29,7 @@ export function TeamList({ onInvite }: { onInvite: () => void }) {
           act={can('team.manage') ? <Button onClick={onInvite}>{t('team.invite')}</Button> : null}
         />
         <RecordList<Member, TeamListState>
+          bare
           label={t('menu.team')}
           rows={team}
           list={list}
@@ -61,14 +62,18 @@ export function TeamList({ onInvite }: { onInvite: () => void }) {
               cell: ({ role }) => roleName(role),
             },
             { key: 'login', head: t('team.login'), width: 'wide', cell: loginOf },
-            {
-              key: 'lastSeenAt',
-              head: t('team.lastSeen'),
-              sorts: 'down',
-              width: 'middle',
-              cell: ({ lastSeenAt }) =>
-                lastSeenAt === null ? t('team.neverSeen') : whenOf(lastSeenAt),
-            },
+            ...(can('team.manage')
+              ? [
+                  {
+                    key: 'lastSeenAt' as const,
+                    head: t('team.lastSeen'),
+                    sorts: 'down' as const,
+                    width: 'middle' as const,
+                    cell: ({ lastSeenAt }: Member) =>
+                      lastSeenAt === null ? t('team.neverSeen') : momentOf(lastSeenAt),
+                  },
+                ]
+              : []),
           ]}
         />
       </div>

@@ -52,13 +52,13 @@ function Section({ scope, section, ...acts }: SectionProps) {
   const place = useRef<HTMLDivElement>(null);
   const feed = useTaskSection(scope, section);
   const { shown, totalCount, read } = feed;
-  const lineOf = useTaskRow({ view: scope.view, tasks: shown, ...acts });
+  const lineOf = useTaskRow({ tasks: shown, ...acts });
   if (read.kind === 'failed' && shown.length === 0) {
     return (
       <div ref={place} tabIndex={-1}>
         <FailedRead
           title={t('list.failed')}
-          message={t('common.checkInternet')}
+          failure={read.failure}
           onRetry={read.retry}
           focusAfter={place}
         />

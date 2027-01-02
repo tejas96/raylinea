@@ -54,6 +54,7 @@ export const GLYPH_MOVES: Readonly<Record<ShellGlyphName, readonly GlyphMove[]>>
   cog: [turn(180)],
   columns: [slide(2, 0, [1])],
   command: [turn(90)],
+  comment: [hop()],
   copy: [slide(-2, -2, [0])],
   'credit-card': [swing([12, 12], -8)],
   document: [drawBack([2, 3, 4])],

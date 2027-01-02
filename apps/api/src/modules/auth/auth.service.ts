@@ -4,6 +4,7 @@ import {
   type Login,
   loginOf,
   mayActAs,
+  mayLookAs,
   permissionsOf,
   UI_SOURCE_LOCALE,
   type UiLanguage,
@@ -102,6 +103,7 @@ export class AuthService {
     if (!companies.some(({ id }) => id === companyId)) {
       throw new NotFoundException('There is no such company.');
     }
+    await this.noteStop(signedIn);
     await this.sessions.enter(signedIn.sessionId, companyId);
   }
 
@@ -109,6 +111,7 @@ export class AuthService {
   async enterAny(signedIn: SignedIn): Promise<boolean> {
     const [company] = await this.accounts.companiesOf(signedIn.personId);
     if (company === undefined) return false;
+    await this.noteStop(signedIn);
     await this.sessions.enter(signedIn.sessionId, company.id);
     return true;
   }
@@ -129,24 +132,33 @@ export class AuthService {
       await this.sessions.actAs(signedIn.sessionId, { memberId: id, isLooking: true });
       return;
     }
-    await this.db.read(actor.companyId, async (tx) => {
+    await this.noteStop(signedIn);
+    await this.db.write(actor.companyId, async (tx) => {
       const own = await this.ownSeat(tx, signedIn, actor);
       const role = await readRole(tx, actor.companyId, id);
       if (role === null) throw new NotFoundException('There is no such role.');
       const mine = permissionsOf(own.role, own.member.isOwner);
-      if (!mine.rights.has('role.manage') || role.preset === 'owner') {
+      if (!mayLookAs(mine.rights, { isOwner: role.preset === 'owner' })) {
         refuse('CANNOT_ACT_AS', 'You cannot look at the app as this role.');
       }
+      await recordEvent(tx, asMyself(actor, own), {
+        type: 'auth.lookedAsRole',
+        subject: { id, label: role.name ?? role.preset },
+      });
     });
     await this.sessions.actAs(signedIn.sessionId, { roleId: id, isLooking: true });
   }
 
   async stopActing(signedIn: SignedIn): Promise<void> {
-    const actor = signedIn.actor;
-    if (actor?.acting != null && actor.looking === null) {
-      await this.opener.note(signedIn, 'auth.actingStopped');
-    }
+    await this.noteStop(signedIn);
     await this.sessions.actAs(signedIn.sessionId, {});
+  }
+
+  /** However somebody stops to work as a teammate, the log has an end to it. */
+  private async noteStop(signedIn: SignedIn): Promise<void> {
+    const { actor } = signedIn;
+    if (actor?.acting == null || actor.looking !== null) return;
+    await this.opener.note(signedIn, 'auth.actingStopped');
   }
 
   private async ownSeat(tx: CompanyTx, { ownMemberId }: SignedIn, actor: Actor) {
@@ -163,6 +175,7 @@ export class AuthService {
     type: 'auth.actingStarted' | 'auth.lookedAs',
   ): Promise<void> {
     const { companyId } = actor;
+    await this.noteStop(signedIn);
     await this.db.write(companyId, async (tx) => {
       const own = await this.ownSeat(tx, signedIn, actor);
       const teammate = await readSeat(tx, companyId, memberId);
@@ -170,17 +183,11 @@ export class AuthService {
       const mine = permissionsOf(own.role, own.member.isOwner);
       const { isOwner, name } = teammate.member;
       const theirs = { isOwner, rights: permissionsOf(teammate.role, isOwner).rights };
-      if (memberId === own.member.id || !mayActAs(mine.rights, theirs)) {
+      const may = type === 'auth.lookedAs' ? mayLookAs : mayActAs;
+      if (memberId === own.member.id || !may(mine.rights, theirs)) {
         refuse('CANNOT_ACT_AS', 'You cannot work as this person.');
       }
-      const asMyself = {
-        ...actor,
-        memberId: own.member.id,
-        name: own.member.name,
-        roleName: own.role.name ?? own.role.preset,
-        acting: null,
-      };
-      await recordEvent(tx, asMyself, { type, subject: { id: memberId, label: name } });
+      await recordEvent(tx, asMyself(actor, own), { type, subject: { id: memberId, label: name } });
     });
   }
 
@@ -195,6 +202,17 @@ export class AuthService {
     return open.length < Math.min(...limits) ? null : open.map((each) => deviceOf(each, null));
   }
 }
+
+type OwnSeat = NonNullable<Awaited<ReturnType<typeof readSeat>>>;
+
+/** The person behind the mask: who begins to act or to look is never the teammate of the last time. */
+const asMyself = (actor: Actor, { member, role }: OwnSeat): Actor => ({
+  ...actor,
+  memberId: member.id,
+  name: member.name,
+  roleName: role.name ?? role.preset,
+  acting: null,
+});
 
 function unreadable(): never {
   throw new ContractException(

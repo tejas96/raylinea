@@ -2,7 +2,7 @@
 import type { Me } from '@raylinea/contracts';
 import { useT } from '@raylinea/i18n/react';
 import { Button, SettingRow, Text } from '@raylinea/ui';
-import { AppLink, useGo, useRoleName } from '../../shared';
+import { useGo, useRoleName } from '../../shared';
 import { useEnterCompany } from '../../shell';
 
 /** Every company the person works in. One login opens all of them. */
@@ -34,15 +34,10 @@ export function Companies({ me }: { me: Me }) {
           )}
         </SettingRow>
       ))}
-      <div className="flex flex-wrap items-center gap-x-(--sp-6) gap-y-(--sp-2) pt-(--sp-4) text-sm">
+      <div className="pt-(--sp-4)">
         <Button size="sm" variant="secondary" onClick={() => go('/new-company')}>
           {t('shell.anotherCompany')}
         </Button>
-        {me.member?.isOwner === true ? (
-          <AppLink href="/settings/data">
-            {t('me.companyDelete', { company: me.company?.name ?? '' })}
-          </AppLink>
-        ) : null}
       </div>
     </section>
   );

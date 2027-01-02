@@ -5,8 +5,7 @@ import { ROLE_NAME_MAX } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { Input, Select } from '@raylinea/ui';
 import { useState } from 'react';
-import { FormPanel, useCheck, useGo, useRoleName } from '../../shared';
-import { useRoleAbout } from './use-role-words';
+import { FormPanel, useCheck, useGo, useRoleAbout, useRoleName } from '../../shared';
 
 interface NewRoleProps {
   readonly open: boolean;

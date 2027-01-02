@@ -1,6 +1,6 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import type { ListQuery, Member, Paginated } from '@raylinea/contracts';
-import { changesBetween } from '@raylinea/domain';
+import { changesBetween, type WorkKindName } from '@raylinea/domain';
 import { type Actor, ownIdOf, type SignedIn } from '../../common/auth/actor';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
 import { foundOne } from '../../common/db/found-one';
@@ -12,6 +12,7 @@ import { NoticeRules } from '../../common/notices/notice-rules';
 import { SearchSources } from '../../common/search/search-sources';
 import { Subjects } from '../../common/subjects/subjects';
 import { OpenWork } from '../../common/work/open-work';
+import { refuseNoTaker } from '../../common/work/work-taker';
 import {
   AccountsAdminRepository,
   PasswordsService,
@@ -66,6 +67,7 @@ export class TeamService implements OnModuleInit {
           id: member.id,
           label: member.name,
           detail: member.email ?? member.phoneE164,
+          day: null,
         })),
     });
     this.notices.register({
@@ -74,11 +76,17 @@ export class TeamService implements OnModuleInit {
       types: ['team.roleGiven', 'team.ownerChanged'],
       to: async ({ subjectId }) => [subjectId],
     });
+    this.notices.register({
+      name: 'team.workHandedOver',
+      kind: 'team.workHandedOver',
+      types: ['team.workHandedOver'],
+      to: async ({ facts: { toId } }) => [typeof toId === 'string' ? toId : null],
+    });
   }
 
   list(
     actor: Actor,
-    query: ListQuery & { readonly state: 'on' | 'off' | 'all' },
+    query: ListQuery & { readonly state: 'on' | 'off' | 'all'; readonly takes?: WorkKindName },
   ): Promise<Paginated<Member>> {
     return this.db.read(actor.companyId, async (tx) => {
       const { rows, totalCount } = await listMembers(tx, actor, query);
@@ -139,7 +147,7 @@ export class TeamService implements OnModuleInit {
       }
       const heir = handOverToId === undefined ? null : await this.heir(tx, actor, id, handOverToId);
       if (heir !== null) {
-        for (const kind of this.openWork.all()) await kind.handOver(tx, actor, id, heir.id);
+        await this.handWorkOver(tx, actor, seat.member, heir);
       }
       if (seat.member.offAt === null) await this.close(tx, actor, seat.member, heir);
       return { personId: seat.member.personId, member: await this.one(tx, actor, id) };
@@ -203,6 +211,28 @@ export class TeamService implements OnModuleInit {
         subject: { id: toId, label: next.member.name },
         facts: { role: 'owner', before: old.member.name },
       });
+    });
+  }
+
+  /** Each piece of work has its own line in its history, and who takes it all hears of it once. */
+  private async handWorkOver(
+    tx: CompanyTx,
+    actor: Actor,
+    from: Seat['member'],
+    heir: Seat['member'],
+  ): Promise<void> {
+    const { companyId } = actor;
+    let count = 0;
+    for (const kind of this.openWork.all()) {
+      if ((await kind.count(tx, companyId, from.id)) === 0) continue;
+      await refuseNoTaker(tx, companyId, heir.id, kind.name);
+      count += await kind.handOver(tx, actor, from.id, heir.id);
+    }
+    if (count === 0) return;
+    await recordEvent(tx, actor, {
+      type: 'team.workHandedOver',
+      subject: { id: from.id, label: from.name },
+      facts: { toId: heir.id, to: heir.name, count },
     });
   }
 

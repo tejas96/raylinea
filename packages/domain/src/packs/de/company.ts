@@ -9,4 +9,21 @@ export const DE_COMPANY: CompanyPack = {
   ],
   withdrawal: { days: 14, counts: 'days', byRegion: {}, law: '§ 355 BGB' },
   invoiceNumber: null,
+  /* Schnellangebot, Angebot, Projekt, Proforma, Rechnung, Rechnungskorrektur, Quittung. */
+  numberLetters: {
+    quote: 'SA',
+    proposal: 'AN',
+    project: 'PR',
+    proforma: 'PF',
+    invoice: 'RE',
+    creditNote: 'RK',
+    receipt: 'QU',
+  },
+  logTime: {
+    months: 96,
+    from: 'calendarYear',
+    delayMonths: 0,
+    said: { en: '8 years after the end of the year' },
+    law: '§ 14b UStG',
+  },
 };

@@ -1,17 +1,20 @@
-import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
+import { HttpStatus, Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import type { CompanyChange, CompanyProfile } from '@raylinea/contracts';
 import {
   changesBetween,
   DELETION_WAIT_MS,
+  dayAt,
   isTypedName,
   type MarketPack,
   type PlainValue,
+  startZone,
 } from '@raylinea/domain';
 import type { Actor, SignedIn } from '../../common/auth/actor';
 import { ClockJobs } from '../../common/clock/clock-jobs';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
 import { hasNumbers } from '../../common/db/number-series.repository';
 import { memberNames, nextVersion, refuseStale } from '../../common/db/versions';
+import { ContractException } from '../../common/errors/contract-exception';
 import { refuse } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
 import { FactSources } from '../../common/facts/fact-sources';
@@ -23,9 +26,20 @@ import { MarketPackService } from '../market/market.public';
 import { CompanyAdminRepository } from './company.admin.repository';
 import { companyFacts } from './company.facts';
 import { activeMemberIds, changeProfile, lockProfile, type ProfileRow } from './company.repository';
-import { loggedChanges, shownNumbers, storedFields } from './company.rules';
+import {
+  answersFor,
+  isNumberField,
+  loggedChanges,
+  shownNumbers,
+  storedFields,
+} from './company.rules';
 
-const DAY_LENGTH = 10;
+interface NewCompany {
+  readonly name: string;
+  readonly marketCode: string;
+  /** Of the founder's device. */
+  readonly timeZone?: string;
+}
 
 @Injectable()
 export class CompanyService implements OnModuleInit {
@@ -68,11 +82,17 @@ export class CompanyService implements OnModuleInit {
     });
   }
 
-  async create(signedIn: SignedIn, name: string, marketCode: string): Promise<void> {
+  async create(signedIn: SignedIn, { name, marketCode, timeZone }: NewCompany): Promise<void> {
     const pack = await this.packOf(marketCode);
     const person = await this.accounts.byId(signedIn.personId);
     if (person === null) throw new Error('a session has no person');
-    const made = await this.companies.create(person, name, pack, signedIn.trace);
+    const zone = startZone(pack.formats, timeZone);
+    const made = await this.companies.create(
+      person,
+      { name, timeZone: zone },
+      pack,
+      signedIn.trace,
+    );
     this.db.start(made.outboxIds);
     await this.sessions.enter(signedIn.sessionId, made.companyId);
   }
@@ -87,15 +107,25 @@ export class CompanyService implements OnModuleInit {
   async change(actor: Actor, sent: CompanyChange): Promise<CompanyProfile> {
     const { companyId } = actor;
     const { version, ...fields } = sent;
+    refuseOthersFields(actor, Object.keys(fields));
     const pack = await this.packOf(actor.marketCode);
     const values = storedFields(pack, fields);
     return this.db.write(companyId, async (tx) => {
       const before = await lockProfile(tx, companyId);
       await refuseStale(tx, companyId, before, version);
+      const answered = values.answeredDoubts ?? before.answeredDoubts;
+      if (values.address || values.taxRegistrations || values.companyNumbers) {
+        values.answeredDoubts = answersFor(pack, { ...before, ...withoutNone(values) }, answered);
+      }
       const { logoFileId } = values;
       if (logoFileId != null && logoFileId !== before.logoFileId) {
         const subject = { kind: 'company', id: companyId } as const;
-        await hangFile(tx, companyId, { fileId: logoFileId, kind: 'logo', subject });
+        await hangFile(tx, companyId, {
+          fileId: logoFileId,
+          kind: 'logo',
+          subject,
+          by: actor.memberId,
+        });
       }
       const changes = changesBetween(
         before as unknown as Record<string, PlainValue>,
@@ -143,7 +173,7 @@ export class CompanyService implements OnModuleInit {
       await recordEvent(tx, actor, {
         type: 'company.deletionAsked',
         subject: { id: companyId, label: before.brandName },
-        facts: { day: at.toISOString().slice(0, DAY_LENGTH) },
+        facts: { day: dayAt(actor, at) },
       });
       return at;
     });
@@ -178,7 +208,7 @@ export class CompanyService implements OnModuleInit {
     pack: MarketPack,
     row: ProfileRow,
   ): Promise<CompanyProfile> {
-    const maySeeAll = actor.rights.has('company.edit');
+    const maySeeAll = actor.rights.has('company.numbers');
     const names = await memberNames(tx, actor.companyId, [row.updatedBy]);
     return {
       id: actor.companyId,
@@ -190,6 +220,8 @@ export class CompanyService implements OnModuleInit {
       address: row.address,
       taxRegistrations: row.taxRegistrations,
       companyNumbers: maySeeAll ? row.companyNumbers : shownNumbers(pack, row.companyNumbers),
+      hasNoTaxNumber: row.hasNoTaxNumber,
+      answeredDoubts: maySeeAll ? row.answeredDoubts : [],
       phoneE164: row.phoneE164,
       email: row.email,
       website: row.website,
@@ -208,3 +240,22 @@ export class CompanyService implements OnModuleInit {
     };
   }
 }
+
+/** The numbers have a right of their own, so a route for both looks at what is really sent. */
+function refuseOthersFields({ rights }: Actor, fields: readonly string[]): void {
+  const needs = fields.map((field) => (isNumberField(field) ? 'company.numbers' : 'company.edit'));
+  const right = needs.find((need) => !rights.has(need));
+  if (right === undefined) return;
+  throw new ContractException(
+    'FORBIDDEN',
+    'Your role does not allow this.',
+    HttpStatus.FORBIDDEN,
+    undefined,
+    { right },
+  );
+}
+
+const withoutNone = <Fields extends object>(fields: Fields) =>
+  Object.fromEntries(
+    Object.entries(fields).filter(([, value]) => value !== undefined),
+  ) as Partial<Fields>;

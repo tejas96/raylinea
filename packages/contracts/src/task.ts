@@ -1,4 +1,5 @@
 import {
+  FILES_AT_ONCE_MAX,
   SUBJECT_KINDS,
   TASK_COMMENT_MAX,
   TASK_NOTE_MAX,
@@ -16,6 +17,7 @@ import {
   refusal,
   signedInRefusals,
 } from './error';
+import { storeAway, storedFileSchema } from './file';
 import { listQuerySchema } from './list';
 import { memberFaceSchema } from './person';
 
@@ -49,9 +51,20 @@ export const taskSchema = z.object({
   updatedAt: z.string().datetime(),
   updatedByName: z.string().nullable(),
   version: z.number().int(),
+  commentCount: z.number().int(),
   mayChange: z.boolean(),
+  mayDelete: z.boolean(),
+  /** Somebody else gave it to the reader, who can say that they cannot do it. */
+  mayReturn: z.boolean(),
 });
 export type Task = z.infer<typeof taskSchema>;
+
+const taskFileSchema = storedFileSchema.extend({
+  addedByName: z.string().nullable(),
+  mayRemove: z.boolean(),
+});
+export type TaskFile = z.infer<typeof taskFileSchema>;
+const taskFilesSchema = z.object({ items: z.array(taskFileSchema) });
 
 const newTaskSchema = z.object({
   title: titleSchema,
@@ -77,6 +90,7 @@ const scopeSchema = z.object({
 const refusedTask = refusal(
   'MAY_NOT_GIVE',
   'NOT_ACTIVE',
+  'CANNOT_TAKE',
   'SUBJECT_UNKNOWN',
   'TIME_WITHOUT_DAY',
   IDEMPOTENCY_KEY_REUSED,
@@ -92,7 +106,7 @@ const countsSchema = z.object({
 });
 export type TaskCounts = z.infer<typeof countsSchema>;
 
-export const taskContract = c.router(
+export const taskRoutes = c.router(
   {
     list: {
       method: 'GET',
@@ -184,6 +198,18 @@ export const taskContract = c.router(
       summary: 'Delete a to-do',
       responses: { 204: c.noBody(), ...recordRefusals },
     },
+    giveBack: {
+      method: 'POST',
+      path: '/:id/return',
+      pathParams: byId,
+      body: z.object({ reason: z.string().trim().min(1).max(TASK_COMMENT_MAX) }),
+      summary: 'Give a to-do back to who gave it, with the reason',
+      responses: {
+        204: c.noBody(),
+        ...recordRefusals,
+        422: refusal('NOT_ACTIVE', 'CANNOT_TAKE'),
+      },
+    },
     comment: {
       method: 'POST',
       path: '/:id/comments',
@@ -191,6 +217,33 @@ export const taskContract = c.router(
       body: z.object({ text: z.string().trim().min(1).max(TASK_COMMENT_MAX) }),
       summary: 'Write a comment; it stands in the history of the to-do',
       responses: { 204: c.noBody(), ...recordRefusals },
+    },
+    files: {
+      method: 'GET',
+      path: '/:id/files',
+      pathParams: byId,
+      summary: 'The photos and papers on a to-do, the newest first',
+      responses: { 200: taskFilesSchema, ...recordRefusals },
+    },
+    addFiles: {
+      method: 'POST',
+      path: '/:id/files',
+      pathParams: byId,
+      body: z.object({ fileIds: z.array(uuidSchema).min(1).max(FILES_AT_ONCE_MAX) }),
+      summary: 'Hang uploaded files on a to-do; whoever sees it can open them',
+      responses: {
+        200: taskFilesSchema,
+        ...recordRefusals,
+        422: refusal('FILE_UNUSABLE', 'TOO_MANY'),
+      },
+    },
+    removeFile: {
+      method: 'DELETE',
+      path: '/:id/files/:fileId',
+      pathParams: byId.extend({ fileId: uuidSchema }),
+      body: c.noBody(),
+      summary: 'Delete one file of a to-do',
+      responses: { 204: c.noBody(), ...recordRefusals, 503: storeAway },
     },
   },
   { pathPrefix: '/tasks' },

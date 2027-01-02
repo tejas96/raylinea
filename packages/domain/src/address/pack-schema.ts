@@ -21,7 +21,13 @@ export const ADDRESS_PACK_SCHEMA: z.ZodType<AddressPack, z.ZodTypeDef, unknown> 
     ),
     printed: z.array(z.string()),
     regions: z.array(
-      z.object({ code: z.string(), name: z.string(), officeCode: z.string().nullable() }),
+      z.object({
+        code: z.string(),
+        name: z.string(),
+        officeCode: z.string().nullable(),
+        timeZone: z.string().nullable().default(null),
+      }),
     ),
+    hasRegionWords: z.boolean().default(false),
   }),
 );

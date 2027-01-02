@@ -5,16 +5,14 @@ import { useT } from '@raylinea/i18n/react';
 import {
   Button,
   EmptyState,
-  type MarketFormat,
   type NoticeLine,
   NoticeList,
   ReadFrame,
   SegmentedControl,
   SidePanel,
-  useFormat,
 } from '@raylinea/ui';
 import { useState } from 'react';
-import { AppLink, addressOf, useGo, useSayFailure } from '../../shared';
+import { AppLink, addressOf, useGo, useMoment, useSayFailure } from '../../shared';
 import { useNoticeFace } from './notice-words';
 
 interface NoticesPanelProps {
@@ -22,16 +20,10 @@ interface NoticesPanelProps {
   readonly onClose: () => void;
 }
 
-/** The hour today, and the day before that. */
-function whenOf(format: MarketFormat, at: string): string {
-  const isToday = format.dayAt(at) === format.dayAt(new Date().toISOString());
-  return isToday ? format.clockAt(at) : format.dayMonth(at);
-}
-
 /** What came for this person, the newest first. A press reads one and opens what it is about. */
 export function NoticesPanel({ open, onClose }: NoticesPanelProps) {
   const t = useT();
-  const format = useFormat();
+  const { momentOf } = useMoment();
   const go = useGo();
   const face = useNoticeFace();
   const [only, setOnly] = useState<'all' | 'unread'>('all');
@@ -44,7 +36,7 @@ export function NoticesPanel({ open, onClose }: NoticesPanelProps) {
   const lineOf = (notice: Notice): NoticeLine => ({
     key: notice.id,
     ...face(notice),
-    when: whenOf(format, notice.at),
+    when: momentOf(notice.at),
     isRead: notice.isRead,
     onPress: () => {
       if (!notice.isRead) void markRead.run(notice.id).then(sayFailure);

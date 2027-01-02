@@ -13,6 +13,8 @@ export interface WorkLine {
   readonly open?: { readonly href: string; readonly onOpen: () => void };
   /** Why, or from whom. */
   readonly about?: ReactNode;
+  /** How much was written to it. */
+  readonly comments?: { readonly count: number; readonly label: TranslatedText };
   /** A circle to tick it off. Without `onChange` it only shows how it stands. */
   readonly tick?: {
     readonly isDone: boolean;

@@ -1,8 +1,22 @@
 'use client';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useHold } from '../leave/leave-context';
-import { baseOf, isCrossed, isSame, shownOf, type Typed } from './typed';
+import {
+  baseOf,
+  type Crossing,
+  chosenOf,
+  crossingOf,
+  isSame,
+  shownOf,
+  type Typed,
+  typedFrom,
+} from './typed';
 import { useKept } from './use-kept';
+
+/** A field in which somebody else saved another word than this person typed. */
+export interface CrossedField extends Crossing {
+  readonly field: string;
+}
 
 export interface Draft<T extends object> {
   /** What the form shows: what is saved, with what was typed over it. */
@@ -10,12 +24,14 @@ export interface Draft<T extends object> {
   /** Only what was typed and differs: the body of the save. */
   readonly changes: Partial<T>;
   readonly isDirty: boolean;
-  /** Somebody else saved another word in a place where this person typed. */
-  readonly isCrossed: boolean;
+  /** While there is one, nothing is sent: the person sees both words and chooses (`SaveFailure`). */
+  readonly crossed: readonly CrossedField[];
   set(part: Partial<T>): void;
+  /** The answer for every crossed field. What was typed elsewhere stays either way. */
+  choose(keeps: 'mine' | 'theirs'): void;
   /** Called as a save goes out. What it answers is called with the version that has what was sent. */
   settle(): (version: number) => void;
-  /** Forgets what was typed: after a save, or to take what somebody else saved. */
+  /** Forgets what was typed: after a save, or as the person takes it back. */
   reset(): void;
 }
 
@@ -33,21 +49,17 @@ export interface DraftOptions<T extends object> {
 }
 
 /**
- * **What a person types over a saved record.** Only the typed fields are theirs: when the record is read
- * again, every other field follows it, and nothing typed is lost. While something differs, no way out of
- * the page goes without a question.
+ * **What a person types over a saved record.** Each typed field keeps the value it started from, here and
+ * on the device. When the record is read again, every other field follows it, and a field that somebody
+ * else changed meanwhile is asked about. While something differs, no way out goes without a question.
  */
 export function useDraft<T extends object>(
   saved: T,
   { keepAs, secret = [], inParts = [], version, save }: DraftOptions<T> = {},
 ): Draft<T> {
-  const { before, keep } = useKept<Partial<T>>(keepAs);
+  const { before, keep } = useKept(keepAs);
   const savedAs = saved as Readonly<Record<string, unknown>>;
-  const [typed, setTyped] = useState<Typed>(() =>
-    Object.fromEntries(
-      Object.entries(before ?? {}).map(([name, to]) => [name, { from: savedAs[name], to }]),
-    ),
-  );
+  const [typed, setTyped] = useState<Typed>(() => typedFrom(before));
   const latest = useRef(typed);
   const put = (next: Typed) => {
     latest.current = next;
@@ -55,8 +67,7 @@ export function useDraft<T extends object>(
     const open = Object.entries(next).filter(
       ([name, { takenAt }]) => takenAt === undefined && !secret.includes(name as keyof T),
     );
-    const words = Object.fromEntries(open.map(([name, { to }]) => [name, to]));
-    keep(open.length === 0 ? null : (words as Partial<T>));
+    keep(open.length === 0 ? null : Object.fromEntries(open));
   };
   const reset = () => put({});
   const hasParts = (name: string) => inParts.includes(name as keyof T);
@@ -87,7 +98,10 @@ export function useDraft<T extends object>(
     value,
     changes: Object.fromEntries(changed.map((name) => [name, value[name]])) as Partial<T>,
     isDirty,
-    isCrossed: fields.some(([name, field]) => isCrossed(field, savedAs[name], hasParts(name))),
+    crossed: fields.flatMap(([name, field]) => {
+      const crossing = crossingOf(field, savedAs[name], hasParts(name));
+      return crossing === null ? [] : [{ field: name, ...crossing }];
+    }),
     set: (part) => {
       const now = latest.current;
       const next = Object.entries(part).map(([name, to]) => {
@@ -100,6 +114,14 @@ export function useDraft<T extends object>(
         return [name, { from: isHere ? savedAs[name] : was.to, to }];
       });
       put({ ...now, ...Object.fromEntries(next) });
+    },
+    choose: (keeps) => {
+      const chosen = Object.entries(latest.current).map(([name, field]) =>
+        crossingOf(field, savedAs[name], hasParts(name)) === null
+          ? [name, field]
+          : [name, chosenOf(field, savedAs[name], hasParts(name), keeps)],
+      );
+      put(Object.fromEntries(chosen));
     },
     settle: () => {
       const sent = latest.current;

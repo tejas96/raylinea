@@ -7,6 +7,8 @@ import { namesOf, roleNameSchema } from './person';
 
 const c = initContract();
 const byId = z.object({ id: uuidSchema });
+const rights = z.array(z.enum(namesOf(ALL_RIGHTS)));
+const pages = z.array(z.enum(namesOf(ALL_PAGES)));
 const roleName = z.string().trim().min(1).max(ROLE_NAME_MAX);
 
 export const roleSchema = roleNameSchema.extend({
@@ -14,6 +16,7 @@ export const roleSchema = roleNameSchema.extend({
   isReady: z.boolean(),
   /** Whether its rights and pages may change. Owner and partner only take another name. */
   isOpen: z.boolean(),
+  /** These and `peopleCount` are empty for who manages neither the roles nor the team. */
   rights: z.array(extensibleEnum(namesOf(ALL_RIGHTS))),
   hiddenPages: z.array(extensibleEnum(namesOf(ALL_PAGES))),
   peopleCount: z.number().int(),
@@ -27,13 +30,14 @@ export const roleChangeSchema = z.object({
   version: z.number().int(),
   /** `null` gives a ready role its own name back. */
   name: roleName.nullable().optional(),
-  rights: z.array(z.enum(namesOf(ALL_RIGHTS))).optional(),
-  hiddenPages: z.array(z.enum(namesOf(ALL_PAGES))).optional(),
+  /** Only those that were turned. All others stay as they are, whoever changed them meanwhile. */
+  rights: z.object({ on: rights, off: rights }).optional(),
+  pages: z.object({ shown: pages, hidden: pages }).optional(),
 });
 export type RoleChange = z.infer<typeof roleChangeSchema>;
 
 /** What each role of the company may do and see. */
-export const roleContract = c.router(
+export const roleRoutes = c.router(
   {
     list: {
       method: 'GET',

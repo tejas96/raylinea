@@ -1,3 +1,4 @@
+import * as company from './company';
 import * as event from './event';
 import * as file from './file';
 import * as link from './link';
@@ -20,6 +21,7 @@ export const schema = {
   ...outbox,
   ...person,
   ...team,
+  ...company,
   ...event,
   ...file,
   ...task,
@@ -27,6 +29,7 @@ export const schema = {
   ...number,
 };
 
+export * from './company';
 export { companyRowColumns } from './company-row';
 export { creationKeyColumns } from './creation-key';
 export * from './event';

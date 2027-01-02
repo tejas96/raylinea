@@ -96,10 +96,14 @@ export function Select({
 function Option({ option }: { option: SelectOption }) {
   const off = option.disabled === true;
   const reason = off ? option.disabledReason : undefined;
+  const { about } = option;
   return (
     <SelectItem value={option.value} disabled={off}>
       <span className="flex min-w-0 flex-col gap-0.5">
         <SelectItemText>{option.label}</SelectItemText>
+        {about === undefined ? null : (
+          <span className="text-xs text-pretty text-muted-foreground">{about}</span>
+        )}
         {reason === undefined ? null : <ActionReason reason={reason} />}
       </span>
     </SelectItem>

@@ -39,7 +39,7 @@ export type FileLink = z.infer<typeof fileLinkSchema>;
 export const storeAway = refusal('FILE_STORE_ABSENT', 'FILE_STORE_AWAY');
 
 /** Files go straight between the device and the store; the api signs the links and checks what came. */
-export const fileContract = c.router(
+export const fileRoutes = c.router(
   {
     declare: {
       method: 'POST',

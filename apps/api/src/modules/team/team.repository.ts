@@ -1,6 +1,18 @@
 import type { ListQuery } from '@raylinea/contracts';
 import { membership, role } from '@raylinea/db';
-import { and, eq, inArray, isNotNull, isNull, type SQL } from 'drizzle-orm';
+import { isFromOutside, WORK_NEEDS, type WorkKindName } from '@raylinea/domain';
+import {
+  and,
+  arrayContains,
+  count,
+  eq,
+  inArray,
+  isNotNull,
+  isNull,
+  not,
+  or,
+  type SQL,
+} from 'drizzle-orm';
 import type { Actor } from '../../common/auth/actor';
 import type { CompanyTx } from '../../common/db/company-db';
 import { foundOne } from '../../common/db/found-one';
@@ -12,20 +24,28 @@ export interface Seat {
   readonly role: typeof role.$inferSelect;
 }
 
-/** A partner works from outside and sees nobody of the team but themselves. */
 function seenBy({ companyId, memberId, role: { preset } }: Actor): SQL | undefined {
   return and(
     eq(membership.tenantId, companyId),
-    preset === 'channelPartner' ? eq(membership.id, memberId) : undefined,
+    isFromOutside(preset) ? eq(membership.id, memberId) : undefined,
   );
 }
 
 const withRole = and(eq(role.tenantId, membership.tenantId), eq(role.id, membership.roleId));
 
+/** The same rule as `mayTakeWork`. */
+function canTake(kind: WorkKindName): SQL | undefined {
+  const { right, page } = WORK_NEEDS[kind];
+  return or(
+    eq(membership.isOwner, true),
+    and(arrayContains(role.rights, [right]), not(arrayContains(role.hiddenPages, [page]))),
+  );
+}
+
 export async function listMembers(
   tx: CompanyTx,
   actor: Actor,
-  query: ListQuery & { readonly state: 'on' | 'off' | 'all' },
+  query: ListQuery & { readonly state: 'on' | 'off' | 'all'; readonly takes?: WorkKindName },
 ): Promise<{ rows: Seat[]; totalCount: number }> {
   const clauses = listClauses(query, {
     id: membership.id,
@@ -51,8 +71,13 @@ export async function listMembers(
     off: isNotNull(membership.offAt),
     all: undefined,
   };
-  const where = and(seenBy(actor), inState[query.state], clauses.where);
-  const [rows, totalCount] = await Promise.all([
+  const where = and(
+    seenBy(actor),
+    inState[query.state],
+    query.takes === undefined ? undefined : canTake(query.takes),
+    clauses.where,
+  );
+  const [rows, [counted]] = await Promise.all([
     tx
       .select({ member: membership, role })
       .from(membership)
@@ -61,9 +86,9 @@ export async function listMembers(
       .orderBy(...clauses.orderBy)
       .limit(clauses.limit)
       .offset(clauses.offset),
-    tx.$count(membership, where),
+    tx.select({ count: count() }).from(membership).innerJoin(role, withRole).where(where),
   ]);
-  return { rows, totalCount };
+  return { rows, totalCount: counted?.count ?? 0 };
 }
 
 export async function readMembers(

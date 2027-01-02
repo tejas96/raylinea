@@ -92,9 +92,23 @@ export function maySeeTask(actor: TaskActor, task: TaskPeople): boolean {
   return isOwn(actor, task) || actor.rights.has('task.seeTeam');
 }
 
-/** Change, move, finish, reopen and delete: the person it is for, the giver, and who manages to-dos. */
+/** Change, move, finish and reopen: the person it is for, the giver, and who manages to-dos. */
 export function mayChangeTask(actor: TaskActor, task: TaskPeople): boolean {
   return isOwn(actor, task) || actor.rights.has('task.manage');
+}
+
+/** A job that somebody gave is theirs to take away, or that of who manages to-dos. */
+export function mayDeleteTask(actor: TaskActor, task: TaskPeople): boolean {
+  if (actor.rights.has('task.manage') || task.giverId === actor.memberId) return true;
+  return task.giverId === null && task.assigneeId === actor.memberId;
+}
+
+/** Who got a job from somebody can give it back with a reason. Done, it is nobody's to give back. */
+export function mayReturnTask(
+  actor: TaskActor,
+  { assigneeId, giverId, isDone }: TaskPeople & { readonly isDone: boolean },
+): boolean {
+  return !isDone && assigneeId === actor.memberId && giverId !== null && giverId !== assigneeId;
 }
 
 /** Everybody may take a to-do on themselves; for somebody else it needs the right. */

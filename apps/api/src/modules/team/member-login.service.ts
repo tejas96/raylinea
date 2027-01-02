@@ -1,11 +1,13 @@
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException, type OnModuleInit } from '@nestjs/common';
 import type { Device, SecretLink } from '@raylinea/contracts';
 import type { EventType } from '@raylinea/domain';
 import { type Actor, ownIdOf } from '../../common/auth/actor';
 import { hashPassword } from '../../common/auth/passwords';
 import { CompanyDb } from '../../common/db/company-db';
+import { rightHolders } from '../../common/db/right-holders';
 import { refuse } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
+import { NoticeRules } from '../../common/notices/notice-rules';
 import {
   AccountsAdminRepository,
   deviceOf,
@@ -18,14 +20,24 @@ import { refuseOwnSeat, refuseUntouchable } from './team.rules';
 
 /** What an owner or an admin does for the login of a teammate. */
 @Injectable()
-export class MemberLoginService {
+export class MemberLoginService implements OnModuleInit {
   // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(CompanyDb) private readonly db: CompanyDb,
     @Inject(AccountsAdminRepository) private readonly accounts: AccountsAdminRepository,
     @Inject(SessionsAdminRepository) private readonly sessions: SessionsAdminRepository,
     @Inject(PasswordsService) private readonly passwords: PasswordsService,
+    @Inject(NoticeRules) private readonly notices: NoticeRules,
   ) {}
+
+  onModuleInit(): void {
+    this.notices.register({
+      name: 'auth.passwordForgotten',
+      kind: 'auth.passwordForgotten',
+      types: ['auth.passwordForgotten'],
+      to: ({ tenantId }, tx) => rightHolders(tx, tenantId, 'team.manage'),
+    });
+  }
 
   async makeResetLink(actor: Actor, id: string): Promise<SecretLink> {
     const { person, made } = await this.open(actor, id, 'team.resetLinkMade', (personId) =>

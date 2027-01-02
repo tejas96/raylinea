@@ -117,6 +117,8 @@ export interface FormatPack {
    * it before any user-facing date renders, and the rule forbids rendering in any other.
    */
   readonly timeZone: string;
+  /** Every zone of the country, the one with the most people first. */
+  readonly timeZones: readonly string[];
   /** ISO-numbered: 1 = Monday … 7 = Sunday. Declared, never probed — India's week starts Sunday. */
   readonly firstDayOfWeek: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   /**

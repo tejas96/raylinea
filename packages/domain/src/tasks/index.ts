@@ -1,7 +1,9 @@
 /** To-dos: the sections of the list, when one is due, and who may do what. */
 export {
   mayChangeTask,
+  mayDeleteTask,
   mayGiveTaskTo,
+  mayReturnTask,
   maySeeTask,
   TASK_COMMENT_MAX,
   TASK_NOTE_MAX,
@@ -18,7 +20,7 @@ export {
 } from './rules';
 export {
   createLineReader,
-  type LineMoment,
   type LineWords,
   type TypedTask,
 } from './typed-line';
+export { type LinePerson, personAsked, takePerson } from './typed-person';

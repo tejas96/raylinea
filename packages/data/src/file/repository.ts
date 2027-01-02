@@ -3,6 +3,7 @@ import { type FileKind, fileRefusal } from '@raylinea/domain';
 import { answerOf } from '../client/answer';
 import type { ApiClient } from '../client/client';
 import { FileRefusedError } from '../errors/errors';
+import { getBytes } from '../transport/get-bytes';
 import { type PutOptions, putBytes } from '../transport/put-bytes';
 
 async function checksumOf(bytes: ArrayBuffer): Promise<string> {
@@ -38,6 +39,10 @@ export function createFileRepository({ file }: ApiClient) {
     },
     link: (id: string, signal?: AbortSignal) =>
       answerOf(file.link({ params: { id }, fetchOptions: { signal } }), 200),
+    bytes: async (id: string, signal?: AbortSignal) => {
+      const { url } = await answerOf(file.link({ params: { id }, fetchOptions: { signal } }), 200);
+      return getBytes(url, signal);
+    },
     links: async (ids: string[], signal?: AbortSignal) =>
       (await answerOf(file.links({ body: { ids }, fetchOptions: { signal } }), 200)).items,
   };

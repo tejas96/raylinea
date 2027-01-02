@@ -87,7 +87,7 @@ export {
   type ScriptStack,
   splitScriptRuns,
 } from './scripts';
-export { isTimeZone, packOnTenantTime } from './tenant-pack';
+export { isTimeZone, packOnTenantTime, startZone } from './tenant-pack';
 export { TRANSPORT_FAILURES, type TransportFailure } from './transport-failure';
 export { type TimeSlots, timesFor } from './typed-time';
 export { localMinutes, zoneName } from './zone';

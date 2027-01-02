@@ -5,7 +5,7 @@ import type { Read } from '@raylinea/domain';
 import type { Translate } from '@raylinea/i18n';
 import { useT } from '@raylinea/i18n/react';
 import type { SearchFound, SearchHitGroup, ShellGlyphName } from '@raylinea/ui';
-import { recordPlaces } from '../../shared';
+import { recordPlaces, useMoment } from '../../shared';
 
 /** One thing the search can do by itself: open a page, make something, sign out. */
 export interface SearchAct {
@@ -37,17 +37,21 @@ const groupOf = (key: string, label: TranslatedText, items: SearchHitGroup['item
   items.length === 0 ? [] : [{ key, label, items }];
 
 /** The records by kind, as the places are written. A kind with no page is left out. */
-function recordGroups(t: Translate, found: readonly Found[]): readonly SearchHitGroup[] {
+function recordGroups(
+  t: Translate,
+  found: readonly Found[],
+  dayOf: (day: string) => string,
+): readonly SearchHitGroup[] {
   return Object.entries(recordPlaces).flatMap(([kind, { glyph, group }]) =>
     groupOf(
       kind,
       group(t),
       found
         .filter((each) => each.kind === kind)
-        .map(({ id, label, detail }) => ({
+        .map(({ id, label, detail, day }) => ({
           key: `${kind}:${id}`,
           label,
-          about: detail ?? undefined,
+          about: day === null ? (detail ?? undefined) : dayOf(day),
           glyph,
         })),
     ),
@@ -60,11 +64,12 @@ function recordGroups(t: Translate, found: readonly Found[]): readonly SearchHit
  */
 export function useFound(typed: string, { pages, acts }: SearchLocal): Read<SearchFound> {
   const t = useT();
+  const { dayOf } = useMoment();
   const hasPlaces = Object.keys(recordPlaces).length > 0;
   const records = useSearch(hasPlaces ? typed : '');
   const isAsked = hasPlaces && typed.trim() !== '';
   const groups = [
-    ...(isAsked && records.kind === 'ready' ? recordGroups(t, records.value) : []),
+    ...(isAsked && records.kind === 'ready' ? recordGroups(t, records.value, dayOf) : []),
     ...groupOf('pages', t('shell.pages'), fitting(typed, pages)),
     ...groupOf('acts', t('shell.acts'), fitting(typed, acts)),
   ];

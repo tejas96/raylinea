@@ -26,7 +26,13 @@ export const US_SOURCES = [
     'tax.fiscalYearStartMonth',
     'https://www.irs.gov/businesses/small-businesses-self-employed/tax-years',
   ),
-  unproven('identity.companyNumbers', null, 'Each state writes these numbers in its own way.'),
+  unproven('identity.registrations', null, 'Each state writes these numbers in its own way.'),
+  unproven(
+    'address.regions.timeZone',
+    null,
+    'Common knowledge. A state that is cut in two has none.',
+  ),
+  unproven('formats.timeZones', null, 'The zones of the IANA list with people in them.'),
   unproven(
     'identity.personalPapers',
     'https://codes.findlaw.com/ca/civil-code/civ-sect-1798-85/',
@@ -68,6 +74,11 @@ export const US_SOURCES = [
     'company.keepTimes',
     'https://irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records',
     'Read in a search result only. Some states ask for four years.',
+  ),
+  proven(
+    'company.logTime',
+    'https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records',
+    'Seven years is the longest it names.',
   ),
   unproven(
     'company.withdrawal',

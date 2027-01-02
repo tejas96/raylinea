@@ -5,6 +5,7 @@
 - A hook reads with `useCompanyRead`, `useCompanyList` (pages, with `useListState`) or `useCompanyFeed` (grows downwards). They key by company and person and wait for both.
 - A hook writes with `useWrite`. After it **everything of the company is read again**: never keep a list of keys. `useMeWrite` takes over an answered `Me`; `useEntry` also drops what was read before, for another person or company, and tells the other windows.
 - `src/react/window-seat.ts` is the one place that changes who a window shows. Each call carries that member (`x-member-id`), and the api refuses it with 409 `SEAT_MOVED` when the session is another's by now. An answer about another seat waits in `useElsewhere` until the app follows it.
+- A change goes with the version on which the typing began, and holds only what the person turned: never the whole record, never a whole list of rights. On 409 `CONFLICT` nothing is sent again by itself.
 - What a person sets for themselves with one press goes through the queue in `src/react/choices.ts`: at once on the screen, one call after another, the last press wins.
 - Every failure leaves as a `DataError`. A screen never sees a `ZodError` or a ts-rest class.
 - Retry is `DataError.retryable`: network, timeout and 5xx, at most twice, reads only. A write never retries.

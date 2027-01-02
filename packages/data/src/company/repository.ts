@@ -5,7 +5,8 @@ import type { ApiClient } from '../client/client';
 /** The company itself. */
 export function createCompanyRepository({ company }: ApiClient) {
   return {
-    create: (body: { name: string; marketCode: string }) => answerOf(company.create({ body }), 201),
+    create: (body: { name: string; marketCode: string; timeZone?: string }) =>
+      answerOf(company.create({ body }), 201),
     read: (signal?: AbortSignal) => answerOf(company.read({ fetchOptions: { signal } }), 200),
     change: (body: CompanyChange) => answerOf(company.change({ body }), 200),
     changeMarket: (marketCode: string) =>

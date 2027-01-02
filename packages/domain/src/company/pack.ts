@@ -25,6 +25,17 @@ export interface PaperNumberRule {
   readonly pattern: string;
 }
 
+/** The time the law asks to keep what proves a tax paper, and from which day it counts. */
+export interface LogTime {
+  readonly months: number;
+  /** `event`: from the line itself. Else from the end of its year, and `delayMonths` after that. */
+  readonly from: 'event' | 'calendarYear' | 'moneyYear';
+  readonly delayMonths: number;
+  /** The same in words, as a part of a sentence: "ten years". */
+  readonly said: PackLabel;
+  readonly law: string;
+}
+
 /** `pack.company`: the rules of the market for the company itself. The month its money year opens is in `pack.tax`. */
 export interface CompanyPack {
   /** Whether a company may choose another money year than the usual one. */
@@ -33,11 +44,26 @@ export interface CompanyPack {
   /** `null` where no law gives such days. */
   readonly withdrawal: WithdrawalRule | null;
   readonly invoiceNumber: PaperNumberRule | null;
+  /** The letters that papers begin with here, by kind of number. One that is not named has the usual ones. */
+  readonly numberLetters: Readonly<Record<string, string>>;
+  /** How long the log of money and papers has to stay, whatever a company chooses. */
+  readonly logTime: LogTime;
 }
+
+/** What a pack from before this rule is read with: the longest that any market of ours asks for. */
+const NO_LOG_TIME: LogTime = {
+  months: 120,
+  from: 'event',
+  delayMonths: 0,
+  said: { en: '10 years' },
+  law: '',
+};
 
 export const NO_COMPANY_RULES: CompanyPack = {
   mayChooseMoneyYear: false,
   keepTimes: [],
   withdrawal: null,
   invoiceNumber: null,
+  numberLetters: {},
+  logTime: NO_LOG_TIME,
 };

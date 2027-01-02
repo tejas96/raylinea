@@ -1,15 +1,14 @@
 'use client';
 import type { Role } from '@raylinea/contracts';
 import { useRoles } from '@raylinea/data/react';
-import type { Right } from '@raylinea/domain';
 import { useReader } from '@raylinea/i18n/react';
-import { Button, PageHead, ReadFrame, SettingRow, Text, TextLink } from '@raylinea/ui';
+import { Button, PageHead, ReadFrame, SettingRow, TextLink } from '@raylinea/ui';
 import { useState } from 'react';
-import { useGo, useRoleName } from '../../shared';
+import { useGo, useRoleAbout, useRoleName } from '../../shared';
 import type { SettingsPartProps } from '../part-props';
+import { Asked } from './Asked';
 import { NewRole } from './NewRole';
 import { RolePage } from './RolePage';
-import { useRoleAbout } from './use-role-words';
 
 /** Every role with what it is for, or one of them open. */
 export function RolesPart({ path: [id] }: SettingsPartProps) {
@@ -61,37 +60,8 @@ function RoleList({ roles }: { roles: readonly Role[] }) {
           );
         })}
       </div>
-      <ThreeQuestions roles={roles} />
+      <Asked roles={roles} />
       <NewRole open={isNew} roles={roles} onClose={() => setNew(false)} />
     </div>
-  );
-}
-
-/** What an owner asks most, and the rights that answer it. */
-const QUESTIONS = {
-  prices: ['price.seeBuying'],
-  discounts: ['discount.approve'],
-  deletes: ['lead.delete', 'proposal.delete', 'payment.delete'],
-} as const satisfies Readonly<Record<string, readonly Right[]>>;
-const ASKED = Object.keys(QUESTIONS) as readonly (keyof typeof QUESTIONS)[];
-
-/** Who sees buying prices, who gives discounts, and who deletes: the answer over all roles at once. */
-function ThreeQuestions({ roles }: { roles: readonly Role[] }) {
-  const { t, language } = useReader();
-  const roleName = useRoleName();
-  const list = new Intl.ListFormat(language, { type: 'conjunction' });
-  const answer = (rights: readonly Right[]) =>
-    list.format(
-      roles.filter((role) => rights.some((right) => role.rights.includes(right))).map(roleName),
-    );
-  return (
-    <section aria-label={t('roles.asked')}>
-      <Text as="h2" variant="heading">
-        {t('roles.asked')}
-      </Text>
-      {ASKED.map((key) => (
-        <SettingRow key={key} name={t(`roles.ask.${key}`)} about={answer(QUESTIONS[key])} />
-      ))}
-    </section>
   );
 }

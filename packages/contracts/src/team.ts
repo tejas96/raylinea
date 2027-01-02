@@ -1,3 +1,4 @@
+import { WORK_KINDS } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { extensibleEnum, paginated, phoneE164Schema, uuidSchema } from './common';
@@ -8,6 +9,7 @@ import {
   deviceSchema,
   linkTokenSchema,
   meSchema,
+  namesOf,
   passwordSchema,
   personNameSchema,
   roleNameSchema,
@@ -32,6 +34,8 @@ export const memberSchema = z.object({
   isOn: z.boolean(),
   joinedAt: z.string().datetime(),
   lastSeenAt: z.string().datetime().nullable(),
+  /** Whether the reader is told at all. Without it `lastSeenAt` is `null` and means nothing. */
+  showsLastSeen: z.boolean(),
   version: z.number().int(),
   /** What the reader may do with this person; the server decides again on each act. */
   may: z.object({ change: z.boolean(), actAs: z.boolean() }),
@@ -77,12 +81,14 @@ const loginRefusal = refusal(...REACH);
 const openingRefusal = refusal(...REACH, 'IN_OTHER_COMPANIES');
 
 /** The people of the company and the links that bring new ones in. */
-export const teamContract = c.router({
+export const teamRoutes = c.router({
   list: {
     method: 'GET',
     path: '/team',
     query: listQuerySchema(['name', 'joinedAt', 'lastSeenAt']).extend({
       state: z.enum(['on', 'off', 'all']).default('on'),
+      /** Only those who can be given this kind of work. */
+      takes: z.enum(namesOf(WORK_KINDS)).optional(),
     }),
     summary: 'The people of the company',
     responses: { 200: paginated(memberSchema), ...signedInRefusals },
@@ -125,7 +131,7 @@ export const teamContract = c.router({
     responses: {
       200: memberSchema,
       ...recordRefusals,
-      422: loginRefusal,
+      422: refusal(...REACH, 'CANNOT_TAKE'),
     },
   },
   switchOn: {
@@ -253,6 +259,8 @@ export const teamContract = c.router({
     responses: {
       200: z.object({
         companyName: z.string(),
+        /** A link that runs out. `null` without a logo, or while the store is away. */
+        companyLogoUrl: z.string().url().nullable(),
         invitedByName: z.string(),
         name: z.string(),
         email: z.string().nullable(),

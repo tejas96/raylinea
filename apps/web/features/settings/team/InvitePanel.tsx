@@ -5,8 +5,8 @@ import { PERSON_NAME_MAX, ROLE_PRESETS } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { Input, PhoneField, Select } from '@raylinea/ui';
 import { useState } from 'react';
-import { FormPanel, useCheck, useRoleName } from '../../shared';
-import { useRoleAbout } from '../roles/use-role-words';
+import { StepFoot } from '../../home';
+import { FormPanel, useCheck, useRoleAbout, useRoleName } from '../../shared';
 import { SendLink } from './SendLink';
 
 const EMPTY = { name: '', email: '', phone: '', roleId: '' } as const;
@@ -30,7 +30,6 @@ export function InvitePanel({ open, onClose }: { open: boolean; onClose: () => v
   const set = (part: Partial<Typed>) => setTyped({ ...typed, ...part });
   const choices =
     roles.kind === 'ready' ? roles.value.filter(({ preset }) => preset !== OWNER) : [];
-  const role = choices.find(({ id }) => id === typed.roleId);
   const again = () => {
     setSent(null);
     setTyped(EMPTY);
@@ -103,12 +102,18 @@ export function InvitePanel({ open, onClose }: { open: boolean; onClose: () => v
             placeholder={t('team.rolePlaceholder')}
             value={typed.roleId}
             {...check.field('roleId', (roleId: string) => set({ roleId }))}
-            options={choices.map((each) => ({ value: each.id, label: roleName(each) }))}
-            helper={role === undefined ? undefined : aboutOf(role.preset)}
+            options={choices.map((each) => ({
+              value: each.id,
+              label: roleName(each),
+              about: aboutOf(each.preset),
+            }))}
           />
         </>
       ) : (
-        <SendLink use="invite" to={sent.invitation} secret={sent.secret} />
+        <>
+          <SendLink use="invite" to={sent.invitation} secret={sent.secret} />
+          <StepFoot step="team.invite" />
+        </>
       )}
     </FormPanel>
   );

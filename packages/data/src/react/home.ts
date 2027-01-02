@@ -24,7 +24,8 @@ export function useWaiting(): Read<readonly Waiting[]> {
 
 /** What the person took off the first page and the frame, and how it goes away and comes back. */
 export function usePutAway() {
-  const away = useKnownMe()?.member?.putAway ?? [];
+  const me = useKnownMe();
+  const away = me?.member?.putAway ?? [];
   const { shown } = useWindowSeat();
   const change = useChangeProfile();
   const write = (names: readonly PutAway[], goes: boolean) => {
@@ -35,6 +36,8 @@ export function usePutAway() {
     });
   };
   return {
+    /** Not while the app is open as somebody else: the lists on the screen are theirs then. */
+    mayPut: me !== null && me.actingName === null && me.looking === null,
     isAway: (name: PutAway) => away.includes(name),
     put: (...names: PutAway[]) => write(names, true),
     bring: (...names: PutAway[]) => write(names, false),

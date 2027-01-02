@@ -1,3 +1,4 @@
+import { PLAIN_NUMBER } from '../../identity/pack';
 import type { TaxPack } from '../../tax/pack';
 import { US_SALES_TAX } from './sales-tax';
 
@@ -10,16 +11,15 @@ export const US_TAX: TaxPack = {
   strategy: 'document_level',
   registrationTypes: [
     {
+      ...PLAIN_NUMBER,
       type: 'US_EIN',
+      signs: 9,
       name: { en: 'EIN' },
       pattern: '^[0-9]{9}$',
       format: { en: 'Nine digits, as in 12-3456789' },
       ignores: '-',
-      check: 'none',
       usual: `^(?:${EIN_PREFIXES})`,
       shape: '##-#######',
-      keepsMarks: false,
-      secretWhen: null,
     },
   ],
   placeOfSupply: {

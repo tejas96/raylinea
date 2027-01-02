@@ -13,6 +13,9 @@ export interface CompanyForm {
   readonly address: Values;
   readonly taxRegistrations: Values;
   readonly companyNumbers: Values;
+  readonly hasNoTaxNumber: boolean;
+  /** Questions about the numbers that somebody answered with a yes. */
+  readonly answeredDoubts: readonly string[];
   readonly phoneE164: string | null;
   readonly email: string;
   readonly website: string;
@@ -27,6 +30,8 @@ const formOf = (company: CompanyProfile): CompanyForm => ({
   address: company.address,
   taxRegistrations: company.taxRegistrations,
   companyNumbers: company.companyNumbers,
+  hasNoTaxNumber: company.hasNoTaxNumber,
+  answeredDoubts: company.answeredDoubts,
   phoneE164: company.phoneE164,
   email: company.email ?? '',
   website: company.website ?? '',
@@ -56,10 +61,15 @@ function wrongIn(form: CompanyForm, rules: MarketRules): readonly Field[] {
   const numbersAreRight =
     areRight(pack.tax.registrationTypes, form.taxRegistrations) &&
     areRight(pack.identity.companyNumbers, form.companyNumbers);
+  const firm = {
+    numbers: { ...form.taxRegistrations, ...form.companyNumbers },
+    region: form.address.region ?? null,
+  };
   const isWrong: Partial<Record<Field, boolean>> = {
     brandName: form.brandName.trim() === '',
     address: rules.addressProblems(form.address).length > 0,
     taxRegistrations: !numbersAreRight,
+    answeredDoubts: rules.numberDoubts(firm, form.answeredDoubts).length > 0,
     phoneE164: form.phoneE164 !== null && !rules.isPhone(form.phoneE164),
     email: form.email.trim() !== '' && !EMAIL.test(form.email.trim()),
     website: form.website.trim() !== '' && !SITE.test(form.website.trim()),
@@ -80,15 +90,16 @@ export function useCompanyForm(company: CompanyProfile, rules: MarketRules): Com
     saved: formOf(company),
     version: company.version,
     keepAs: 'company',
-    // One of them can be a person's own tax number.
-    secret: ['companyNumbers'],
+    // One of them can be a person's own tax number, and a question names it.
+    secret: ['companyNumbers', 'answeredDoubts'],
     inParts: ['address', 'taxRegistrations', 'companyNumbers'],
     isFine: (value) => wrongIn(value, rules).length === 0,
     change: {
       ...change,
-      run: ({ legalName, email, website, ...typed }) =>
+      run: ({ legalName, email, website, answeredDoubts, ...typed }) =>
         change.run({
           ...typed,
+          ...(answeredDoubts === undefined ? {} : { answeredDoubts: [...answeredDoubts] }),
           legalName: orNone(legalName),
           email: orNone(email),
           website: website?.trim() ? wholeSite(website.trim()) : orNone(website),

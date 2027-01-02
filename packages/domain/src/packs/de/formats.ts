@@ -38,6 +38,7 @@ export const DE_FORMATS: FormatPack = {
   ],
   clock: '24h',
   timeZone: 'Europe/Berlin',
+  timeZones: ['Europe/Berlin'],
   firstDayOfWeek: 1,
   taxIdLabel: 'USt-IdNr.',
   phone: {

@@ -38,6 +38,9 @@ const homeCountsSchema = z.object({
   late: z.number().int(),
   today: z.number().int(),
   others: z.number().int(),
+  /** One's own that the day does not show: for tomorrow, and with no day at all. */
+  tomorrow: z.number().int(),
+  noDay: z.number().int(),
 });
 export type HomeCounts = z.infer<typeof homeCountsSchema>;
 
@@ -48,6 +51,8 @@ export const homeSchema = z.object({
   lines: z.array(homeLineSchema),
   /** All there are. */
   counts: homeCountsSchema,
+  /** Who asked this person in, or `null` for somebody who made the company. */
+  welcome: z.object({ invitedByName: z.string().nullable() }).nullable(),
 });
 export type Home = z.infer<typeof homeSchema>;
 
@@ -61,7 +66,7 @@ const waitingSchema = z.object({
 export type Waiting = z.infer<typeof waitingSchema>;
 
 /** The first page of the app, and what waits behind the lines of the menu. */
-export const homeContract = c.router(
+export const homeRoutes = c.router(
   {
     read: {
       method: 'GET',

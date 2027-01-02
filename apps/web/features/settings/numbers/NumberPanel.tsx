@@ -1,6 +1,12 @@
 'use client';
 import type { NumberSeries } from '@raylinea/contracts';
-import { useChangeNumberSeries, useNumberDraft } from '@raylinea/data/react';
+import {
+  type NumberForm,
+  numberChangeOf,
+  numberFormOf,
+  useChangeNumberSeries,
+  useNumberCheck,
+} from '@raylinea/data/react';
 import {
   NUMBER_DIGITS_MAX,
   NUMBER_PATTERN_MAX,
@@ -8,54 +14,77 @@ import {
   RUNNING_NUMBER_MAX,
 } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { Input, NumberField, RadioGroup, Text, useToast } from '@raylinea/ui';
-import { FormPanel } from '../../shared';
+import { Input, NumberField, RadioGroup, Text } from '@raylinea/ui';
+import { FormPanel, SaveFailure, useSavedForm } from '../../shared';
+import { useNumberWords } from './use-number-words';
 
 interface NumberPanelProps {
   readonly series: NumberSeries;
-  readonly name: string;
+  readonly all: readonly NumberSeries[];
   readonly open: boolean;
   readonly onClose: () => void;
 }
 
-/** The format of one kind of paper, over the number that would be printed next. */
-export function NumberPanel({ series, name, open, onClose }: NumberPanelProps) {
+const LETTERS_MAX = NUMBER_PATTERN_MAX - '/{year}/{number}'.length;
+
+/** How one kind of paper is numbered, under the number that would be printed next. */
+export function NumberPanel({ series, all, open, onClose }: NumberPanelProps) {
   const t = useT();
-  const toast = useToast();
+  const { nameOf, problemOf } = useNumberWords();
   const change = useChangeNumberSeries();
-  const { value, set, isDirty, problem, preview, change: changes } = useNumberDraft(series);
-  const isPattern = problem !== null && problem !== 'numberGiven';
+  const check = useNumberCheck(series, all);
+  const form = useSavedForm<NumberForm>({
+    saved: numberFormOf(series),
+    version: series.version,
+    isFine: (value) => check(value).problem === null,
+    change: {
+      ...change,
+      run: async ({ version, ...changes }) => {
+        const sent = numberChangeOf(series, changes, version);
+        return sent === null ? { kind: 'out' } : change.run(sent);
+      },
+    },
+  });
+  const { value, set, isDirty } = form;
+  const checked = check(value);
+  const { problem } = checked;
+  const said = problemOf(checked, series);
   const send = async (): Promise<void> => {
-    if (problem !== null) return;
-    const answer = isDirty && changes !== null ? await change.run(changes) : null;
-    if (answer !== null && answer.kind !== 'done') return;
-    onClose();
-    if (answer !== null) toast.say({ tone: 'success', title: t('save.saved') });
+    if (!isDirty || (await form.save())) onClose();
   };
   return (
     <FormPanel
       open={open}
-      title={t('settings.numberOf', { name })}
+      title={t('settings.numberOf', { name: nameOf(series.kind) })}
       isDirty={isDirty}
-      isOut={change.pending}
-      failure={change.failure}
+      isOut={form.isSaving}
+      failure={form.failure}
+      why={<SaveFailure of={form} by={series.updatedByName} />}
       onSend={() => void send()}
       onClose={onClose}
     >
       <div aria-live="polite" className="pb-(--sp-2)">
         <Text color="secondary">{t('settings.numberLooks')}</Text>
         <Text variant="title" as="p">
-          {preview}
+          {checked.preview}
         </Text>
       </div>
       <Input
-        label={t('field.numberPattern')}
-        type="handle"
-        maxLength={NUMBER_PATTERN_MAX}
-        value={value.pattern}
-        onChange={(pattern) => set({ pattern })}
-        helper={t('settings.patternWhat')}
-        error={isPattern ? t(`numberProblem.${problem}`) : undefined}
+        label={t('field.numberLetters')}
+        maxLength={LETTERS_MAX}
+        value={value.letters}
+        onChange={(letters) => set({ letters })}
+        helper={t('settings.lettersWhat')}
+        error={problem === null || problem === 'numberGiven' ? undefined : said}
+      />
+      <RadioGroup
+        label={t('field.numberSign')}
+        value={value.sign}
+        onChange={(sign) => set({ sign })}
+        options={checked.bySign.map(({ sign, preview }) => ({
+          value: sign,
+          label: t('settings.numberLike', { number: preview }),
+        }))}
       />
       <RadioGroup
         label={t('field.numberRestarts')}
@@ -75,11 +104,7 @@ export function NumberPanel({ series, name, open, onClose }: NumberPanelProps) {
           steppers={false}
           value={value.next}
           onCommit={(next) => set({ next })}
-          error={
-            problem === 'numberGiven'
-              ? t('numberProblem.numberGiven', { lowest: series.lowestNext })
-              : undefined
-          }
+          error={problem === 'numberGiven' ? said : undefined}
         />
         <NumberField
           label={t('field.numberDigits')}

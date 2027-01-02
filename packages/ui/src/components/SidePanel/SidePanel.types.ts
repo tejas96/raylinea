@@ -12,6 +12,11 @@ export interface SidePanelProps {
   /** The close, Escape, a swipe or a press outside. The panel stays until `open` is false. */
   onClose: () => void;
   title: TranslatedText;
+  /**
+   * In place of the drawn title, which is then only spoken: the name of the record itself, changed where
+   * it stands (`TitleField`).
+   */
+  head?: ReactNode;
   subtitle?: TranslatedText;
   /** Under the head, in view while the content scrolls: a wizard's steps. */
   meta?: ReactNode;

@@ -1,9 +1,15 @@
 /** The numbers of papers: how they look, when they start again, and what a market allows. */
 export {
+  areNumbersAlike,
   NUMBER_DIGITS_MAX,
   NUMBER_PATTERN_MAX,
+  NUMBER_SIGNS,
   type NumberFormatProblem,
+  type NumberLook,
+  type NumberSign,
   numberFormatProblem,
+  numberLookOf,
+  numberPatternOf,
   numberPeriod,
   paperNumber,
   RUNNING_NUMBER_MAX,

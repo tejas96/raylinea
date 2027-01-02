@@ -74,6 +74,7 @@ export {
   MapPinIcon,
   MegaphoneIcon,
   MessageCircleIcon,
+  MessageSquareIcon,
   MinusIcon,
   MonitorIcon,
   MoonIcon,

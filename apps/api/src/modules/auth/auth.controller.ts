@@ -35,6 +35,7 @@ export class AuthController {
     devices: 'signed-in',
     signOutDevice: 'signed-in',
     switchCompany: 'any-seat',
+    readHelp: 'public',
     forgot: 'public',
     readReset: 'public',
     reset: 'public',
@@ -79,6 +80,7 @@ export class AuthController {
         await this.auth.enterCompany(signedInOf(req), body.companyId);
         return { status: 200, body: await this.meAgain(req) };
       },
+      readHelp: async () => ({ status: 200, body: this.passwords.help() }),
       forgot: async ({ body }) => ({
         status: 200,
         body: await this.passwords.forgot(body, traceOf(req)),
@@ -88,9 +90,8 @@ export class AuthController {
         body: { isOpen: await this.passwords.isOpen(body.token) },
       }),
       reset: async ({ body }) => {
-        await this.passwords.reset(body.token, body.password, traceOf(req));
-        clearSessionCookie(responseOf(req));
-        return { status: 204, body: undefined };
+        const opened = await this.passwords.reset(body.token, body.password, traceOf(req));
+        return { status: 200, body: await this.letIn(req, opened) };
       },
       changePassword: async ({ body }) => {
         await this.passwords.change(signedInOf(req), body.current, body.next);

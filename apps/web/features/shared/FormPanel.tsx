@@ -13,6 +13,8 @@ interface FormPanelProps {
   readonly isDirty: boolean;
   readonly isOut: boolean;
   readonly failure: unknown;
+  /** In place of `failure`, for a form over a saved record: `SaveFailure`. */
+  readonly why?: ReactNode;
   /** The verb of its one button, where "Save changes" is not what it does. */
   readonly act?: TranslatedText;
   /** It is sent, and the panel shows what came of it: the button begins again, and Cancel is Close. */
@@ -29,6 +31,7 @@ export function FormPanel({
   isDirty,
   isOut,
   failure,
+  why,
   act,
   isOver = false,
   onSend,
@@ -50,13 +53,13 @@ export function FormPanel({
       title={title}
       footer={
         <div className="flex flex-col gap-(--sp-3)">
-          <Failure of={failure} />
-          <div className="flex gap-(--sp-2)">
-            <Button submits form={form} variant={isOver ? 'secondary' : 'primary'} loading={isOut}>
-              {act ?? t('save.changes')}
-            </Button>
+          {why ?? <Failure of={failure} />}
+          <div className="flex flex-wrap justify-between gap-(--sp-2)">
             <Button variant="ghost" disabled={isOut} onClick={() => leave(onClose)}>
               {isOver ? t('save.close') : t('save.cancel')}
+            </Button>
+            <Button submits form={form} variant={isOver ? 'secondary' : 'primary'} loading={isOut}>
+              {act ?? t('save.changes')}
             </Button>
           </div>
         </div>

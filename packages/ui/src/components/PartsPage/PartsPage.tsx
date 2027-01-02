@@ -4,6 +4,7 @@ import { isPlainPress } from '../../primitives/plain-press';
 import { cn } from '../../shadcn/cn';
 import { Glide } from '../../shadcn/glide';
 import type { PagePart, PartsPageProps } from './PartsPage.types';
+import { groupsOf } from './parts-groups';
 
 const FORM: CSSProperties = { maxWidth: 'var(--form-max)' };
 
@@ -51,28 +52,15 @@ export function PartsPage({
           ))}
         </div>
       </motion.nav>
-      <div className="min-w-0 flex-1" style={wide ? undefined : FORM}>
-        {children}
+      {/* Two narrow columns read worse than one: what stands beside the form goes under it first. */}
+      <div className="flex min-w-0 flex-1 gap-x-12 gap-y-6 max-xl:flex-col">
+        <div className="w-full min-w-0 xl:flex-1" style={wide ? undefined : FORM}>
+          {children}
+        </div>
+        {beside === undefined ? null : <div className="min-w-0 xl:flex-1">{beside}</div>}
       </div>
-      {beside === undefined ? null : <div className="min-w-0 flex-1">{beside}</div>}
     </div>
   );
-}
-
-interface PartsGroup {
-  readonly name: PagePart['group'];
-  readonly items: PagePart[];
-}
-
-/** In the order they come: a group starts where the name changes. */
-function groupsOf(parts: readonly PagePart[]): readonly PartsGroup[] {
-  const groups: PartsGroup[] = [];
-  for (const part of parts) {
-    const last = groups.at(-1);
-    if (last !== undefined && last.name === part.group) last.items.push(part);
-    else groups.push({ name: part.group, items: [part] });
-  }
-  return groups;
 }
 
 interface PartProps {

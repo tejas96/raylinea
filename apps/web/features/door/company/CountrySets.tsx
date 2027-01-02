@@ -4,10 +4,10 @@ import type { MarketPack } from '@raylinea/domain';
 import { useReader } from '@raylinea/i18n/react';
 import { createFormat, Text } from '@raylinea/ui';
 
-/** Amounts that show how a country groups its digits and writes a length. */
-const SAMPLE = { money: 125_000, metres: 10 } as const;
+/** An amount that shows how a country groups its digits. */
+const SAMPLE = 125_000;
 
-/** What the chosen country decides, with its own money, tax, date and length as examples. */
+/** What the chosen country decides, with its own money, tax and date as examples. */
 export function CountrySets({ marketCode }: { marketCode: string | null }) {
   const { t } = useReader();
   const pack = useMarketOf(marketCode);
@@ -27,9 +27,8 @@ function Sets({ marketCode, pack }: { marketCode: string; pack: MarketPack }) {
   const format = createFormat(pack.formats, language);
   const { taxName } = pack.terms;
   return t('door.countrySets', {
-    money: format.moneyPlain(SAMPLE.money),
+    money: format.moneyPlain(SAMPLE),
     tax: taxName === undefined ? '' : marketWords(taxName, `market.${marketCode}.term.taxName`),
     date: format.date(new Date()),
-    length: format.length(SAMPLE.metres),
   });
 }

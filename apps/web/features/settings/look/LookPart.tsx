@@ -6,15 +6,17 @@ import {
   useColourCheck,
   useCompany,
   useMarketRules,
+  useRegistrations,
 } from '@raylinea/data/react';
 import { COMPANY_ABOUT_MAX } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { ColourField, PageHead, ReadFrame, TextAct, Textarea } from '@raylinea/ui';
+import { PageHead, ReadFrame, Textarea } from '@raylinea/ui';
 import { useAutosave } from '../../shared';
 import { Beside } from '../beside';
 import { CompanyPaper } from '../company/CompanyPaper';
 import { SavedLine } from '../SavedLine';
 import { LogoRow } from './LogoRow';
+import { PaperColour } from './PaperColour';
 
 const ABOUT_ROWS = 5;
 
@@ -41,6 +43,7 @@ function LookForm({ company, rules }: { company: CompanyProfile; rules: MarketRu
   const t = useT();
   const change = useChangeCompany();
   const checkColour = useColourCheck();
+  const registrations = useRegistrations();
   const wrongIn = (colour: string) => (colour === '' ? null : checkColour(colour));
   const form = useAutosave({
     saved: { colour: company.colour ?? '', about: company.about ?? '' },
@@ -63,21 +66,12 @@ function LookForm({ company, rules }: { company: CompanyProfile; rules: MarketRu
   return (
     <div className="flex flex-col gap-(--sp-6)">
       <LogoRow company={company} />
-      <div className="flex flex-col gap-(--sp-2)">
-        <ColourField
-          label={t('field.colour')}
-          value={colour}
-          onChange={(next) => form.set({ colour: next.trim() })}
-          choose={t('settings.colourChoose')}
-          helper={wrong === 'pale' ? t('settings.colourPale') : t('settings.colourWhat')}
-          error={isUnread && form.isResting ? t('settings.colourUnread') : undefined}
-        />
-        {colour === '' ? null : (
-          <span className="text-sm">
-            <TextAct onPress={() => form.set({ colour: '' })}>{t('settings.colourNone')}</TextAct>
-          </span>
-        )}
-      </div>
+      <PaperColour
+        value={colour}
+        onChange={(next) => form.set({ colour: next })}
+        logoFileId={company.logoFileId}
+        isResting={form.isResting}
+      />
       <Textarea
         label={t('settings.about')}
         rows={ABOUT_ROWS}
@@ -86,10 +80,16 @@ function LookForm({ company, rules }: { company: CompanyProfile; rules: MarketRu
         onChange={(next) => form.set({ about: next })}
         helper={t('settings.aboutWhat')}
       />
-      <SavedLine of={form} isWrong={isUnread && form.isResting} last={company} />
+      <SavedLine
+        of={form}
+        isWrong={isUnread && form.isResting}
+        last={company}
+        step="company.look"
+      />
       <Beside>
         <CompanyPaper
           company={{ ...company, colour: isUnread || colour === '' ? null : colour, about }}
+          registrations={registrations.kind === 'ready' ? registrations.value : []}
           rules={rules}
         />
       </Beside>

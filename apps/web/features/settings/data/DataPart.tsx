@@ -1,8 +1,8 @@
 'use client';
 import type { CompanyProfile } from '@raylinea/contracts';
-import { useChangeCompany, useCompany, useKnownMe } from '@raylinea/data/react';
+import { useChangeCompany, useCompany, useKnownMe, useMarketRules } from '@raylinea/data/react';
 import { DEVICE_LIMITS, LOG_YEAR_DAYS, LOG_YEARS } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
+import { useReader, useT } from '@raylinea/i18n/react';
 import { PageHead, ReadFrame, Select, SettingRow, useToast } from '@raylinea/ui';
 import { useRefusal } from '../../shared';
 import { CountryRow } from './CountryRow';
@@ -50,6 +50,7 @@ function Limits({ company }: { company: CompanyProfile }) {
   const toast = useToast();
   const change = useChangeCompany();
   const { deviceLimit, logDays, version } = company;
+  const logTime = useLogTime();
   const save = async (part: { deviceLimit: number | null } | { logDays: number }) => {
     const answer = await change.run({ version, ...part });
     if (answer.kind === 'failed') toast.say({ tone: 'danger', title: say(answer.error) });
@@ -81,7 +82,7 @@ function Limits({ company }: { company: CompanyProfile }) {
           ]}
         />
       </SettingRow>
-      <SettingRow name={t('settings.logKept')} about={t('settings.logKeptWhat')}>
+      <SettingRow name={t('settings.logKept')} about={t('settings.logKeptWhat', { time: logTime })}>
         <Select
           ariaLabel={t('settings.logKept')}
           density="functional"
@@ -92,4 +93,13 @@ function Limits({ company }: { company: CompanyProfile }) {
       </SettingRow>
     </>
   );
+}
+
+/** How long the law of the country wants the changes of money and papers kept. */
+function useLogTime(): string {
+  const { marketWords } = useReader();
+  const rules = useMarketRules();
+  if (rules.kind !== 'ready') return '';
+  const { market, company } = rules.value.pack;
+  return marketWords(company.logTime.said, `market.${market}.logTime`);
 }

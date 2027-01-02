@@ -2,6 +2,7 @@ import { HttpStatus, Inject, Injectable } from '@nestjs/common';
 import type { NumberSeries, NumberSeriesChange } from '@raylinea/contracts';
 import {
   ALL_NUMBER_KINDS,
+  areNumbersAlike,
   changesBetween,
   dayAt,
   isTaxPaper,
@@ -78,7 +79,7 @@ export class NumberService {
     return async (tx, kind) => {
       await lockNumbers(tx, companyId);
       const year = await yearNow(tx, companyId, pack);
-      const format = (await readFormat(tx, companyId, kind)) ?? startFormatOf(kind);
+      const format = (await readFormat(tx, companyId, kind)) ?? startOf(pack, kind);
       const running = await countOn(tx, companyId, kind, numberPeriod(format, year));
       return { text: paperNumber(format, running, year), running };
     };
@@ -99,10 +100,19 @@ export class NumberService {
     const pack = await this.packOf(actor.marketCode);
     return this.db.write(companyId, async (tx) => {
       await lockNumbers(tx, companyId);
-      const before = standingOf(kind, await standingsOf(tx, companyId, pack));
+      const standings = await standingsOf(tx, companyId, pack);
+      const before = standingOf(kind, standings);
       await refuseStale(tx, companyId, before.stored ?? NEVER_CHANGED, sent.version);
       const after = changed(before, sent, await readSeries(tx, companyId));
       this.check(after, pack, sent.next !== undefined);
+      // Two papers with one number are a mess at the audit.
+      if (
+        standings.some(
+          (other) => other.kind !== kind && areNumbersAlike(other.format, after.format),
+        )
+      ) {
+        refusePattern('sameAsOther');
+      }
       const changes = changesBetween(logged(before), logged(after));
       if (Object.keys(changes).length === 0) return wireFor(tx, companyId, before);
       await saveFormat(tx, {
@@ -135,13 +145,7 @@ export class NumberService {
     }
     const rule = isTaxPaper(kind) ? pack.company.invoiceNumber : null;
     const problem = numberFormatProblem(format, { running: last + 1, year }, rule);
-    if (problem === null) return;
-    throw new ContractException(
-      'VALIDATION_FAILED',
-      'Some fields need attention.',
-      HttpStatus.BAD_REQUEST,
-      [{ path: 'pattern', issue: problem }],
-    );
+    if (problem !== null) refusePattern(problem);
   }
 
   private async packOf(marketCode: string): Promise<MarketPack> {
@@ -151,7 +155,19 @@ export class NumberService {
   }
 }
 
+const startOf = (pack: MarketPack, kind: NumberKind) =>
+  startFormatOf(kind, pack.company.numberLetters);
+
 const NEVER_CHANGED = { version: 0, updatedAt: new Date(0), updatedBy: null };
+
+function refusePattern(issue: string): never {
+  throw new ContractException(
+    'VALIDATION_FAILED',
+    'Some fields need attention.',
+    HttpStatus.BAD_REQUEST,
+    [{ path: 'pattern', issue }],
+  );
+}
 
 /** The money year that the company is in, on its own clock. */
 async function yearNow(tx: CompanyTx, companyId: string, pack: MarketPack): Promise<MoneyYear> {
@@ -170,7 +186,7 @@ async function standingsOf(
   const series = await readSeries(tx, companyId);
   return ALL_NUMBER_KINDS.map((kind) => {
     const stored = formats.find((row) => row.kind === kind) ?? null;
-    const format = stored ?? startFormatOf(kind);
+    const format = stored ?? startOf(pack, kind);
     const at = countedIn(series, kind, numberPeriod(format, year));
     return { kind, format, stored, year, last: at?.lastNumber ?? 0, given: at?.givenNumber ?? 0 };
   });

@@ -13,12 +13,15 @@ export interface NumberFormat {
 
 interface NumberKindLine {
   readonly start: NumberFormat;
+  /** What it begins with where the market's pack names no letters of its own. */
+  readonly letters: string;
   /** Its number has to keep the market's rule for a tax paper. */
   readonly isTaxPaper: boolean;
 }
 
-const yearly = (prefix: string, isTaxPaper = false): NumberKindLine => ({
-  start: { pattern: `${prefix}/{year}/{number}`, digits: 4, restarts: 'moneyYear' },
+const yearly = (letters: string, isTaxPaper = false): NumberKindLine => ({
+  start: { pattern: `${letters}/{year}/{number}`, digits: 4, restarts: 'moneyYear' },
+  letters,
   isTaxPaper,
 });
 
@@ -28,6 +31,7 @@ export const NUMBER_KINDS = {
   proposal: yearly('PRO'),
   project: {
     start: { pattern: 'PRJ-{number}', digits: 4, restarts: 'never' },
+    letters: 'PRJ',
     isTaxPaper: false,
   },
   proforma: yearly('PF'),
@@ -45,8 +49,14 @@ export function isNumberKind(name: string): name is NumberKind {
   return Object.hasOwn(NUMBER_KINDS, name);
 }
 
-export function startFormatOf(kind: NumberKind): NumberFormat {
-  return LINES[kind].start;
+/** How a kind is numbered until the company changes it. `letters` are the market's own, by kind. */
+export function startFormatOf(
+  kind: NumberKind,
+  letters: Readonly<Record<string, string>>,
+): NumberFormat {
+  const { start, letters: usual } = LINES[kind];
+  const own = letters[kind];
+  return own === undefined ? start : { ...start, pattern: start.pattern.replace(usual, own) };
 }
 
 export function isTaxPaper(kind: NumberKind): boolean {

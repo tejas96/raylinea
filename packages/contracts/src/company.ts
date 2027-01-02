@@ -22,6 +22,9 @@ const PART_NAME_MAX = 40;
 const PART_MAX = 200;
 const EMAIL_MAX = 254;
 const WEBSITE_MAX = 300;
+const ZONE_MAX = 60;
+const DOUBT_MAX = 300;
+const DOUBTS_MAX = 30;
 
 /** Values by a name that the market's pack declares: a part of an address, a tax registration. */
 const packValuesSchema = z.record(z.string().max(PART_NAME_MAX), z.string().trim().max(PART_MAX));
@@ -38,6 +41,10 @@ export const companyProfileSchema = z.object({
   taxRegistrations: packValuesSchema,
   /** Its other official numbers. One that is a person's own shows its last signs to who may not edit. */
   companyNumbers: packValuesSchema,
+  /** The company said that it has no tax number (yet). */
+  hasNoTaxNumber: z.boolean(),
+  /** The doubts about its numbers that were answered with a yes; empty for who may not change them. */
+  answeredDoubts: z.array(z.string()),
   phoneE164: z.string().nullable(),
   email: z.string().nullable(),
   website: z.string().nullable(),
@@ -70,6 +77,9 @@ export const companyChangeSchema = z.object({
   address: packValuesSchema.optional(),
   taxRegistrations: packValuesSchema.optional(),
   companyNumbers: packValuesSchema.optional(),
+  hasNoTaxNumber: z.boolean().optional(),
+  /** Keys of `NumberDoubt`: without them the api refuses numbers that do not fit together. */
+  answeredDoubts: z.array(z.string().max(DOUBT_MAX)).max(DOUBTS_MAX).optional(),
   phoneE164: phoneE164Schema.nullable().optional(),
   email: z.string().trim().email().max(EMAIL_MAX).nullable().optional(),
   website: z.string().trim().url().max(WEBSITE_MAX).nullable().optional(),
@@ -91,11 +101,16 @@ const downloadSchema = z.object({
 export type CompanyDownload = z.infer<typeof downloadSchema>;
 
 /** The company itself: made by its owner, described by its profile, downloaded and deleted whole. */
-export const companyContract = c.router({
+export const companyRoutes = c.router({
   create: {
     method: 'POST',
     path: '/companies',
-    body: z.object({ name: companyNameSchema, marketCode: marketCodeSchema }),
+    body: z.object({
+      name: companyNameSchema,
+      marketCode: marketCodeSchema,
+      /** Of the founder's device: taken when the country has this zone. */
+      timeZone: z.string().max(ZONE_MAX).optional(),
+    }),
     summary: 'Make a company and work in it as its owner',
     responses: { 201: meSchema, ...signedInRefusals, 422: refusal('MARKET_UNKNOWN') },
   },
@@ -113,7 +128,7 @@ export const companyContract = c.router({
     responses: {
       200: companyProfileSchema,
       ...changeRefusals,
-      422: refusal('FILE_UNUSABLE'),
+      422: refusal('FILE_UNUSABLE', 'NUMBERS_DIFFER'),
     },
   },
   changeMarket: {

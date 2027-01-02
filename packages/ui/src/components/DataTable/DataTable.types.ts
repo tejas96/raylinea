@@ -53,6 +53,8 @@ export interface DataTableProps<Row, Key extends string = string> {
   readonly acts?: (row: Row) => MenuItem[];
   /** The table also asks for a page itself, when the last page's last row is gone. */
   readonly pager?: Pager;
+  /** Without the card round it: a short list that is the whole page. */
+  readonly bare?: boolean;
   /** In place of the rows when there are none: an `EmptyState`. */
   readonly empty: ReactNode;
 }

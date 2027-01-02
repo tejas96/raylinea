@@ -1,14 +1,13 @@
 'use client';
 import type { Task } from '@raylinea/contracts';
-import { useKnownMe, useTaskDays } from '@raylinea/data/react';
-import type { TaskView } from '@raylinea/domain';
+import { useKnownMe } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import type { MenuItem, WorkLine } from '@raylinea/ui';
-import { useDue, useFaces, useWhen } from '../../shared';
+import { useDue, useFaces, useMoment } from '../../shared';
 import { type TaskInHand, useTaskDo } from './use-task-do';
+import { useTaskMoves } from './use-task-moves';
 
 interface TaskRowInput {
-  readonly view: TaskView;
   /** The to-dos that are drawn, for their faces. */
   readonly tasks: readonly Task[];
   /** Found by a search, so no heading names their day. */
@@ -18,9 +17,8 @@ interface TaskRowInput {
   readonly onDelete: (task: TaskInHand) => void;
 }
 
-/** A to-do as a line of a list: what, from whom, by when, and the acts that one press does. */
+/** A to-do as a line of a list: what, whose, from whom, by when, and the acts that one press does. */
 export function useTaskRow({
-  view,
   tasks,
   isFound = false,
   onOpen,
@@ -29,70 +27,66 @@ export function useTaskRow({
 }: TaskRowInput): (task: Task) => WorkLine {
   const t = useT();
   const due = useDue();
-  const whenOf = useWhen();
-  const days = useTaskDays();
+  const { momentOf } = useMoment();
   const me = useKnownMe()?.member?.id;
   const faceOf = useFaces(tasks.map(({ assignee }) => assignee));
-  const { tick, moveTo, isOut } = useTaskDo();
+  const { tick, moveTo, isDone: isDoneNow } = useTaskDo();
+  const movesOf = useTaskMoves({ moveTo, onDay });
 
-  const aboutOf = ({ giver, doneAt, doneByName }: Task) => {
+  const aboutOf = ({ giver, assignee, doneAt, doneByName }: Task) => {
     if (doneAt !== null) {
-      return t('task.doneBy', { who: doneByName ?? t('history.system'), when: whenOf(doneAt) });
+      return t('task.doneBy', {
+        who: doneByName ?? t('history.system'),
+        when: momentOf(doneAt, 'inText'),
+      });
     }
-    return giver === null || giver.id === me ? undefined : t('task.from', { who: giver.name });
+    const from = giver === null || giver.id === me || giver.id === assignee.id ? null : giver.name;
+    if (assignee.id === me) return from === null ? undefined : t('task.from', { who: from });
+    return from === null
+      ? t('home.hasIt', { who: assignee.name })
+      : t('task.hasItFrom', { who: assignee.name, from });
   };
-  const movesOf = (task: Task): MenuItem[] => {
-    if (days === null || task.doneAt !== null) return [];
-    const to = (key: string, label: MenuItem['label'], day: string) =>
-      task.dueOn === day ? [] : [{ key, label, onSelect: () => moveTo(task, day) }];
-    return [
-      ...to('today', t('task.toToday'), days.today),
-      ...to('tomorrow', t('task.toTomorrow'), days.tomorrow),
-      { key: 'day', label: t('task.toDay'), onSelect: () => onDay(task) },
-      { key: 'gap', separator: true },
-    ];
-  };
-
   const whenSaid = ({ section, dueOn, dueTime, doneAt }: Task): WorkLine['when'] => {
     if (dueOn === null || doneAt !== null) return undefined;
     const when = due(dueOn, dueTime);
     return !isFound && (section === 'today' || section === 'tomorrow') ? when.rest : when;
   };
   const moreOf = (task: Task): WorkLine['more'] => {
-    if (!task.mayChange) return undefined;
-    const remove: MenuItem = {
-      key: 'delete',
-      label: t('task.delete'),
-      destructive: true,
-      onSelect: () => onDelete(task),
-    };
-    return { label: t('list.acts', { name: task.title }), items: [...movesOf(task), remove] };
+    const remove: MenuItem[] = task.mayDelete
+      ? [
+          { key: 'gap', separator: true },
+          {
+            key: 'delete',
+            label: t('task.delete'),
+            destructive: true,
+            onSelect: () => onDelete(task),
+          },
+        ]
+      : [];
+    const moves = task.mayChange && task.doneAt === null ? movesOf(task) : [];
+    const items = [...moves, ...remove];
+    return items.length === 0 ? undefined : { label: t('list.acts', { name: task.title }), items };
   };
-  const actOf = ({ section, mayChange, ...task }: Task): WorkLine['act'] =>
-    (section === 'late' || section === 'today') && mayChange && days !== null
-      ? {
-          label: t('task.toTomorrow'),
-          onPress: () => moveTo(task, days.tomorrow),
-          isOut: isOut(task.id),
-        }
-      : undefined;
 
   return (task) => {
-    const { id, title, doneAt, mayChange, assignee } = task;
-    const isDone = doneAt !== null;
+    const { id, title, doneAt, mayChange, assignee, commentCount } = task;
+    const isDone = isDoneNow(id, doneAt !== null);
     return {
       key: id,
       title,
       open: { href: `/tasks/${id}`, onOpen: () => onOpen(id) },
       about: aboutOf(task),
+      comments:
+        commentCount === 0
+          ? undefined
+          : { count: commentCount, label: t('task.comments', { count: commentCount }) },
       tick: {
         isDone,
         label: isDone ? t('task.reopen', { title }) : t('task.finish', { title }),
         onChange: mayChange ? (next) => tick(task, next) : undefined,
       },
       when: whenSaid(task),
-      who: view === 'mine' || assignee.id === me ? undefined : faceOf(assignee),
-      act: actOf(task),
+      who: assignee.id === me ? undefined : faceOf(assignee),
       more: moreOf(task),
     };
   };

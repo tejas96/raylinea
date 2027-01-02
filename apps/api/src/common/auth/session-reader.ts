@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import {
   isUiLanguage,
   mayActAs,
+  mayLookAs,
   type Permissions,
   permissionsAs,
   permissionsOf,
@@ -30,18 +31,18 @@ function seatOf(member: Member | null, role: Role | null): Seat | null {
   return member === null || role === null ? null : { member, role };
 }
 
-/** The teammate as whom the person works, while the rules still let them. */
+/** The teammate as whom the person works, or whose app they look at, while the rules still let them. */
 function actingSeat(own: Seat, row: OpenSession): Seat | null {
   const seat = seatOf(row.actingMember, row.actingRole);
   if (seat === null) return null;
   const mine = permissionsOf(own.role, own.member.isOwner);
   const theirs = permissionsOf(seat.role, seat.member.isOwner);
-  return mayActAs(mine.rights, { isOwner: seat.member.isOwner, rights: theirs.rights })
-    ? seat
-    : null;
+  const teammate = { isOwner: seat.member.isOwner, rights: theirs.rights };
+  const may = row.session.isLooking ? mayLookAs : mayActAs;
+  return may(mine.rights, teammate) ? seat : null;
 }
 
-/** Nobody sees by a look what their own role does not show them. */
+/** A look gives no right that the person lacks. The pages are those that the other one sees. */
 const lookedAt = (mine: Permissions, theirs: Permissions): Permissions => ({
   ...permissionsShared(mine, theirs),
   hiddenPages: theirs.hiddenPages,

@@ -13,11 +13,17 @@ interface OneFile {
   readonly preview?: string;
 }
 
+type FileSent = (file: StoredFile) => void;
+type AllSent = (files: readonly StoredFile[]) => void;
+
 const previewOf = (file: File) =>
   file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined;
 
 /** Files go out one after another, so a weak network gives all of it to the one that is going. */
-export function useFileSend(kind: FileKind, onSent: (file: StoredFile) => void) {
+export function useFileSend(
+  kind: FileKind,
+  { onSent, onAllSent }: { onSent?: FileSent; onAllSent?: AllSent },
+) {
   const say = useRefusal();
   const upload = useUpload();
   const [files, setFiles] = useState<readonly OneFile[]>([]);
@@ -35,27 +41,39 @@ export function useFileSend(kind: FileKind, onSent: (file: StoredFile) => void) 
   const mark = (key: string, progress: FileProgress) =>
     setFiles((before) => before.map((each) => (each.key === key ? { ...each, progress } : each)));
 
-  const send = async ({ key, file }: OneFile): Promise<void> => {
+  const send = async ({ key, file }: OneFile): Promise<StoredFile | null> => {
     mark(key, { state: 'sending', share: 0 });
     const answer = await upload.run({ kind, blob: file, name: file.name });
-    if (!isHere.current) return;
+    if (!isHere.current) return null;
     if (answer.kind === 'done') {
       mark(key, { state: 'sent' });
-      onSent(answer.output);
-    } else if (answer.kind === 'failed') {
-      const onRetry = () => void send({ key, file, progress: { state: 'waiting' } });
+      onSent?.(answer.output);
+      return answer.output;
+    }
+    if (answer.kind === 'failed') {
+      const onRetry = () => void sendAll([{ key, file, progress: { state: 'waiting' } }]);
       mark(key, { state: 'failed', error: say(answer.error), onRetry });
     }
+    return null;
   };
 
-  const add = async (added: readonly File[]): Promise<void> => {
+  const sendAll = async (queue: readonly OneFile[]): Promise<void> => {
+    const sent: StoredFile[] = [];
+    for (const one of queue) {
+      const file = isHere.current ? await send(one) : null;
+      if (file !== null) sent.push(file);
+    }
+    if (sent.length > 0 && isHere.current) onAllSent?.(sent);
+  };
+
+  const add = (added: readonly File[]): void => {
     const queue = added.map((file): OneFile => {
       const preview = previewOf(file);
       if (preview !== undefined) made.current.push(preview);
       return { key: crypto.randomUUID(), file, preview, progress: { state: 'waiting' } };
     });
     setFiles((before) => [...before, ...queue]);
-    for (const one of queue) if (isHere.current) await send(one);
+    void sendAll(queue);
   };
 
   return {
@@ -70,7 +88,7 @@ export function useFileSend(kind: FileKind, onSent: (file: StoredFile) => void) 
       }),
     ),
     isSending: upload.pending,
-    add: (added: readonly File[]) => void add(added),
+    add,
     remove: (key: string) => setFiles((before) => before.filter((each) => each.key !== key)),
   };
 }

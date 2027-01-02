@@ -19,7 +19,7 @@ export function SwitchOff({ member, open, onClose }: SwitchOffProps) {
   const { id, name } = member;
   const work = useOpenWork(id);
   const [query, setQuery] = useState('');
-  const people = useColleagues(query);
+  const people = useColleagues(query, 'task');
   const { switchOff } = useMemberActs();
   const [heir, setHeir] = useState<ComboboxOption | null>(null);
   const count = work.kind === 'ready' ? work.value.reduce((sum, each) => sum + each.count, 0) : 0;

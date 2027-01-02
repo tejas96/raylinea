@@ -35,7 +35,7 @@ export async function makeTask(
     customerId: row.customerId,
     leadId: row.leadId,
     projectId: row.projectId,
-    facts: { assigneeId: row.assigneeId },
+    facts: { assigneeId: row.assigneeId, giverId: row.giverId },
   });
   return row.id;
 }

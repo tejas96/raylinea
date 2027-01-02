@@ -35,7 +35,7 @@ export function InputControl({ className, dir, ...props }: ComponentProps<'input
       data-slot="input"
       dir={dir}
       className={cn(
-        'w-full min-w-0 flex-1 self-stretch rounded-md bg-transparent p-0 text-field text-foreground tabular-nums outline-none! first:-ms-2.5 first:ps-2.5 last:-me-2.5 last:pe-2.5 off:cursor-not-allowed',
+        'w-full min-w-0 flex-1 self-stretch rounded-md bg-transparent p-0 text-ellipsis text-field text-foreground tabular-nums outline-none! first:-ms-2.5 first:ps-2.5 last:-me-2.5 last:pe-2.5 off:cursor-not-allowed',
         // What every language writes from left to right still stands at the start of the box.
         dir === 'ltr' && 'rtl:text-end',
         className,

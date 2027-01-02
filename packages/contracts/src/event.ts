@@ -55,6 +55,11 @@ export type LogEntry = z.infer<typeof logEntrySchema>;
 /** What the log is narrowed by; the same for the page and for the file it exports. */
 const logFilterSchema = z.object({
   search: z.string().trim().max(100).optional(),
+  /** Besides the search: lines that changed one of these fields, whose names only the reader's app knows. */
+  fields: z
+    .string()
+    .regex(/^[A-Za-z0-9]+(,[A-Za-z0-9]+){0,49}$/)
+    .optional(),
   memberId: uuidSchema.optional(),
   subjectKind: z.string().max(40).optional(),
   subjectId: uuidSchema.optional(),
@@ -66,7 +71,7 @@ const logFilterSchema = z.object({
 });
 export type LogFilter = z.infer<typeof logFilterSchema>;
 
-export const eventContract = c.router({
+export const eventRoutes = c.router({
   timeline: {
     method: 'GET',
     path: '/events',
@@ -116,7 +121,7 @@ export type Notice = z.infer<typeof noticeSchema>;
 const unreadSchema = z.object({ count: z.number().int() });
 
 /** The bell of one person in one company. */
-export const noticeContract = c.router(
+export const noticeRoutes = c.router(
   {
     list: {
       method: 'GET',

@@ -22,7 +22,6 @@ export function FoundTasks({ scope, onOpen }: FoundTasksProps) {
   const { askDay, askDelete, asks } = useTaskAsks();
   const lineOf = useTaskRow({
     isFound: true,
-    view: scope.view,
     tasks,
     onOpen,
     onDay: askDay,

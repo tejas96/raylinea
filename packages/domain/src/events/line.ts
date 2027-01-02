@@ -36,4 +36,6 @@ export interface EventLine {
   readonly subject: SubjectKind;
   /** Whether an automation may begin with it. */
   readonly starts?: true;
+  /** It proves something about money or a paper, so the law says how long its lines stay. */
+  readonly isProof?: true;
 }

@@ -40,6 +40,13 @@ export const DE_SOURCES = [
   ),
   unproven('identity.companyNumbers.DE_REGISTER', null, 'The shape in common use.'),
   unproven(
+    'identity.companyNumbers.printedOn',
+    `${LAW}/gmbhg/__35a.html`,
+    'Legal form, seat, court, number and all directors on a letter. The page did not open.',
+  ),
+  unproven('identity.registrations', null, 'The network company and the chamber name them.'),
+  unproven('address.regions.officeCode', null, 'The first two digits of a municipality key.'),
+  unproven(
     'identity.personalPapers',
     `${LAW}/pauswg/__20.html`,
     'Read in a search result only. We keep no copy of an identity card.',
@@ -68,6 +75,8 @@ export const DE_SOURCES = [
   ),
   proven('company.keepTimes', `${LAW}/ao_1977/__147.html`),
   proven('company.keepTimes.invoice', `${LAW}/ustg_1980/__14b.html`),
+  proven('company.logTime', `${LAW}/ustg_1980/__14b.html`),
+  unproven('company.numberLetters', null, 'The words in common use.'),
   unproven(
     'company.withdrawal',
     `${LAW}/bgb/__355.html`,

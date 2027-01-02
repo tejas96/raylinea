@@ -13,6 +13,8 @@ export interface NextAct {
 export interface NextStepProps {
   /** Who does what, and why: at most two lines. */
   readonly sentence: TranslatedText;
+  /** The record that the sentence names: the sentence opens it. */
+  readonly open?: { readonly href: string; readonly onOpen: () => void };
   /** A rule or a limit, under the sentence. */
   readonly note?: TranslatedText;
   /** Without one nothing is to be done here, and the sentence is a quiet line. */

@@ -2,8 +2,9 @@
 import type { NamedDevice } from '@raylinea/data/react';
 import { useReader } from '@raylinea/i18n/react';
 import { Button, SettingRow, TextAct } from '@raylinea/ui';
-import { Failure, useDeviceName, useWhen } from '../../shared';
+import { Failure, useDeviceName } from '../../shared';
 import { DoorPage } from '../DoorPage';
+import { useWhen } from './use-when';
 
 interface DeviceLimitProps {
   readonly devices: readonly NamedDevice[];

@@ -1,5 +1,4 @@
 'use client';
-import type { Home } from '@raylinea/contracts';
 import { usePutAway } from '@raylinea/data/react';
 import { HOME_STEPS, type HomeStep } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
@@ -7,24 +6,34 @@ import { NextStep, StepsLine, TextAct } from '@raylinea/ui';
 import { useState } from 'react';
 import { useCorner, useGo, useSayFailure, useTour } from '../shared';
 import { CORNER, stepFaces } from './steps';
+import type { ShownStep } from './use-first-days';
 
-/** The steps this person sees: theirs to do, and not put off. */
-export function useFirstDays(steps: Home['steps']) {
-  const { isAway } = usePutAway();
-  const shown = HOME_STEPS.flatMap((name) => {
-    const step = steps.find((each) => each.name === name);
-    return step === undefined || (isAway(name) && !step.isDone) ? [] : [{ ...step, name }];
-  });
-  const isOver = shown.length < 2 || shown.every(({ isDone }) => isDone) || isAway('firstDays');
-  return { shown, isOver };
+interface StepsProps {
+  readonly steps: readonly ShownStep[];
+  /** The one in hand; `null` once all are done. */
+  readonly at: HomeStep | null;
+  readonly onPick?: (name: HomeStep | null) => void;
 }
 
-interface FirstDaysProps {
-  readonly steps: readonly { readonly name: HomeStep; readonly isDone: boolean }[];
+/** The way through the first days, each step ticked by the data. */
+export function Steps({ steps, at, onPick }: StepsProps) {
+  const t = useT();
+  return (
+    <StepsLine
+      label={t('home.firstDays')}
+      steps={steps.map(({ name, isDone }) => ({
+        key: name,
+        label: stepFaces[name].label(t),
+        isDone,
+      }))}
+      at={at}
+      onPick={(key) => onPick?.(HOME_STEPS.find((name) => name === key) ?? null)}
+    />
+  );
 }
 
 /** A new company's way into the app: one step at a time, each ticked by the data and not by hand. */
-export function FirstDays({ steps }: FirstDaysProps) {
+export function FirstDays({ steps }: { steps: readonly ShownStep[] }) {
   const t = useT();
   const go = useGo();
   const corner = useCorner();
@@ -38,33 +47,30 @@ export function FirstDays({ steps }: FirstDaysProps) {
   const face = stepFaces[now.name];
   return (
     <section aria-label={t('home.firstDays')} className="flex flex-col gap-(--sp-6) pt-(--sp-6)">
-      <StepsLine
-        label={t('home.firstDays')}
-        steps={steps.map(({ name, isDone }) => ({
-          key: name,
-          label: stepFaces[name].label(t),
-          isDone,
-        }))}
-        at={now.name}
-        onPick={(key) => setPicked(HOME_STEPS.find((name) => name === key) ?? null)}
-      />
+      <Steps steps={steps} at={now.name} onPick={setPicked} />
       <NextStep
         sentence={face.sentence(t)}
         act={{
           label: face.act(t),
           onPress: () => (face.at === CORNER ? corner.open() : go(face.at)),
         }}
-        other={{
-          label: t('home.stepLater'),
-          onPress: () => void away.put(now.name).then(sayFailure),
-          isOut: away.pending,
-        }}
+        other={
+          away.mayPut
+            ? {
+                label: t('home.stepLater'),
+                onPress: () => void away.put(now.name).then(sayFailure),
+                isOut: away.pending,
+              }
+            : undefined
+        }
       />
       <div className="flex flex-wrap gap-x-(--sp-6) gap-y-(--sp-2) text-sm">
         <TextAct onPress={tour.start}>{t('home.showMe')}</TextAct>
-        <TextAct onPress={() => void away.put('firstDays').then(sayFailure)}>
-          {t('home.stepsAway')}
-        </TextAct>
+        {away.mayPut ? (
+          <TextAct onPress={() => void away.put('firstDays').then(sayFailure)}>
+            {t('home.stepsAway')}
+          </TextAct>
+        ) : null}
       </div>
     </section>
   );

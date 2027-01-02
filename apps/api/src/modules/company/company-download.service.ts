@@ -1,5 +1,6 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import type { CompanyDownload } from '@raylinea/contracts';
+import { dayAt } from '@raylinea/domain';
 import type { Actor } from '../../common/auth/actor';
 import { systemActor } from '../../common/auth/actor';
 import { CompanyDb } from '../../common/db/company-db';
@@ -17,7 +18,6 @@ import { readAllData } from './company-data.repository';
 /** The longest a big company's file may take; after it, asking again starts another. */
 const MINUTES = 30;
 const MINUTE_MS = 60_000;
-const DAY_LENGTH = 10;
 
 /** All data of a company as one file. Only its owner asks for it, and only the owner opens it. */
 @Injectable()
@@ -46,21 +46,16 @@ export class CompanyDownloadService implements OnModuleInit {
   }
 
   async state({ companyId }: Actor): Promise<CompanyDownload> {
-    const { asked, made } = await this.db.read(companyId, (tx) => readDownload(tx, companyId));
-    const askedAt = asked?.at.toISOString() ?? null;
-    const isMade = made?.at != null && asked !== null && made.at >= asked.at;
-    if (isMade) return { state: 'ready', askedAt, fileId: made.id };
-    const isRunning = asked !== null && Date.now() - asked.at.getTime() < MINUTES * MINUTE_MS;
-    return { state: isRunning ? 'running' : 'none', askedAt, fileId: null };
+    return stateOf(await this.db.read(companyId, (tx) => readDownload(tx, companyId)));
   }
 
   async ask(actor: Actor): Promise<CompanyDownload> {
     this.files.needStore();
-    const before = await this.state(actor);
-    if (before.state === 'running') return before;
     const { companyId } = actor;
     await this.db.write(companyId, async (tx) => {
-      const { brandName } = await readProfile(tx, companyId);
+      // Two presses take turns here: one file is made at a time.
+      const { brandName } = await lockProfile(tx, companyId);
+      if (stateOf(await readDownload(tx, companyId)).state === 'running') return;
       await recordEvent(tx, actor, {
         type: 'company.downloadAsked',
         subject: { id: companyId, label: brandName },
@@ -88,7 +83,7 @@ export class CompanyDownloadService implements OnModuleInit {
 
   private async build(event: StoredEvent): Promise<void> {
     const { tenantId: companyId, id } = event;
-    const entries = await this.db.read(companyId, async (tx) => {
+    const { entries, timeZone } = await this.db.read(companyId, async (tx) => {
       const made: { name: string; bytes: Uint8Array }[] = [];
       for await (const { table, columns, rows } of readAllData(tx, companyId)) {
         const csv = csvOf([
@@ -97,9 +92,9 @@ export class CompanyDownloadService implements OnModuleInit {
         ]);
         made.push({ name: `${table}.csv`, bytes: Buffer.from(csv, 'utf8') });
       }
-      return made;
+      return { entries: made, timeZone: (await readProfile(tx, companyId)).timeZone };
     });
-    const day = event.at.toISOString().slice(0, DAY_LENGTH);
+    const day = dayAt({ timeZone }, event.at);
     await this.files.keep(companyId, {
       id,
       kind: 'companyDownload',
@@ -108,4 +103,15 @@ export class CompanyDownloadService implements OnModuleInit {
       bytes: zipOf(entries),
     });
   }
+}
+
+type Download = Awaited<ReturnType<typeof readDownload>>;
+
+/** Made and taken away again, it is as if nobody had asked. */
+function stateOf({ asked, made }: Download): CompanyDownload {
+  const askedAt = asked?.at.toISOString() ?? null;
+  const isMade = made?.at != null && asked !== null && made.at >= asked.at;
+  if (isMade) return { state: 'ready', askedAt, fileId: made.id };
+  const isNew = asked !== null && Date.now() - asked.at.getTime() < MINUTES * MINUTE_MS;
+  return { state: isNew ? 'running' : 'none', askedAt, fileId: null };
 }

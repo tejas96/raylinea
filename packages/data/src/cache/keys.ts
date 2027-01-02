@@ -9,6 +9,7 @@ export const queryKeys = {
   marketPack: (marketCode: string) => ['market', marketCode, 'pack'] as const,
   markets: () => ['market'] as const,
   me: () => ['me'] as const,
+  signInHelp: () => ['sign-in-help'] as const,
   /** What belongs to the person, whatever company they work in. */
   own: (personId: string, name: string) => ['own', personId, name] as const,
   company: (companyId: string, memberId: string, name: readonly unknown[]) =>

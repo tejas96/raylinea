@@ -18,7 +18,7 @@ import { useGo } from '../leave/use-go';
 type SortOf<S extends ListState> = NonNullable<S['sort']>;
 
 interface RecordListProps<Row, S extends ListState>
-  extends Pick<DataTableProps<Row, SortOf<S>>, 'keyOf' | 'name' | 'columns' | 'acts'> {
+  extends Pick<DataTableProps<Row, SortOf<S>>, 'keyOf' | 'name' | 'columns' | 'acts' | 'bare'> {
   /** What the list holds, as its spoken name and its failed read say it. */
   readonly label: TranslatedText;
   readonly rows: Read<Paginated<Row>>;

@@ -37,5 +37,7 @@ export function useCheck<Field extends string>() {
       return first === undefined;
     },
     forget,
+    /** For a part that is no text field and takes no keyboard: a list to choose from. */
+    errorOf: (field: Field): TranslatedText | undefined => errors[field],
   };
 }

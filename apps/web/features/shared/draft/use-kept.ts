@@ -12,9 +12,9 @@ const told = new Set<string>();
  * What was typed here before the page went away, and the way to keep what is typed now. Without a `name`
  * nothing is kept. `keep(null)` forgets it: it is saved, or the person left it behind.
  */
-export function useKept<T>(name: string | undefined): {
-  readonly before: T | null;
-  readonly keep: (typed: T | null) => void;
+export function useKept(name: string | undefined): {
+  readonly before: unknown;
+  readonly keep: (typed: unknown) => void;
 } {
   const t = useT();
   const toast = useToast();
@@ -24,7 +24,7 @@ export function useKept<T>(name: string | undefined): {
     () => (name === undefined || memberId === undefined ? null : { memberId, name }),
     [name, memberId],
   );
-  const [before] = useState(() => (place === null ? null : (readTyped(place) as T | null)));
+  const [before] = useState(() => (place === null ? null : readTyped(place)));
   const { say } = toast;
   useEffect(() => {
     if (before === null || name === undefined || told.has(name)) return;
@@ -32,7 +32,7 @@ export function useKept<T>(name: string | undefined): {
     say({ id: name, tone: 'info', title: t('save.typedBack') });
   }, [before, name, say, t]);
   const keep = useCallback(
-    (typed: T | null) => {
+    (typed: unknown) => {
       if (place === null) return;
       if (typed === null) dropTyped(place);
       else keepTyped(place, typed);

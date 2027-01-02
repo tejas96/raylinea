@@ -1,9 +1,9 @@
 'use client';
+import type { LogFilter } from '@raylinea/contracts';
 import {
   type ListState,
   type NamedLogEntry,
   readAs,
-  useColleagues,
   useExportLog,
   useLog,
 } from '@raylinea/data/react';
@@ -11,8 +11,8 @@ import { EVENT_AREAS } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import {
   Button,
-  DataTable,
   DateRangePicker,
+  DayList,
   EmptyState,
   FilterBar,
   PageHead,
@@ -21,7 +21,16 @@ import {
 } from '@raylinea/ui';
 import { useState } from 'react';
 import { saveFile } from '../../../lib/save-file';
-import { useChangeWords, useEventWords, useRecordName, useRecords, useRefusal } from '../../shared';
+import {
+  useChangeWords,
+  useEventWords,
+  useFieldsNamed,
+  useMoment,
+  usePersonFilter,
+  useRecordName,
+  useRecords,
+  useRefusal,
+} from '../../shared';
 import { LogEntryPanel } from './LogEntryPanel';
 
 interface LogState extends ListState {
@@ -54,7 +63,12 @@ export function LogPart() {
   const format = useFormat();
   const list = useRecords<LogState>(START);
   const { page, limit } = list.state;
-  const filter = filterOf(list.state);
+  const { dayOf } = useMoment();
+  const fields = useFieldsNamed()(list.state.search ?? '');
+  const filter = {
+    ...filterOf(list.state),
+    ...(fields.length === 0 ? {} : { fields: fields.join(',') }),
+  };
   const log = useLog({ ...filter, page, limit });
   const changesOf = useChangeWords();
   const recordName = useRecordName();
@@ -80,32 +94,18 @@ export function LogPart() {
         act={<ExportLog filter={filter} />}
       />
       <LogFilters list={list} />
-      <DataTable
+      <DayList
         label={t('settings.log')}
         rows={readAs(log, ({ items }) => items)}
         keyOf={({ id }) => id}
         onOpen={setOpen}
-        name={{
-          key: 'what',
-          head: t('log.what'),
-          of: whatOf,
-          href: () => '/settings/log',
-        }}
-        columns={[
-          {
-            key: 'record',
-            head: t('log.record'),
-            width: 'middle',
-            cell: ({ subject }) => recordName(subject) ?? '',
-          },
-          { key: 'who', head: t('log.who'), width: 'middle', cell: personOf },
-          {
-            key: 'when',
-            head: t('log.when'),
-            width: 'middle',
-            cell: ({ at }) => t('log.at', { day: format.date(at), time: format.clockAt(at) }),
-          },
-        ]}
+        lineOf={(entry) => ({
+          day: dayOf(entry.at),
+          time: format.clockAt(entry.at),
+          what: whatOf(entry),
+          record: recordName(entry.subject, entry.facts) ?? '',
+          who: personOf(entry),
+        })}
         pager={
           log.kind === 'ready'
             ? { page, limit, totalCount: log.value.totalCount, onPage: list.goTo }
@@ -120,8 +120,13 @@ export function LogPart() {
 
 function LogFilters({ list }: { list: ReturnType<typeof useRecords<LogState>> }) {
   const t = useT();
-  const people = useColleagues();
   const { memberId, area, from, to, search = '' } = list.state;
+  const person = usePersonFilter({
+    label: t('log.who'),
+    any: t('log.anybody'),
+    chosen: memberId,
+    onChange: (id) => list.set({ memberId: id ?? '' }),
+  });
   const areas = EVENT_AREAS.map((name) => ({ name, word: areaWord(name) })).flatMap(
     ({ name, word }) => (word === null ? [] : [{ value: name, label: t(`eventArea.${word}`) }]),
   );
@@ -131,17 +136,7 @@ function LogFilters({ list }: { list: ReturnType<typeof useRecords<LogState>> })
       search={{ value: search, onChange: list.search, placeholder: t('log.search') }}
       onClear={list.clear}
       filters={[
-        {
-          key: 'person',
-          label: t('log.who'),
-          any: t('log.anybody'),
-          chosen: memberId === '' ? null : memberId,
-          onChange: (id) => list.set({ memberId: id ?? '' }),
-          options:
-            people.kind === 'ready'
-              ? people.value.map(({ id, name }) => ({ value: id, label: name }))
-              : [],
-        },
+        person,
         {
           key: 'area',
           label: t('log.area'),
@@ -171,7 +166,7 @@ const WORDS = ['auth', 'company', 'file', 'log', 'role', 'task', 'team'] as cons
 const areaWord = (name: string) => WORDS.find((each) => each === name) ?? null;
 
 /** The same lines as a file for a table: with the filters that are on. */
-function ExportLog({ filter }: { filter: ReturnType<typeof filterOf> }) {
+function ExportLog({ filter }: { filter: LogFilter }) {
   const t = useT();
   const say = useRefusal();
   const toast = useToast();

@@ -1,17 +1,21 @@
 import { Inject, Injectable } from '@nestjs/common';
 import {
   type Db,
+  event,
   invitation,
   membership,
+  notice,
   passwordReset,
   person,
   role,
   session,
 } from '@raylinea/db';
 import type { EventChanges } from '@raylinea/domain';
-import { and, eq, inArray, isNotNull, isNull, lte, or, type SQL } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, isNull, lte, or, type SQL, sql } from 'drizzle-orm';
+import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import { type EventActor, type RequestTrace, systemActor } from '../../common/auth/actor';
 import { ADMIN_DB } from '../../common/db/admin.token';
+import type { AnyTx } from '../../common/db/company-db';
 import { nextVersion } from '../../common/db/versions';
 import { recordEvent } from '../../common/events/event.repository';
 import { outboxIdsOf } from '../../common/temporal/outbox.repository';
@@ -33,6 +37,70 @@ function namesPerson(
     email === null ? undefined : eq(invitation.email, email),
     phoneE164 === null ? undefined : eq(invitation.phoneE164, phoneE164),
   );
+}
+
+/**
+ * Takes each address and number that the person ever had out of the log and the bells of their companies:
+ * what happened stays, and how to reach them does not.
+ */
+async function forgetAddresses(
+  tx: AnyTx,
+  found: Pick<Person, 'email' | 'phoneE164'>,
+  seats: readonly (typeof membership.$inferSelect)[],
+): Promise<void> {
+  const companyIds = [...new Set(seats.map(({ tenantId }) => tenantId))];
+  if (companyIds.length === 0) return;
+  const changed = await tx
+    .select({ changes: event.changes })
+    .from(event)
+    .where(
+      and(
+        inArray(event.tenantId, companyIds),
+        eq(event.type, 'team.detailsChanged'),
+        inArray(
+          event.subjectId,
+          seats.map(({ id }) => id),
+        ),
+      ),
+    );
+  const old = changed.flatMap(({ changes: { email, phoneE164 } }) => [
+    email?.from,
+    email?.to,
+    phoneE164?.from,
+    phoneE164?.to,
+  ]);
+  const own = [found, ...seats].flatMap(({ email, phoneE164 }) => [email, phoneE164]);
+  const addresses = new Set([...old, ...own].filter((each) => typeof each === 'string'));
+  for (const address of addresses) {
+    const said = JSON.stringify(address);
+    const without = (column: AnyPgColumn) => sql`replace(${column}::text, ${said}, 'null')::jsonb`;
+    const names = (column: AnyPgColumn) => sql`strpos(${column}::text, ${said}) > 0`;
+    await tx
+      .update(event)
+      .set({
+        changes: without(event.changes),
+        facts: without(event.facts),
+        subjectLabel: sql`nullif(${event.subjectLabel}, ${address})`,
+      })
+      .where(
+        and(
+          inArray(event.tenantId, companyIds),
+          or(names(event.changes), names(event.facts), eq(event.subjectLabel, address)),
+        ),
+      );
+    await tx
+      .update(notice)
+      .set({
+        facts: without(notice.facts),
+        subjectLabel: sql`nullif(${notice.subjectLabel}, ${address})`,
+      })
+      .where(
+        and(
+          inArray(notice.tenantId, companyIds),
+          or(names(notice.facts), eq(notice.subjectLabel, address)),
+        ),
+      );
+  }
 }
 
 interface Details {
@@ -111,7 +179,8 @@ export class ProfileAdminRepository {
   }
 
   /**
-   * Ends a login: nothing of it is left but the name on what the person did in a company. Somebody who
+   * Ends a login: nothing of it is left but the name on what the person did in a company, no address in the
+   * log either. Somebody who
    * owns a company by now keeps the login, or nobody could open that company. Returns the photos to
    * remove from the store.
    */
@@ -146,6 +215,7 @@ export class ProfileAdminRepository {
           facts: { handedTo: null },
         });
       }
+      await forgetAddresses(tx, found, members);
       await tx.delete(invitation).where(and(isClosed, namesPerson(found, members)));
       await tx.delete(session).where(eq(session.personId, personId));
       await tx.delete(passwordReset).where(eq(passwordReset.personId, personId));

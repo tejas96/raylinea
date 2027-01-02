@@ -27,10 +27,33 @@ export function packLabels(pack: MarketPack): Labels {
   return {
     [at('name')]: formats.name,
     ...named(
-      [...tax.registrationTypes, ...identity.companyNumbers],
+      [...tax.registrationTypes, ...identity.companyNumbers, ...identity.registrations],
       ({ type }) => `market.${type}.format`,
       ({ format }) => format,
     ),
+    ...named(
+      identity.registrations,
+      ({ type }) => `market.${type}.name`,
+      ({ name }) => name,
+    ),
+    ...named(
+      identity.registrations,
+      ({ type }) => `market.${type}.issuer`,
+      ({ issuer }) => issuer,
+    ),
+    ...named(
+      identity.companyNumbers.flatMap(({ type, holders }) =>
+        Object.entries(holders?.kinds ?? {}).map(([sign, label]) => ({ type, sign, label })),
+      ),
+      ({ type, sign }) => `market.${type}.holder.${sign}`,
+      ({ label }) => label,
+    ),
+    ...named(
+      address.hasRegionWords ? address.regions : [],
+      ({ code }) => at(`region.${code}`),
+      ({ name }) => ({ en: name }),
+    ),
+    [at('logTime')]: company.logTime.said,
     ...named(
       address.parts,
       ({ name }) => at(`address.${name}`),

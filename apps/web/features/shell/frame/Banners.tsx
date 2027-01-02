@@ -2,7 +2,6 @@
 import type { Me, TranslatedText } from '@raylinea/contracts';
 import {
   type Action,
-  useAccess,
   useIsOnline,
   useKeepAccount,
   useKeepCompany,
@@ -83,11 +82,10 @@ function Offline() {
   );
 }
 
-/** Everybody in the company knows that it ends, and who can change the company can stop it. */
+/** Everybody in the company knows that it ends, and the owner can stop it. */
 function CompanyDeletion({ me }: { me: Me }) {
   const t = useT();
   const format = useFormat();
-  const { can } = useAccess();
   const keep = useKeepCompany();
   const keepNow = useSettle(keep, t('shell.companyKept'));
   const deletesAt = me.company?.deletesAt ?? null;
@@ -99,7 +97,7 @@ function CompanyDeletion({ me }: { me: Me }) {
       title={t('shell.companyDeletion', { company: me.company?.name ?? '', day })}
       message={t('shell.companyDeletionWhat')}
       act={
-        can('company.edit') ? (
+        me.member?.isOwner === true ? (
           <Button
             size="sm"
             variant="secondary"

@@ -1,5 +1,8 @@
 /** The company's own settings: their limits, and the check of the name that confirms a deletion. */
-export type { CompanyPack, KeepTime, PaperNumberRule, WithdrawalRule } from './pack';
+export { provenFrom } from './log-time';
+export type { CompanyPack, KeepTime, LogTime, PaperNumberRule, WithdrawalRule } from './pack';
+
+export { type CompanyPaper, companyPaper, type PaperLine } from './paper';
 
 export const COMPANY_NAME_MAX = 120;
 export const COMPANY_ABOUT_MAX = 1_000;
@@ -11,7 +14,7 @@ export const LOG_DAYS_MIN = 90;
 export const LOG_DAYS_MAX = 3_650;
 export const LOG_DAYS_START = 730;
 export const LOG_YEAR_DAYS = 365;
-/** Whole years, the longest as long as the law of any market asks. */
+/** What a company is offered, in whole years. Lines that prove a paper stay longer by themselves (`provenFrom`). */
 export const LOG_YEARS = [1, 2, 3, 5, 10] as const;
 
 /** A colour as the picker writes it: `#1a73e8`. */

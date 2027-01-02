@@ -29,7 +29,8 @@ export const RIGHTS = {
   'lead.seeAll': { group: 'sell', start: STAFF_BUT_FIELD },
   'lead.assign': { group: 'sell', start: STAFF_BUT_FIELD },
   'lead.import': { group: 'sell', start: ['sales'] },
-  'lead.export': { group: 'sell', start: ['sales', 'designer', 'projectManager'] },
+  // The list of all customers and the prices we buy at leave with a person who goes, so a seller asks for them.
+  'lead.export': { group: 'sell', start: ['designer', 'projectManager'] },
   'lead.delete': { group: 'sell', start: [] },
   'proposal.delete': { group: 'sell', start: ['sales', 'designer', 'projectManager'] },
   'quote.seeCost': { group: 'sell', start: STAFF_BUT_FIELD, needs: SEES_MONEY },
@@ -43,7 +44,7 @@ export const RIGHTS = {
     start: ['projectManager', 'accounts', 'channelPartner'],
     needs: SEES_MONEY,
   },
-  'price.seeBuying': { group: 'money', start: ['sales', ...STAFF_BUT_FIELD], needs: SEES_MONEY },
+  'price.seeBuying': { group: 'money', start: STAFF_BUT_FIELD, needs: SEES_MONEY },
   'payment.record': {
     group: 'money',
     start: ['sales', 'projectManager', 'accounts'],
@@ -75,7 +76,7 @@ export const RIGHTS = {
   'monitoring.manage': { group: 'work', start: ['projectManager'] },
 
   'task.use': { group: 'tasks', start: ['sales', ...STAFF_BUT_FIELD, 'fieldTechnician'] },
-  'task.give': { group: 'tasks', start: ['projectManager'], needs: ['task.use'] },
+  'task.give': { group: 'tasks', start: ['sales', ...STAFF_BUT_FIELD], needs: ['task.use'] },
   'task.seeTeam': { group: 'tasks', start: [], needs: ['task.use'] },
   'task.manage': { group: 'tasks', start: [], needs: ['task.use', 'task.seeTeam'] },
   'automation.see': { group: 'tasks', start: [] },
@@ -101,6 +102,7 @@ export const RIGHTS = {
   'team.manage': { group: 'company', start: [] },
   'role.manage': { group: 'company', start: [] },
   'company.edit': { group: 'company', start: [] },
+  'company.numbers': { group: 'company', start: ['accounts'] },
   'log.see': { group: 'company', start: [] },
 } as const satisfies Readonly<Record<string, RightLine>>;
 

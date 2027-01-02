@@ -3,14 +3,22 @@ import type { HomeLine } from '@raylinea/contracts';
 import { useTaskDays } from '@raylinea/data/react';
 import { HOME_LINES, type HomeLineKind } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { type NextStepProps, useFormat, type WorkLine } from '@raylinea/ui';
-import { addressOf, useDue, useGo } from '../shared';
-import { useTaskDo } from '../tasks';
+import type { NextStepProps, WorkLine } from '@raylinea/ui';
+import type { ReactNode } from 'react';
+import { addressOf, useDue, useGo, useMoment } from '../shared';
+import { useTaskAsks, useTaskDo, useTaskMoves } from '../tasks';
 
 /** A line of the day in both of its forms: a row, and the one thing to do next. */
 export interface DayLine {
   readonly row: WorkLine;
   readonly step: NextStepProps;
+}
+
+interface DayLines {
+  /** `null` for a kind that this release does not know. */
+  readonly faceOf: (line: HomeLine) => DayLine | null;
+  /** What a line's menu asks before it acts. Draw it once, beside the lines. */
+  readonly asks: ReactNode;
 }
 
 const isKnown = (kind: string): kind is HomeLineKind => HOME_LINES.some((each) => each === kind);
@@ -19,13 +27,15 @@ const isKnown = (kind: string): kind is HomeLineKind => HOME_LINES.some((each) =
  * **What the day's lines say and do.** A later part adds its kind to `HOME_LINES`, its read to the api's
  * `HomeLines`, and its face here.
  */
-export function useDayLines(): (line: HomeLine) => DayLine | null {
+export function useDayLines(): DayLines {
   const t = useT();
   const go = useGo();
   const due = useDue();
-  const format = useFormat();
+  const { dayOf } = useMoment();
   const days = useTaskDays();
-  const { tick, moveTo, isOut } = useTaskDo();
+  const { tick, moveTo, isDone, isTicking, isMoving } = useTaskDo();
+  const { askDay, asks } = useTaskAsks();
+  const movesOf = useTaskMoves({ moveTo, onDay: askDay });
 
   const openOf = ({ kind, id }: HomeLine['subject']) => {
     const href = addressOf(kind, id);
@@ -43,7 +53,7 @@ export function useDayLines(): (line: HomeLine) => DayLine | null {
         onPress: () => {
           if (days !== null) moveTo(task, days.tomorrow);
         },
-        isOut: isOut(line.id),
+        isOut: isMoving(line.id),
       };
       const said = when?.said ?? '';
       return {
@@ -53,20 +63,21 @@ export function useDayLines(): (line: HomeLine) => DayLine | null {
           open: openOf(line.subject),
           about: from,
           tick: {
-            isDone: false,
+            isDone: isDone(line.id, false),
             label: t('task.finish', { title }),
             onChange: () => tick(task, true),
           },
           when: when?.rest,
-          act: tomorrow,
+          more: { label: t('list.acts', { name: title }), items: movesOf(task) },
         },
         step: {
           sentence: t('task.named', { title }),
+          open: openOf(line.subject),
           note: from === undefined ? t('home.due', { said }) : t('home.dueFrom', { said, from }),
           act: {
             label: t('task.finishIt'),
             onPress: () => tick(task, true),
-            isOut: isOut(line.id),
+            isOut: isTicking(line.id),
           },
           other: tomorrow,
         },
@@ -84,7 +95,7 @@ export function useDayLines(): (line: HomeLine) => DayLine | null {
           about: t('home.hasIt', { who }),
           when: line.day === null ? undefined : due(line.day, line.time),
         },
-        step: { sentence: t('task.named', { title }), note: t('home.hasIt', { who }) },
+        step: { sentence: t('task.named', { title }), open, note: t('home.hasIt', { who }) },
       };
     },
     'team.invited': (line) => {
@@ -98,12 +109,12 @@ export function useDayLines(): (line: HomeLine) => DayLine | null {
           title: sentence,
           open: { href: '/settings/team', onOpen: open.onPress },
           about:
-            line.day === null ? undefined : t('home.invitedOn', { day: format.date(line.day) }),
+            line.day === null ? undefined : t('home.invitedOn', { day: dayOf(line.day, 'inText') }),
           act: isOver ? open : undefined,
         },
         step: { sentence, act: open },
       };
     },
   };
-  return (line) => (isKnown(line.kind) ? faces[line.kind](line) : null);
+  return { faceOf: (line) => (isKnown(line.kind) ? faces[line.kind](line) : null), asks };
 }
