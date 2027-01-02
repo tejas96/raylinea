@@ -17,7 +17,7 @@ The order is `.qa/cloud/prompt.md`. Plans: `journeys/`. Briefs of each step: `jo
 2283 claims · 2105 features in 26 modules, 68 of them left out with the owner's yes · 1189 links · 189 market ideas, 78 with a question still open · 116 lines belong to the studio.
 
 ### Lines of part 1 that come with a later part
-PLATFORM-4-012 conditions for each column (first big list, part 2) · PLATFORM-4-020 example data (end of part 3) · PLATFORM-4-047 language of a customer (2A) · SETTINGS-4-014 limits of a plan (7A) · TODO-4-012 and 013 a to-do of a lead or a project (2A, 3A).
+PLATFORM-4-012 conditions for each column (first big list, part 2) · PLATFORM-4-020 example data (end of part 3) · PLATFORM-4-047 language of a customer (2A) · SETTINGS-4-014 limits of a plan (7A) · TODO-4-012 and 013 a to-do of a lead or a project (2A, 3A) · PLATFORM-4-002 trial of the plan (7A) · PLATFORM-4-006 "customer" filled in by "New" (2A) · PLATFORM-4-007 a question to the assistant (2I) · PLATFORM-4-019 price list, tariffs, trial days, quick quote (2B, 2C, 7A) · PLATFORM-4-048 lengths on real pages (2C) · TODO-4-001 to-dos of a project (3A) · SETTINGS-4-001, 002, 005, 012, 015 and APPROVAL-4-017: parts that need papers, money or projects (2D, 3A, 4A).
 
 ### Decisions of the lead, and why
 - **One event for each act.** Log, timeline, notices, automations, home and AI read the same event. So a link is never built twice.
