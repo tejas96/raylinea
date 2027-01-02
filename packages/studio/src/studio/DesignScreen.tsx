@@ -12,9 +12,10 @@ import {
   useFormat,
   useOwnWidth,
 } from '@raylinea/ui';
-import { useLeaveGuard } from '@raylinea/ui/web';
+import { useGuardedMove, useLeaveGuard } from '@raylinea/ui/web';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { keptChange, keptStep } from '../host/kept-for';
+import { useBackToProposals } from '../host/studio-host';
 import { inPhoneWebView, leaveToPhone, siteToPhone } from '../host/web-view-host';
 import { MovedPlaceAsk } from './components/MovedPlace';
 import { StudioCanvas } from './components/StudioCanvas';
@@ -152,7 +153,8 @@ export function DesignScreen(props: Props) {
   );
 }
 
-function DesignStudio({ designId, fromProposals = false, asked = null }: Props) {
+function DesignStudio({ designId, fromProposals: opened = false, asked = null }: Props) {
+  const fromProposals = useBackToProposals(opened);
   const t = useTranslate();
   // The same words while the language stays: a part kept from rendering by its props is not
   // drawn again for words that did not change.
@@ -178,11 +180,8 @@ function DesignStudio({ designId, fromProposals = false, asked = null }: Props) 
   const page = siteDetailsPageWords(t);
   // A change still waiting to be sent is lost on leaving: every way out and the tab's close ask first.
   const leave = useLeaveAsk(() => studio.result.moves.letGo());
-  useLeaveGuard(studio.unsent, leave.ask);
-  const leaveBy = (go: () => void) => {
-    if (studio.unsent) leave.ask(go);
-    else go();
-  };
+  useLeaveGuard(studio.unsent, leave.ask, studio.unsent);
+  const leaveBy = useGuardedMove();
   const back = () => {
     leaveBy(() => {
       if (inPhoneWebView()) leaveToPhone();

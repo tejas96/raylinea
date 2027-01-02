@@ -475,6 +475,9 @@ importers:
       '@raylinea/studio':
         specifier: workspace:*
         version: link:../../packages/studio
+      '@raylinea/studio-connect':
+        specifier: workspace:*
+        version: link:../../packages/studio-connect
       '@raylinea/theme':
         specifier: workspace:*
         version: link:../../packages/theme
@@ -1037,6 +1040,18 @@ importers:
       react-dom:
         specifier: 19.2.3
         version: 19.2.3(react@19.2.3)
+      typescript:
+        specifier: 5.8.3
+        version: 5.8.3
+
+  packages/studio-connect:
+    devDependencies:
+      '@raylinea/config':
+        specifier: workspace:*
+        version: link:../config
+      '@raylinea/contracts':
+        specifier: workspace:*
+        version: link:../contracts
       typescript:
         specifier: 5.8.3
         version: 5.8.3

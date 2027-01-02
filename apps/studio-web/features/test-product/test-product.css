@@ -10,6 +10,10 @@
   flex-wrap: wrap;
   gap: var(--sp-2) var(--sp-6);
   padding: var(--sp-3);
+  /* The studio needs the room, on a phone above all: the rows scroll. */
+  flex-shrink: 0;
+  max-height: 30dvh;
+  overflow-y: auto;
 }
 
 .tp-row {
@@ -30,7 +34,11 @@
   color: var(--canvas);
 }
 
+.tp-said {
+  color: var(--text-secondary);
+}
+
 .tp-frame {
   flex: 1;
-  width: 100%;
+  min-height: 0;
 }

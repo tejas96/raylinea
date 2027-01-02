@@ -1,11 +1,12 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
 import { IconButton, LargeTitle, PageTrail, ShellGlyph } from '@raylinea/ui';
+import { useStudioHost } from '../host/studio-host';
 
 /**
  * A studio page's head, the app's own pattern: the way back above the title —
  * the leads, then the lead the design hangs on once it is read; or one other place alone (`only`) — and the large title with its
- * one summary line.
+ * one summary line. An app with no page of leads names the lead alone.
  */
 export function StudioPageHead({
   wide,
@@ -44,10 +45,11 @@ export function StudioPageHead({
     readonly onOpen: () => void;
   } | null;
 }) {
+  const { product } = useStudioHost();
   const trail =
     only === null
       ? [
-          { label: leads, onOpen: onLeads },
+          ...(product === null ? [] : [{ label: leads, onOpen: onLeads }]),
           ...(lead === null ? [] : [{ label: lead, onOpen: onLead }]),
         ]
       : [only];

@@ -17,7 +17,7 @@ import {
 } from '@raylinea/ui';
 import { useGuardedMove, useLeaveGuard } from '@raylinea/ui/web';
 import { type ReactNode, useEffect } from 'react';
-import { useStudioHost } from '../host/studio-host';
+import { useBackToProposals, useStudioHost } from '../host/studio-host';
 import { MovedPlaceAnswer } from './components/MovedPlace';
 import { sitePinTilesOf } from './components/SitePinTiles';
 import { SITE_DETAILS_WIDE_FROM } from './constants';
@@ -71,7 +71,7 @@ function actsOf(screen: SiteDetailsView, onCancel: () => void): SiteDetailsActs 
  */
 export function SiteDetailsScreen({
   designId,
-  fromProposals = false,
+  fromProposals: opened = false,
 }: {
   designId: string;
   /** *With 3D design* on the Proposals page made it: Cancel returns there. */
@@ -80,6 +80,7 @@ export function SiteDetailsScreen({
   const { locale } = useI18n();
   const format = useFormat();
   const moves = useStudioMoves();
+  const fromProposals = useBackToProposals(opened);
   const guarded = useGuardedMove();
   const screen = useSiteDetailsScreen(
     designId,

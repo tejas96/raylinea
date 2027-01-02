@@ -63,6 +63,7 @@ authoritative doc for that layer; this table is only the index.
 | `packages/jobs` | The studio's background work, and how a worker app starts — both workers run it | [packages/jobs/CLAUDE.md](packages/jobs/CLAUDE.md) |
 | `packages/server` | What every Nest server stands on: session, database doors, errors, workflow steps, files, audit, market packs | [packages/server/CLAUDE.md](packages/server/CLAUDE.md) |
 | `packages/studio` | The 3D design studio and the proposal flow — the web screens an app mounts, with no app in them | [packages/studio/CLAUDE.md](packages/studio/CLAUDE.md) |
+| `packages/studio-connect` | The product's side of the studio's frame: a small package that shows the studio in another product's page | [packages/studio-connect/README.md](packages/studio-connect/README.md) |
 | `packages/studio-server` | The server side of the studio and its proposals — the modules an app mounts, with no app in them | [packages/studio-server/CLAUDE.md](packages/studio-server/CLAUDE.md) |
 | `packages/theme` | Tokens, semantic layer and the RN theme object — GENERATED from the live design system, never hand-edited | — |
 | `packages/ui` | The design system, BOTH platforms: one folder per component as `<Name>.tsx` (web) + `<Name>.native.tsx` (RN) over one shared `<Name>.types.ts` | — |

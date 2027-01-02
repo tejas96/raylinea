@@ -1,5 +1,9 @@
 'use client';
+import type { FrameExit } from '@raylinea/contracts';
+import { useLeaveHold } from '@raylinea/ui/web';
+import { useRouter } from 'next/navigation';
 import { createContext, type ReactNode, useContext } from 'react';
+import { leaveApp } from './product-leave';
 
 /**
  * The address of each page a studio screen opens. The app around the studio owns its addresses, so
@@ -37,10 +41,12 @@ export interface ProductPaths {
 export interface StudioHost {
   readonly paths: StudioPaths;
   /**
-   * `null` in the separate studio: these pages are in the product that opened it. A way back then
-   * leads to the proposals, and an act that only opens such a page is not offered.
+   * `null` in the separate studio: these pages are in the product that opened it, and an act that only
+   * opens such a page is not offered.
    */
   readonly product: ProductPaths | null;
+  /** Hands the person back to a product that has no address here; `null` where none takes them. */
+  readonly leave: ((exit: FrameExit) => void) | null;
   /** The browser key of the live maps; `undefined` means the maps draw their neutral grid. */
   readonly mapsKey: string | undefined;
 }
@@ -62,4 +68,33 @@ export function useStudioHost(): StudioHost {
   const host = useContext(StudioHostContext);
   if (host === null) throw new Error('A studio screen is drawn outside its StudioHostProvider');
   return host;
+}
+
+/**
+ * The ways out of the studio: the app's own pages, else the product around the page, else the proposals,
+ * which every app has.
+ */
+export function useWayOut() {
+  const router = useRouter();
+  const { paths, product, leave } = useStudioHost();
+  const holdOf = useLeaveHold();
+  const out = (page: string | undefined, exit: FrameExit) => {
+    if (page !== undefined) router.push(page);
+    else if (leave !== null) void leaveApp(holdOf, () => leave(exit));
+    else router.push(paths.proposals);
+  };
+  return {
+    toHome: () => out(product?.home, { to: 'home' }),
+    toLeads: () => out(product?.leads, { to: 'home' }),
+    toLead: (leadId: string) => out(product?.lead(leadId), { to: 'deal', dealId: leadId }),
+  };
+}
+
+/**
+ * Whether the way back of a page leads to the proposals: they opened it, or nobody else here takes the
+ * person. Its words say so then, in place of the customer's name.
+ */
+export function useBackToProposals(opened: boolean): boolean {
+  const { product, leave } = useStudioHost();
+  return opened || (product === null && leave === null);
 }

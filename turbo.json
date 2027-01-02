@@ -72,6 +72,11 @@
           "allow": ["forms", "config"]
         }
       },
+      "studio-connect": {
+        "dependencies": {
+          "allow": ["studio-connect", "contracts", "domain", "config"]
+        }
+      },
       "app-site": {
         "dependencies": {
           "allow": []
@@ -105,6 +110,7 @@
             "forms",
             "i18n",
             "studio",
+            "studio-connect",
             "theme",
             "ui",
             "config"

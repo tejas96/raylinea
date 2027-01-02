@@ -10,6 +10,8 @@ export interface ToastLine {
   readonly tone: 'success' | 'warning';
   readonly title: TranslatedText;
   readonly undo?: { readonly label: TranslatedText; readonly onUndo: () => void };
+  /** The one way on, in place of the way back. */
+  readonly act?: { readonly label: TranslatedText; readonly onAct: () => void };
   readonly duration?: number;
 }
 

@@ -1,0 +1,23 @@
+{
+  "name": "@raylinea/studio-connect",
+  "version": "0.0.1",
+  "private": true,
+  "description": "The product's side of the studio's frame: shows the studio in a page of another product. Needs no other package.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@raylinea/config": "workspace:*",
+    "@raylinea/contracts": "workspace:*",
+    "typescript": "5.8.3"
+  }
+}

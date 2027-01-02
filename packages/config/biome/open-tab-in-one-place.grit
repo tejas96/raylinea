@@ -1,9 +1,10 @@
 // The web opens a page it does not draw only through openExternal (@raylinea/ui/web).
 // A tab opened after an answer arrives — a file's signed link — is refused by Safari's popup
 // blocker, and a bare window.open then does nothing with no error; openExternal falls back to
-// this tab, so the act is never lost.
+// this tab, so the act is never lost. Inside another product's frame it opens nothing and answers
+// `false`: a screen of the studio then offers one more press.
 JsStaticMemberExpression() as $read where {
   $read <: includes "open",
   $read <: r"(?s)(?:window|globalThis|self)\s*\??\.\s*open",
-  register_diagnostic(span=$read, message="Open a page through openExternal (@raylinea/ui/web): Safari blocks a tab opened after an answer, and openExternal then opens it in this tab.")
+  register_diagnostic(span=$read, message="Open a page through openExternal (@raylinea/ui/web): Safari blocks a tab opened after an answer, and openExternal then opens it in this tab, or answers false in a product's frame.")
 }
