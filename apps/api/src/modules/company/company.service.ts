@@ -2,11 +2,15 @@ import { HttpStatus, Inject, Injectable, type OnModuleInit } from '@nestjs/commo
 import type { CompanyChange, CompanyProfile } from '@raylinea/contracts';
 import {
   changesBetween,
+  companyPack,
   DELETION_WAIT_MS,
   dayAt,
   isTypedName,
   type MarketPack,
+  type MeasurementSystem,
+  type OwnRules,
   type PlainValue,
+  servesRules,
   startZone,
 } from '@raylinea/domain';
 import type { Actor, SignedIn } from '../../common/auth/actor';
@@ -23,7 +27,7 @@ import { Subjects } from '../../common/subjects/subjects';
 import { AccountsAdminRepository, readProfile, SessionsAdminRepository } from '../auth/auth.public';
 import { FileService, hangFile } from '../file/file.public';
 import { MarketPackService } from '../market/market.public';
-import { CompanyAdminRepository } from './company.admin.repository';
+import { type ChosenMarket, CompanyAdminRepository } from './company.admin.repository';
 import { companyFacts } from './company.facts';
 import { activeMemberIds, changeProfile, lockProfile, type ProfileRow } from './company.repository';
 import {
@@ -34,9 +38,15 @@ import {
   storedFields,
 } from './company.rules';
 
-interface NewCompany {
-  readonly name: string;
+/** As the owner sends it. `own` and the units count under the general pack alone. */
+interface MarketChoice {
   readonly marketCode: string;
+  readonly own?: OwnRules;
+  readonly measurementSystem?: MeasurementSystem;
+}
+
+interface NewCompany extends MarketChoice {
+  readonly name: string;
   /** Of the founder's device. */
   readonly timeZone?: string;
 }
@@ -82,23 +92,18 @@ export class CompanyService implements OnModuleInit {
     });
   }
 
-  async create(signedIn: SignedIn, { name, marketCode, timeZone }: NewCompany): Promise<void> {
-    const pack = await this.packOf(marketCode);
+  async create(signedIn: SignedIn, { name, timeZone, ...choice }: NewCompany): Promise<void> {
+    const market = await this.chosen(choice);
     const person = await this.accounts.byId(signedIn.personId);
     if (person === null) throw new Error('a session has no person');
-    const zone = startZone(pack.formats, timeZone);
-    const made = await this.companies.create(
-      person,
-      { name, timeZone: zone },
-      pack,
-      signedIn.trace,
-    );
+    const start = { name, timeZone: startZone(market.pack.formats, timeZone) };
+    const made = await this.companies.create(person, start, market, signedIn.trace);
     this.db.start(made.outboxIds);
     await this.sessions.enter(signedIn.sessionId, made.companyId);
   }
 
   async read(actor: Actor): Promise<CompanyProfile> {
-    const pack = await this.packOf(actor.marketCode);
+    const pack = await this.markets.packFor(actor);
     return this.db.read(actor.companyId, async (tx) =>
       this.wire(tx, actor, pack, await readProfile(tx, actor.companyId)),
     );
@@ -112,7 +117,7 @@ export class CompanyService implements OnModuleInit {
     if (sent.logDays !== undefined && !actor.isOwner) {
       refuse('OWNER_ONLY', 'Only the owner says how long the log is kept.');
     }
-    const pack = await this.packOf(actor.marketCode);
+    const pack = await this.markets.packFor(actor);
     const values = storedFields(pack, fields);
     return this.db.write(companyId, async (tx) => {
       const before = await lockProfile(tx, companyId);
@@ -149,18 +154,16 @@ export class CompanyService implements OnModuleInit {
     });
   }
 
-  async changeMarket(actor: Actor, marketCode: string): Promise<CompanyProfile> {
-    const outboxIds = await this.companies.changeMarket(actor, await this.packOf(marketCode));
+  async changeMarket(actor: Actor, choice: MarketChoice): Promise<CompanyProfile> {
+    const market = await this.chosen(choice);
+    const outboxIds = await this.companies.changeMarket(actor, market);
     if (outboxIds === null) {
       return refuse('MARKET_FIXED', 'A paper has a number already, so the country stays.');
     }
     this.db.start(outboxIds);
-    const { pack } = (await this.markets.packOf(marketCode)) ?? {};
-    return this.read({
-      ...actor,
-      marketCode,
-      currencyCode: pack?.formats.currency ?? actor.currencyCode,
-    });
+    const { pack, own } = market;
+    const currencyCode = pack.formats.currency;
+    return this.read({ ...actor, marketCode: pack.market, own, currencyCode });
   }
 
   async askDeletion(actor: Actor, typedName: string): Promise<{ deletesAt: string }> {
@@ -201,9 +204,18 @@ export class CompanyService implements OnModuleInit {
     });
   }
 
-  private async packOf(marketCode: string) {
+  /** The market as this company will read it, or a refusal of one that the product does not know. */
+  private async chosen(choice: MarketChoice): Promise<ChosenMarket> {
+    const { marketCode, own = null, measurementSystem } = choice;
     const market = await this.markets.packOf(marketCode);
-    return market?.pack ?? refuse('MARKET_UNKNOWN', 'The product does not work there yet.');
+    const isGeneral = market?.pack.formats.isGeneral === true;
+    if (market === null || (isGeneral && (own === null || !servesRules(market.pack, own)))) {
+      return refuse('MARKET_UNKNOWN', 'The product does not work there yet.');
+    }
+    if (!isGeneral) return { pack: market.pack, own: null };
+    const pack = companyPack(market.pack, own);
+    const formats = { ...pack.formats, ...(measurementSystem && { measurementSystem }) };
+    return { pack: { ...pack, formats }, own };
   }
 
   private async wire(
@@ -236,6 +248,10 @@ export class CompanyService implements OnModuleInit {
       moneyYearStartMonth: row.moneyYearStartMonth ?? pack.tax.fiscalYearStartMonth,
       marketCode: actor.marketCode,
       currencyCode: actor.currencyCode,
+      countryCode: actor.own?.countryCode ?? null,
+      taxName: row.taxName,
+      taxRate: row.taxRate,
+      dateForm: row.dateForm,
       canChangeMarket: !(await hasNumbers(tx, actor.companyId)),
       deletesAt: row.deleteAfter?.toISOString() ?? null,
       version: row.version,

@@ -9,16 +9,18 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "module": "./dist/esm/index.js",
       "default": "./dist/index.js"
     },
     "./react": {
       "types": "./dist/react/index.d.ts",
+      "module": "./dist/esm/react/index.js",
       "default": "./dist/react/index.js"
     }
   },
   "scripts": {
     "words": "tsx tool/run.ts",
-    "build": "tsx tool/run.ts make && tsc -p tsconfig.emit.json",
+    "build": "tsx tool/run.ts make && tsc -p tsconfig.emit.json && tsc -p tsconfig.esm.json",
     "typecheck": "tsx tool/run.ts make && tsc -p tsconfig.json"
   },
   "dependencies": {

@@ -69,7 +69,7 @@ function namedIn<Names extends Readonly<Record<string, (area: string, name: stri
 /** What a market publishes: reference data with no company's fact in it. */
 export const marketReads = namedIn('market', {
   markets: one<readonly Market[]>(),
-  marketPack: one<MarketPack, [marketCode: string, revision?: number]>(),
+  marketPack: one<MarketPack, [marketCode: string, revision?: number, country?: string]>(),
 });
 
 /** What the page itself asks, whoever looks at it. */

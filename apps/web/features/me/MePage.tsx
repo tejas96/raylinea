@@ -3,17 +3,34 @@ import type { Me } from '@raylinea/contracts';
 import { useMe } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { PartsPage } from '@raylinea/ui';
-import type { ComponentType } from 'react';
-import { PageMessage, useGo } from '../shared';
+import dynamic from 'next/dynamic';
+import { type ComponentType, Suspense } from 'react';
+import { nextTurn, PageMessage, useGo } from '../shared';
 import { Page } from '../shell';
-import { DevicesPart } from './devices/DevicesPart';
-import { LoginPart } from './login/LoginPart';
-import { LookPart } from './look/LookPart';
-import { NoticesPart } from './notices/NoticesPart';
 import { type MePart, partsIn } from './parts';
-import { YouPart } from './you/YouPart';
 
-const BODIES: Readonly<Record<MePart, ComponentType<{ me: Me }>>> = {
+interface Props {
+  readonly me: Me;
+}
+
+// Each comes with its own page, and no page carries another one (`features/settings/parts.ts`).
+const YouPart = dynamic<Props>(() =>
+  nextTurn(import('./you/YouPart').then((file) => file.YouPart)),
+);
+const LoginPart = dynamic<Props>(() =>
+  nextTurn(import('./login/LoginPart').then((file) => file.LoginPart)),
+);
+const LookPart = dynamic<Props>(() =>
+  nextTurn(import('./look/LookPart').then((file) => file.LookPart)),
+);
+const NoticesPart = dynamic<Props>(() =>
+  nextTurn(import('./notices/NoticesPart').then((file) => file.NoticesPart)),
+);
+const DevicesPart = dynamic<Props>(() =>
+  nextTurn(import('./devices/DevicesPart').then((file) => file.DevicesPart)),
+);
+
+const BODIES: Readonly<Record<MePart, ComponentType<Props>>> = {
   you: YouPart,
   'sign-in': LoginPart,
   look: LookPart,
@@ -47,15 +64,19 @@ export function MePage({ part }: { part: MePart }) {
     <Page
       title={part === 'you' ? t('shell.profile') : here}
       above={part === 'you' ? undefined : [{ label: t('shell.profile'), href: '/me' }]}
-      isForm
     >
       <PartsPage
         label={t('me.parts')}
         parts={parts}
         current={part}
+        // A table, where the others are forms.
+        wide={part === 'notices'}
         onNavigate={({ href }) => go(href)}
       >
-        <Body me={me.value} />
+        {/* While the next part comes, the last one stays. */}
+        <Suspense>
+          <Body me={me.value} />
+        </Suspense>
       </PartsPage>
     </Page>
   );

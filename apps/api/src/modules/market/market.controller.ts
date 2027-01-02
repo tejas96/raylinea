@@ -26,8 +26,8 @@ export class MarketPackController {
   @RouteAccessMap(marketPackContract, { current: 'public' })
   pack() {
     return tsRestHandler(marketPackContract, {
-      current: async ({ params }) => {
-        const body = await this.packs.current(params.marketCode);
+      current: async ({ params, query }) => {
+        const body = await this.packs.current(params.marketCode, query.country);
         if (body === null) {
           throw new NotFoundException('No market pack is published under that code.');
         }

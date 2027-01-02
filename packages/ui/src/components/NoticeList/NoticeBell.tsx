@@ -12,23 +12,26 @@ interface NoticeBellProps {
   readonly onPress: () => void;
 }
 
-/** The way to the notices, in the bar over every page. */
+/** The way to the notices, in the bar over every page. The number stands beside the bell, which it would hide. */
 export function NoticeBell({ label, count, onPress }: NoticeBellProps) {
   const format = useFormat();
   return (
-    <IconButton variant="ghost" label={label} onClick={onPress}>
-      <span className="relative inline-flex">
-        <ShellGlyph name="bell" size="sm" tone="current" />
-        {count > 0 ? (
-          <span
-            aria-hidden="true"
-            dir="ltr"
-            className="absolute -end-2.5 -top-2.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-xs font-medium text-primary-foreground tabular-nums ring-2 ring-card"
-          >
-            {countDrawn(count, format.number)}
-          </span>
-        ) : null}
-      </span>
+    <IconButton
+      variant="ghost"
+      label={label}
+      onClick={onPress}
+      className={count > 0 ? 'w-auto gap-1.5 px-2' : undefined}
+    >
+      <ShellGlyph name="bell" size="sm" tone="current" />
+      {count > 0 ? (
+        <span
+          aria-hidden="true"
+          dir="ltr"
+          className="grid h-badge min-w-badge place-items-center rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground tabular-nums"
+        >
+          {countDrawn(count, format.number)}
+        </span>
+      ) : null}
     </IconButton>
   );
 }

@@ -98,7 +98,11 @@ function ToldLine({
         <TextAct
           onPress={() => set({ companyNumbers: { ...value.companyNumbers, ...told.numbers } })}
         >
-          {t('settings.toldFill', { names: missing.map(({ name }) => name.en).join(', ') })}
+          {t('settings.toldFill', {
+            names: missing
+              .map(({ type: kind, name }) => marketWords(name, `market.${kind}.name`))
+              .join(', '),
+          })}
         </TextAct>
       )}
     </Text>

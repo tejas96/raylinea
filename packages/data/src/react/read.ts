@@ -12,7 +12,7 @@ export function readFailureOf(error: unknown): ReadFailure {
   return error instanceof DataError && error.failure !== null ? error.failure : 'refused';
 }
 
-/** The key and the read of an answer that no company owns, for `useQuery`; `useCompanyRead` has its own. */
+/** The key and the read of an answer that no company owns, for `useRead`; `useCompanyRead` has its own. */
 export const keptUnder = <T>(name: ReadKey<T>, read: (signal: AbortSignal) => Promise<T>) => ({
   queryKey: name.key,
   queryFn: ({ signal }: { readonly signal: AbortSignal }) => read(signal),

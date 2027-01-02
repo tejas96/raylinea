@@ -1,5 +1,6 @@
 import { useT } from '@raylinea/i18n/react';
 import { useState } from 'react';
+import { useFocusRequest } from '../../primitives/use-focus-request';
 import { ClearPress } from '../../shadcn/clear-press';
 import {
   Combobox as BaseCombobox,
@@ -30,11 +31,14 @@ export function Combobox({
   onChange,
   placeholder,
   disabled = false,
+  focusRequest,
+  canClear = true,
   ...shared
 }: ComboboxProps) {
   const t = useT();
   const { add } = shared;
   const { id, input, root, box, field, list, note } = useComboboxField({ ...shared, disabled });
+  useFocusRequest(input, focusRequest);
   return (
     <div className="min-w-0">
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
@@ -49,7 +53,7 @@ export function Combobox({
         <ComboboxBox {...box}>
           <ComboboxInput {...field} placeholder={placeholder} />
           <ClearPress
-            label={value === null || disabled ? undefined : t('combobox.clear')}
+            label={value === null || disabled || !canClear ? undefined : t('combobox.clear')}
             onPress={() => {
               onChange(null);
               input.current?.focus({ preventScroll: true });

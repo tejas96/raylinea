@@ -10,6 +10,7 @@ interface DataTableHeadCellProps<Key extends string> {
   sorting: DataTableProps<unknown, Key>['sorting'];
   figure?: boolean;
   pin?: TablePin;
+  className?: string;
 }
 
 /** A column's name, and the press that sorts by it. The arrow of the column in force stays drawn. */
@@ -18,11 +19,12 @@ export function DataTableHeadCell<Key extends string>({
   sorting,
   figure,
   pin,
+  className,
 }: DataTableHeadCellProps<Key>) {
   const { head } = column;
   if (sorting === undefined || column.sorts === undefined) {
     return (
-      <TableHead end={figure} pin={pin}>
+      <TableHead end={figure} pin={pin} className={className}>
         <span className="block truncate">{head}</span>
       </TableHead>
     );
@@ -33,6 +35,7 @@ export function DataTableHeadCell<Key extends string>({
     <TableHead
       end={figure}
       pin={pin}
+      className={className}
       aria-sort={way === undefined ? 'none' : way === 'up' ? 'ascending' : 'descending'}
     >
       <Press

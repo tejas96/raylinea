@@ -95,11 +95,9 @@ export class EventService implements OnModuleInit {
 
   /** From here on a line about money or a paper stays, whatever the company chose. */
   private async provenSince(companyId: string, now: Date): Promise<Date> {
-    const { marketCode, timeZone, moneyYearStartMonth } = await this.all.companyOf(companyId);
-    const market = await this.markets.packOf(marketCode);
-    // Without the country's rule nothing is thrown away that it could ask for.
-    if (market === null) return new Date(0);
-    const { company, tax } = market.pack;
+    const { market, timeZone, moneyYearStartMonth } = await this.all.companyOf(companyId);
+    // Without the country's rule this throws, and nothing is deleted that it could ask for.
+    const { company, tax } = await this.markets.packFor(market);
     const opens = moneyYearStartMonth ?? tax.fiscalYearStartMonth;
     const day = provenFrom(company.logTime, dayAt({ timeZone }, now), opens);
     return new Date(instantOf({ timeZone }, day, 0));
@@ -130,10 +128,9 @@ export class EventService implements OnModuleInit {
   /** The same lines in the reader's own words, as a spreadsheet opens them. That it was done is logged. */
   async exportLog(actor: Actor, filter: LogFilter): Promise<{ name: string; csv: string }> {
     const { companyId } = actor;
-    const market = await this.markets.packOf(actor.marketCode);
-    if (market === null) throw new Error(`no pack is published for ${actor.marketCode}`);
-    const formats = packOnTenantTime(market.pack.formats, actor.timeZone);
-    const file = await logFileFor(actor, { ...market.pack, formats });
+    const pack = await this.markets.packFor(actor);
+    const formats = packOnTenantTime(pack.formats, actor.timeZone);
+    const file = await logFileFor(actor, { ...pack, formats });
     const lines: string[][] = [];
     let record: string | null = null;
     await this.db.write(companyId, async (tx) => {

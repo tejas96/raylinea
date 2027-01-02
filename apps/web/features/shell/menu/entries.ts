@@ -52,7 +52,7 @@ export const menuGroups: readonly MenuGroup[] = [
         key: 'tasks',
         label: (t) => t('page.tasks'),
         finds: (t) => t('find.tasks'),
-        glyph: 'check',
+        glyph: 'list-todo',
         href: '/tasks',
         page: 'tasks',
         right: 'task.use',
@@ -144,6 +144,13 @@ export const ownPages: readonly MenuEntry[] = [
     glyph: 'monitor',
     href: '/me/devices',
   },
+  {
+    key: 'help',
+    label: (t) => t('help.title'),
+    finds: (t) => t('find.help'),
+    glyph: 'info',
+    href: '/help',
+  },
 ];
 
 /** What opens over the page in view, so that nobody has a way back to go: the to-dos, and the invite. */
@@ -155,7 +162,7 @@ export const makeEntries: readonly MenuEntry[] = [
     key: 'make-task',
     label: (t) => t('task.one'),
     finds: (t) => t('find.makeTask'),
-    glyph: 'check',
+    glyph: 'list-todo',
     href: overPage.tasks,
     page: 'tasks',
     right: 'task.use',

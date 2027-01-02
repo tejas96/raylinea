@@ -57,10 +57,13 @@ export function useDraft<T extends object>(
   saved: T,
   { keepAs, secret = [], inParts = [], version, save }: DraftOptions<T> = {},
 ): Draft<T> {
-  const { before, keep } = useKept(keepAs);
   const savedAs = saved as Readonly<Record<string, unknown>>;
-  const [typed, setTyped] = useState<Typed>(() => typedFrom(before));
+  const [typed, setTyped] = useState<Typed>({});
   const latest = useRef(typed);
+  const keep = useKept(keepAs, (before) => {
+    latest.current = typedFrom(before);
+    setTyped(latest.current);
+  });
   const put = (next: Typed) => {
     latest.current = next;
     setTyped(next);

@@ -1,6 +1,7 @@
 import type { AddressPack } from '../address/pack';
 import type { ChannelsPack } from '../channels/pack';
 import type { CompanyPack } from '../company/pack';
+import type { CountriesPack } from '../countries/pack';
 import type { FormatPack } from '../format/pack';
 import type { IdentityPack } from '../identity/pack';
 import type { PaymentsPack } from '../payments/pack';
@@ -41,6 +42,8 @@ export interface MarketPack {
   readonly payments: PaymentsPack;
   /** `pack.company`: how long records are kept, days to step back, the shape of an invoice number. */
   readonly company: CompanyPack;
+  /** `pack.countries`: in the general pack, where a company in each country starts. */
+  readonly countries: CountriesPack;
   /** Where each fact above was read, and which of them somebody still has to confirm. */
   readonly sources: readonly PackSource[];
 }

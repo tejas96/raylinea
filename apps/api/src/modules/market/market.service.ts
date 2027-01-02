@@ -1,11 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Market, MarketPackRead } from '@raylinea/contracts';
 import {
+  type CompanyMarket,
+  companyPack,
   type MarketPack,
   nextEnvelope,
   type PackEnvelope,
   payloadOf,
   readStoredPack,
+  withOnlyCountry,
 } from '@raylinea/domain';
 import { PinoLogger } from 'nestjs-pino';
 import { MarketPackAdminRepository } from './market.admin.repository';
@@ -35,11 +38,12 @@ export class MarketPackService {
     this.logger.setContext(MarketPackService.name);
   }
 
-  /** One market's current pack: the envelope and its keys. */
-  async current(marketCode: string): Promise<MarketPackRead | null> {
+  /** One market's current pack: the envelope and its keys, of all countries or of the one that is named. */
+  async current(marketCode: string, country?: string): Promise<MarketPackRead | null> {
     const envelope = await this.packs.currentEnvelope(marketCode);
     if (envelope === null) return null;
-    const pack = this.stored(envelope);
+    const stored = this.stored(envelope);
+    const pack = country === undefined ? stored : withOnlyCountry(stored, country);
     return {
       market: envelope.market,
       revision: envelope.revision,
@@ -50,7 +54,14 @@ export class MarketPackService {
     };
   }
 
-  /** The same as typed values, for a rule of another module. */
+  /** The pack that a company works by, with what it chose itself. An `Actor` is asked for as it is. */
+  async packFor({ marketCode, own }: CompanyMarket): Promise<MarketPack> {
+    const market = await this.packOf(marketCode);
+    if (market === null) throw new Error(`no pack is published for ${marketCode}`);
+    return companyPack(market.pack, own);
+  }
+
+  /** A market's own pack as typed values, where no company is known yet. */
   async packOf(marketCode: string): Promise<{ pack: MarketPack; revision: number } | null> {
     const envelope = await this.packs.currentEnvelope(marketCode);
     return envelope === null ? null : { pack: this.stored(envelope), revision: envelope.revision };
@@ -67,6 +78,7 @@ export class MarketPackService {
           name: formats.name.en,
           currencyCode: formats.currency,
           dialCode: formats.phone.dialCode,
+          isGeneral: formats.isGeneral,
           timeZone: formats.timeZone,
           languages: [...formats.languages],
         };

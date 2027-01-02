@@ -4,6 +4,7 @@ import { MEASUREMENT_SYSTEMS } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { Combobox, SegmentedControl, Select, SettingRow, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
+import { DateFormSelect } from '../../shared';
 import { FormSection } from './FormSection';
 import type { CompanyForm } from './use-company-form';
 import { placeOfZone } from './zone-place';
@@ -52,6 +53,16 @@ export function CompanyWays({ value, set, rules }: CompanyWaysProps) {
             />
           ) : null}
         </SettingRow>
+        {value.dateForm === null ? null : (
+          <SettingRow name={t('field.dateForm')} about={t('country.dateFormWhat')}>
+            <DateFormSelect
+              isBare
+              value={value.dateForm}
+              onChange={(dateForm) => set({ dateForm })}
+              formats={rules.pack.formats}
+            />
+          </SettingRow>
+        )}
         <SettingRow name={t('field.timeZone')} about={t('settings.timeZoneWhat')}>
           <ZoneSelect
             value={value.timeZone}

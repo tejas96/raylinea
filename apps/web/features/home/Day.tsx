@@ -3,7 +3,7 @@ import type { Home } from '@raylinea/contracts';
 import { useAccess } from '@raylinea/data/react';
 import { HOME_GROUPS } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { NextStep, TextAct, TextLink, WorkList } from '@raylinea/ui';
+import { NextStep, RestLine, TextAct, TextLink, WorkList } from '@raylinea/ui';
 import { useCorner, useGo } from '../shared';
 import { useDayLines } from './use-day-lines';
 
@@ -59,11 +59,14 @@ function FreeDay() {
   const t = useT();
   const corner = useCorner();
   return (
-    <NextStep
-      sentence={t('home.nothing')}
-      note={t('home.nothingWhat')}
-      act={{ label: t('home.step.taskAct'), onPress: corner.open }}
-    />
+    <div className="flex flex-col gap-(--sp-6)">
+      <RestLine of="done" />
+      <NextStep
+        sentence={t('home.nothing')}
+        note={t('home.nothingWhat')}
+        act={{ label: t('home.step.taskAct'), onPress: corner.open }}
+      />
+    </div>
   );
 }
 

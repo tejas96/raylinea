@@ -1,6 +1,6 @@
 'use client';
 import type { UiLanguage } from '@raylinea/contracts';
-import type { FormatPack } from '@raylinea/domain';
+import { type FormatPack, languageRead, languagesOffered } from '@raylinea/domain';
 import {
   createContext,
   type ReactNode,
@@ -19,6 +19,8 @@ import { type Translator, translatorOf } from '../translator';
 export interface Reader extends Translator {
   /** `null` until a company is known. */
   readonly market: FormatPack | null;
+  /** What a person chooses from here. */
+  readonly languages: readonly UiLanguage[];
   /**
    * The person's own choice. It loads that language's file, and the page stays as it is meanwhile; it
    * rejects, and nothing changes, when the file does not come.
@@ -48,11 +50,12 @@ export interface WordsProviderProps {
  */
 export function WordsProvider({
   language,
-  follow,
+  follow: chosen,
   market,
   onChosen,
   children,
 }: WordsProviderProps) {
+  const follow = chosen === null ? null : languageRead(chosen, market);
   const [opened] = useState(follow ?? language);
   const openedWords = use(loadWords(opened));
   const [now, setNow] = useState({ language: opened, words: openedWords });
@@ -96,7 +99,12 @@ export function WordsProvider({
   }, [follow, turnTo]);
 
   const reader = useMemo<Reader>(
-    () => ({ ...translatorOf({ ...now, market }), market, setLanguage }),
+    () => ({
+      ...translatorOf({ ...now, market }),
+      market,
+      languages: languagesOffered(market),
+      setLanguage,
+    }),
     [now, market, setLanguage],
   );
   return <ReaderContext.Provider value={reader}>{children}</ReaderContext.Provider>;

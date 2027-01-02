@@ -2,6 +2,7 @@ import {
   ALL_PAGES,
   ALL_RIGHTS,
   addressLines,
+  DATE_FORMS,
   type EventChanges,
   formatPhone,
   formatTime,
@@ -10,6 +11,7 @@ import {
   NUMBER_RESTARTS,
   type PlainValue,
   ROLE_PRESETS,
+  shareTextOf,
 } from '@raylinea/domain';
 import type { LogReader } from './reader';
 
@@ -46,6 +48,9 @@ export function registrationText({ pack, marketWords }: LogReader, type: string)
   return kind === undefined ? type : marketWords(kind.name, `market.${type}.name`);
 }
 
+const countryText: Say = ({ language }, code) =>
+  new Intl.DisplayNames(language, { type: 'region' }).of(code) ?? code;
+
 const pictureText: Say = ({ t }) => t('change.picture');
 
 /** Fields whose stored value is a name of ours, or another form than people write. */
@@ -67,6 +72,17 @@ const SAID: Readonly<Record<string, Say>> = {
     const known = NUMBER_RESTARTS.find((each) => each === value);
     return known === undefined ? value : t(`numberRestart.${known}`);
   },
+  countryCode: countryText,
+  // The general market is no country, and only its own pack has a word for it.
+  marketCode: (reader, value) =>
+    reader.pack?.market === value
+      ? reader.marketWords(reader.pack.formats.name, `market.${value}.name`)
+      : countryText(reader, value),
+  taxRate: (_, value) => `${shareTextOf(Number(value))}%`,
+  dateForm: ({ t }, value) => {
+    const known = DATE_FORMS.find((each) => each === value);
+    return known === undefined ? value : t(`dateForm.${known}`);
+  },
   region: regionText,
   registration: registrationText,
   role: roleText,
@@ -75,13 +91,19 @@ const SAID: Readonly<Record<string, Say>> = {
   hiddenPages: pageText,
 };
 
-const numbersSaid = ({ pack }: LogReader, numbers: Parts) => {
+const numberName = (
+  { marketWords }: LogReader,
+  { type, name }: { readonly type: string; readonly name: { readonly en: string } },
+) => marketWords(name, `market.${type}.name`);
+
+const numbersSaid = (reader: LogReader, numbers: Parts) => {
+  const { pack } = reader;
   const all = [...(pack?.tax.registrationTypes ?? []), ...(pack?.identity.companyNumbers ?? [])];
   return Object.entries(numbers)
     .filter(([, value]) => value !== null && value !== '')
     .map(([type, value]) => {
-      const name = all.find((each) => each.type === type)?.name.en ?? type;
-      return `${name} ${String(value)}`;
+      const spec = all.find((each) => each.type === type);
+      return `${spec === undefined ? type : numberName(reader, spec)} ${String(value)}`;
     });
 };
 
@@ -116,7 +138,9 @@ const KNOWN_FIELDS = [
   'brandName',
   'colour',
   'companyNumbers',
+  'countryCode',
   'currencyCode',
+  'dateForm',
   'deviceLimit',
   'dueOn',
   'dueTime',
@@ -147,6 +171,8 @@ const KNOWN_FIELDS = [
   'rights',
   'role',
   'subject',
+  'taxName',
+  'taxRate',
   'taxRegistrations',
   'timeZone',
   'title',
@@ -208,12 +234,28 @@ const listed = (changes: Changes | EventChanges): Changes =>
     ? (changes as Changes)
     : Object.entries(changes as EventChanges).map(([field, change]) => ({ field, ...change }));
 
+/**
+ * A company that goes under the general rules, or comes from them, changes its market and its country. For
+ * who reads it that is one thing: from India to Kenya.
+ */
+function withOneCountry(changes: Changes): Changes {
+  const market = changes.find(({ field }) => field === 'marketCode');
+  const country = changes.find(({ field }) => field === 'countryCode');
+  if (market === undefined || country === undefined) return changes;
+  const one = {
+    field: country.field,
+    from: country.from ?? market.from,
+    to: country.to ?? market.to,
+  };
+  return changes.filter((each) => each !== market).map((each) => (each === country ? one : each));
+}
+
 /** What changed in a record. A list shows only what came and what went. */
 export function changesText(
   reader: LogReader,
   changes: Changes | EventChanges,
 ): readonly SaidChange[] {
-  return listed(changes).map(({ field, from, to }) => ({
+  return withOneCountry(listed(changes)).map(({ field, from, to }) => ({
     key: field,
     field: fieldText(reader, field),
     from: saidOf(reader, field, apart(field, from, to)),
@@ -226,8 +268,8 @@ const LEAST_SEARCHED = 3;
 /** A person looks for the name of the number, and the log keeps all tax numbers of a company in one field. */
 function marketFieldsNamed(reader: LogReader, holds: (name: string) => boolean): readonly string[] {
   const { tax, identity, payments } = reader.pack ?? {};
-  const isIn = (kinds: readonly { readonly name: { readonly en: string } }[] | undefined) =>
-    (kinds ?? []).some(({ name }) => holds(name.en));
+  const isIn = (kinds: readonly Parameters<typeof numberName>[1][] | undefined) =>
+    (kinds ?? []).some((kind) => holds(numberName(reader, kind)));
   return [
     ...(isIn(tax?.registrationTypes) ? ['taxRegistrations'] : []),
     ...(isIn(identity?.companyNumbers) ? ['companyNumbers'] : []),

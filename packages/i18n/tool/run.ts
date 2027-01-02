@@ -1,6 +1,6 @@
-import { directionOf, UI_LANGUAGES, type UiLanguage } from '@raylinea/domain';
+import { directionOf, UI_LANGUAGES, type UiLanguage, wholeLanguageOf } from '@raylinea/domain';
 import { writeMade } from './made-files';
-import { askable, type Prepared, prepare, prepareEnglish, sourceOf } from './prepare';
+import { askable, type Prepared, prepare, preparedOver, prepareEnglish, sourceOf } from './prepare';
 import {
   englishOf,
   hashOf,
@@ -60,7 +60,9 @@ function report(english: Lines, languages: ReadonlyMap<UiLanguage, Prepared>): v
   const lines = OTHERS.flatMap((code) => {
     const { missing = [], old = [], unused = [] } = languages.get(code) ?? {};
     return [
-      `  ${code}  ${Math.floor((100 * (all - missing.length)) / all)}% translated`,
+      wholeLanguageOf(code) === code
+        ? `  ${code}  ${Math.floor((100 * (all - missing.length)) / all)}% translated`
+        : `  ${code}  over ${wholeLanguageOf(code)}`,
       ...listed('in English', missing),
       ...listed('to check again, the English changed', old),
       ...listed('for a word that is gone', unused),
@@ -89,6 +91,12 @@ function readied(english: Lines, files: Files): Map<UiLanguage, Prepared> {
   refuse('these lines of en.json are wrong', source.mistakes);
   const ready = new Map<UiLanguage, Prepared>([[SOURCE, source]]);
   for (const [code, file] of files) ready.set(code, prepare(english, file, directionOf(code)));
+  for (const [code, file] of files) {
+    const under = ready.get(wholeLanguageOf(code));
+    const own = ready.get(code);
+    if (under === undefined || own === undefined || under === own) continue;
+    ready.set(code, preparedOver(under, own, file));
+  }
   const mistakes = [...ready].flatMap(([code, each]) =>
     each.mistakes.map((mistake) => `${code}.json ${mistake}`),
   );

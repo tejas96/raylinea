@@ -14,7 +14,8 @@
     "./tailwind.css": "./src/tailwind.css"
   },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json"
+    "build": "cn build --full --css src/tailwind.css --config cn.config.mjs --out src/made/cn-tables.ts --quiet",
+    "typecheck": "pnpm build && tsc -p tsconfig.json"
   },
   "dependencies": {
     "@animate-ui/react": "2.5.2",

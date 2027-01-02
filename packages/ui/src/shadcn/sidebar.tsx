@@ -1,7 +1,8 @@
 import { Container, Highlight, Provider } from '@animate-ui/react/primitives/sidebar';
-import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
+import { type ComponentPropsWithRef, cloneElement, type ReactNode } from 'react';
+import { type Before, late } from '../primitives/late';
 import { cn } from './cn';
-import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip';
+import { LINE, type SidebarLineProps } from './sidebar-line';
 
 interface SidebarProps {
   open: boolean;
@@ -55,32 +56,20 @@ export function SidebarGroupLabel({ children, id }: { children: ReactNode; id: s
   );
 }
 
-/** The look of a line of the menu: its icon keeps its place as the menu folds. */
-const LINE =
-  'relative flex h-nav-row w-full cursor-pointer items-center gap-2.5 overflow-hidden rounded-sm border-0 bg-transparent px-3 text-start text-sm font-normal whitespace-nowrap text-inherit no-underline select-none hover:bg-sidebar-hover hover:text-sidebar-strong aria-[current=page]:font-medium aria-[current=page]:text-sidebar-accent-foreground';
+/** React's own types have no name for a `data-` prop outside JSX. */
+const MARKED: ComponentPropsWithRef<'a'> = {
+  ...{ 'data-sidebar': 'menu-button' },
+  className: LINE,
+};
 
-interface SidebarLineProps {
-  /** Its words in a tip, once the menu is folded and draws none. */
-  tip: ReactNode | undefined;
-  children: ReactElement<ComponentPropsWithRef<'a'>>;
-}
+const LinkBefore: Before<SidebarLineProps> = ({ children, hold }) =>
+  cloneElement(children, { ...MARKED, ref: hold });
 
 /** A line that goes somewhere, given its link. */
-export function SidebarLink({ tip, children }: SidebarLineProps) {
-  return (
-    <Tooltip disabled={tip === undefined}>
-      <TooltipTrigger
-        data-sidebar="menu-button"
-        className={LINE}
-        // A link, though the part's own type is a button.
-        render={children}
-      />
-      <TooltipContent side="inline-end" sideOffset={16} aria-hidden="true">
-        {tip}
-      </TooltipContent>
-    </Tooltip>
-  );
-}
+export const SidebarLink = late<SidebarLineProps>(
+  () => import('./sidebar-tip').then((file) => file.SidebarTip),
+  LinkBefore,
+);
 
 /** A line that opens something: the account's menu. */
 export function SidebarButton({ className, ...props }: ComponentPropsWithRef<'button'>) {

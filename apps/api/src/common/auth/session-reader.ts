@@ -14,6 +14,7 @@ import {
 } from '@raylinea/domain';
 import type { Request } from 'express';
 import { CompanyDb } from '../db/company-db';
+import { marketOf } from '../db/company-market';
 import { recordEvent } from '../events/event.repository';
 import { type Actor, type Looking, type RequestTrace, type SignedIn, traceOf } from './actor';
 import { sessionSecretOf } from './cookies';
@@ -22,7 +23,7 @@ import { type OpenSession, SessionAdminRepository } from './session.admin.reposi
 
 type Member = NonNullable<OpenSession['member']>;
 type Role = NonNullable<OpenSession['role']>;
-type Company = NonNullable<OpenSession['company']>;
+type Company = NonNullable<OpenSession['company']> & NonNullable<OpenSession['profile']>;
 
 interface Seat {
   readonly member: Member;
@@ -79,7 +80,7 @@ function hasActingEnded(own: Seat, row: OpenSession): boolean {
 }
 
 function actorIn(
-  company: Company & { readonly timeZone: string },
+  company: Company,
   own: Seat,
   row: OpenSession,
   language: UiLanguage,
@@ -108,7 +109,7 @@ function actorIn(
     ...(looking === null ? permissionsAs(mine, theirs) : lookedAt(mine, theirs)),
     grants: permissionsShared(mine, theirs),
     language,
-    marketCode: company.marketCode,
+    ...marketOf(company),
     currencyCode: company.currencyCode,
     timeZone: company.timeZone,
   };
@@ -137,9 +138,9 @@ export class SessionReader {
     const own = seatOf(row.member, row.role);
     const language = isUiLanguage(row.person.language) ? row.person.language : UI_SOURCE_LOCALE;
     const actor =
-      own === null || row.company === null
+      own === null || row.company === null || row.profile === null
         ? null
-        : actorIn({ ...row.company, timeZone: row.timeZone ?? 'UTC' }, own, row, language, trace);
+        : actorIn({ ...row.company, ...row.profile }, own, row, language, trace);
     const hasEnded = own !== null && hasActingEnded(own, row);
     if (hasEnded && actor !== null) await this.noteEnded(row, actor, now);
     return {

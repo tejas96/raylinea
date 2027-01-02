@@ -20,9 +20,12 @@ export function StepsLine({ label, steps, at, onPick }: StepsLineProps) {
   const now = steps[place];
   return (
     <div ref={room}>
-      {width === null ? null : (
-        <StepsDrawing box={box} width={width} place={place} count={steps.length} />
-      )}
+      {/* Its room is there before its width is known, so nothing under it moves. */}
+      <div style={{ height: box.height }}>
+        {width === null ? null : (
+          <StepsDrawing box={box} width={width} place={place} count={steps.length} />
+        )}
+      </div>
       {wide ? (
         <ol aria-label={label} className="m-0 mt-2 grid list-none p-0" style={columns}>
           {steps.map((step) => (

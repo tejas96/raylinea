@@ -1,2 +1,2 @@
-export { LanguageProvider } from './LanguageProvider';
+export { LanguageProvider, MarketSample } from './LanguageProvider';
 export { useFormat } from './use-format';

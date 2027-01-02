@@ -112,7 +112,7 @@ export class RegistrationService implements OnModuleInit {
     { version, ...sent }: RegistrationChange,
   ): Promise<CompanyRegistration> {
     const { companyId } = actor;
-    const pack = await this.packOf(actor);
+    const pack = await this.markets.packFor(actor);
     return this.db.write(companyId, async (tx) => {
       const before = await lockRegistration(tx, companyId, id);
       await refuseStale(tx, companyId, before, version);
@@ -163,13 +163,8 @@ export class RegistrationService implements OnModuleInit {
     });
   }
 
-  private async packOf({ marketCode }: Actor) {
-    const market = await this.markets.packOf(marketCode);
-    return market?.pack ?? refuse('MARKET_UNKNOWN', 'The product does not work there yet.');
-  }
-
   private async checked(actor: Actor, typed: Registration): Promise<Registration> {
-    return checkedBy(await this.packOf(actor), typed);
+    return checkedBy(await this.markets.packFor(actor), typed);
   }
 
   private async note(

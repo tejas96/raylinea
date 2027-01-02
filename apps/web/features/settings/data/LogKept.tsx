@@ -19,7 +19,7 @@ interface LogKeptProps {
 /** How long the log remembers: a usual time, or any number of days between the two ends. */
 export function LogKept({ company, mayChange }: LogKeptProps) {
   const t = useT();
-  const time = useLogTime();
+  const { time, isLaw } = useLogTime();
   const save = useSaveLimit(company);
   const [isOther, setOther] = useState(false);
   const { logDays } = company;
@@ -33,7 +33,9 @@ export function LogKept({ company, mayChange }: LogKeptProps) {
       name={t('settings.logKept')}
       about={
         <span className="flex flex-col gap-(--sp-1)">
-          <span>{t('settings.logKeptWhat', { time })}</span>
+          <span>
+            {isLaw ? t('settings.logKeptWhat', { time }) : t('settings.logKeptGeneral', { time })}
+          </span>
           {mayChange ? null : <span>{t('settings.logKeptOwner')}</span>}
         </span>
       }

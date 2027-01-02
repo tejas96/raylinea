@@ -1,3 +1,4 @@
+import { NO_COUNTRIES } from '../../countries/pack';
 import { DE_MARKET } from '../../market/code';
 import type { MarketPack } from '../../market/pack';
 import { packVersion } from '../../market/version';
@@ -22,5 +23,6 @@ export const DE_PACK: MarketPack = {
   channels: DE_CHANNELS,
   payments: DE_PAYMENTS,
   company: DE_COMPANY,
+  countries: NO_COUNTRIES,
   sources: DE_SOURCES,
 };

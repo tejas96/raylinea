@@ -1,34 +1,17 @@
 import { useT } from '@raylinea/i18n/react';
-import type { CSSProperties } from 'react';
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { fieldBox } from '../../primitives/FieldBox';
+import { type Before, late } from '../../primitives/late';
 import { cn } from '../../shadcn/cn';
 import { FIELD_LABEL, FieldMessage } from '../../shadcn/field';
-import {
-  Select as BaseSelect,
-  SelectContent,
-  SelectItem,
-  SelectItemText,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from '../../shadcn/select';
-import { ActionReason } from '../ActionReason';
-import type { SelectOption, SelectProps } from './Select.types';
+import { SELECT_FIELD, SELECT_MARK } from '../../shadcn/select-field';
+import { ShellGlyph } from '../AppShell/ShellGlyph';
+import { optionsOf } from './Select.logic';
+import type { WebSelectProps } from './Select.types';
 
-interface WebSelectProps extends SelectProps {
-  className?: string;
-  style?: CSSProperties;
-}
-
-/**
- * A field that takes one of a list: shadcn's select, moved by Animate UI, under this package's
- * contract. The arrows, Home, End and typed letters walk the list, and Escape leaves the value as it
- * was. An option that is off stays in the walk, so its reason is heard.
- */
-export function Select({
+/** The shut field. A press on it brings the list. */
+const SelectBefore: Before<WebSelectProps> = ({
   value,
-  onChange,
   options,
   label,
   placeholder,
@@ -36,76 +19,59 @@ export function Select({
   disabled = false,
   helper,
   error,
-  name,
   ariaLabel,
   className,
   style,
-}: WebSelectProps) {
+  hold,
+  start,
+}) => {
   const t = useT();
-  const [open, setOpen] = useState(false);
-  const noteId = useId();
-  const items = options.map((option) =>
-    typeof option === 'string' ? { value: option, label: option } : option,
-  );
+  const id = useId();
+  const chosen = optionsOf(options).find((option) => option.value === value)?.label;
   return (
     <div className={cn('min-w-0', className)} style={style}>
-      <BaseSelect
-        items={items}
-        // A value the list does not hold is no choice: the field shows its placeholder.
-        value={items.find((item) => item.value === value)?.value ?? null}
-        onValueChange={(next: string | null) => {
-          if (next !== null) onChange?.(next);
-        }}
-        open={open}
-        onOpenChange={setOpen}
-        modal={false}
+      {label === undefined ? null : (
+        <div id={`${id}-label`} className={FIELD_LABEL}>
+          {label}
+        </div>
+      )}
+      <button
+        ref={hold}
+        type="button"
         disabled={disabled}
-        name={name}
+        onClick={start}
+        className={cn(SELECT_FIELD, density === 'functional' && 'h-control-sm')}
+        data-placeholder={chosen === undefined ? '' : undefined}
+        aria-haspopup="listbox"
+        aria-expanded={false}
+        aria-label={label === undefined ? ariaLabel : undefined}
+        aria-labelledby={label === undefined ? undefined : `${id}-label ${id}-value`}
+        aria-describedby={(error ?? helper) === undefined ? undefined : `${id}-note`}
+        {...fieldBox({
+          focused: false,
+          tone: error === undefined ? 'none' : 'error',
+          disabled,
+          density,
+        })}
       >
-        {label === undefined ? null : <SelectLabel className={FIELD_LABEL}>{label}</SelectLabel>}
-        <SelectTrigger
-          className={cn(density === 'functional' && 'h-control-sm')}
-          aria-label={label === undefined ? ariaLabel : undefined}
-          aria-describedby={(error ?? helper) === undefined ? undefined : noteId}
-          aria-invalid={error === undefined ? undefined : true}
-          {...fieldBox({
-            focused: open,
-            tone: error === undefined ? 'none' : 'error',
-            disabled,
-            density,
-          })}
-          // A letter finds a row in the open list; on the shut field it would change the value unseen.
-          onKeyDown={(event) => {
-            if (!open && event.key.length === 1 && event.key !== ' ') event.preventBaseUIHandler();
-          }}
-        >
-          <SelectValue placeholder={placeholder ?? t('select.placeholder')} />
-        </SelectTrigger>
-        <SelectContent>
-          {items.map((item) => (
-            <Option key={item.value} option={item} />
-          ))}
-        </SelectContent>
-      </BaseSelect>
-      <FieldMessage id={noteId} error={error} helper={helper} />
+        <span id={`${id}-value`} className="min-w-0 truncate">
+          {chosen ?? placeholder ?? t('select.placeholder')}
+        </span>
+        <span className={SELECT_MARK}>
+          <ShellGlyph name="chevron" size="sm" tone="current" />
+        </span>
+      </button>
+      <FieldMessage id={`${id}-note`} error={error} helper={helper} />
     </div>
   );
-}
+};
 
-/** One option; why it is off is its second line, never a tooltip. */
-function Option({ option }: { option: SelectOption }) {
-  const off = option.disabled === true;
-  const reason = off ? option.disabledReason : undefined;
-  const { about } = option;
-  return (
-    <SelectItem value={option.value} disabled={off}>
-      <span className="flex min-w-0 flex-col gap-0.5">
-        <SelectItemText>{option.label}</SelectItemText>
-        {about === undefined ? null : (
-          <span className="text-xs text-pretty text-muted-foreground">{about}</span>
-        )}
-        {reason === undefined ? null : <ActionReason reason={reason} />}
-      </span>
-    </SelectItem>
-  );
-}
+/**
+ * A field that takes one of a list: shadcn's select, moved by Animate UI, under this package's
+ * contract. The arrows, Home, End and typed letters walk the list, and Escape leaves the value as it
+ * was. An option that is off stays in the walk, so its reason is heard.
+ */
+export const Select = late<WebSelectProps>(
+  () => import('./OpenedSelect').then((file) => file.OpenedSelect),
+  SelectBefore,
+);

@@ -37,7 +37,7 @@ export interface ComboboxShared {
   readonly disabled?: boolean;
   readonly helper?: TranslatedText;
   /** State the problem and the fix. */
-  readonly error?: TranslatedText;
+  readonly error?: TranslatedText | undefined;
 }
 
 /**
@@ -47,6 +47,10 @@ export interface ComboboxShared {
 export interface ComboboxProps extends ComboboxShared {
   readonly value: ComboboxOption | null;
   readonly onChange: (value: ComboboxOption | null) => void;
+  /** Each new number moves the keyboard into the field, as in `Input`. */
+  readonly focusRequest?: number | undefined;
+  /** `false` for a field that always has a value: another one is chosen, and none is no answer. */
+  readonly canClear?: boolean;
 }
 
 /** **Some of many, found by typing.** They stand in the field, each with its own ×. */

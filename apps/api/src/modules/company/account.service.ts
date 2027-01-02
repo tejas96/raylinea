@@ -143,10 +143,8 @@ export class AccountService implements OnModuleInit {
     });
   }
 
-  private async packOf({ marketCode }: Actor): Promise<PaymentsPack> {
-    const market = await this.markets.packOf(marketCode);
-    if (market === null) throw new Error(`no pack is published for ${marketCode}`);
-    return market.pack.payments;
+  private async packOf(actor: Actor): Promise<PaymentsPack> {
+    return (await this.markets.packFor(actor)).payments;
   }
 
   /** The log is read by more people than the account, so it holds the last signs alone. */

@@ -1,4 +1,4 @@
-import { normalizeClientError, toApiError } from '../errors/errors';
+import { normalizeClientError, toApiError } from '../errors/read-error';
 
 interface Answer {
   readonly status: number;

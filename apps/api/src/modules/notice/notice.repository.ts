@@ -1,9 +1,10 @@
 import type { PaginationQuery } from '@raylinea/contracts';
-import { membership, notice, tenant } from '@raylinea/db';
-import { type NoticeSide, noticeKindsOf } from '@raylinea/domain';
+import { companyProfile, membership, notice, tenant } from '@raylinea/db';
+import { type CompanyMarket, type NoticeSide, noticeKindsOf } from '@raylinea/domain';
 import { and, desc, eq, inArray, isNull } from 'drizzle-orm';
 import type { Actor } from '../../common/auth/actor';
 import type { CompanyTx } from '../../common/db/company-db';
+import { marketColumns, marketOf } from '../../common/db/company-market';
 import { foundOne } from '../../common/db/found-one';
 
 export type NoticeRow = typeof notice.$inferSelect;
@@ -71,12 +72,13 @@ export async function markAllRead(tx: CompanyTx, actor: Actor): Promise<void> {
 }
 
 /** The company's market, by which a mail writes a day. */
-export async function readMarketCode(tx: CompanyTx, companyId: string): Promise<string | null> {
+export async function readMarket(tx: CompanyTx, companyId: string): Promise<CompanyMarket | null> {
   const [company] = await tx
-    .select({ marketCode: tenant.marketCode })
+    .select(marketColumns)
     .from(tenant)
+    .innerJoin(companyProfile, eq(companyProfile.tenantId, tenant.id))
     .where(eq(tenant.id, companyId));
-  return company?.marketCode ?? null;
+  return company === undefined ? null : marketOf(company);
 }
 
 /** The active ones of the members, with what each has switched off. */

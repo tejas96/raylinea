@@ -57,6 +57,7 @@ export function LoginField({ of: login, isNew = false, ...field }: LoginFieldPro
                 value={marketCode ?? undefined}
                 placeholder={t('door.chooseCountry')}
                 onChange={setMarketCode}
+                helper={t('door.dialOther')}
                 options={markets.map((market) => ({
                   value: market.marketCode,
                   label: `${market.dialCode} ${nameOf(market)}`,

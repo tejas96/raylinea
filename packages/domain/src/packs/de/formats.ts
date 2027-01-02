@@ -17,6 +17,7 @@ const AREA_CODES = [
 
 export const DE_FORMATS: FormatPack = {
   id: DE_MARKET,
+  isGeneral: false,
   name: { en: 'Germany' },
   locale: withLatinDigits('de-DE'),
   languages: ['de', 'en'],

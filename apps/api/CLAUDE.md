@@ -35,6 +35,7 @@ A module adds itself in `onModuleInit`, and `common/` never names one. `modules/
 
 - Every route has an entry in its controller's `RouteAccessMap`, or the guard refuses it.
 - Tenancy has three layers: the guard, the repository filter, RLS. The tenant id comes from the session, never from the client.
+- A company's market comes from `MarketPackService.packFor`, never from the pack's code: under the general rules (`ZZ`) the company's own country, currency and tax are laid over the pack there.
 - Another company's row answers 404, never 403.
 - Throw the shared 400, 403, 409 and 500; never return them. A status the route does not declare leaves as an opaque `INTERNAL`.
 - A `details[]` path is the schema field (`phone`), never `body.phone`.

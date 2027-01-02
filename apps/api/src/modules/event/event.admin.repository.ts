@@ -4,6 +4,7 @@ import { PROOF_EVENT_TYPES } from '@raylinea/domain';
 import { and, eq, exists, lt, notInArray, or, sql } from 'drizzle-orm';
 import { systemActor } from '../../common/auth/actor';
 import { ADMIN_DB } from '../../common/db/admin.token';
+import { marketColumns, marketOf } from '../../common/db/company-market';
 import { recordEvent } from '../../common/events/event.repository';
 
 const isProof = [...PROOF_EVENT_TYPES];
@@ -33,7 +34,7 @@ export class EventAdminRepository {
   async companyOf(companyId: string) {
     const [row] = await this.db
       .select({
-        marketCode: tenant.marketCode,
+        ...marketColumns,
         timeZone: companyProfile.timeZone,
         moneyYearStartMonth: companyProfile.moneyYearStartMonth,
       })
@@ -41,7 +42,8 @@ export class EventAdminRepository {
       .innerJoin(companyProfile, eq(companyProfile.tenantId, tenant.id))
       .where(eq(tenant.id, companyId));
     if (row === undefined) throw new Error('a company has no profile');
-    return row;
+    const { timeZone, moneyYearStartMonth } = row;
+    return { market: marketOf(row), timeZone, moneyYearStartMonth };
   }
 
   /**

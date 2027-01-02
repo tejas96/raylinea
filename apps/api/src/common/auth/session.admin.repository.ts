@@ -36,7 +36,12 @@ export class SessionAdminRepository {
           temporaryPasswordBy: person.temporaryPasswordBy,
         },
         company: tenant,
-        timeZone: companyProfile.timeZone,
+        profile: {
+          timeZone: companyProfile.timeZone,
+          taxName: companyProfile.taxName,
+          taxRate: companyProfile.taxRate,
+          dateForm: companyProfile.dateForm,
+        },
         member: membership,
         role,
         actingMember,

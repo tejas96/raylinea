@@ -26,8 +26,10 @@ export interface NumberHolders {
 export interface OfficialNumber {
   /** Permanent, with the market's code in front: `IN_PAN`. Its value is stored under it. */
   readonly type: string;
-  /** What the office calls it. Printed as it is, in every language. */
+  /** What the office calls it. Printed as it is, in every language, unless `isWord`. */
   readonly name: PackLabel;
+  /** Its name is a word of ours, which a language translates (`market.<type>.name`): "Tax number". */
+  readonly isWord: boolean;
   /** RegExp source, tried on the value in capitals and without the marks in `ignores`. */
   readonly pattern: string;
   /** The pattern in words, with an example. */
@@ -60,6 +62,7 @@ export interface OfficialNumber {
 
 /** What most numbers are like. A market writes down only what is different. */
 export const PLAIN_NUMBER = {
+  isWord: false,
   signs: null,
   ignores: '',
   check: 'none',

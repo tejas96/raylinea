@@ -1,9 +1,11 @@
+import { AnimatePresence } from 'motion/react';
 import { type ReactNode, useEffect, useRef } from 'react';
 import { SlideBox } from '../../primitives/SlideBox';
 import { useHiddenSides } from '../../primitives/use-hidden-sides';
 import { cn } from '../../shadcn/cn';
 import { Table, TableCell, TableHead } from '../../shadcn/table';
 import { CutTip } from './CutTip';
+import { foldedOf } from './DataTable.logic';
 import type { DataTableColumn, DataTableProps } from './DataTable.types';
 import { DataTableHeadCell } from './DataTableHeadCell';
 import { DataTableRow } from './DataTableRow';
@@ -49,8 +51,8 @@ export function DataTableGrid<Row, Key extends string>({
       >
         <colgroup>
           <col className="w-52 md:w-72" />
-          {columns.map(({ key, figure, width = figure ? 'narrow' : 'middle' }) => (
-            <col key={key} className={WIDTH[width]} />
+          {columns.map(({ key, figure, width = figure ? 'narrow' : 'middle', folds }) => (
+            <col key={key} className={cn(WIDTH[width], foldedOf({ folds })?.column)} />
           ))}
           {acts === undefined ? null : <col className="w-13" />}
         </colgroup>
@@ -63,6 +65,7 @@ export function DataTableGrid<Row, Key extends string>({
                 column={column}
                 sorting={sorting}
                 figure={column.figure}
+                className={foldedOf(column)?.column}
               />
             ))}
             {acts === undefined ? null : <TableHead pin="end" aria-hidden="true" />}
@@ -72,16 +75,19 @@ export function DataTableGrid<Row, Key extends string>({
           {rows === null ? (
             <WaitingRows columns={columns} acts={acts !== undefined} />
           ) : (
-            rows.map((row) => (
-              <DataTableRow
-                key={keyOf(row)}
-                row={row}
-                name={name}
-                columns={columns}
-                onOpen={onOpen}
-                acts={acts}
-              />
-            ))
+            // The first rows stand in the server's page: only later ones come in.
+            <AnimatePresence initial={false}>
+              {rows.map((row) => (
+                <DataTableRow
+                  key={keyOf(row)}
+                  row={row}
+                  name={name}
+                  columns={columns}
+                  onOpen={onOpen}
+                  acts={acts}
+                />
+              ))}
+            </AnimatePresence>
           )}
         </tbody>
       </Table>
@@ -90,7 +96,7 @@ export function DataTableGrid<Row, Key extends string>({
 }
 
 interface WaitingRowsProps {
-  columns: readonly Pick<DataTableColumn<unknown>, 'key' | 'figure'>[];
+  columns: readonly Pick<DataTableColumn<unknown>, 'key' | 'figure' | 'folds'>[];
   acts: boolean;
 }
 
@@ -101,8 +107,8 @@ function WaitingRows({ columns, acts }: WaitingRowsProps) {
       <TableCell pin="start">
         <span className={`rl-skeleton block h-3.5 ${width}`} />
       </TableCell>
-      {columns.map(({ key, figure }) => (
-        <TableCell key={key} end={figure}>
+      {columns.map(({ key, figure, folds }) => (
+        <TableCell key={key} end={figure} className={foldedOf({ folds })?.column}>
           <span className={cn('rl-skeleton block h-3.5', width, figure && 'ms-auto')} />
         </TableCell>
       ))}

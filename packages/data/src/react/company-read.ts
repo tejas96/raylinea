@@ -1,9 +1,9 @@
 'use client';
 import type { Paginated } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
-import { useQuery } from '@tanstack/react-query';
 import { companyKey, type ReadKey } from '../cache/keys';
 import type { ListState } from '../client/filters';
+import { useRead } from './first-read';
 import { readOf } from './read';
 import { type Seat, useSeat } from './seat';
 import { useSettled } from './settled';
@@ -20,6 +20,8 @@ export interface CompanyReadOptions<T> {
   readonly every?: (value: T | undefined) => number | false;
   /** Goes on with `every` while the person looks at another window. */
   readonly isUnseen?: boolean;
+  /** `false`: the first page goes out without it, as it can be read before, or cannot carry it. */
+  readonly inFirstPage?: boolean;
 }
 
 /**
@@ -29,15 +31,16 @@ export interface CompanyReadOptions<T> {
 export function useCompanyRead<T>(
   name: ReadKey<T>,
   read: (signal: AbortSignal) => Promise<T>,
-  { enabled = true, isEmpty, every, isUnseen = false }: CompanyReadOptions<T> = {},
+  { enabled = true, isEmpty, every, isUnseen = false, inFirstPage }: CompanyReadOptions<T> = {},
 ): Read<T> {
   const seat = useSeat();
-  const query = useQuery({
+  const query = useRead<T>({
     queryKey: companyKey(seat ?? NOBODY, name),
     queryFn: ({ signal }) => read(signal),
     enabled: enabled && seat !== null,
     refetchInterval: every === undefined ? false : ({ state }) => every(state.data as T),
     refetchIntervalInBackground: isUnseen,
+    inFirstPage,
   });
   return readOf(query, isEmpty);
 }
@@ -58,7 +61,7 @@ export function useCompanyList<T, S extends ListState>(
   // A request for the finished word, not for each of its letters.
   const search = useSettled(state.search ?? '');
   const sent = { ...state, search };
-  const query = useQuery({
+  const query = useRead<Paginated<T>>({
     queryKey: [...companyKey({ companyId, memberId }, name), sent],
     queryFn: ({ signal }) => read(sent, signal),
     enabled: enabled && seat !== null,

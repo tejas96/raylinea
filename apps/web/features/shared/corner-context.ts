@@ -5,14 +5,12 @@ import { createContext, useContext } from 'react';
 /** The small panel of to-dos that opens over any page. The frame holds whether it is open. */
 export interface Corner {
   readonly isOpen: boolean;
-  /** The page saves what is typed on it: a button that floats there looks like its save button. */
-  readonly isOnForm: boolean;
   readonly open: () => void;
   readonly close: () => void;
 }
 
 const NO_CORNER: Corner = {
-  ...{ isOpen: false, isOnForm: false },
+  ...{ isOpen: false },
   ...{ open: () => undefined, close: () => undefined },
 };
 

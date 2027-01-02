@@ -54,7 +54,7 @@ export function companyPaper(
     line: {
       type: spec.type,
       label: spec.name,
-      isWord: false,
+      isWord: spec.isWord,
       isText: spec.isText,
       region: null,
       value: valueOn(spec),

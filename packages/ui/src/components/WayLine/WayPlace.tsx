@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { isPlainPress } from '../../primitives/plain-press';
 import { Text } from '../../primitives/Text';
 import { cn } from '../../shadcn/cn';
-import { Tooltip, TooltipContent, TooltipTrigger } from '../../shadcn/tooltip';
+import { Cut } from './Cut';
 import { useWayNames } from './use-way-names';
 import { placeOf } from './WayLine.shapes';
 import type { WayFact, WayLineProps } from './WayLine.types';
@@ -55,18 +55,6 @@ function Place({
     >
       {children}
     </a>
-  );
-}
-
-/** One line of words, cut where its column ends; the whole of it in a tip. */
-function Cut({ children, className }: { children: string; className: string }) {
-  return (
-    <Tooltip>
-      <TooltipTrigger render={<span />} className={cn('block truncate', className)}>
-        {children}
-      </TooltipTrigger>
-      <TooltipContent aria-hidden="true">{children}</TooltipContent>
-    </Tooltip>
   );
 }
 

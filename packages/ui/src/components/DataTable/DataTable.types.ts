@@ -30,6 +30,8 @@ export type DataTableColumn<Row, Key extends string = string> = DataTableHead<Ke
   /** A figure: it stands at the end, so its units line up from row to row. */
   readonly figure?: boolean;
   readonly width?: 'narrow' | 'middle' | 'wide';
+  /** The widest window in which the column is gone and its fact stands under the name. Else it slides. */
+  readonly folds?: 'phone' | 'middle';
 };
 
 export interface DataTableSort<Key extends string = string> {

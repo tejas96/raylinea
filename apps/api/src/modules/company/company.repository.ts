@@ -1,12 +1,12 @@
 import { companyProfile, event, file, membership } from '@raylinea/db';
 import { and, desc, eq, isNull, sql } from 'drizzle-orm';
-import type { CompanyTx } from '../../common/db/company-db';
+import type { AnyTx, CompanyTx } from '../../common/db/company-db';
 import { foundOne } from '../../common/db/found-one';
 
 export type ProfileRow = typeof companyProfile.$inferSelect;
 
 /** The profile, held until the transaction ends. */
-export async function lockProfile(tx: CompanyTx, companyId: string): Promise<ProfileRow> {
+export async function lockProfile(tx: AnyTx, companyId: string): Promise<ProfileRow> {
   const rows = await tx
     .select()
     .from(companyProfile)
@@ -16,7 +16,7 @@ export async function lockProfile(tx: CompanyTx, companyId: string): Promise<Pro
 }
 
 export async function changeProfile(
-  tx: CompanyTx,
+  tx: AnyTx,
   companyId: string,
   values: Partial<ProfileRow>,
 ): Promise<ProfileRow> {

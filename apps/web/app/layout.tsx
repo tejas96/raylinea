@@ -7,7 +7,7 @@ import '@raylinea/theme/base.css';
 import '@raylinea/ui/styles.css';
 import './globals.css';
 import { AppProviders } from '../features/shell/providers';
-import { firstPage } from '../lib/first-page';
+import { callerTicket, firstPage } from '../lib/first-page';
 import { release } from '../lib/release';
 
 // No title here: each page writes its own, in the reader's language (`PageTitle`).
@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const [first, build] = await Promise.all([firstPage(), release()]);
+  const [first, ticket, build] = await Promise.all([firstPage(), callerTicket(), release()]);
   const look = first.look === 'device' ? undefined : first.look;
   const colour = first.colour === MAIN_COLOUR_START ? undefined : first.colour;
   return (
@@ -34,7 +34,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     >
       <body>
         <Suspense>
-          <AppProviders first={first} release={build}>
+          <AppProviders first={first} ticket={ticket} release={build}>
             {children}
           </AppProviders>
         </Suspense>

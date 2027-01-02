@@ -27,6 +27,7 @@ const phoneFormats: z.ZodType<PhoneFormats, z.ZodTypeDef, unknown> = z
 /** `pack.formats` as a row stores it, validated whole and re-minted. */
 export const FORMAT_PACK_SCHEMA: z.ZodType<FormatPack, z.ZodTypeDef, unknown> = z.object({
   id: packMarketCode,
+  isGeneral: z.boolean().default(false),
   name: packLabel,
   locale: z.string(),
   languages: z

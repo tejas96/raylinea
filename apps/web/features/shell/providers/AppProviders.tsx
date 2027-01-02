@@ -3,15 +3,27 @@ import type { UiLanguage } from '@raylinea/contracts';
 import { createDataLayer } from '@raylinea/data';
 import { DataProvider, useChangeProfile, useCompanyPack, useMe } from '@raylinea/data/react';
 import { LIVE_LANGUAGES, LOOKS, UI_SOURCE_LOCALE } from '@raylinea/domain';
-import { LanguageProvider, TipProvider, ToastHost, useToast } from '@raylinea/ui';
+import {
+  FirstWindow,
+  LanguageProvider,
+  TipProvider,
+  ToastHost,
+  useToast,
+  whenSpare,
+} from '@raylinea/ui';
 import { type ReactNode, useEffect, useState } from 'react';
-import { type Kept, keepLanguage, keepLook } from '../../../lib/keep';
+import { takeCaller } from '../../../lib/caller';
+import type { FirstPage } from '../../../lib/first-page';
+import { keepLanguage, keepLook } from '../../../lib/keep';
 import { LeaveProvider, useRefusal } from '../../shared';
+import { FirstAnswers } from './FirstAnswers';
 import { ReleaseContext } from './release-context';
 
 interface AppProvidersProps {
   /** How the server drew the first page. */
-  readonly first: Kept & { readonly language: UiLanguage };
+  readonly first: FirstPage;
+  /** For the server alone: what it reads with for this page. */
+  readonly ticket: string;
   readonly release: string;
   readonly children: ReactNode;
 }
@@ -22,12 +34,21 @@ const live = (code: string | undefined) => LIVE_LANGUAGES.find((each) => each ==
 const shownLanguage = () => live(document.documentElement.lang) ?? UI_SOURCE_LOCALE;
 
 /** What every page needs round it, once: the data, the words, the messages and the guard of typed text. */
-export function AppProviders({ first, release, children }: AppProvidersProps) {
-  const [layer] = useState(() => createDataLayer({ baseUrl: '/api', language: shownLanguage }));
+export function AppProviders({ first, ticket, release, children }: AppProvidersProps) {
+  const [layer] = useState(() => {
+    const caller = takeCaller(ticket);
+    return caller === undefined
+      ? createDataLayer({ baseUrl: '/api', language: shownLanguage })
+      : createDataLayer({ baseUrl: caller.baseUrl, language: () => first.language, caller });
+  });
+  useEffect(() => whenSpare(layer.warm), [layer]);
   return (
     <ReleaseContext value={release}>
       <DataProvider layer={layer}>
-        <Reading language={first.language}>{children}</Reading>
+        <FirstAnswers />
+        <FirstWindow value={first.isPhone ? 'narrow' : 'wide'}>
+          <Reading language={first.language}>{children}</Reading>
+        </FirstWindow>
       </DataProvider>
     </ReleaseContext>
   );

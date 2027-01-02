@@ -1,0 +1,4 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": ["./tsconfig.emit.json", "@raylinea/config/tsconfig/esm.json"]
+}

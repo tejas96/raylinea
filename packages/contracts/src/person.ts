@@ -13,7 +13,7 @@ import {
 } from '@raylinea/domain';
 import { z } from 'zod';
 import { currencyCodeSchema, extensibleEnum, uuidSchema } from './common';
-import { marketCodeSchema } from './market';
+import { marketCodeSchema, ownRulesReadSchema } from './market';
 
 /** The shapes that sign-in, the team and the profile share. */
 
@@ -114,6 +114,8 @@ export const meSchema = z.object({
       /** The published revision of the market's pack: another one means read the pack again. */
       packRevision: z.number().int(),
       currencyCode: currencyCodeSchema,
+      /** What it chose itself where no pack of its country says it; `null` in every other market. */
+      own: ownRulesReadSchema.nullable(),
       timeZone: z.string(),
       measurementSystem: extensibleEnum(MEASUREMENT_SYSTEMS),
       deletesAt: z.string().datetime().nullable(),

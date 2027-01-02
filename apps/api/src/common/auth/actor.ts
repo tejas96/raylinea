@@ -1,6 +1,6 @@
 import { createParamDecorator, type ExecutionContext, UnauthorizedException } from '@nestjs/common';
 import type { ActorKind } from '@raylinea/contracts';
-import type { Permissions, RolePreset, UiLanguage } from '@raylinea/domain';
+import type { CompanyMarket, Permissions, RolePreset, UiLanguage } from '@raylinea/domain';
 import type { Request } from 'express';
 import { ENV } from '../../config/env';
 
@@ -34,7 +34,7 @@ export interface Looking {
 }
 
 /** A signed-in member of a company, with what they may do there. Every service method takes it first. */
-export interface Actor extends EventActor, Permissions {
+export interface Actor extends EventActor, Permissions, CompanyMarket {
   readonly kind: 'person';
   readonly memberId: string;
   readonly name: string;
@@ -45,7 +45,6 @@ export interface Actor extends EventActor, Permissions {
   /** What they may hand on to anybody: behind the mask of a teammate only what their own role has too. */
   readonly grants: Permissions;
   readonly language: UiLanguage;
-  readonly marketCode: string;
   readonly currencyCode: string;
   readonly timeZone: string;
   readonly looking: Looking | null;

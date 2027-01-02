@@ -32,3 +32,5 @@
 3. Turn `draft` to `live`, and every reader can choose it.
 
 Nothing else changes. If something else must, that is a bug in the system: fix it there.
+
+**A kind of a language** (`en-US` over `en`) has `over` in its line, and its file holds only the lines that differ. The tool makes one whole file of both, so an app still loads one. Who chose English reads it where the company's market has it in `formats.languages`, and anybody can choose it. So after a change of an English line look whether `en-US.json` has it too: the tool says so ("to check again").

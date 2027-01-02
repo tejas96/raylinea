@@ -17,7 +17,7 @@ export interface RecordPlace {
  * line is here. The api's own side is a `SearchSources` entry.
  */
 export const recordPlaces: Readonly<Partial<Record<SubjectKind, RecordPlace>>> = {
-  task: { glyph: 'check', group: (t) => t('page.tasks'), href: (id) => `/tasks/${id}` },
+  task: { glyph: 'list-todo', group: (t) => t('page.tasks'), href: (id) => `/tasks/${id}` },
   member: { glyph: 'user', group: (t) => t('menu.team'), href: (id) => `/settings/team/${id}` },
   invitation: { glyph: 'send', group: (t) => t('menu.team'), href: () => '/settings/team' },
   role: {

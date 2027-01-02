@@ -7,22 +7,33 @@ import { AppFrame, type MenuItem, ShellGlyph } from '@raylinea/ui';
 import { usePathname } from 'next/navigation';
 import { type ReactNode, useMemo, useState } from 'react';
 import { keepMenuFolded, keepMenuLook } from '../../../lib/keep';
-import { CornerContext, InviteContext, MenuLookContext, TourContext, useGo } from '../../shared';
+import {
+  CornerContext,
+  InviteContext,
+  later,
+  MenuLookContext,
+  TourContext,
+  useGo,
+  useHelp,
+} from '../../shared';
 import { type MenuEntry, overPage } from '../menu/entries';
 import { useMenu } from '../menu/use-menu';
 import { Bell } from '../notices/Bell';
 import { BrowserNotices } from '../notices/BrowserNotices';
-import { NoticesPanel } from '../notices/NoticesPanel';
 import { type PagePlace, PagePlaceContext } from '../page/page-context';
-import { Search } from '../search/Search';
 import type { SearchAct } from '../search/use-found';
-import { ActAsPicker } from './ActAsPicker';
 import { Banners } from './Banners';
 import { Elsewhere } from './Elsewhere';
-import { FrameTour } from './FrameTour';
-import { KeysDialog } from './KeysDialog';
+import { TodoButton } from './TodoButton';
 import { useAccount, useCompanyMenu, useOwnActs } from './use-account';
 import { useShortcuts } from './use-shortcuts';
+
+const Search = later(() => import('../search/Search').then((file) => file.Search));
+const ActAsPicker = later(() => import('./ActAsPicker').then((file) => file.ActAsPicker));
+const NoticesPanel = later(() =>
+  import('../notices/NoticesPanel').then((file) => file.NoticesPanel),
+);
+const FrameTour = later(() => import('./FrameTour').then((file) => file.FrameTour));
 
 interface FrameViewProps {
   readonly me: Me;
@@ -32,7 +43,7 @@ interface FrameViewProps {
   readonly children: ReactNode;
 }
 
-type Over = 'search' | 'notices' | 'keys' | 'tasks' | 'invite' | 'actAs' | 'tour' | null;
+type Over = 'search' | 'notices' | 'tasks' | 'invite' | 'actAs' | 'tour' | null;
 
 /** What the letters of the lines do: each goes where its line goes. */
 const lettersOf = (entries: readonly MenuEntry[], open: (href: string) => void) =>
@@ -48,7 +59,7 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
   const go = useGo();
   useWatchMe();
   const [folded, setFolded] = useState(isFolded);
-  const [place, setPlace] = useState<PagePlace>({ here: '', above: [], isForm: false });
+  const [place, setPlace] = useState<PagePlace>({ here: '', above: [] });
   const [over, setOver] = useState<Over>(null);
   // What stood over the last page does not belong to the next one.
   const pathname = usePathname();
@@ -61,11 +72,10 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
   const corner = useMemo(
     () => ({
       isOpen: over === 'tasks',
-      isOnForm: place.isForm,
       open: () => setOver('tasks'),
       close: () => setOver(null),
     }),
-    [over, place.isForm],
+    [over],
   );
   const invite = useMemo(
     () => ({
@@ -97,15 +107,23 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
   };
   const { groups, foot, current, make, pages } = useMenu();
   const ownActs = useOwnActs({
-    keys: () => setOver('keys'),
     tour: tour.start,
     actAs: () => setOver('actAs'),
   });
+  const questions = useHelp().map(
+    ({ key, ask, finds }): SearchAct => ({
+      key: `help-${key}`,
+      label: ask(t),
+      finds: finds(t),
+      glyph: 'info',
+      act: () => go(`/help/${key}`),
+    }),
+  );
   const account = useAccount(me, ownActs);
   const company = useCompanyMenu(me);
   useShortcuts({
     search: () => setOver('search'),
-    keys: { '?': () => setOver('keys'), ...lettersOf(make, open) },
+    keys: { '?': () => go('/help'), ...lettersOf(make, open) },
     goTo: lettersOf(pages, open),
   });
 
@@ -144,7 +162,12 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
           trail: place.above.map(({ label, href }) => ({ label, onOpen: () => go(href) })),
           here: place.here,
           onSearch: () => setOver('search'),
-          acts: <Bell onOpen={() => setOver('notices')} />,
+          acts: (
+            <>
+              <TodoButton onOpen={corner.open} />
+              <Bell onOpen={() => setOver('notices')} />
+            </>
+          ),
           make: makeItems.length === 0 ? undefined : { label: t('shell.new'), items: makeItems },
         }}
       >
@@ -162,13 +185,13 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
         onClose={close}
         pages={pages.map(actOf)}
         acts={[...make.map(actOf), ...ownActs.filter(({ isPage }) => isPage !== true)]}
+        questions={questions}
       />
       <ActAsPicker open={over === 'actAs'} onClose={close} />
       <NoticesPanel open={over === 'notices'} onClose={close} />
-      <KeysDialog open={over === 'keys'} onClose={close} make={make} pages={pages} />
       <FrameTour
         open={over === 'tour'}
-        onEnd={close}
+        onClose={close}
         hasSettings={foot.some(({ key }) => key === 'settings')}
       />
       <BrowserNotices />

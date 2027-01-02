@@ -1,4 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import type { CSSProperties } from 'react';
 
 /** Density mode — expressive is the brand's roomy default, functional the dense working set. */
 export type SelectDensity = 'expressive' | 'functional';
@@ -33,4 +34,9 @@ export interface SelectProps {
    * visible name is the column header. Ignored when `label` is set, so the two cannot disagree.
    */
   ariaLabel?: TranslatedText;
+}
+
+export interface WebSelectProps extends SelectProps {
+  className?: string;
+  style?: CSSProperties;
 }

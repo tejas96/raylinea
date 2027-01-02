@@ -2,12 +2,12 @@
 import type { Invitation, Member, Paginated } from '@raylinea/contracts';
 import { MAX_PAGE_LIMIT } from '@raylinea/contracts';
 import { mapRead, type Read, type WorkKindName } from '@raylinea/domain';
-import { useQuery } from '@tanstack/react-query';
 import { companyReads, pageReads } from '../cache/keys';
 import type { OpenInvitation, TeamListState } from '../team/repository';
 import { type NamedDevice, named } from './auth';
 import { useCompanyList, useCompanyRead } from './company-read';
 import { useRepositories } from './context';
+import { useRead } from './first-read';
 import { isLinkOver } from './link';
 import { keptUnder, readOf } from './read';
 import { useEntry, useMeWrite, useWrite } from './write';
@@ -135,7 +135,7 @@ export function useInvitationLink(
   personId: string | null,
 ): Read<OpenInvitation | null> {
   const { team } = useRepositories();
-  const query = useQuery(
+  const query = useRead(
     keptUnder(pageReads.inviteLink(token, personId), async (signal) => {
       try {
         return await team.readInvitation(token, signal);

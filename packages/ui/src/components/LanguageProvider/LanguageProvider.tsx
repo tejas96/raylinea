@@ -1,4 +1,5 @@
 import { DirectionProvider } from '@base-ui/react/direction-provider';
+import type { FormatPack } from '@raylinea/domain';
 import { documentLanguageOf } from '@raylinea/i18n';
 import { useReader, WordsProvider, type WordsProviderProps } from '@raylinea/i18n/react';
 import { type ReactNode, useLayoutEffect, useMemo } from 'react';
@@ -34,4 +35,11 @@ function Reading({ children }: { children: ReactNode }) {
       <FormatContext.Provider value={format}>{children}</FormatContext.Provider>
     </DirectionProvider>
   );
+}
+
+/** A part of a page that writes as another market does: one that somebody only thinks of choosing. */
+export function MarketSample({ market, children }: { market: FormatPack; children: ReactNode }) {
+  const { language } = useReader();
+  const format = useMemo(() => createFormat(market, language), [market, language]);
+  return <FormatContext.Provider value={format}>{children}</FormatContext.Provider>;
 }

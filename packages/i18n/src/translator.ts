@@ -1,6 +1,12 @@
 import format from '@eloqnt/icu-minify/format';
 import type { TranslatedText, UiLanguage } from '@raylinea/contracts';
-import { directionOf, type FormatPack, formatNumber, type PackLabel } from '@raylinea/domain';
+import {
+  directionOf,
+  type FormatPack,
+  formatNumber,
+  languageRead,
+  type PackLabel,
+} from '@raylinea/domain';
 import * as cardinals from 'make-plural/cardinals';
 import { loadWords } from './load-words';
 import type { RichWords, Words } from './made/words';
@@ -120,10 +126,11 @@ export function translatorOf({ language, words, market }: TranslatorOf): Transla
   };
 }
 
-/** The translator of one reader, for the server: a page, a mail, a push. */
+/** The translator of one reader, for the server: a page, a mail, a push. Their market says which English. */
 export async function createTranslator(
-  language: UiLanguage,
-  market: Market | null,
+  chosen: UiLanguage,
+  market: Pick<FormatPack, 'locale' | 'languages'> | null,
 ): Promise<Translator> {
+  const language = languageRead(chosen, market);
   return translatorOf({ language, words: await loadWords(language), market });
 }

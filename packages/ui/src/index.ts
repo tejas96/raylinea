@@ -83,12 +83,13 @@ export { FloatHost } from './primitives/FloatHost';
 export type { FocusAfter } from './primitives/FocusAfter';
 export { landFocusOn } from './primitives/FocusAfter';
 export { Pressable } from './primitives/Pressable';
+export { whenQuiet, whenSpare } from './primitives/quiet';
 export { Text } from './primitives/Text';
 export { TipProvider } from './primitives/Tip';
 export { useMedia } from './primitives/use-media';
 export { useOwnWidth } from './primitives/use-own-width';
 export { useReducedMotion } from './primitives/use-reduced-motion';
-export { useWindowStep } from './primitives/use-window-step';
+export { FirstWindow, useWindowStep } from './primitives/use-window-step';
 export { Unfold } from './shadcn/unfold';
 /* The market's formats; `useFormat` hands them out. */
 export * from './utils/format';

@@ -3,8 +3,8 @@ import type { Me } from '@raylinea/contracts';
 import { useSignInHelp } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { Button, Text } from '@raylinea/ui';
-import { useGo } from '../../shared';
-import { OwnerHelp } from '../password/OwnerHelp';
+import { useGo } from '../shared';
+import { OwnerHelp } from './password/OwnerHelp';
 
 /** Companies whose door is shut to this person, each with why and what opens it, so that nobody has to guess. */
 export function ClosedPlaces({ me }: { me: Me }) {

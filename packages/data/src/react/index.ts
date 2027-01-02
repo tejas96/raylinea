@@ -3,7 +3,7 @@
  * directory and nothing else: repositories and screens are unaffected.
  */
 
-export { csvOf } from '@raylinea/domain';
+export { basisPointsOfShare, csvOf, shareOfBasisPoints } from '@raylinea/domain';
 export type { ListState } from '../client/filters';
 export type { Action, ActionAnswer, ActionOptions } from './action';
 export { useAction } from './action';
@@ -27,12 +27,14 @@ export {
 } from './auth';
 export * from './company';
 export * from './company-papers';
+export * from './country';
 export * from './event';
 export * from './fact';
 export * from './file';
+export { useFirstAnswers } from './first-page';
 export * from './home';
 export * from './list-state';
-export * from './market';
+export { useCompanyPack, useLikelyMarket, useMarketOf } from './market';
 export * from './market-rules';
 export * from './number';
 export * from './page-state';

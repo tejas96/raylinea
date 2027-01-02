@@ -1,8 +1,9 @@
 'use client';
 import type { Paginated } from '@raylinea/contracts';
 import { mapRead, type Read } from '@raylinea/domain';
-import { keepPreviousData, type QueryKey, useInfiniteQuery } from '@tanstack/react-query';
+import { keepPreviousData, type QueryKey } from '@tanstack/react-query';
 import { useCallback, useMemo, useState } from 'react';
+import { useReadFeed } from './first-read';
 import { readFailureOf, readOf } from './read';
 
 interface PaginatedListOptions<TItem extends { id: string }> {
@@ -27,7 +28,7 @@ export function usePaginatedList<TItem extends { id: string }>({
   enabled,
   keepPreviousWhileLoading = false,
 }: PaginatedListOptions<TItem>) {
-  const query = useInfiniteQuery({
+  const query = useReadFeed({
     queryKey,
     queryFn: ({ pageParam }) => fetchPage(pageParam),
     initialPageParam: 1,

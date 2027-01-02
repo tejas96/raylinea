@@ -1,7 +1,7 @@
 import { FILE_KINDS, FILE_NAME_MAX, type FileKind, UPLOAD_KINDS } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
-import { extensibleEnum, MAX_PAGE_LIMIT, uuidSchema } from './common';
+import { extensibleEnum, uuidSchema } from './common';
 import {
   baseError,
   errorEnvelope,
@@ -10,6 +10,7 @@ import {
   SEAT_MOVED,
   signedInRefusals,
 } from './error';
+import { MAX_PAGE_LIMIT } from './page-size';
 import { namesOf } from './person';
 
 const c = initContract();

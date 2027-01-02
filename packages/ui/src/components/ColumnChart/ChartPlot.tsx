@@ -4,9 +4,9 @@ import { motion } from 'motion/react';
 import { type KeyboardEvent, type PointerEvent, useRef, useState } from 'react';
 import { alongLine, fromStart } from '../../primitives/along-line';
 import { rovingTargetOf } from '../../primitives/press-keys';
+import { PointTip } from '../../primitives/Tip/PointTip';
 import { useOwnWidth } from '../../primitives/use-own-width';
 import { cn } from '../../shadcn/cn';
-import { Tooltip, TooltipContent } from '../../shadcn/tooltip';
 import { columnAt, saysName, scaleOf } from './ColumnChart.logic';
 import type { ChartColumn, ColumnChartProps } from './ColumnChart.types';
 import { SERIES_FILL } from './chart-fill';
@@ -138,28 +138,26 @@ export function ChartPlot<Key extends string>({
           </span>
         ))}
       </div>
-      <Tooltip open={read !== undefined}>
-        <TooltipContent
-          anchor={at === null ? null : bands.current[at]}
-          aria-hidden="true"
-          className="grid gap-1"
-        >
-          {read === undefined ? null : (
-            <>
-              <span className="font-normal">{read.title}</span>
-              {series.map(({ key, label: name }, which) => (
-                <span key={key} className="flex items-center gap-2 font-normal">
-                  {series.length === 1 ? null : (
-                    <span className={cn('h-0.5 w-3 rounded-full', SERIES_FILL[which])} />
-                  )}
-                  <span className="font-medium tabular-nums">{write.full(read.values[key])}</span>
-                  {series.length === 1 ? null : name}
-                </span>
-              ))}
-            </>
-          )}
-        </TooltipContent>
-      </Tooltip>
+      <PointTip
+        open={read !== undefined}
+        at={at === null ? null : bands.current[at]}
+        className="grid gap-1"
+      >
+        {read === undefined ? null : (
+          <>
+            <span className="font-normal">{read.title}</span>
+            {series.map(({ key, label: name }, which) => (
+              <span key={key} className="flex items-center gap-2 font-normal">
+                {series.length === 1 ? null : (
+                  <span className={cn('h-0.5 w-3 rounded-full', SERIES_FILL[which])} />
+                )}
+                <span className="font-medium tabular-nums">{write.full(read.values[key])}</span>
+                {series.length === 1 ? null : name}
+              </span>
+            ))}
+          </>
+        )}
+      </PointTip>
     </div>
   );
 }

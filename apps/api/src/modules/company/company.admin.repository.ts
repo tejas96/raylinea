@@ -12,20 +12,73 @@ import {
   tenant,
   uuidv7,
 } from '@raylinea/db';
-import { addressIn, isTypedName, LOG_DAYS_START, type MarketPack } from '@raylinea/domain';
+import {
+  addressIn,
+  changesBetween,
+  DATE_FORMS,
+  isTypedName,
+  LOG_DAYS_START,
+  type MarketPack,
+  type OwnRules,
+  type PlainValue,
+} from '@raylinea/domain';
 import { and, eq, isNotNull, isNull, lte, ne, or, sql } from 'drizzle-orm';
 import type { EventActor, RequestTrace } from '../../common/auth/actor';
 import { ADMIN_DB } from '../../common/db/admin.token';
 import type { AnyTx } from '../../common/db/company-db';
 import { hasNumbers, lockNumbers } from '../../common/db/number-series.repository';
+import { nextVersion } from '../../common/db/versions';
 import { recordEvent } from '../../common/events/event.repository';
 import { outboxIdsOf } from '../../common/temporal/outbox.repository';
 import { endOpenings, type Person } from '../auth/auth.public';
 import { startRolesOf } from '../role/role.public';
+import { changeProfile, lockProfile } from './company.repository';
+
+/** The pack as the company will read it, and what it chose itself: `null` where its country has a pack. */
+export interface ChosenMarket {
+  readonly pack: MarketPack;
+  readonly own: OwnRules | null;
+}
 
 interface Founded {
   readonly companyId: string;
   readonly outboxIds: readonly string[];
+}
+
+/** What the two rows of a company hold of its market. */
+function storedMarket({ pack: { market, formats }, own }: ChosenMarket) {
+  return {
+    place: {
+      marketCode: market,
+      countryCode: own?.countryCode ?? null,
+      currencyCode: formats.currency,
+    },
+    rules: {
+      measurementSystem: formats.measurementSystem,
+      taxName: own?.taxName ?? null,
+      taxRate: own?.taxRate ?? null,
+      dateForm: DATE_FORMS.find((form) => form === own?.dateForm) ?? null,
+    },
+  };
+}
+
+/** What of the profile meant something in the old market alone is gone: its numbers, and its money year. */
+const startIn = ({ formats, address }: MarketPack, before: Readonly<Record<string, string>>) => ({
+  timeZone: formats.timeZone,
+  taxRegistrations: {},
+  companyNumbers: {},
+  hasNoTaxNumber: false,
+  answeredDoubts: [],
+  moneyYearStartMonth: null,
+  address: addressIn(address, before),
+});
+
+/** No number is given yet, and a format can break the new market's rule for an invoice. */
+async function startAnew(tx: AnyTx, companyId: string): Promise<void> {
+  await tx.delete(numberFormat).where(eq(numberFormat.tenantId, companyId));
+  await tx.delete(numberSeries).where(eq(numberSeries.tenantId, companyId));
+  await tx.delete(companyRegistration).where(eq(companyRegistration.tenantId, companyId));
+  await tx.delete(companyAccount).where(eq(companyAccount.tenantId, companyId));
 }
 
 /** What only the admin path can do: make a company, change its market, and delete it whole. */
@@ -38,7 +91,7 @@ export class CompanyAdminRepository {
   async create(
     owner: Person,
     start: { readonly name: string; readonly timeZone: string },
-    pack: MarketPack,
+    market: ChosenMarket,
     trace: RequestTrace,
   ): Promise<Founded> {
     return this.db.transaction(async (tx) => {
@@ -50,7 +103,7 @@ export class CompanyAdminRepository {
         .where(and(eq(membership.personId, owner.id), eq(membership.isOwner, true)));
       const same = own.find((company) => isTypedName(start.name, company.name));
       if (same !== undefined) return { companyId: same.companyId, outboxIds: [] };
-      return this.found(tx, owner, start, pack, trace);
+      return this.found(tx, owner, start, market, trace);
     });
   }
 
@@ -58,16 +111,14 @@ export class CompanyAdminRepository {
     tx: AnyTx,
     owner: Person,
     { name, timeZone }: { readonly name: string; readonly timeZone: string },
-    { market, formats }: MarketPack,
+    { pack, own }: ChosenMarket,
     trace: RequestTrace,
   ): Promise<Founded> {
     const now = new Date();
     const companyId = uuidv7();
     const memberId = uuidv7();
-    const currencyCode = formats.currency;
-    await tx
-      .insert(tenant)
-      .values({ id: companyId, marketCode: market, currencyCode, createdAt: now });
+    const { place, rules } = storedMarket({ pack, own });
+    await tx.insert(tenant).values({ id: companyId, ...place, createdAt: now });
     const roles = startRolesOf(companyId, now);
     await tx.insert(role).values(roles);
     const ownerRole = roles.find(({ preset }) => preset === 'owner');
@@ -93,7 +144,7 @@ export class CompanyAdminRepository {
       address: {},
       taxRegistrations: {},
       timeZone,
-      measurementSystem: formats.measurementSystem,
+      ...rules,
       logDays: LOG_DAYS_START,
       version: 1,
       updatedAt: now,
@@ -112,59 +163,44 @@ export class CompanyAdminRepository {
     await recordEvent(tx, actor, {
       type: 'company.created',
       subject: { id: companyId, label: name },
-      facts: { marketCode: market, currencyCode },
+      facts: { ...place },
     });
     return { companyId, outboxIds: outboxIdsOf(tx) };
   }
 
-  /** `null` once a paper has a number: its amounts and its tax are of the old market. */
-  async changeMarket(actor: EventActor, pack: MarketPack): Promise<readonly string[] | null> {
+  /**
+   * `null` once a paper has a number: its amounts and its tax are of the old market. Who stays in the same
+   * country, and only said its currency or its tax wrong, keeps everything else.
+   */
+  async changeMarket(
+    actor: EventActor,
+    { pack, own }: ChosenMarket,
+  ): Promise<readonly string[] | null> {
     const { companyId } = actor;
-    const { market, formats } = pack;
+    const { place, rules } = storedMarket({ pack, own });
     return this.db.transaction(async (tx) => {
       await lockNumbers(tx, companyId);
-      const [before] = await tx.select().from(tenant).where(eq(tenant.id, companyId)).for('update');
-      if (before === undefined || (await hasNumbers(tx, companyId))) return null;
-      if (before.marketCode === market) return [];
-      await tx
-        .update(tenant)
-        .set({ marketCode: market, currencyCode: formats.currency })
-        .where(eq(tenant.id, companyId));
-      // None is given yet, and a format can break the new market's rule for an invoice.
-      await tx.delete(numberFormat).where(eq(numberFormat.tenantId, companyId));
-      await tx.delete(numberSeries).where(eq(numberSeries.tenantId, companyId));
-      await tx.delete(companyRegistration).where(eq(companyRegistration.tenantId, companyId));
-      await tx.delete(companyAccount).where(eq(companyAccount.tenantId, companyId));
-      const [own] = await tx
-        .select({ address: companyProfile.address })
-        .from(companyProfile)
-        .where(eq(companyProfile.tenantId, companyId))
-        .for('update');
-      const [profile] = await tx
-        .update(companyProfile)
-        .set({
-          timeZone: formats.timeZone,
-          measurementSystem: formats.measurementSystem,
-          // A number of the old market's offices means nothing in the new one, and nor does its money year.
-          taxRegistrations: {},
-          companyNumbers: {},
-          hasNoTaxNumber: false,
-          answeredDoubts: [],
-          moneyYearStartMonth: null,
-          address: addressIn(pack.address, own?.address ?? {}),
-          version: sql`${companyProfile.version} + 1`,
-          updatedAt: new Date(),
-          updatedBy: actor.memberId,
-        })
-        .where(eq(companyProfile.tenantId, companyId))
-        .returning({ name: companyProfile.brandName });
+      const [market] = await tx.select().from(tenant).where(eq(tenant.id, companyId)).for('update');
+      if (market === undefined || (await hasNumbers(tx, companyId))) return null;
+      const before = { ...market, ...(await lockProfile(tx, companyId)) };
+      const changes = changesBetween(before as unknown as Record<string, PlainValue>, {
+        ...place,
+        ...rules,
+      });
+      if (Object.keys(changes).length === 0) return [];
+      const isSamePlace =
+        before.marketCode === place.marketCode && before.countryCode === place.countryCode;
+      await tx.update(tenant).set(place).where(eq(tenant.id, companyId));
+      if (!isSamePlace) await startAnew(tx, companyId);
+      await changeProfile(tx, companyId, {
+        ...rules,
+        ...(isSamePlace ? {} : startIn(pack, before.address)),
+        ...nextVersion(before, actor),
+      });
       await recordEvent(tx, actor, {
-        type: 'company.marketChanged',
-        subject: { id: companyId, label: profile?.name ?? null },
-        changes: {
-          marketCode: { from: before.marketCode, to: market },
-          currencyCode: { from: before.currencyCode, to: formats.currency },
-        },
+        type: isSamePlace ? 'company.changed' : 'company.marketChanged',
+        subject: { id: companyId, label: before.brandName },
+        changes,
       });
       return outboxIdsOf(tx);
     });

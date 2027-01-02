@@ -13,6 +13,7 @@ export const checkRule: z.ZodType<CheckRule, z.ZodTypeDef, unknown> = z
 const officialNumberObject = z.object({
   type: z.string(),
   name: packLabel,
+  isWord: z.boolean().default(PLAIN_NUMBER.isWord),
   pattern: z.string(),
   format: packLabel,
   signs: z.number().int().positive().nullable().default(null),

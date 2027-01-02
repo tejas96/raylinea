@@ -1,5 +1,6 @@
 import { extendZodWithOpenApi } from '@anatine/zod-openapi';
 import { z } from 'zod';
+import { DEFAULT_PAGE_LIMIT, MAX_PAGE_LIMIT } from './page-size';
 
 /** Shared conventions every feature contract builds on. */
 
@@ -71,19 +72,17 @@ export const currencyCodeSchema = z.string().length(3);
 export const REQUEST_ID_HEADER = 'x-request-id';
 
 /**
- * Pagination convention: offset-based, tenant-scoped, STABLE order (indexed sort key +
- * id tiebreaker — repository recipe in apps/api/CLAUDE.md). Offset over cursor, because per-tenant
- * volumes never hit offset's deep-page cost, and counts / jump-to-page / column sorting
- * are product needs.
- */
-export const DEFAULT_PAGE_LIMIT = 25;
-export const MAX_PAGE_LIMIT = 100;
-/**
  * The last page a list serves: past it the row offset outgrows what the database counts in, an
  * opaque 500. A million rows at the largest page is far beyond any list a person pages through.
  */
 const MAX_PAGE = 10_000;
 
+/**
+ * Pagination convention: offset-based, tenant-scoped, STABLE order (indexed sort key +
+ * id tiebreaker — repository recipe in apps/api/CLAUDE.md). Offset over cursor, because per-tenant
+ * volumes never hit offset's deep-page cost, and counts / jump-to-page / column sorting
+ * are product needs.
+ */
 export const paginationQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(MAX_PAGE_LIMIT).default(DEFAULT_PAGE_LIMIT),
   page: z.coerce

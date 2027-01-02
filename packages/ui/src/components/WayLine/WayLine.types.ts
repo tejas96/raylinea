@@ -62,3 +62,13 @@ export interface StepsLineProps {
 export interface EmptyLineProps {
   readonly at: WayPart;
 }
+
+/** The line at rest: `done` in ink with the sun up, a day that is worked off; `empty` in grey before it. */
+export interface RestLineProps {
+  readonly of: 'done' | 'empty';
+}
+
+export interface CutProps {
+  readonly children: string;
+  readonly className: string;
+}

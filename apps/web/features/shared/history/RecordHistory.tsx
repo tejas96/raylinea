@@ -23,7 +23,7 @@ const GLYPHS: Readonly<Record<string, ShellGlyphName>> = {
   company: 'building',
   team: 'user',
   role: 'shield',
-  task: 'check',
+  task: 'list-todo',
   file: 'document',
 };
 

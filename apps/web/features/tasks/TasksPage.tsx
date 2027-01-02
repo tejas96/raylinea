@@ -2,16 +2,17 @@
 import { type TaskListState, useAccess, useTaskCounts, useTasks } from '@raylinea/data/react';
 import { TASK_SECTIONS, TASK_VIEWS, type TaskView } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { FilterBar, NextStep, PageColumns, PageHead, SegmentedControl } from '@raylinea/ui';
+import { FilterBar, FirstPage, PageColumns, PageHead, SegmentedControl } from '@raylinea/ui';
 import { usePathname } from 'next/navigation';
-import { AppLink, useLeave, usePersonFilter, useRecords } from '../shared';
+import { AppLink, later, useLeave, usePersonFilter, useRecords } from '../shared';
 import { Page } from '../shell';
 import { QuickLine } from './line/QuickLine';
 import { FoundTasks } from './list/FoundTasks';
 import { isRowInView } from './list/row-in-view';
 import { TaskDays } from './list/TaskDays';
 import { TaskSections } from './list/TaskSections';
-import { TaskPanel } from './panel/TaskPanel';
+
+const TaskPanel = later(() => import('./panel/TaskPanel').then((file) => file.TaskPanel));
 
 const ID_PART = 2;
 
@@ -102,7 +103,7 @@ function Tasks() {
           </div>
         ) : null}
       </PageColumns>
-      <TaskPanel id={open} onClose={() => show(null)} />
+      <TaskPanel open={open !== null} id={open} onClose={() => show(null)} />
     </>
   );
 }
@@ -149,5 +150,5 @@ function TaskFilters({ list, isTeam }: TaskFiltersProps) {
 function NoTasks({ scope }: { scope: Scope }) {
   const t = useT();
   const any = useTasks({ ...scope, page: 1, limit: 1, filters: [] });
-  return any.kind === 'empty' ? <NextStep sentence={t(`task.none.${scope.view}`)} /> : null;
+  return any.kind === 'empty' ? <FirstPage sentence={t(`task.none.${scope.view}`)} /> : null;
 }

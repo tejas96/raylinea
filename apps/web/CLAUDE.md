@@ -22,15 +22,32 @@ Next.js App Router on port 3002. The door (`app/(door)`), the frame with every p
 - In `features/shared`: a list, `useRecords` with `RecordList` (search, filters and order stand in the address). A form with a button, `useDraft` with `SaveFailure` (somebody else changed it). A form that saves as one types, `useDraft` with `useAutosave` and `SavedLine` (`features/settings`). Files, `FileSend`. What happened to a record, `RecordHistory`. A stored file opens at `/files/<id>`, which asks for a fresh link each time: never keep the link of the store.
 - `useDraft` holds only what was typed, each field with the value that it started from. A save sends only the fields that were turned. An address and the like go in `inParts`. `keepAs` keeps the text on the device for when the session ends: name each password in `secret`.
 - When somebody else changed the same field meanwhile, nothing goes out by itself, also after a reload or a day later: the person sees both values and chooses. A list of ticks goes as "these on, these off", never whole.
+- A question that the page raises: a line in `helpQuestions` (`features/shared/help-questions.ts`), with the right it needs. It is on `/help` ("?" and the account menu) and in the search at once.
 - Anything typed and not sent asks before it is lost: `useHold` (`isKept` when it stays on the device). Move with `AppLink` or `useGo`, never with the router, or nobody is asked. An act in `leave` that can fail answers whether it worked, or the text is given up for nothing.
+- A country, or a currency beside one: `CountryChoice` and `useCountryName` (`features/shared/country`). `useCompanyPack` has the company's own choices in it already; a part that writes as another market does stands in `MarketSample`.
 - A day, an hour or "today" on a screen: `useMoment`, in the company's zone. Steps of the first days end in `StepFoot`.
-- Nothing floats over a form: a page that saves what is typed passes `isForm` to `Page`, and the button for a quick to-do is not drawn on it. What opens over any page (that panel, an invite, "work as") is held by the frame: `useCorner`, `useInvite`, `useSeeAs`. A message keeps off the foot of a page or panel that carries `data-foot`, and says nothing that the page shows already.
+- What opens over any page (the quick to-do behind the button and the key T, an invite, "work as") is held by the frame: `useCorner`, `useInvite`, `useSeeAs`. Nothing floats over a page. A message keeps off the foot of a page or panel that carries `data-foot`, and says nothing that the page shows already.
 - An act whose failure has no place on the page: `useSayFailure`. A `void call.run()` alone says nothing.
 - One browser has one session: another window can change the company, the person or end it. `Elsewhere` (`features/shell/frame`) says so and follows, and waits while something typed is held. So a part that lets somebody type must hold it.
 - A form is `method="post"`: pressed before the page is alive, it goes out by itself, and its fields would stand in the address.
 - An address that somebody else can write goes through `ownAddress`. The secret of a link stands behind the `#` (`useHash` in `features/door`), never in a path or a query.
 
+## The first opening
+
+The server draws every page with its words in it, and a page carries only its own code. A new page has both when it keeps to this:
+
+- Read through the hooks of `@raylinea/data`. On the server they wait for the answer with the person's own cookie, and the page brings the answers along. Nothing is set up for a page, and no answer is kept on the server.
+- So every part is also drawn on the server: no `window`, `document`, clock or chance while it draws. What only the browser knows comes through `useSyncExternalStore` with a value for the server (`useMedia`, `useWindowStep`), or in an effect. A day or an hour is the company's, through `useMoment` and `useFormat`.
+- A page with parts of its own (the settings, one's profile) names each with `dynamic(() => nextTurn(import('./part')…))`, written out, inside one `<Suspense>`.
+- A panel, a dialog, a palette: `later(() => import('./Panel')…)`. It comes in a quiet moment, or when it is opened before that.
+- A page of the door imports from the `index.ts` of its own folder in `features/door`, and from nothing that holds the frame.
+- What comes in with a fade does not on the first draw (`<AnimatePresence initial={false}>`), or the server's words stay unseen until the script runs.
+- To weigh it: `next build` in a copy of the repository, never beside a running `next dev`. "First Load JS" leaves out the code of the layouts. Measured with them, gzip: a door page 265 KB (with the country field 365), a page of the app 285 to 345 KB. A page that goes over 350 KB has something in it that can come later.
+
 ## Traps
+
+- An old `.next/cache` keeps how a package was found before: delete `.next` after a change of a package's `exports`, before you weigh anything.
+- Next's own copy of React has no `useEffectEvent`: keep the newest function in a ref.
 
 - The browser asks `/api/*` here, and `next.config.ts` sends it on. Next adds no address of the caller and passes on the one it was given, a forged one too. So a live web app stands behind a proxy that writes `X-Forwarded-For` itself, and the api's `TRUSTED_PROXY_HOPS` is 1, or all people share one limit of tries.
 - Look, language and the folded menu are in cookies, so the first page is drawn right by the server. Write one only through `lib/keep.ts`.

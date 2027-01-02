@@ -15,6 +15,7 @@ export const PACK_KEYS = [
   'channels',
   'payments',
   'company',
+  'countries',
   'sources',
 ] as const;
 

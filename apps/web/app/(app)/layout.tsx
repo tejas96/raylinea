@@ -1,7 +1,7 @@
 import { type ReactNode, Suspense } from 'react';
-import { InviteOver } from '../../features/settings';
+import { InviteOver } from '../../features/settings/team';
 import { Frame } from '../../features/shell';
-import { TaskCorner } from '../../features/tasks';
+import { TaskCorner } from '../../features/tasks/corner';
 import { firstPage } from '../../lib/first-page';
 
 export default async function FrameLayout({ children }: { children: ReactNode }) {

@@ -12,7 +12,7 @@ import { z } from 'zod';
 import { currencyCodeSchema, extensibleEnum, phoneE164Schema, uuidSchema } from './common';
 import { changeRefusals, refusal, signedInRefusals } from './error';
 import { storeAway } from './file';
-import { marketCodeSchema } from './market';
+import { marketCodeSchema, ownRulesReadSchema, ownRulesSchema } from './market';
 import { meSchema } from './person';
 
 const c = initContract();
@@ -57,6 +57,10 @@ export const companyProfileSchema = z.object({
   moneyYearStartMonth: z.number().int(),
   marketCode: marketCodeSchema,
   currencyCode: currencyCodeSchema,
+  /** What it chose itself under the general pack; `null` in every other market. */
+  countryCode: marketCodeSchema.nullable(),
+  ...ownRulesReadSchema.pick({ taxName: true, taxRate: true }).shape,
+  dateForm: ownRulesReadSchema.shape.dateForm.nullable(),
   /** Whether the country may still change: until the first paper has a number. */
   canChangeMarket: z.boolean(),
   deletesAt: z.string().datetime().nullable(),
@@ -89,6 +93,8 @@ export const companyChangeSchema = z.object({
   logDays: z.number().int().min(LOG_DAYS_MIN).max(LOG_DAYS_MAX).optional(),
   /** `null` takes the market's again. */
   moneyYearStartMonth: z.number().int().min(1).max(MONTHS).nullable().optional(),
+  /** These three only under the general pack. */
+  ...ownRulesSchema.pick({ taxName: true, taxRate: true, dateForm: true }).partial().shape,
 });
 export type CompanyChange = z.infer<typeof companyChangeSchema>;
 
@@ -100,14 +106,22 @@ const downloadSchema = z.object({
 });
 export type CompanyDownload = z.infer<typeof downloadSchema>;
 
+/** Where a company is: `own` belongs to the general pack, which needs it, and to no other. */
+const marketChoiceSchema = z.object({
+  marketCode: marketCodeSchema,
+  own: ownRulesSchema.optional(),
+  /** Without it, the usual ones of the country. */
+  measurementSystem: z.enum(MEASUREMENT_SYSTEMS).optional(),
+});
+export type MarketChoice = z.infer<typeof marketChoiceSchema>;
+
 /** The company itself: made by its owner, described by its profile, downloaded and deleted whole. */
 export const companyRoutes = c.router({
   create: {
     method: 'POST',
     path: '/companies',
-    body: z.object({
+    body: marketChoiceSchema.extend({
       name: companyNameSchema,
-      marketCode: marketCodeSchema,
       /** Of the founder's device: taken when the country has this zone. */
       timeZone: z.string().max(ZONE_MAX).optional(),
     }),
@@ -134,7 +148,7 @@ export const companyRoutes = c.router({
   changeMarket: {
     method: 'PUT',
     path: '/company/market',
-    body: z.object({ marketCode: marketCodeSchema }),
+    body: marketChoiceSchema,
     summary: 'Change the country, until the first paper has a number',
     responses: {
       200: companyProfileSchema,

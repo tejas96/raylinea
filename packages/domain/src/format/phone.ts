@@ -49,11 +49,14 @@ function nationalNumber(pack: FormatPack, value: string): string {
   return carriesCode ? digits.slice(code.length) : digits;
 }
 
+/** The general pack has no code of its own until a company names its country. */
+const hasOwnCode = (digits: string, own: string) => own !== '' && digits.startsWith(own);
+
 /** The code of another country that a stored number begins with; `null` for a number of this market. */
 function foreignCodeOf(pack: FormatPack, value: string): string | null {
   const digits = value.replace(NON_DIGIT, '');
   const own = pack.phone.dialCode.replace(NON_DIGIT, '');
-  if (!value.trim().startsWith('+') || digits.startsWith(own)) return null;
+  if (!value.trim().startsWith('+') || hasOwnCode(digits, own)) return null;
   return callingCodeOf(digits);
 }
 
@@ -66,8 +69,8 @@ export function phoneBoxCode(pack: FormatPack, value: string): string | null {
   if (foreign !== null) return `+${foreign}`;
   const digits = value.replace(NON_DIGIT, '');
   const own = pack.phone.dialCode.replace(NON_DIGIT, '');
-  const isOpen = value.trim().startsWith('+') && !digits.startsWith(own);
-  return isOpen ? null : pack.phone.dialCode;
+  const isOpen = value.trim().startsWith('+') && !hasOwnCode(digits, own);
+  return isOpen || own === '' ? null : pack.phone.dialCode;
 }
 
 /**
@@ -86,7 +89,7 @@ export function phoneFieldE164Of(pack: FormatPack, typed: string, before = ''): 
   const digits = asciiDigits(typed).replace(NON_DIGIT, '');
   const code = pack.phone.dialCode.replace(NON_DIGIT, '');
   /* Another country's number, or this one's code half typed: nothing may be put before it. */
-  if (typed.trim().startsWith('+') && !digits.startsWith(code)) return `+${digits}`;
+  if (typed.trim().startsWith('+') && !hasOwnCode(digits, code)) return `+${digits}`;
   const entered = nationalNumber(pack, asciiDigits(typed));
   return entered.length === 0 ? '' : `${pack.phone.dialCode}${entered}`;
 }
@@ -140,14 +143,25 @@ export function internationalDigitsOf(typed: string): string | null {
 }
 
 /**
+ * Without what is dialled before a number inside the country. Where that is nothing, a zero in front is a
+ * digit of the number, as in Rome.
+ */
+function withoutTrunk(digits: string, { trunkPrefix, nsnLength }: PhoneFormats): string {
+  if (trunkPrefix === '0') return digits.replace(/^0+/, '');
+  const hasTrunk =
+    trunkPrefix !== '' && digits.length > nsnLength && digits.startsWith(trunkPrefix);
+  return hasTrunk ? digits.slice(trunkPrefix.length) : digits;
+}
+
+/**
  * The national number in digits written the national way: without the zeros dialled before it, and without
  * the market's own calling code where the digits are too many for a national number (`91 98450 27746`).
  */
 function nationalDigitsOf(digits: string, phone: PhoneFormats): string {
   const code = phone.dialCode.replace(NON_DIGIT, '');
-  const bare = digits.replace(/^0+/, '');
+  const bare = withoutTrunk(digits, phone);
   const hasCode = bare.length > phone.nsnLength && bare.startsWith(code);
-  return hasCode ? bare.slice(code.length).replace(/^0+/, '') : bare;
+  return hasCode ? withoutTrunk(bare.slice(code.length), phone) : bare;
 }
 
 function isNational(digits: string, { nsnMin, nsnMax, pattern }: PhoneFormats): boolean {
@@ -168,14 +182,15 @@ export function phoneE164Of(pack: FormatPack, raw: string): string | null {
   const typed = asciiDigits(raw);
   const code = phone.dialCode.replace(NON_DIGIT, '');
   const international = internationalDigitsOf(typed);
-  if (international !== null && !international.startsWith(code)) {
+  if (international !== null && !hasOwnCode(international, code)) {
     return INTERNATIONAL_DIGITS.test(international) ? `+${international}` : null;
   }
+  if (code === '') return null;
   /* `+91 (0) 98450 27746`: the trunk zero some write after the code is no digit of the number. */
   const national =
     international === null
       ? nationalDigitsOf(typed.replace(NON_DIGIT, ''), phone)
-      : international.slice(code.length).replace(/^0+/, '');
+      : withoutTrunk(international.slice(code.length), phone);
   return isNational(national, phone) ? `${phone.dialCode}${national}` : null;
 }
 

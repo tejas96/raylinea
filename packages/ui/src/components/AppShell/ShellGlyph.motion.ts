@@ -86,6 +86,7 @@ export const GLYPH_MOVES: Readonly<Record<ShellGlyphName, readonly GlyphMove[]>>
   'link-off': [shake()],
   'list-bullet': [draw([3, 4, 5])],
   'list-number': [draw([0, 1, 2])],
+  'list-todo': [draw([3])],
   lock: [slide(0, -1, [1])],
   map: [squeeze('X', 0.88)],
   megaphone: [swing([3, 11], -10)],

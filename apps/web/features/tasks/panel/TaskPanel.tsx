@@ -16,19 +16,18 @@ import { TellPerson } from './TellPerson';
 import { type OpenTask, useOpenTask } from './use-open-task';
 
 interface TaskPanelProps {
+  readonly open: boolean;
   /** The to-do in view; `null` while none is. */
   readonly id: string | null;
   readonly onClose: () => void;
 }
 
 /** One to-do beside the list: all of it can be changed, and everybody who sees it can write to it. */
-export function TaskPanel({ id, onClose }: TaskPanelProps) {
+export function TaskPanel({ open, id, onClose }: TaskPanelProps) {
   const [last, setLast] = useState(id);
   // The last one stays drawn while the panel goes out.
   if (id !== null && id !== last) setLast(id);
-  return last === null ? null : (
-    <Opened key={last} id={last} isOpen={id !== null} onClose={onClose} />
-  );
+  return last === null ? null : <Opened key={last} id={last} isOpen={open} onClose={onClose} />;
 }
 
 interface OpenedProps {

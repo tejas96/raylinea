@@ -17,11 +17,9 @@ export function usePicture(id: string | null | undefined): string | undefined {
 
 /** What the person can do about themselves from any page; the menu and the search show the same. */
 export function useOwnActs({
-  keys,
   tour,
   actAs,
 }: {
-  readonly keys: () => void;
   readonly tour: () => void;
   /** Opens the list of people to work as. */
   readonly actAs: () => void;
@@ -80,8 +78,8 @@ export function useOwnActs({
           },
         ]
       : []),
-    { key: 'tour', label: t('home.showMe'), finds: t('find.tour'), glyph: 'info', act: tour },
-    { key: 'keys', label: t('shell.keys'), finds: t('find.keys'), glyph: 'keyboard', act: keys },
+    { key: 'tour', label: t('home.showMe'), finds: t('find.tour'), glyph: 'map', act: tour },
+    { key: 'help', label: t('help.title'), glyph: 'info', act: () => go('/help'), isPage: true },
     {
       key: 'sign-out',
       finds: t('find.signOut'),

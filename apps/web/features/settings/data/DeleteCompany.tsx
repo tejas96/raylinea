@@ -17,7 +17,7 @@ export function DeleteCompany({ name }: { name: string }) {
   const format = useFormat();
   const toast = useToast();
   const remove = useDeleteCompany();
-  const time = useLogTime();
+  const { time, isLaw } = useLogTime();
   const [isOpen, setOpen] = useState(false);
   const [typed, setTyped] = useState('');
   const open = (isOpening: boolean) => {
@@ -54,7 +54,7 @@ export function DeleteCompany({ name }: { name: string }) {
           onSubmit={(event) => void send(event)}
         >
           <Text>{t('settings.deleteAll', { days })}</Text>
-          <Text>{t('settings.deleteLaw', { time })}</Text>
+          <Text>{isLaw ? t('settings.deleteLaw', { time }) : t('settings.deleteGeneral')}</Text>
           <DownloadRow />
           <Input
             label={t('settings.deleteType', { name })}

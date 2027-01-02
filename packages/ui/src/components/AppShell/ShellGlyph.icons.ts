@@ -103,6 +103,7 @@ export const SHELL_GLYPHS = {
   'link-off': Lucide.UnlinkIcon,
   'list-bullet': Lucide.ListIcon,
   'list-number': Lucide.ListOrderedIcon,
+  'list-todo': Lucide.ListTodoIcon,
   lock: Lucide.LockIcon,
   map: Lucide.MapIcon,
   megaphone: Lucide.MegaphoneIcon,

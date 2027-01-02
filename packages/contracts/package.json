@@ -3,7 +3,8 @@
   "version": "0.0.1",
   "private": true,
   "sideEffects": [
-    "./dist/common.js"
+    "./dist/common.js",
+    "./dist/esm/common.js"
   ],
   "description": "ts-rest + Zod 3 contracts — the API review surface. Edited BEFORE any endpoint or client.",
   "main": "./dist/index.js",
@@ -11,6 +12,7 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "module": "./dist/esm/index.js",
       "default": "./dist/index.js"
     },
     "./workflows": {
@@ -19,7 +21,7 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.esm.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "openapi": "node dist/scripts/emit-openapi.js"
   },

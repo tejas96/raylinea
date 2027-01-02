@@ -3,6 +3,7 @@ import type { NumberSeries, NumberSeriesChange } from '@raylinea/contracts';
 import {
   ALL_NUMBER_KINDS,
   areNumbersAlike,
+  type CompanyMarket,
   changesBetween,
   dayAt,
   isTaxPaper,
@@ -37,9 +38,8 @@ import {
 } from './number.repository';
 
 /** Whose papers are numbered. An `Actor` is one; a job takes the same from the company. */
-export interface NumberOwner {
+export interface NumberOwner extends CompanyMarket {
   readonly companyId: string;
-  readonly marketCode: string;
 }
 
 export interface GivenNumber {
@@ -74,8 +74,9 @@ export class NumberService {
    * `const nextNumber = await this.numbers.giver(actor)`, then `nextNumber(tx, 'invoice')`. A paper that is
    * not written after all gives its number back with the transaction: no gap, no double.
    */
-  async giver({ companyId, marketCode }: NumberOwner): Promise<NextNumber> {
-    const pack = await this.packOf(marketCode);
+  async giver(owner: NumberOwner): Promise<NextNumber> {
+    const { companyId } = owner;
+    const pack = await this.markets.packFor(owner);
     return async (tx, kind) => {
       await lockNumbers(tx, companyId);
       const year = await yearNow(tx, companyId, pack);
@@ -86,7 +87,7 @@ export class NumberService {
   }
 
   async list(actor: Actor): Promise<NumberSeries[]> {
-    const pack = await this.packOf(actor.marketCode);
+    const pack = await this.markets.packFor(actor);
     return this.db.read(actor.companyId, async (tx) => {
       const standings = await standingsOf(tx, actor.companyId, pack);
       const by = standings.map(({ stored }) => stored?.updatedBy ?? null);
@@ -97,7 +98,7 @@ export class NumberService {
 
   async change(actor: Actor, kind: NumberKind, sent: NumberSeriesChange): Promise<NumberSeries> {
     const { companyId } = actor;
-    const pack = await this.packOf(actor.marketCode);
+    const pack = await this.markets.packFor(actor);
     return this.db.write(companyId, async (tx) => {
       await lockNumbers(tx, companyId);
       const standings = await standingsOf(tx, companyId, pack);
@@ -146,12 +147,6 @@ export class NumberService {
     const rule = isTaxPaper(kind) ? pack.company.invoiceNumber : null;
     const problem = numberFormatProblem(format, { running: last + 1, year }, rule);
     if (problem !== null) refusePattern(problem);
-  }
-
-  private async packOf(marketCode: string): Promise<MarketPack> {
-    const market = await this.markets.packOf(marketCode);
-    if (market === null) throw new Error(`the market ${marketCode} of a company has no pack`);
-    return market.pack;
   }
 }
 

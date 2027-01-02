@@ -21,6 +21,8 @@ export function AddressFields({ value, onChange, rules, isResting }: AddressFiel
   const regions = useRegions();
   const { market, address } = rules.pack;
   const problems = isResting ? rules.addressProblems(value) : [];
+  // A form of free lines: each is typed as wide as it is printed.
+  const isOfLines = address.printed.length === address.parts.length;
   const set = (part: string, typed: string) => onChange({ ...value, [part]: typed });
   const nameOf = ({ name, label, isRequired }: AddressPart) => {
     const said = marketWords(label, `market.${market}.address.${name}`);
@@ -37,7 +39,7 @@ export function AddressFields({ value, onChange, rules, isResting }: AddressFiel
       {address.parts
         .filter(({ isAsked }) => isAsked)
         .map((part, at) => (
-          <div key={part.name} className={at === 0 ? 'sm:col-span-2' : undefined}>
+          <div key={part.name} className={at === 0 || isOfLines ? 'md:col-span-2' : undefined}>
             {part.kind === 'region' ? (
               <Combobox
                 label={nameOf(part)}

@@ -1,7 +1,13 @@
-import { PACK_KEYS, type PackKey } from '@raylinea/domain';
+import {
+  DATE_FORMS,
+  OWN_TAX_NAME_MAX,
+  PACK_KEYS,
+  type PackKey,
+  WHOLE_RATE,
+} from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
-import { currencyCodeSchema } from './common';
+import { currencyCodeSchema, extensibleEnum } from './common';
 import { baseError, errorEnvelope } from './error';
 
 const c = initContract();
@@ -11,6 +17,23 @@ const c = initContract();
  * published pack may be read, because a pack is platform reference data with no tenant fact in it.
  */
 export const marketCodeSchema = z.string().regex(/^[A-Z]{2}$/, 'two upper-case letters');
+
+const taxNameSchema = z.string().trim().min(1).max(OWN_TAX_NAME_MAX).nullable();
+const taxRateSchema = z.number().int().min(0).max(WHOLE_RATE).nullable();
+
+/** What a company under the general pack says itself (`OwnRules` of `domain`), as it is sent. */
+export const ownRulesSchema = z.object({
+  countryCode: marketCodeSchema,
+  currencyCode: currencyCodeSchema,
+  /** `null`: it gave none. */
+  taxName: taxNameSchema,
+  /** In basis points; `null`, which is not zero, while nobody said it. */
+  taxRate: taxRateSchema,
+  dateForm: z.enum(DATE_FORMS),
+});
+
+/** The same as it is answered. */
+export const ownRulesReadSchema = ownRulesSchema.extend({ dateForm: extensibleEnum(DATE_FORMS) });
 
 /**
  * One key as the wire carries it: an OPAQUE value. The interiors are validated
@@ -48,7 +71,10 @@ const marketSchema = z.object({
   /** In English; the reader's word is `market.<code>.name`. */
   name: z.string(),
   currencyCode: currencyCodeSchema,
+  /** Empty for the general pack: a number is then written with its `+`. */
   dialCode: z.string(),
+  /** The pack for every country without one of its own. */
+  isGeneral: z.boolean(),
   timeZone: z.string(),
   /** The languages its people are offered first, the usual one on top. */
   languages: z.array(z.string()),
@@ -69,6 +95,8 @@ export const marketPackContract = c.router({
     method: 'GET',
     path: '/market-packs/:marketCode',
     pathParams: z.object({ marketCode: marketCodeSchema }),
+    /** Of the general pack, the countries without this one are left out: a company needs its own alone. */
+    query: z.object({ country: marketCodeSchema.optional() }),
     summary: 'The current published version of one market pack',
     responses: {
       200: marketPackReadSchema,

@@ -3,8 +3,10 @@ import { useT } from '@raylinea/i18n/react';
 import { motion } from 'motion/react';
 import type { MouseEvent } from 'react';
 import { isPlainPress } from '../../primitives/plain-press';
+import { cn } from '../../shadcn/cn';
 import { TableCell } from '../../shadcn/table';
 import { Menu } from '../Menu/Menu';
+import { foldedOf } from './DataTable.logic';
 import type { DataTableProps } from './DataTable.types';
 
 type DataTableRowProps<Row> = Pick<DataTableProps<Row>, 'name' | 'columns' | 'onOpen' | 'acts'> & {
@@ -35,25 +37,37 @@ export function DataTableRow<Row>({ row, name, columns, onOpen, acts }: DataTabl
         if (event.currentTarget.contains(event.target as Node) && isRowPress(event)) onOpen(row);
       }}
     >
-      <TableCell pin="start" scope="row">
+      <TableCell
+        pin="start"
+        scope="row"
+        className={cn(columns.some(({ folds }) => folds !== undefined) && 'max-xl:py-2')}
+      >
         <span className="flex min-w-0 items-center gap-3">
           {name.mark === undefined ? null : <span className="shrink-0">{name.mark(row)}</span>}
-          <a
-            href={name.href(row)}
-            data-cut=""
-            className="min-w-0 truncate rounded-xs text-sm font-medium text-foreground no-underline hover:underline"
-            onClick={(event) => {
-              if (!isPlainPress(event)) return;
-              event.preventDefault();
-              onOpen(row);
-            }}
-          >
-            {said}
-          </a>
+          <span className="flex min-w-0 flex-col">
+            <a
+              href={name.href(row)}
+              data-cut=""
+              className="truncate rounded-xs text-sm font-medium text-foreground no-underline hover:underline"
+              onClick={(event) => {
+                if (!isPlainPress(event)) return;
+                event.preventDefault();
+                onOpen(row);
+              }}
+            >
+              {said}
+            </a>
+            <Folded row={row} columns={columns} />
+          </span>
         </span>
       </TableCell>
       {columns.map((column) => (
-        <TableCell key={column.key} end={column.figure} data-cut="">
+        <TableCell
+          key={column.key}
+          end={column.figure}
+          data-cut=""
+          className={foldedOf(column)?.column}
+        >
           {column.cell(row)}
         </TableCell>
       ))}
@@ -64,4 +78,20 @@ export function DataTableRow<Row>({ row, name, columns, onOpen, acts }: DataTabl
       )}
     </motion.tr>
   );
+}
+
+/** The facts whose columns a narrow window has no room for. */
+function Folded<Row>({ row, columns }: Pick<DataTableRowProps<Row>, 'row' | 'columns'>) {
+  return columns.map((column) => {
+    const folded = foldedOf(column);
+    return folded === null ? null : (
+      <span
+        key={column.key}
+        data-cut=""
+        className={cn('truncate text-xs text-muted-foreground', folded.under)}
+      >
+        {column.cell(row)}
+      </span>
+    );
+  });
 }

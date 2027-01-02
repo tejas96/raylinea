@@ -1,7 +1,7 @@
 import { Text } from '../../primitives/Text';
 import { Button } from '../Button';
 import { TextLink } from '../TextLink';
-import { EmptyLine } from '../WayLine';
+import { EmptyLine, RestLine } from '../WayLine';
 import type { FirstPageProps, NextAct, NextStepProps } from './NextStep.types';
 
 /**
@@ -52,7 +52,7 @@ function Act({ act, variant }: { act: NextAct; variant: 'primary' | 'ghost' }) {
 export function FirstPage({ at, ...step }: FirstPageProps) {
   return (
     <div className="flex flex-col gap-12 pt-6">
-      {at === undefined ? null : <EmptyLine at={at} />}
+      {at === undefined ? <RestLine of="empty" /> : <EmptyLine at={at} />}
       <NextStep {...step} />
     </div>
   );

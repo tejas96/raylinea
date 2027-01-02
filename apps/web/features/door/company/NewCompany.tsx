@@ -1,16 +1,16 @@
 'use client';
-import type { Me } from '@raylinea/contracts';
-import { useCreateCompany, useLikelyMarket } from '@raylinea/data/react';
+import type { MarketChoice, Me } from '@raylinea/contracts';
+import { useCountries, useCreateCompany } from '@raylinea/data/react';
 import { COMPANY_NAME_MAX } from '@raylinea/domain';
 import { useReader, useRich } from '@raylinea/i18n/react';
-import { Button, Input, Select, TextAct } from '@raylinea/ui';
+import { Button, Input, TextAct } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { AppLink, Failure, useCheck, useMarketName, useSignOut } from '../../shared';
+import { AppLink, CountryChoice, Failure, useCheck, useSignOut } from '../../shared';
+import { ClosedPlaces } from '../ClosedPlaces';
 import { ForPerson } from '../DoorGate';
 import { DoorPage } from '../DoorPage';
 import { usePanel } from '../panel-context';
-import { ClosedPlaces } from './ClosedPlaces';
 import { CountrySets } from './CountrySets';
 
 export function NewCompany() {
@@ -50,19 +50,20 @@ function NotYou({ me }: { me: Me }) {
 
 function NewCompanyForm({ me }: { me: Me }) {
   const { t } = useReader();
-  const nameOf = useMarketName();
   const { replace } = useRouter();
-  const { markets, here } = useLikelyMarket();
+  const countries = useCountries();
+  const { here, startIn } = countries;
   const [name, setName] = useState('');
-  const [chosen, setChosen] = useState<string | null>(null);
-  const marketCode = chosen ?? here?.marketCode ?? null;
+  // Emptied by hand it stays empty, and the guess does not come back.
+  const [chosen, setChosen] = useState<MarketChoice | null | undefined>(undefined);
+  const choice = chosen === undefined && here !== null ? startIn(here.code) : (chosen ?? null);
   const create = useCreateCompany();
   const check = useCheck<'name' | 'country'>();
-  usePanel(name.trim() !== '' && marketCode !== null);
+  usePanel(name.trim() !== '' && choice !== null);
 
   const send = async (): Promise<void> => {
-    if (marketCode === null) return;
-    const answer = await create.run({ name: name.trim(), marketCode });
+    if (choice === null) return;
+    const answer = await create.run({ ...choice, name: name.trim() });
     if (answer.kind === 'done') replace('/');
   };
 
@@ -72,7 +73,7 @@ function NewCompanyForm({ me }: { me: Me }) {
       onSend={() => {
         const passes = check.passes([
           ['name', name.trim() === '' ? t('door.companyNameMissing') : null],
-          ['country', marketCode === null ? t('door.countryMissing') : null],
+          ['country', choice === null ? t('door.countryMissing') : null],
         ]);
         if (passes) void send();
       }}
@@ -87,14 +88,13 @@ function NewCompanyForm({ me }: { me: Me }) {
         {...check.field('name', setName, true)}
       />
       <div className="flex flex-col gap-(--sp-1)">
-        <Select
+        <CountryChoice
           label={t('door.country')}
-          value={marketCode ?? undefined}
-          placeholder={t('door.chooseCountry')}
+          countries={countries}
+          value={choice}
           {...check.field('country', setChosen)}
-          options={markets.map((market) => ({ value: market.marketCode, label: nameOf(market) }))}
         />
-        <CountrySets marketCode={marketCode} />
+        {choice?.own === undefined ? <CountrySets marketCode={choice?.marketCode ?? null} /> : null}
       </div>
       <Failure of={create.failure} />
       <Button submits size="lg" fullWidth loading={create.pending}>

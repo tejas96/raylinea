@@ -17,6 +17,7 @@ export * from './address';
 export * from './channels';
 export * from './company';
 export * from './conditions';
+export * from './countries';
 export * from './events';
 export * from './facts';
 export * from './files';

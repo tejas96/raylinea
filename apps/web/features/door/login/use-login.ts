@@ -17,7 +17,8 @@ function lacksCountry(typed: string): boolean {
 
 /** One field for both ways to sign in. A number without its country takes the one shown beside it. */
 export function useLogin(start = '') {
-  const { markets, here } = useLikelyMarket();
+  const { markets: all, here } = useLikelyMarket();
+  const markets = all.filter(({ isGeneral }) => !isGeneral);
   const [typed, setTyped] = useState(start);
   const [chosen, setChosen] = useState<string | null>(null);
   const needsCountry = markets.length > 0 && lacksCountry(typed);

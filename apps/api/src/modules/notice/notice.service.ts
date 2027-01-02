@@ -15,7 +15,7 @@ import {
   markRead,
   type NoticeRow,
   type NoticeScope,
-  readMarketCode,
+  readMarket,
   readReaders,
 } from './notice.repository';
 
@@ -63,7 +63,7 @@ export class NoticeService implements OnApplicationBootstrap {
 
   private async write(event: StoredEvent): Promise<void> {
     const mails = await this.db.write(event.tenantId, async (tx) => {
-      const wanted: Omit<NoticeMailWanted, 'marketCode'>[] = [];
+      const wanted: Omit<NoticeMailWanted, 'market'>[] = [];
       for (const rule of this.rules.of(event.type)) {
         const readers = await this.readersOf(tx, event, await rule.to(event, tx));
         const added = await addNotices(
@@ -91,8 +91,8 @@ export class NoticeService implements OnApplicationBootstrap {
         }
       }
       if (wanted.length === 0) return [];
-      const marketCode = await readMarketCode(tx, event.tenantId);
-      return marketCode === null ? [] : wanted.map((each) => ({ ...each, marketCode }));
+      const market = await readMarket(tx, event.tenantId);
+      return market === null ? [] : wanted.map((each) => ({ ...each, market }));
     });
     for (const mail of mails) await this.mail.send(mail);
   }

@@ -3,6 +3,7 @@ import { IN_MARKET } from '../../market/code';
 
 export const IN_FORMATS: FormatPack = {
   id: IN_MARKET,
+  isGeneral: false,
   name: { en: 'India' },
   /** `en-IN` groups `4,52,471`; the `latn` pin keeps Latin digits whatever tag a pack is authored with. */
   locale: withLatinDigits('en-IN'),

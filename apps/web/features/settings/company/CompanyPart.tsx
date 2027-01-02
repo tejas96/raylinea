@@ -16,6 +16,7 @@ import { SavedLine } from '../SavedLine';
 import { CompanyAddress, CompanyContact, CompanyNames } from './CompanyFields';
 import { CompanyNumbers } from './CompanyNumbers';
 import { CompanyPaper } from './CompanyPaper';
+import { CompanyTax } from './CompanyTax';
 import { CompanyWays } from './CompanyWays';
 import { Registrations } from './Registrations';
 import { useCompanyForm } from './use-company-form';
@@ -71,6 +72,9 @@ function CompanyDetails({ company, rules }: CompanyDetailsProps) {
       {mayEdit ? <CompanyNames value={value} set={set} wrong={wrong} /> : null}
       {can('company.numbers') ? (
         <>
+          {company.countryCode === null ? null : (
+            <CompanyTax value={value} set={set} countryCode={company.countryCode} />
+          )}
           <CompanyNumbers
             value={value}
             set={set}

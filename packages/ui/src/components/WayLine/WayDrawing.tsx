@@ -1,6 +1,5 @@
 import type { PlantState, WayPart } from '@raylinea/domain';
-import { theme } from '@raylinea/theme';
-import { animate, motion, useMotionValue, useTransform } from 'motion/react';
+import { motion, useMotionValue, useTransform } from 'motion/react';
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '../../primitives/use-reduced-motion';
 import { cn } from '../../shadcn/cn';
@@ -15,19 +14,18 @@ import {
   sunOf,
   type WayBox,
 } from './WayLine.shapes';
+import type { walkTo } from './walk';
 
 interface WayDrawingProps {
   box: WayBox;
   width: number;
-  /** `null`: all jobs together, so no roof stands anywhere. */
+  /** `null`: no one job, so no roof stands anywhere. */
   at: WayPart | null;
   plant: PlantState;
   isLost?: boolean;
   /** Nothing of it is done: the line of a page that is still empty. */
   isEmpty?: boolean;
 }
-
-const SECOND_MS = 1_000;
 
 /** The roof goes to its new place, and its ink is drawn behind it. */
 function useWalk(start: number): ReturnType<typeof useMotionValue<number>> {
@@ -41,11 +39,19 @@ function useWalk(start: number): ReturnType<typeof useMotionValue<number>> {
       place.set(start);
       return;
     }
-    const walk = animate(place, start, {
-      duration: theme.motion.durations.data / SECOND_MS,
-      ease: [...theme.motion.easings['in-out']],
-    });
-    return () => walk.stop();
+    let walk: ReturnType<typeof walkTo> | null = null;
+    let isOver = false;
+    // The line stands still on most pages, so what moves it is not in them.
+    import('./walk').then(
+      (file) => {
+        if (!isOver) walk = file.walkTo(place, start);
+      },
+      () => place.set(start),
+    );
+    return () => {
+      isOver = true;
+      walk?.stop();
+    };
   }, [place, start, calm]);
   return place;
 }
@@ -73,7 +79,7 @@ export function WayDrawing({ box, width, at, plant, isLost, isEmpty }: WayDrawin
       {at === null ? (
         <path
           d={`M${box.stroke / 2} ${y}L${width - box.stroke / 2} ${y}`}
-          className="stroke-chosen"
+          className={isEmpty === true ? 'stroke-input' : 'stroke-chosen'}
         />
       ) : isLost === true ? (
         <path d={lostPath(box, start)} className="stroke-chosen" />

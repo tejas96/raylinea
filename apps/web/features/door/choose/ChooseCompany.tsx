@@ -5,9 +5,9 @@ import { useReader } from '@raylinea/i18n/react';
 import { ListRow, ShellGlyph } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
 import { AppLink, Failure, useRoleName } from '../../shared';
+import { ClosedPlaces } from '../ClosedPlaces';
 import { ForPerson } from '../DoorGate';
 import { DoorPage } from '../DoorPage';
-import { ClosedPlaces } from './ClosedPlaces';
 
 export function ChooseCompany() {
   return <ForPerson at="/choose-company">{(me) => <Companies me={me} />}</ForPerson>;

@@ -11,6 +11,7 @@ import {
   FLOAT_PLACE,
   FLOAT_ROW,
 } from './float';
+import { SELECT_FIELD, SELECT_MARK } from './select-field';
 
 /** Base UI's select, moved by Animate UI: the list grows out of its field and the value rolls over. */
 export const Select = SelectPrimitive.Root;
@@ -26,14 +27,11 @@ export function SelectTrigger({
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
-      className={cn(
-        'group flex h-control w-full shrink-0 cursor-pointer items-center justify-between gap-3 px-3 text-start text-field text-foreground off:cursor-not-allowed data-placeholder:not-off:text-placeholder',
-        className,
-      )}
+      className={cn(SELECT_FIELD, className)}
       {...props}
     >
       <span className="min-w-0 truncate">{children}</span>
-      <SelectPrimitive.Icon className="inline-flex shrink-0 text-muted-foreground transition-[rotate] duration-(--dur-standard) group-data-popup-open:rotate-180 motion-reduce:transition-none">
+      <SelectPrimitive.Icon className={SELECT_MARK}>
         <ShellGlyph name="chevron" size="sm" tone="current" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>

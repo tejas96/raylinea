@@ -1,7 +1,8 @@
 'use client';
 import { useAccess } from '@raylinea/data/react';
-import { useInvite } from '../../shared';
-import { InvitePanel } from './InvitePanel';
+import { later, useInvite } from '../../shared';
+
+const InvitePanel = later(() => import('./InvitePanel').then((file) => file.InvitePanel));
 
 /** The invite over whatever page is open: whoever asks a person in does not lose the page they are on. */
 export function InviteOver() {

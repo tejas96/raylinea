@@ -71,12 +71,13 @@ export function TeamList({ onInvite }: { onInvite: () => void }) {
               key: 'role',
               head: t('field.role'),
               width: 'middle',
+              folds: 'middle',
               cell: ({ role, waitsSince }) =>
                 waitsSince === null
                   ? roleName(role)
                   : t('team.roleWaits', { role: roleName(role) }),
             },
-            { key: 'login', head: t('team.login'), width: 'wide', cell: loginOf },
+            { key: 'login', head: t('team.login'), width: 'wide', folds: 'middle', cell: loginOf },
             ...(can('team.manage')
               ? [
                   {
@@ -84,6 +85,7 @@ export function TeamList({ onInvite }: { onInvite: () => void }) {
                     head: t('team.lastSeen'),
                     sorts: 'down' as const,
                     width: 'middle' as const,
+                    folds: 'phone' as const,
                     cell: ({ lastSeenAt }: Member) =>
                       lastSeenAt === null ? t('team.neverSeen') : momentOf(lastSeenAt),
                   },

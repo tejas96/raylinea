@@ -5,9 +5,10 @@ import { useT } from '@raylinea/i18n/react';
 import { useToast } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useLeave } from '../../shared';
+import { later, useLeave } from '../../shared';
 import { useElsewhereWords } from './elsewhere-words';
-import { SignInAgain } from './SignInAgain';
+
+const SignInAgain = later(() => import('./SignInAgain').then((file) => file.SignInAgain));
 
 const MESSAGE = 'elsewhere';
 

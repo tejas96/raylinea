@@ -1,5 +1,5 @@
 'use client';
-import { useIsOnline, useSettled } from '@raylinea/data/react';
+import { useElsewhere, useIsOnline, useSettled } from '@raylinea/data/react';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { type Draft, type DraftOptions, useDraft } from './use-draft';
 import { type ChangeAct, type Sending, useSending } from './use-sending';
@@ -53,12 +53,13 @@ export function useAutosave<T extends object>({
   const sending = useSending({ draft, version, canSave, change });
   const { save } = sending;
   const isOnline = useIsOnline();
+  const isSignedIn = useElsewhere() === null;
   useLayoutEffect(() => {
     saveNow.current = save;
   }, [save]);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: back on the net, what waited goes out by itself
+  // biome-ignore lint/correctness/useExhaustiveDependencies: back on the net or signed in again, what waited goes out by itself
   useEffect(() => {
     if (isResting && isDirty && canSave && !isAsked) void save();
-  }, [isResting, isDirty, canSave, isAsked, save, isOnline]);
+  }, [isResting, isDirty, canSave, isAsked, save, isOnline, isSignedIn]);
   return { value, changes, isDirty, set, isResting, ...sending };
 }

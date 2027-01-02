@@ -1,4 +1,4 @@
-import type { UiLanguage } from './languages';
+import { type UiLanguage, type WholeLanguage, wholeLanguageOf } from './languages';
 
 /** An hour and the one after the last, both on a clock of 24. */
 type Hours = readonly [from: number, to: number];
@@ -105,7 +105,7 @@ const ENGLISH_ENDS: Readonly<Record<number, string>> = { 1: 'st', 2: 'nd', 3: 'r
 const englishDay = (day: number) =>
   `${day}${TEENS.includes(day) ? 'th' : (ENGLISH_ENDS[day % 10] ?? 'th')}`;
 
-const SPOKEN: Readonly<Record<UiLanguage, SpokenDays>> = {
+const SPOKEN: Readonly<Record<WholeLanguage, SpokenDays>> = {
   en: {
     near: { 'day after tomorrow': 2, 'the day after tomorrow': 2, tmrw: 1, tmr: 1, tonight: 0 },
     // "sat" and "sun" are more often a verb and the sun.
@@ -191,7 +191,7 @@ const SPOKEN: Readonly<Record<UiLanguage, SpokenDays>> = {
 
 /** The reader's own language first; the others of the market are typed into the same line. */
 export function spokenDaysOf(languages: readonly UiLanguage[]): SpokenDays {
-  return [...new Set(languages)]
+  return [...new Set(languages.map(wholeLanguageOf))]
     .map((language) => SPOKEN[language])
     .reduceRight((others, own) => joined(others, own));
 }

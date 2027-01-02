@@ -32,7 +32,10 @@ export function packLabels(pack: MarketPack): Labels {
       ({ format }) => format,
     ),
     ...named(
-      identity.registrations,
+      [
+        ...[...tax.registrationTypes, ...identity.companyNumbers].filter(({ isWord }) => isWord),
+        ...identity.registrations,
+      ],
       ({ type }) => `market.${type}.name`,
       ({ name }) => name,
     ),

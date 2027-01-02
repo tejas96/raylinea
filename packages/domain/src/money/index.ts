@@ -12,6 +12,7 @@ export {
   type Share,
   shareOfBasisPoints,
   shareTextOf,
+  WHOLE_RATE,
 } from './basis-points';
 
 export {

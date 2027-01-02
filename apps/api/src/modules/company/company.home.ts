@@ -34,16 +34,12 @@ export class CompanyHome implements OnModuleInit {
   }
 
   /** Every part that the market puts on a paper, and the tax number or the word that there is none. */
-  private async hasAddress(tx: CompanyTx, { companyId, marketCode }: Actor): Promise<boolean> {
-    const [{ address, taxRegistrations, hasNoTaxNumber }, market] = await Promise.all([
-      readProfile(tx, companyId),
-      this.markets.packOf(marketCode),
+  private async hasAddress(tx: CompanyTx, actor: Actor): Promise<boolean> {
+    const [{ address, taxRegistrations, hasNoTaxNumber }, pack] = await Promise.all([
+      readProfile(tx, actor.companyId),
+      this.markets.packFor(actor),
     ]);
     const isAnswered = hasNoTaxNumber || Object.keys(taxRegistrations).length > 0;
-    return (
-      isAnswered &&
-      market !== null &&
-      missingAddressParts(market.pack.address, address).length === 0
-    );
+    return isAnswered && missingAddressParts(pack.address, address).length === 0;
   }
 }

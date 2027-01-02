@@ -1,7 +1,7 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
 import { useChangeProfile, usePutAway } from '@raylinea/data/react';
-import { LANGUAGES, LIVE_LANGUAGES, MEASUREMENT_SYSTEMS } from '@raylinea/domain';
+import { LANGUAGES, MEASUREMENT_SYSTEMS } from '@raylinea/domain';
 import { useReader, useT } from '@raylinea/i18n/react';
 import { PageHead, SegmentedControl, Select, SettingRow, Switch, useFormat } from '@raylinea/ui';
 import { useLook, useMenuLook, useSayFailure } from '../../shared';
@@ -17,7 +17,7 @@ type Change = Parameters<ReturnType<typeof useChangeProfile>['run']>[0];
 
 /** One press each, kept at once: what changes is the page itself, so there is nothing to save. */
 export function LookPart({ me }: { me: Me }) {
-  const { t, language, setLanguage } = useReader();
+  const { t, language, languages, setLanguage } = useReader();
   const { look, choose } = useLook();
   const menu = useMenuLook();
   const format = useFormat();
@@ -33,11 +33,11 @@ export function LookPart({ me }: { me: Me }) {
           density="functional"
           value={language}
           onChange={(next) => {
-            const code = LIVE_LANGUAGES.find((each) => each === next);
+            const code = languages.find((each) => each === next);
             if (code !== undefined)
               setLanguage(code).catch((error) => sayFailure({ kind: 'failed', error }));
           }}
-          options={LIVE_LANGUAGES.map((code) => ({ value: code, label: LANGUAGES[code].name }))}
+          options={languages.map((code) => ({ value: code, label: LANGUAGES[code].name }))}
         />
       </SettingRow>
       <SettingRow name={t('me.screen')}>
@@ -91,7 +91,7 @@ export function LookPart({ me }: { me: Me }) {
   );
 }
 
-/** The small button of the to-dos in the corner of each page. The key for it stays. */
+/** The button of the to-dos in the bar over each page. The key for it stays. */
 function TaskButtonRow() {
   const t = useT();
   const { isAway, put, bring } = usePutAway();

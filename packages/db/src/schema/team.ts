@@ -1,4 +1,4 @@
-import type { MeasurementSystem, RolePreset } from '@raylinea/domain';
+import type { DateForm, MeasurementSystem, RolePreset } from '@raylinea/domain';
 import { isNotNull, sql } from 'drizzle-orm';
 import {
   boolean,
@@ -52,6 +52,11 @@ export const companyProfile = pgTable(
     logDays: integer('log_days').notNull(),
     /** `null` while the market's own money year counts. */
     moneyYearStartMonth: integer('money_year_start_month'),
+    /** With the next two: what a company under the general pack said itself. `null` is not known. */
+    taxName: text('tax_name'),
+    /** In basis points. */
+    taxRate: integer('tax_rate'),
+    dateForm: text('date_form').$type<DateForm>(),
     deleteAfter: at('delete_after'),
     version: integer('version').notNull(),
     updatedAt: at('updated_at').notNull(),

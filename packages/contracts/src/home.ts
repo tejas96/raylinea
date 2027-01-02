@@ -8,8 +8,9 @@ import {
 } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
-import { extensibleEnum, MAX_PAGE_LIMIT, uuidSchema } from './common';
+import { extensibleEnum, uuidSchema } from './common';
 import { signedInRefusals } from './error';
+import { MAX_PAGE_LIMIT } from './page-size';
 
 const c = initContract();
 

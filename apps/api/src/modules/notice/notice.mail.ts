@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { formatDate, isUiLanguage, UI_SOURCE_LOCALE } from '@raylinea/domain';
+import { type CompanyMarket, formatDate, isUiLanguage, UI_SOURCE_LOCALE } from '@raylinea/domain';
 import { createTranslator, noticeText } from '@raylinea/i18n';
 import { MAILER, type Mailer } from '../../common/mail/mail.port';
 import { webLink } from '../../common/web-links';
@@ -10,8 +10,8 @@ import type { NoticeRow } from './notice.repository';
 export interface NoticeMailWanted {
   readonly notice: NoticeRow;
   readonly personId: string;
-  /** The company's market: a mail writes a day as the bell does. */
-  readonly marketCode: string;
+  /** The company's: a mail writes a day as the bell does. */
+  readonly market: CompanyMarket;
 }
 
 /** The page of the web app that a notice is about. */
@@ -31,14 +31,12 @@ export class NoticeMail {
     @Inject(MarketPackService) private readonly markets: MarketPackService,
   ) {}
 
-  async send({ notice, personId, marketCode }: NoticeMailWanted): Promise<void> {
+  async send({ notice, personId, market }: NoticeMailWanted): Promise<void> {
     if (!this.mailer.isSet) return;
     const person = await this.accounts.byId(personId);
     if (person?.email == null) return;
     const language = isUiLanguage(person.language) ? person.language : UI_SOURCE_LOCALE;
-    const market = await this.markets.packOf(marketCode);
-    if (market === null) throw new Error(`no pack is published for ${marketCode}`);
-    const { formats } = market.pack;
+    const { formats } = await this.markets.packFor(market);
     const { t, ...written } = await createTranslator(language, formats);
     const sentence = noticeText(t, {
       kind: notice.kind,

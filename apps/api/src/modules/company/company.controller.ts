@@ -44,7 +44,7 @@ export class CompanyController {
       }),
       changeMarket: async ({ body }) => ({
         status: 200,
-        body: await this.companies.changeMarket(actorOf(req), body.marketCode),
+        body: await this.companies.changeMarket(actorOf(req), body),
       }),
       download: async () => ({ status: 200, body: await this.downloads.state(actorOf(req)) }),
       askDownload: async () => ({ status: 200, body: await this.downloads.ask(actorOf(req)) }),

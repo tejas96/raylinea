@@ -66,6 +66,7 @@ export {
   LinkIcon,
   ListIcon,
   ListOrderedIcon,
+  ListTodoIcon,
   LocateFixedIcon,
   LockIcon,
   LogOutIcon,

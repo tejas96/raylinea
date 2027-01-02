@@ -7,7 +7,7 @@ import type { ShellGlyphName } from '@raylinea/ui';
 import { useMoment } from '../../shared';
 
 const GLYPHS: Readonly<Record<NoticeKind, ShellGlyphName>> = {
-  'task.given': 'check',
+  'task.given': 'list-todo',
   'task.due': 'clock',
   'task.givenDue': 'clock',
   'task.teamDue': 'clock',

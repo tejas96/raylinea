@@ -1,0 +1,108 @@
+{
+  "event": {
+    "auth.deletionCancelled": "Deletion of the own account canceled",
+    "company.deletionCancelled": "Deletion of the company canceled",
+    "company.registrationAdded": "License added",
+    "company.registrationChanged": "License changed",
+    "company.registrationEnding": "License runs out soon",
+    "company.registrationRemoved": "License removed"
+  },
+  "fact": {
+    "company.postCode": "ZIP code of the company"
+  },
+  "field": {
+    "colour": "Color",
+    "moneyYearStartMonth": "Fiscal year starts in",
+    "registration": "License"
+  },
+  "find": {
+    "look": "logo, color, colour, brand, paper, letterhead"
+  },
+  "help": {
+    "papersHow": "The logo and the color stand under “{look}”, the address and the tax number under “{company}”. The paper beside them shows at once what customers get.",
+    "rightsHow": "Each person has one role. It says which pages they see and what they may do: open it and check what fits. “{look}” shows you what they see."
+  },
+  "home": {
+    "step.look": "Logo and color",
+    "step.lookAct": "Add logo and color",
+    "step.lookDo": "Put your logo and your color on everything customers see."
+  },
+  "market": {
+    "ZZ_LICENSE.name": "License"
+  },
+  "me": {
+    "colour": "Color of the app",
+    "colourName.harbour": "Harbor",
+    "unitsMetric": "Meters"
+  },
+  "notice": {
+    "company.registrationEnding": "A license of {label} runs out soon. Last day: {day}. Number: {number}"
+  },
+  "noticeKind": {
+    "company.registrationEnding": "A license of the company runs out"
+  },
+  "numberRestart": {
+    "moneyYear": "Each fiscal year"
+  },
+  "roles": {
+    "givesToNobody": "Only to themselves. To stop that too, take the check above away.",
+    "pagesWhat": "A page without a check is not in the menu, and its address does not open.",
+    "tickAll": "Check all of it",
+    "wentToo": "More checks went with it"
+  },
+  "settings": {
+    "colourChoose": "Choose a color",
+    "colourNone": "Use no color",
+    "colourReady": "Colors that print well",
+    "licenceAdd": "Add a license",
+    "licenceChange": "Change the license",
+    "licenceGone": "The license is removed",
+    "licenceRemove": "Remove this license",
+    "licences": "Licenses and registrations",
+    "licencesNone": "None yet. With its last day here, a license that ends is never a surprise.",
+    "look": "Logo and color"
+  },
+  "units": {
+    "metric": "Meters"
+  },
+  "from": {
+    "event.auth.deletionCancelled": "LSAOhb",
+    "event.company.deletionCancelled": "2_2R26",
+    "event.company.registrationAdded": "lGRRy2",
+    "event.company.registrationChanged": "-KvxEY",
+    "event.company.registrationEnding": "Emi7c1",
+    "event.company.registrationRemoved": "gyEsuh",
+    "fact.company.postCode": "QLsY5-",
+    "field.colour": "Op36WN",
+    "field.moneyYearStartMonth": "95SePU",
+    "field.registration": "8-yOiA",
+    "find.look": "UJksjT",
+    "help.papersHow": "ypgnNd",
+    "help.rightsHow": "O8eV5c",
+    "home.step.look": "rnTCv5",
+    "home.step.lookAct": "TvPEcl",
+    "home.step.lookDo": "xlCy8P",
+    "market.ZZ_LICENSE.name": "8-yOiA",
+    "me.colour": "ExaBPb",
+    "me.colourName.harbour": "1xLSiw",
+    "me.unitsMetric": "HxUwHs",
+    "notice.company.registrationEnding": "r94rh3",
+    "noticeKind.company.registrationEnding": "J9CZvF",
+    "numberRestart.moneyYear": "kKoRTr",
+    "roles.givesToNobody": "5tkZdm",
+    "roles.pagesWhat": "_J8tU6",
+    "roles.tickAll": "Gcy30s",
+    "roles.wentToo": "wRsh4T",
+    "settings.colourChoose": "Z5nEZc",
+    "settings.colourNone": "oNSS49",
+    "settings.colourReady": "BwnEhR",
+    "settings.licenceAdd": "GoixM4",
+    "settings.licenceChange": "7QFqrF",
+    "settings.licenceGone": "R14RPT",
+    "settings.licenceRemove": "vN35jX",
+    "settings.licences": "ED74VB",
+    "settings.licencesNone": "AMamy-",
+    "settings.look": "rnTCv5",
+    "units.metric": "HxUwHs"
+  }
+}

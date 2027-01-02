@@ -3,7 +3,7 @@ import { useAccess } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { PageHead, PartsList, PartsPage, useWindowStep } from '@raylinea/ui';
 import { notFound } from 'next/navigation';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { GoTo, useGo } from '../shared';
 import { Page } from '../shell';
 import { BesideContext } from './beside';
@@ -39,7 +39,7 @@ export function SettingsPage({ path }: { path: readonly string[] }) {
   }
   const part = settingsParts.find(({ key }) => key === name);
   if (part === undefined) notFound();
-  const { Body, label, rights, shape, isForm = false } = part;
+  const { Body, label, rights, shape } = part;
   return (
     <Page
       title={opened ?? label(t)}
@@ -48,8 +48,6 @@ export function SettingsPage({ path }: { path: readonly string[] }) {
         ...(opened === null ? [] : [{ label: label(t), href: `/settings/${part.key}` }]),
       ]}
       right={rights}
-      // A role that is open is a page of switches, and the list of them is none.
-      isForm={isForm || (part.key === 'roles' && rest.length > 0)}
     >
       <PartsPage
         label={t('settings.parts')}
@@ -65,7 +63,10 @@ export function SettingsPage({ path }: { path: readonly string[] }) {
       >
         <BesideContext value={beside}>
           <OpenedContext value={setOpened}>
-            <Body key={part.key} path={rest} />
+            {/* While the next part comes, the last one stays. */}
+            <Suspense>
+              <Body key={part.key} path={rest} />
+            </Suspense>
           </OpenedContext>
         </BesideContext>
       </PartsPage>

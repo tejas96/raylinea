@@ -712,6 +712,14 @@
               "type": "string",
               "pattern": "^[A-Z]{2}$"
             }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
           }
         ],
         "responses": {
@@ -759,6 +767,9 @@
                       "nullable": true
                     },
                     "company": {
+                      "nullable": true
+                    },
+                    "countries": {
                       "nullable": true
                     },
                     "sources": {
@@ -1613,6 +1624,48 @@
                           "minLength": 3,
                           "maxLength": 3
                         },
+                        "own": {
+                          "type": "object",
+                          "properties": {
+                            "countryCode": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{2}$"
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 3
+                            },
+                            "taxName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 30,
+                              "nullable": true
+                            },
+                            "taxRate": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000,
+                              "nullable": true
+                            },
+                            "dateForm": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "dayFirst",
+                                "monthFirst",
+                                "yearFirst"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "countryCode",
+                            "currencyCode",
+                            "taxName",
+                            "taxRate",
+                            "dateForm"
+                          ],
+                          "nullable": true
+                        },
                         "timeZone": {
                           "type": "string"
                         },
@@ -1637,6 +1690,7 @@
                         "marketCode",
                         "packRevision",
                         "currencyCode",
+                        "own",
                         "timeZone",
                         "measurementSystem",
                         "deletesAt"
@@ -2563,6 +2617,48 @@
                                   "minLength": 3,
                                   "maxLength": 3
                                 },
+                                "own": {
+                                  "type": "object",
+                                  "properties": {
+                                    "countryCode": {
+                                      "type": "string",
+                                      "pattern": "^[A-Z]{2}$"
+                                    },
+                                    "currencyCode": {
+                                      "type": "string",
+                                      "minLength": 3,
+                                      "maxLength": 3
+                                    },
+                                    "taxName": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 30,
+                                      "nullable": true
+                                    },
+                                    "taxRate": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 10000,
+                                      "nullable": true
+                                    },
+                                    "dateForm": {
+                                      "type": "string",
+                                      "x-extensible-enum": [
+                                        "dayFirst",
+                                        "monthFirst",
+                                        "yearFirst"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "countryCode",
+                                    "currencyCode",
+                                    "taxName",
+                                    "taxRate",
+                                    "dateForm"
+                                  ],
+                                  "nullable": true
+                                },
                                 "timeZone": {
                                   "type": "string"
                                 },
@@ -2587,6 +2683,7 @@
                                 "marketCode",
                                 "packRevision",
                                 "currencyCode",
+                                "own",
                                 "timeZone",
                                 "measurementSystem",
                                 "deletesAt"
@@ -3602,6 +3699,48 @@
                               "minLength": 3,
                               "maxLength": 3
                             },
+                            "own": {
+                              "type": "object",
+                              "properties": {
+                                "countryCode": {
+                                  "type": "string",
+                                  "pattern": "^[A-Z]{2}$"
+                                },
+                                "currencyCode": {
+                                  "type": "string",
+                                  "minLength": 3,
+                                  "maxLength": 3
+                                },
+                                "taxName": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 30,
+                                  "nullable": true
+                                },
+                                "taxRate": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 10000,
+                                  "nullable": true
+                                },
+                                "dateForm": {
+                                  "type": "string",
+                                  "x-extensible-enum": [
+                                    "dayFirst",
+                                    "monthFirst",
+                                    "yearFirst"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "countryCode",
+                                "currencyCode",
+                                "taxName",
+                                "taxRate",
+                                "dateForm"
+                              ],
+                              "nullable": true
+                            },
                             "timeZone": {
                               "type": "string"
                             },
@@ -3626,6 +3765,7 @@
                             "marketCode",
                             "packRevision",
                             "currencyCode",
+                            "own",
                             "timeZone",
                             "measurementSystem",
                             "deletesAt"
@@ -5942,6 +6082,48 @@
                           "minLength": 3,
                           "maxLength": 3
                         },
+                        "own": {
+                          "type": "object",
+                          "properties": {
+                            "countryCode": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{2}$"
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 3
+                            },
+                            "taxName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 30,
+                              "nullable": true
+                            },
+                            "taxRate": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000,
+                              "nullable": true
+                            },
+                            "dateForm": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "dayFirst",
+                                "monthFirst",
+                                "yearFirst"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "countryCode",
+                            "currencyCode",
+                            "taxName",
+                            "taxRate",
+                            "dateForm"
+                          ],
+                          "nullable": true
+                        },
                         "timeZone": {
                           "type": "string"
                         },
@@ -5966,6 +6148,7 @@
                         "marketCode",
                         "packRevision",
                         "currencyCode",
+                        "own",
                         "timeZone",
                         "measurementSystem",
                         "deletesAt"
@@ -7963,6 +8146,48 @@
                           "minLength": 3,
                           "maxLength": 3
                         },
+                        "own": {
+                          "type": "object",
+                          "properties": {
+                            "countryCode": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{2}$"
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 3
+                            },
+                            "taxName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 30,
+                              "nullable": true
+                            },
+                            "taxRate": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000,
+                              "nullable": true
+                            },
+                            "dateForm": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "dayFirst",
+                                "monthFirst",
+                                "yearFirst"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "countryCode",
+                            "currencyCode",
+                            "taxName",
+                            "taxRate",
+                            "dateForm"
+                          ],
+                          "nullable": true
+                        },
                         "timeZone": {
                           "type": "string"
                         },
@@ -7987,6 +8212,7 @@
                         "marketCode",
                         "packRevision",
                         "currencyCode",
+                        "own",
                         "timeZone",
                         "measurementSystem",
                         "deletesAt"
@@ -9400,6 +9626,48 @@
                           "minLength": 3,
                           "maxLength": 3
                         },
+                        "own": {
+                          "type": "object",
+                          "properties": {
+                            "countryCode": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{2}$"
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 3
+                            },
+                            "taxName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 30,
+                              "nullable": true
+                            },
+                            "taxRate": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000,
+                              "nullable": true
+                            },
+                            "dateForm": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "dayFirst",
+                                "monthFirst",
+                                "yearFirst"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "countryCode",
+                            "currencyCode",
+                            "taxName",
+                            "taxRate",
+                            "dateForm"
+                          ],
+                          "nullable": true
+                        },
                         "timeZone": {
                           "type": "string"
                         },
@@ -9424,6 +9692,7 @@
                         "marketCode",
                         "packRevision",
                         "currencyCode",
+                        "own",
                         "timeZone",
                         "measurementSystem",
                         "deletesAt"
@@ -10436,6 +10705,48 @@
                           "minLength": 3,
                           "maxLength": 3
                         },
+                        "own": {
+                          "type": "object",
+                          "properties": {
+                            "countryCode": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{2}$"
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 3
+                            },
+                            "taxName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 30,
+                              "nullable": true
+                            },
+                            "taxRate": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000,
+                              "nullable": true
+                            },
+                            "dateForm": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "dayFirst",
+                                "monthFirst",
+                                "yearFirst"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "countryCode",
+                            "currencyCode",
+                            "taxName",
+                            "taxRate",
+                            "dateForm"
+                          ],
+                          "nullable": true
+                        },
                         "timeZone": {
                           "type": "string"
                         },
@@ -10460,6 +10771,7 @@
                         "marketCode",
                         "packRevision",
                         "currencyCode",
+                        "own",
                         "timeZone",
                         "measurementSystem",
                         "deletesAt"
@@ -11365,6 +11677,48 @@
                           "minLength": 3,
                           "maxLength": 3
                         },
+                        "own": {
+                          "type": "object",
+                          "properties": {
+                            "countryCode": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{2}$"
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 3
+                            },
+                            "taxName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 30,
+                              "nullable": true
+                            },
+                            "taxRate": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000,
+                              "nullable": true
+                            },
+                            "dateForm": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "dayFirst",
+                                "monthFirst",
+                                "yearFirst"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "countryCode",
+                            "currencyCode",
+                            "taxName",
+                            "taxRate",
+                            "dateForm"
+                          ],
+                          "nullable": true
+                        },
                         "timeZone": {
                           "type": "string"
                         },
@@ -11389,6 +11743,7 @@
                         "marketCode",
                         "packRevision",
                         "currencyCode",
+                        "own",
                         "timeZone",
                         "measurementSystem",
                         "deletesAt"
@@ -11962,14 +12317,62 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "marketCode": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{2}$"
+                  },
+                  "own": {
+                    "type": "object",
+                    "properties": {
+                      "countryCode": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{2}$"
+                      },
+                      "currencyCode": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 3
+                      },
+                      "taxName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 30,
+                        "nullable": true
+                      },
+                      "taxRate": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000,
+                        "nullable": true
+                      },
+                      "dateForm": {
+                        "type": "string",
+                        "enum": [
+                          "dayFirst",
+                          "monthFirst",
+                          "yearFirst"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "countryCode",
+                      "currencyCode",
+                      "taxName",
+                      "taxRate",
+                      "dateForm"
+                    ]
+                  },
+                  "measurementSystem": {
+                    "type": "string",
+                    "enum": [
+                      "metric",
+                      "imperial"
+                    ]
+                  },
                   "name": {
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 120
-                  },
-                  "marketCode": {
-                    "type": "string",
-                    "pattern": "^[A-Z]{2}$"
                   },
                   "timeZone": {
                     "type": "string",
@@ -11977,8 +12380,8 @@
                   }
                 },
                 "required": [
-                  "name",
-                  "marketCode"
+                  "marketCode",
+                  "name"
                 ]
               }
             }
@@ -12432,6 +12835,48 @@
                           "minLength": 3,
                           "maxLength": 3
                         },
+                        "own": {
+                          "type": "object",
+                          "properties": {
+                            "countryCode": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{2}$"
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 3
+                            },
+                            "taxName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 30,
+                              "nullable": true
+                            },
+                            "taxRate": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000,
+                              "nullable": true
+                            },
+                            "dateForm": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "dayFirst",
+                                "monthFirst",
+                                "yearFirst"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "countryCode",
+                            "currencyCode",
+                            "taxName",
+                            "taxRate",
+                            "dateForm"
+                          ],
+                          "nullable": true
+                        },
                         "timeZone": {
                           "type": "string"
                         },
@@ -12456,6 +12901,7 @@
                         "marketCode",
                         "packRevision",
                         "currencyCode",
+                        "own",
                         "timeZone",
                         "measurementSystem",
                         "deletesAt"
@@ -13057,6 +13503,32 @@
                       "minLength": 3,
                       "maxLength": 3
                     },
+                    "countryCode": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{2}$",
+                      "nullable": true
+                    },
+                    "taxName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 30,
+                      "nullable": true
+                    },
+                    "taxRate": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "nullable": true
+                    },
+                    "dateForm": {
+                      "type": "string",
+                      "x-extensible-enum": [
+                        "dayFirst",
+                        "monthFirst",
+                        "yearFirst"
+                      ],
+                      "nullable": true
+                    },
                     "canChangeMarket": {
                       "type": "boolean"
                     },
@@ -13099,6 +13571,10 @@
                     "moneyYearStartMonth",
                     "marketCode",
                     "currencyCode",
+                    "countryCode",
+                    "taxName",
+                    "taxRate",
+                    "dateForm",
                     "canChangeMarket",
                     "deletesAt",
                     "version",
@@ -13568,6 +14044,26 @@
                     "minimum": 1,
                     "maximum": 12,
                     "nullable": true
+                  },
+                  "taxName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 30,
+                    "nullable": true
+                  },
+                  "taxRate": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000,
+                    "nullable": true
+                  },
+                  "dateForm": {
+                    "type": "string",
+                    "enum": [
+                      "dayFirst",
+                      "monthFirst",
+                      "yearFirst"
+                    ]
                   }
                 },
                 "required": [
@@ -13680,6 +14176,32 @@
                       "minLength": 3,
                       "maxLength": 3
                     },
+                    "countryCode": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{2}$",
+                      "nullable": true
+                    },
+                    "taxName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 30,
+                      "nullable": true
+                    },
+                    "taxRate": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "nullable": true
+                    },
+                    "dateForm": {
+                      "type": "string",
+                      "x-extensible-enum": [
+                        "dayFirst",
+                        "monthFirst",
+                        "yearFirst"
+                      ],
+                      "nullable": true
+                    },
                     "canChangeMarket": {
                       "type": "boolean"
                     },
@@ -13722,6 +14244,10 @@
                     "moneyYearStartMonth",
                     "marketCode",
                     "currencyCode",
+                    "countryCode",
+                    "taxName",
+                    "taxRate",
+                    "dateForm",
                     "canChangeMarket",
                     "deletesAt",
                     "version",
@@ -14231,6 +14757,54 @@
                   "marketCode": {
                     "type": "string",
                     "pattern": "^[A-Z]{2}$"
+                  },
+                  "own": {
+                    "type": "object",
+                    "properties": {
+                      "countryCode": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{2}$"
+                      },
+                      "currencyCode": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 3
+                      },
+                      "taxName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 30,
+                        "nullable": true
+                      },
+                      "taxRate": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000,
+                        "nullable": true
+                      },
+                      "dateForm": {
+                        "type": "string",
+                        "enum": [
+                          "dayFirst",
+                          "monthFirst",
+                          "yearFirst"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "countryCode",
+                      "currencyCode",
+                      "taxName",
+                      "taxRate",
+                      "dateForm"
+                    ]
+                  },
+                  "measurementSystem": {
+                    "type": "string",
+                    "enum": [
+                      "metric",
+                      "imperial"
+                    ]
                   }
                 },
                 "required": [
@@ -14343,6 +14917,32 @@
                       "minLength": 3,
                       "maxLength": 3
                     },
+                    "countryCode": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{2}$",
+                      "nullable": true
+                    },
+                    "taxName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 30,
+                      "nullable": true
+                    },
+                    "taxRate": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000,
+                      "nullable": true
+                    },
+                    "dateForm": {
+                      "type": "string",
+                      "x-extensible-enum": [
+                        "dayFirst",
+                        "monthFirst",
+                        "yearFirst"
+                      ],
+                      "nullable": true
+                    },
                     "canChangeMarket": {
                       "type": "boolean"
                     },
@@ -14385,6 +14985,10 @@
                     "moneyYearStartMonth",
                     "marketCode",
                     "currencyCode",
+                    "countryCode",
+                    "taxName",
+                    "taxRate",
+                    "dateForm",
                     "canChangeMarket",
                     "deletesAt",
                     "version",
@@ -28704,6 +29308,48 @@
                           "minLength": 3,
                           "maxLength": 3
                         },
+                        "own": {
+                          "type": "object",
+                          "properties": {
+                            "countryCode": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{2}$"
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 3
+                            },
+                            "taxName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 30,
+                              "nullable": true
+                            },
+                            "taxRate": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000,
+                              "nullable": true
+                            },
+                            "dateForm": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "dayFirst",
+                                "monthFirst",
+                                "yearFirst"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "countryCode",
+                            "currencyCode",
+                            "taxName",
+                            "taxRate",
+                            "dateForm"
+                          ],
+                          "nullable": true
+                        },
                         "timeZone": {
                           "type": "string"
                         },
@@ -28728,6 +29374,7 @@
                         "marketCode",
                         "packRevision",
                         "currencyCode",
+                        "own",
                         "timeZone",
                         "measurementSystem",
                         "deletesAt"
@@ -32426,6 +33073,48 @@
                           "minLength": 3,
                           "maxLength": 3
                         },
+                        "own": {
+                          "type": "object",
+                          "properties": {
+                            "countryCode": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{2}$"
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 3
+                            },
+                            "taxName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 30,
+                              "nullable": true
+                            },
+                            "taxRate": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000,
+                              "nullable": true
+                            },
+                            "dateForm": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "dayFirst",
+                                "monthFirst",
+                                "yearFirst"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "countryCode",
+                            "currencyCode",
+                            "taxName",
+                            "taxRate",
+                            "dateForm"
+                          ],
+                          "nullable": true
+                        },
                         "timeZone": {
                           "type": "string"
                         },
@@ -32450,6 +33139,7 @@
                         "marketCode",
                         "packRevision",
                         "currencyCode",
+                        "own",
                         "timeZone",
                         "measurementSystem",
                         "deletesAt"
@@ -36895,6 +37585,48 @@
                           "minLength": 3,
                           "maxLength": 3
                         },
+                        "own": {
+                          "type": "object",
+                          "properties": {
+                            "countryCode": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{2}$"
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 3
+                            },
+                            "taxName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 30,
+                              "nullable": true
+                            },
+                            "taxRate": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000,
+                              "nullable": true
+                            },
+                            "dateForm": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "dayFirst",
+                                "monthFirst",
+                                "yearFirst"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "countryCode",
+                            "currencyCode",
+                            "taxName",
+                            "taxRate",
+                            "dateForm"
+                          ],
+                          "nullable": true
+                        },
                         "timeZone": {
                           "type": "string"
                         },
@@ -36919,6 +37651,7 @@
                         "marketCode",
                         "packRevision",
                         "currencyCode",
+                        "own",
                         "timeZone",
                         "measurementSystem",
                         "deletesAt"
@@ -37830,6 +38563,48 @@
                           "minLength": 3,
                           "maxLength": 3
                         },
+                        "own": {
+                          "type": "object",
+                          "properties": {
+                            "countryCode": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{2}$"
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 3
+                            },
+                            "taxName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 30,
+                              "nullable": true
+                            },
+                            "taxRate": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000,
+                              "nullable": true
+                            },
+                            "dateForm": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "dayFirst",
+                                "monthFirst",
+                                "yearFirst"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "countryCode",
+                            "currencyCode",
+                            "taxName",
+                            "taxRate",
+                            "dateForm"
+                          ],
+                          "nullable": true
+                        },
                         "timeZone": {
                           "type": "string"
                         },
@@ -37854,6 +38629,7 @@
                         "marketCode",
                         "packRevision",
                         "currencyCode",
+                        "own",
                         "timeZone",
                         "measurementSystem",
                         "deletesAt"
@@ -38890,6 +39666,48 @@
                           "minLength": 3,
                           "maxLength": 3
                         },
+                        "own": {
+                          "type": "object",
+                          "properties": {
+                            "countryCode": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{2}$"
+                            },
+                            "currencyCode": {
+                              "type": "string",
+                              "minLength": 3,
+                              "maxLength": 3
+                            },
+                            "taxName": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 30,
+                              "nullable": true
+                            },
+                            "taxRate": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10000,
+                              "nullable": true
+                            },
+                            "dateForm": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "dayFirst",
+                                "monthFirst",
+                                "yearFirst"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "countryCode",
+                            "currencyCode",
+                            "taxName",
+                            "taxRate",
+                            "dateForm"
+                          ],
+                          "nullable": true
+                        },
                         "timeZone": {
                           "type": "string"
                         },
@@ -38914,6 +39732,7 @@
                         "marketCode",
                         "packRevision",
                         "currencyCode",
+                        "own",
                         "timeZone",
                         "measurementSystem",
                         "deletesAt"
@@ -40319,6 +41138,9 @@
                           "dialCode": {
                             "type": "string"
                           },
+                          "isGeneral": {
+                            "type": "boolean"
+                          },
                           "timeZone": {
                             "type": "string"
                           },
@@ -40334,6 +41156,7 @@
                           "name",
                           "currencyCode",
                           "dialCode",
+                          "isGeneral",
                           "timeZone",
                           "languages"
                         ]

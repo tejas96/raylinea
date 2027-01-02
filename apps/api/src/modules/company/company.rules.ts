@@ -47,7 +47,11 @@ function numbersOf(specs: readonly OfficialNumber[], field: string, sent: Values
 function singleProblems(pack: MarketPack, sent: Fields): Problem[] {
   const { timeZone, phoneE164, moneyYearStartMonth: opens } = sent;
   const isOwnYear = opens != null && opens !== pack.tax.fiscalYearStartMonth;
+  const general = (['taxName', 'taxRate', 'dateForm'] as const).filter(
+    (field) => sent[field] !== undefined && !pack.formats.isGeneral,
+  );
   return [
+    ...general.map((path) => ({ path, issue: 'notAllowed' })),
     timeZone !== undefined && !isTimeZone(timeZone) && { path: 'timeZone', issue: 'unknownZone' },
     phoneE164 != null &&
       !isPhone(pack.formats, phoneE164) && { path: 'phoneE164', issue: 'malformed' },
@@ -99,8 +103,15 @@ interface Numbered {
   readonly companyNumbers: Values;
 }
 
-const NUMBER_FIELDS = ['taxRegistrations', 'companyNumbers', 'answeredDoubts', 'hasNoTaxNumber'];
-/** The fields that are the numbers of the company: `company.numbers` is their right. */
+const NUMBER_FIELDS = [
+  'taxRegistrations',
+  'companyNumbers',
+  'answeredDoubts',
+  'hasNoTaxNumber',
+  'taxName',
+  'taxRate',
+];
+/** The fields that are the numbers and the tax of the company: `company.numbers` is their right. */
 export const isNumberField = (field: string): boolean => NUMBER_FIELDS.includes(field);
 
 /**

@@ -12,9 +12,9 @@
 ## The parts that exist
 
 - The frame round a page: `AppFrame`, and `AppFrameWait` until the person is known. The top of a page: `PageHead`. The parts of a settings page: `PartsPage` (its menu in groups, `wide` for a list), its lines `SettingRow`, its foot `SaveBar`, or `SavedFoot` when it saves by itself. The same names as a page, for a phone: `PartsList`. A form with what it makes beside it: `PageColumns`.
-- Before the app: `DoorFrame` with the house (`DoorScene`), `PasswordField`. In place of a whole page: `StatePage`. What to do next: `NextStep`, `FirstPage`. Steps that tick themselves: `StepsLine`. A walk over the real screen: `Tour`. Notices: `NoticeBell`, `NoticeList`. Keys: `ShortcutList`. A link or a small act in a line of text: `TextLink`, `TextAct`. The way from lead to power on: `WayLine`, `WayMark`.
+- Before the app: `DoorFrame` with the house (`DoorScene`), `PasswordField`. In place of a whole page: `StatePage`. What to do next: `NextStep`, `FirstPage`. Steps that tick themselves: `StepsLine`. A walk over the real screen: `Tour`. Notices: `NoticeBell`, `NoticeList`. Keys: `ShortcutList`. A link or a small act in a line of text: `TextLink`, `TextAct`. The way from lead to power on: `WayLine`, `WayMark`. The same line at rest: `RestLine`, on a free day and in `FirstPage`, and nowhere for decoration.
 - Search over everything: `SearchPalette`. Round the app, inside a `Suspense`: `LanguageProvider`, or `useT` and `useFormat` throw.
-- A list of records: `DataTable`. The same list by stage: `Board`. One row with a mark: `ListRow`. Work to tick off, each with its one act: `WorkList`. People with one fact each: `PeopleList`. Lines under the name of their day, in columns from `xl:`: `DayList`, with `PagerFoot`. Old beside new: `CompareTable`. Ticks in rows and columns: `TickTable`. A face: `Avatar`.
+- A list of records: `DataTable`; a column that a narrower window has no room for `folds` under the name. The same list by stage: `Board`. One row with a mark: `ListRow`. Work to tick off, each with its one act: `WorkList`. People with one fact each: `PeopleList`. Lines under the name of their day, in columns from `xl:`: `DayList`, with `PagerFoot`. Old beside new: `CompareTable`. Ticks in rows and columns: `TickTable`. A face: `Avatar`.
 - To choose: a few, all in view: `RadioGroup` for one, `CheckboxGroup` for many. One of a short list: `Select`. Found by typing, in a long list or at the server: `Combobox`, `MultiCombobox`, and `ChipMenu` in a line of chips.
 - When: `DatePicker` (`far` for a day years from now), `DateRangePicker`, `TimeField`. A colour: `ColourChoice` for one of ours, `ColourField` for any. Files: `Dropzone` to send, `FileList` with `FileRow` for what is stored. The head of a company's papers: `Letterhead`. A name under a paper: `SignaturePad`; a paper prints it with `strokePath`.
 - What a list is asked, over it: `FilterBar`, with `other` for a field of its own (`DateRangePicker` with `inBar`). Its foot, with the pages (`sizes` where the reader chooses how many): `Pagination`, which `DataTable` has.
@@ -43,9 +43,19 @@
 - A number, money or a date: `useFormat()`. In a word, a count goes in as a number and a date as text.
 - A part that closes or removes itself says where the focus goes: `focusAfter` with `useFocusAfter`. A row that its own menu deletes: `useFocusWhenLeaving`.
 
+## What comes after the page
+
+Base UI's floating parts are heavy, and nobody needs them in the first second. So a part that opens something is two files (`Menu.tsx`, `OpenedMenu.tsx`), joined by `primitives/late.tsx`:
+
+- `late(load, Before)`: `Before` is the closed part, drawn by the server, with the same look and the same size. The whole one takes its place in a quiet moment, never while the keyboard is on it. A press before that is kept, and opens it (`startsOpen`).
+- `lateOver(load)`: a layer that is not on the page until `open` (`Dialog`, `SidePanel`, `ConfirmDialog`).
+- The caller sees none of it, and no screen wraps a part of this package once more.
+- `whenQuiet` and `whenSpare` (not on a thin line) fetch something else of that kind.
+- A drawing that needs its own width keeps its height before it knows it, or the page jumps.
+
 ## Traps
 
-- A new text size, spacing, corner, width or layer name also joins `shadcn/cn.ts`, or the next colour class drops it with no error.
+- `cn` knows the class names from `tailwind.css`: the build writes them to `src/made/` (git-ignored). After a new name there, build this package again. Only a new layer also joins `cn.config.mjs`, or the next class drops it with no error.
 - A new surface or a new tile joins the list in `Ground.css`, or a tint on it takes the page's colour.
 - Before you rename an `rl-` class, search the apps' CSS: nothing fails when one breaks.
 - A Lucide upgrade can change the lines of an icon, and `GLYPH_MOVES` then moves the wrong one. Look at each changed icon.

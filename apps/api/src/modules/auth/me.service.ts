@@ -96,6 +96,7 @@ export class MeService {
         marketCode: actor.marketCode,
         packRevision: market.revision,
         currencyCode: actor.currencyCode,
+        own: actor.own,
         timeZone: profile.timeZone,
         measurementSystem: profile.measurementSystem,
         deletesAt: profile.deleteAfter?.toISOString() ?? null,

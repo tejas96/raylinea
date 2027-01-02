@@ -33,8 +33,10 @@ export function QuickLine({ isAsked = false, onOpen, isInView, about = null }: Q
   const t = useT();
   const toast = useToast();
   const { create } = useTaskActs();
-  const kept = useKept(KEEP_AS);
-  const [line, setLine] = useState(typeof kept.before === 'string' ? kept.before : '');
+  const [line, setLine] = useState('');
+  const keep = useKept(KEEP_AS, (before) => {
+    if (typeof before === 'string') setLine(before);
+  });
   const [isMissing, setMissing] = useState(false);
   const typed = useTypedTask(line);
   const note = useLineNote(typed);
@@ -45,7 +47,7 @@ export function QuickLine({ isAsked = false, onOpen, isInView, about = null }: Q
 
   const type = (next: string) => {
     setLine(next);
-    kept.keep(next.trim() === '' ? null : next);
+    keep(next.trim() === '' ? null : next);
     create.clear();
     setMissing(false);
     if (next.trim() === '') typed.forget();

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { ADDRESS_PACK_SCHEMA } from '../address/pack-schema';
 import { CHANNELS_PACK_SCHEMA } from '../channels/pack-schema';
 import { COMPANY_PACK_SCHEMA } from '../company/pack-schema';
+import { COUNTRIES_PACK_SCHEMA } from '../countries/pack-schema';
 import { FORMAT_PACK_SCHEMA } from '../format/pack-schema';
 import { IDENTITY_PACK_SCHEMA } from '../identity/pack-schema';
 import { PAYMENTS_PACK_SCHEMA } from '../payments/pack-schema';
@@ -31,6 +32,7 @@ const PACK_SCHEMAS: {
   channels: CHANNELS_PACK_SCHEMA,
   payments: PAYMENTS_PACK_SCHEMA,
   company: COMPANY_PACK_SCHEMA,
+  countries: COUNTRIES_PACK_SCHEMA,
   sources: SOURCES_SCHEMA,
 };
 

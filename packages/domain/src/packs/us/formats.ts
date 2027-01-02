@@ -3,9 +3,10 @@ import { US_MARKET } from '../../market/code';
 
 export const US_FORMATS: FormatPack = {
   id: US_MARKET,
+  isGeneral: false,
   name: { en: 'United States' },
   locale: withLatinDigits('en-US'),
-  languages: ['en'],
+  languages: ['en-US'],
   datePatterns: {
     full: '{month} {day}, {year}',
     dayMonth: '{month} {day}',

@@ -10,7 +10,7 @@ declare const BASIS_POINTS: unique symbol;
 export type BasisPoints = number & { readonly [BASIS_POINTS]: 'rate' };
 
 /** 10 000 basis points is the whole amount. */
-const WHOLE_RATE = 10_000;
+export const WHOLE_RATE = 10_000;
 
 /** 0 to 10 000 inclusive. A rate above 100% is an authoring error, not a tax. */
 export function basisPoints(rate: number): BasisPoints {

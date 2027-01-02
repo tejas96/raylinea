@@ -10,10 +10,10 @@ interface SearchProps extends SearchLocal {
 }
 
 /** One box for every page, every act and every record. */
-export function Search({ open, onClose, pages, acts }: SearchProps) {
+export function Search({ open, onClose, ...local }: SearchProps) {
   const go = useGo();
   const [typed, setTyped] = useState('');
-  const found = useFound(typed, { pages, acts });
+  const found = useFound(typed, local);
   const close = () => {
     onClose();
     setTyped('');
@@ -27,7 +27,9 @@ export function Search({ open, onClose, pages, acts }: SearchProps) {
       found={found}
       onPick={({ key }) => {
         close();
-        const own = [...pages, ...acts].find((each) => each.key === key);
+        const own = [...local.pages, ...local.acts, ...local.questions].find(
+          (each) => each.key === key,
+        );
         if (own !== undefined) own.act();
         const [kind = '', id = ''] = key.split(':');
         const address = own === undefined ? addressOf(kind, id) : null;

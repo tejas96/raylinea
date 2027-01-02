@@ -8,6 +8,7 @@
  * them (`ui` may import `domain`).
  */
 
+export { DATE_FORMS, type DateForm, inDateForm } from './date-forms';
 export {
   dayAt,
   formatClockAt,
@@ -33,6 +34,8 @@ export {
   LANGUAGES,
   type LanguageFacts,
   LIVE_LANGUAGES,
+  languageRead,
+  languagesOffered,
   matchLanguage,
   type PackLabel,
   type Script,
@@ -40,6 +43,8 @@ export {
   UI_LANGUAGES,
   UI_SOURCE_LOCALE,
   type UiLanguage,
+  type WholeLanguage,
+  wholeLanguageOf,
 } from './languages';
 export { formatArea, formatLength, formatTemperature, formatWithUnit } from './measurement';
 export {

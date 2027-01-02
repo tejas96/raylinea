@@ -1,11 +1,11 @@
 'use client';
 import type { Device, SignInHelp } from '@raylinea/contracts';
 import { type DeviceName, deviceNameOf, mailMeant, mapRead, type Read } from '@raylinea/domain';
-import { useQuery } from '@tanstack/react-query';
 import type { AuthRepository } from '../auth/repository';
 import { ownReads, pageReads } from '../cache/keys';
 import { type ActionOptions, useAction } from './action';
 import { useRepositories, useWindowSeat } from './context';
+import { useRead } from './first-read';
 import { isLinkOver } from './link';
 import { keptUnder, readOf } from './read';
 import { useKnownMe } from './seat';
@@ -61,7 +61,7 @@ export function useSwitchCompany() {
 /** What this installation can do for who cannot sign in: whether a mail goes out, and where to write. */
 export function useSignInHelp(): Read<SignInHelp> {
   const { auth } = useRepositories();
-  return readOf(useQuery(keptUnder(pageReads.signInHelp(), auth.help)));
+  return readOf(useRead(keptUnder(pageReads.signInHelp(), auth.help)));
 }
 
 /** The address that was most likely meant by one with a slip of the finger in it, or `null`. */
@@ -77,7 +77,7 @@ export function useForgot() {
 /** Whether the link of a mail still works, before anybody types a new password. */
 export function useResetLink(token: string): Read<boolean> {
   const { auth } = useRepositories();
-  const query = useQuery(
+  const query = useRead(
     keptUnder(pageReads.resetLink(token), async () => {
       try {
         return await auth.isResetOpen(token);
@@ -105,7 +105,7 @@ export function useChangePassword() {
 export function useDevices(): Read<readonly NamedDevice[]> {
   const { auth } = useRepositories();
   const personId = useKnownMe()?.person.id;
-  const query = useQuery({
+  const query = useRead({
     ...keptUnder(ownReads.ownDevices(personId ?? ''), auth.devices),
     enabled: personId !== undefined,
   });

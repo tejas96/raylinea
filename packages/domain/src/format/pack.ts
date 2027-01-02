@@ -83,6 +83,8 @@ export const DAY_FIRST: DatePatterns = {
 export interface FormatPack {
   /** The market's code (`market/code.ts`), never a label. */
   readonly id: MarketCode;
+  /** The pack of no one country: the company chose its money, tax and dates itself (`countries/`). */
+  readonly isGeneral: boolean;
   /** The market's name — what a default names it by (*Default for India*). */
   readonly name: PackLabel;
   /**

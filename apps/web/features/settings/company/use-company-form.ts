@@ -1,7 +1,7 @@
 'use client';
 import type { CompanyProfile } from '@raylinea/contracts';
-import { type MarketRules, useChangeCompany } from '@raylinea/data/react';
-import type { MeasurementSystem, OfficialNumber } from '@raylinea/domain';
+import { type MarketRules, useChangeCompany, useDateForms } from '@raylinea/data/react';
+import type { DateForm, MeasurementSystem, OfficialNumber } from '@raylinea/domain';
 import { type Autosave, useAutosave } from '../../shared';
 
 type Values = Readonly<Record<string, string>>;
@@ -22,9 +22,13 @@ export interface CompanyForm {
   readonly timeZone: string;
   readonly measurementSystem: MeasurementSystem;
   readonly moneyYearStartMonth: number;
+  /** With the next two: only under the general rules, where no list of ours says it. */
+  readonly taxName: string | null;
+  readonly taxRate: number | null;
+  readonly dateForm: DateForm | null;
 }
 
-const formOf = (company: CompanyProfile): CompanyForm => ({
+const formOf = (company: CompanyProfile, forms: readonly DateForm[]): CompanyForm => ({
   brandName: company.brandName,
   legalName: company.legalName ?? '',
   address: company.address,
@@ -38,6 +42,9 @@ const formOf = (company: CompanyProfile): CompanyForm => ({
   timeZone: company.timeZone,
   measurementSystem: company.measurementSystem === 'imperial' ? 'imperial' : 'metric',
   moneyYearStartMonth: company.moneyYearStartMonth,
+  taxName: company.taxName,
+  taxRate: company.taxRate,
+  dateForm: forms.find((form) => form === company.dateForm) ?? null,
 });
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -86,8 +93,9 @@ export interface CompanyFormState {
 /** The details of the company, saved while they are typed. */
 export function useCompanyForm(company: CompanyProfile, rules: MarketRules): CompanyFormState {
   const change = useChangeCompany();
+  const forms = useDateForms(rules.pack.formats).map(({ form }) => form);
   const form = useAutosave<CompanyForm>({
-    saved: formOf(company),
+    saved: formOf(company, forms),
     version: company.version,
     keepAs: 'company',
     // One of them can be a person's own tax number, and a question names it.
@@ -96,11 +104,13 @@ export function useCompanyForm(company: CompanyProfile, rules: MarketRules): Com
     isFine: (value) => wrongIn(value, rules).length === 0,
     change: {
       ...change,
-      run: ({ legalName, email, website, answeredDoubts, ...typed }) =>
+      run: ({ legalName, email, website, answeredDoubts, taxName, dateForm, ...typed }) =>
         change.run({
           ...typed,
           ...(answeredDoubts === undefined ? {} : { answeredDoubts: [...answeredDoubts] }),
+          ...(dateForm == null ? {} : { dateForm }),
           legalName: orNone(legalName),
+          taxName: orNone(taxName ?? (taxName === null ? '' : undefined)),
           email: orNone(email),
           website: website?.trim() ? wholeSite(website.trim()) : orNone(website),
         }),

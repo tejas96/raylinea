@@ -52,6 +52,6 @@ export function useFileLinks(ids: readonly (string | null)[]): Read<ReadonlyMap<
     companyReads.fileLinks(wanted),
     async (signal) =>
       new Map((await file.links(wanted, signal)).map(({ id, url }) => [id, url] as const)),
-    { enabled: wanted.length > 0, every: () => LINK_EVERY_MS },
+    { enabled: wanted.length > 0, every: () => LINK_EVERY_MS, inFirstPage: false },
   );
 }

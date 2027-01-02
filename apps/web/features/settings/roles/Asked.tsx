@@ -22,7 +22,6 @@ const ASKED = Object.keys(QUESTIONS) as readonly Question[];
 export function Asked({ roles }: { roles: readonly Role[] }) {
   const t = useT();
   const go = useGo();
-  const roleName = useRoleName();
   // Another page can ask its own question here: who may give to-dos.
   const asked = rightNamed(useSearchParams().get('ask'));
   const [open, setOpen] = useState<Question | 'asked' | null>(asked === null ? null : 'asked');
@@ -32,40 +31,22 @@ export function Asked({ roles }: { roles: readonly Role[] }) {
   };
   return (
     <section aria-label={t('roles.asked')}>
-      {ASKED.map((key) => {
-        const rights: readonly Right[] = QUESTIONS[key];
-        const holders = roles.filter((role) => rights.some((right) => role.rights.includes(right)));
-        return (
-          <SettingRow
-            key={key}
-            name={t(`roles.ask.${key}`)}
-            about={
-              <span className="flex flex-wrap gap-(--sp-2) pt-(--sp-2)">
-                {holders.map((role) => {
-                  const right = rights.find((each) => role.rights.includes(each));
-                  return (
-                    <Chip
-                      key={role.id}
-                      onClick={() => go(`/settings/roles/${role.id}?right=${right}`)}
-                    >
-                      {roleName(role)}
-                    </Chip>
-                  );
-                })}
-              </span>
-            }
+      {ASKED.map((key) => (
+        <SettingRow
+          key={key}
+          name={t(`roles.ask.${key}`)}
+          about={<Holders rights={QUESTIONS[key]} roles={roles} />}
+        >
+          <Button
+            size="sm"
+            variant="secondary"
+            spokenName={t('me.changeOf', { name: t(`roles.ask.${key}`) })}
+            onClick={() => setOpen(key)}
           >
-            <Button
-              size="sm"
-              variant="secondary"
-              spokenName={t('me.changeOf', { name: t(`roles.ask.${key}`) })}
-              onClick={() => setOpen(key)}
-            >
-              {t('me.change')}
-            </Button>
-          </SettingRow>
-        );
-      })}
+            {t('me.change')}
+          </Button>
+        </SettingRow>
+      ))}
       {ASKED.map((key) => (
         <AnswerPanel
           key={key}
@@ -86,5 +67,36 @@ export function Asked({ roles }: { roles: readonly Role[] }) {
         />
       )}
     </section>
+  );
+}
+
+/** Who holds each right of a question. Where there are several, each says what it is: the answers differ. */
+function Holders({
+  rights,
+  roles,
+}: {
+  readonly rights: readonly Right[];
+  readonly roles: readonly Role[];
+}) {
+  const t = useT();
+  const go = useGo();
+  const roleName = useRoleName();
+  return (
+    <span className="flex flex-col gap-(--sp-3) pt-(--sp-2)">
+      {rights.map((right) => (
+        <span key={right} className="flex flex-col gap-(--sp-1)">
+          {rights.length === 1 ? null : <span>{t(`right.${right}`)}</span>}
+          <span className="flex flex-wrap gap-(--sp-2)">
+            {roles
+              .filter((role) => role.rights.includes(right))
+              .map((role) => (
+                <Chip key={role.id} onClick={() => go(`/settings/roles/${role.id}?right=${right}`)}>
+                  {roleName(role)}
+                </Chip>
+              ))}
+          </span>
+        </span>
+      ))}
+    </span>
   );
 }

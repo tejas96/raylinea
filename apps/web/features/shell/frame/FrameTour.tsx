@@ -5,19 +5,19 @@ import { Tour } from '@raylinea/ui';
 
 interface FrameTourProps {
   readonly open: boolean;
-  readonly onEnd: () => void;
+  readonly onClose: () => void;
   /** Whether this person's menu has the settings: a tour that names them else sends people looking. */
   readonly hasSettings: boolean;
 }
 
 /** Five parts of the frame, each with what it is good for to this person. Nobody needs it twice. */
-export function FrameTour({ open, onEnd, hasSettings }: FrameTourProps) {
+export function FrameTour({ open, onClose, hasSettings }: FrameTourProps) {
   const t = useT();
   const { can } = useAccess();
   return (
     <Tour
       open={open}
-      onEnd={onEnd}
+      onEnd={onClose}
       next={t('tour.next')}
       skip={t('tour.skip')}
       done={t('tour.done')}
