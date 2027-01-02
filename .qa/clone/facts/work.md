@@ -1,0 +1,50 @@
+## Fixed lists (in order)
+- Project views: board, table. Project board schemes: PM_SURYA_GHAR, NONE, OFF_GRID
+- Board people roles: channel partner, sales rep, designer, installer
+- Optional ready stages: Material delivered, Google review
+- Stage status: on track, due soon, late N days, follow-up due, won, lost
+- Project tabs: portal and checks, documents and photos, service and CMC, execution, materials, invoices and P&L, money
+- Project nav groups: work; money and files; notes and after-sales
+- BOM line source: proposal, added, design. BOM version: draft, approved
+- Job types: site survey, installation, electrical, net meter fitting, DISCOM inspection, commissioning, maintenance visit, snag fix, material delivery
+- Job status: scheduled, dispatched, in progress, on hold, done, cancelled
+- Severity: critical, high, medium, low. Snag status: open, in progress, resolved, closed won't fix
+- Hold reasons: rain, material not at site, customer away, no roof access, waiting on DISCOM
+- Card sections: structure, modules, DC, earthing and protection, inverter, metering, handover, inspection, commissioning, maintenance, snag, delivery, survey
+- Inspection outcome: approved, with observations, rejected. Earth pits: DC, AC, lightning arrester, other
+- Readiness checks: installation done, customer sign-off, earthing, module serials, inverter serial, critical snags, other snags
+- Papers: vendor agreement, net meter application, net meter agreement, work completion, DCR declaration, commissioning test report, handover letter, handover pack
+- Net meter agreement clauses: eligibility, technical, safety, clearances, access and disconnection, liabilities, settlement, connection costs, term and termination
+- Field survey steps: connection and bill, roof, sketch and shade, electrical, photos and GPS, review and sign
+- Sketch objects: tank, mumty, lift room, solar heater, dish, AC, chimney, vent, skylight, dormer, LA mast, other, tree, building, tower
+- Height method: laser, tape, counted floors, phone
+- Customer link: photos roof, bill, meter, other; roof RCC, metal sheet, asbestos, tile; shade none, some, heavy, unsure; visit morning, afternoon, evening, weekend, any
+- Survey form: phase single, three; meter smart, electronic, electro-mechanical; ownership owned, rented, society; backup none, inverter, DG; roof good, leakage, needs repair; structure elevated, low-rise, shed; access stairs, ladder, difficult; Wi-Fi good, weak, none; soil soft, rocky, paved
+- Subsidy tabs: applications, complaints and defects, DISCOM registrations
+- Case type: consumer complaint, FQI defect, show-cause, deactivation appeal. Case status: open, replied, escalated, closed
+- Registration status: active, expired, deactivated (also missing)
+- Journey phases: customer and eligibility, portal application, DISCOM feasibility, vendor agreement, installation, net meter and inspection, commissioning, subsidy and handover (handover, booking also named)
+- Checks: name match, society name match, consumer number, sanctioned load, portal app number, DCR certificate, module serials, DC capacity ±10%, inverter serial, earthing, ALMM/DCR, Aadhaar seeded, agreement cost, CEIG
+- Portal import row actions: sent back, fill, no change, already ahead, not found, add, cannot add, ambiguous, repeated, empty
+- ALMM badge: pass, info, warn, fail, not set
+- Sync status: pending, syncing, failed, conflict
+
+## Numbers and formulas
+- Project note attachment up to 25 MB; BOM tolerance 0-100 %
+- Earthing <= 5 ohm per pit; IR test >= 1 megaohm at 500/1000 V DC (IEC 62446-1)
+- Crew phone 10 digits; crew capacity in kW per day
+- Anchor pull = 1.5 x wind uplift - 0.9 x dead load; footing uplift = 1.5 x wind uplift
+- Panel cleaning every 2-4 weeks (handover letter); performance ratio 75 % at commissioning, kept 5 years
+- About 100 sq ft per kW; single phase about 5 kW; DC run about 15 m max
+- Height measure distance 0.5-200 m; GPS far warning over 200 m from site; keep unstamped originals up to 5 MB
+- Shade worked out for 21 December (9 am-3 pm sun time on the drawing, 9-4 in notes) and 21 June
+- Portal photo file under 5 MB; pack has a size limit (number not stated)
+- Vendor selection within 15 days of applying; install on portal within 45 days of selection; bank-loan exempt (MNRE order 23 Nov 2026)
+- Complaints: reply 8 days (15 after reminder), defects fixed in 15 days, else account off one month
+- Warranty claim: acknowledge 48 h, inspect 7 days, replace 30 days
+- Project screen also states: complaint respond 7 days, reminder day 8, show-cause day 15 (differs from the 8/15 above)
+- Subsidy target 30 working days; installation details accepted only until 31 March 2027
+- Installed DC within +/-10 % of applied capacity; above 10 kW needs CEIG approval
+- Registration lasts one year; reminders 30 and 7 days before expiry
+- Customer nudges: up to 3, 3 days apart; owner email 9:30
+- DCR certificate 16 digits; e-way bill number 12 digits

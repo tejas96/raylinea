@@ -1,0 +1,259 @@
+{
+ "paper": "IN-MSEDCL-VNM",
+ "file": "files/IN/MSEDCL/Virtual-net-metering-connection-agreement.pdf",
+ "pages": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "kind": "places",
+ "stage": "net_metering_agreement",
+ "gridCompany": "MSEDCL",
+ "market": "IN",
+ "state": "MH",
+ "projectTypes": [
+  "society"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 6,
+   "x": 72,
+   "y": 492,
+   "w": 180,
+   "h": 20
+  },
+  {
+   "who": "gridCompany",
+   "page": 6,
+   "x": 72,
+   "y": 465,
+   "w": 180,
+   "h": 20
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "(location)",
+   "fact": "agreement.place",
+   "page": 1,
+   "x": 343,
+   "y": 723,
+   "w": 120,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "(date)",
+   "fact": "agreement.signedOn",
+   "page": 1,
+   "x": 72,
+   "y": 706,
+   "w": 91,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "format": "DD"
+  },
+  {
+   "label": "(month)",
+   "fact": "agreement.signedOn",
+   "page": 1,
+   "x": 240,
+   "y": 706,
+   "w": 26,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "date",
+   "format": "MMM"
+  },
+  {
+   "label": "(year)",
+   "fact": "agreement.signedOn",
+   "page": 1,
+   "x": 309,
+   "y": 706,
+   "w": 66,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "format": "YYYY"
+  },
+  {
+   "label": "(Name)",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 110,
+   "y": 688,
+   "w": 184,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "at (address)",
+   "fact": "site.address",
+   "page": 1,
+   "x": 220,
+   "y": 668.5,
+   "w": 151,
+   "h": 17,
+   "size": 7,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Consumer No.",
+   "fact": "connection.consumerNumber",
+   "page": 1,
+   "x": 448,
+   "y": 670,
+   "w": 56,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text",
+   "pad": 0.5
+  },
+  {
+   "label": "MSEDCL (office)",
+   "fact": "connection.gridOffice",
+   "page": 1,
+   "x": 121,
+   "y": 581,
+   "w": 85,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Registered Office at (address)",
+   "fact": "connection.gridCompanyAddress",
+   "page": 1,
+   "x": 238,
+   "y": 563,
+   "w": 273,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "… kilowatt",
+   "fact": "system.acKw",
+   "page": 1,
+   "x": 73,
+   "y": 384,
+   "w": 34,
+   "h": 10.8,
+   "size": 9,
+   "align": "center",
+   "kind": "number",
+   "unit": "kW"
+  },
+  {
+   "label": "8.7 b) sharing table",
+   "fact": "connection.groupMembers",
+   "page": 5,
+   "x": 102,
+   "y": 387,
+   "w": 443,
+   "h": 67,
+   "rows": 4,
+   "size": 8.5,
+   "align": "start",
+   "kind": "table",
+   "pad": 3,
+   "columns": [
+    {
+     "fact": "#",
+     "x": 102,
+     "w": 41,
+     "label": "Sr. No."
+    },
+    {
+     "fact": "name",
+     "x": 143,
+     "w": 247,
+     "label": "Name of consumer (Starting with connection of Lead Person)"
+    },
+    {
+     "fact": "number",
+     "x": 390,
+     "w": 86,
+     "label": "Consumer No."
+    },
+    {
+     "fact": "sharePercent",
+     "x": 476,
+     "w": 69,
+     "label": "Sharing Ratio (%)"
+    }
+   ]
+  },
+  {
+   "label": "In the witness, where of (Name)",
+   "fact": "customer.name",
+   "page": 6,
+   "x": 230,
+   "y": 562,
+   "w": 185,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "for and on behalf of Eligible Consumer) and (Name)",
+   "fact": "connection.gridOfficerName",
+   "page": 6,
+   "x": 230,
+   "y": 548,
+   "w": 185,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "rule": "show only if connection.gridOfficerName is known"
+  },
+  {
+   "label": "(Licensee)",
+   "fact": "connection.gridCompanyShort",
+   "page": 6,
+   "x": 73,
+   "y": 521,
+   "w": 109,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  }
+ ],
+ "language": "en",
+ "source": "https://css.mahadiscom.in/UI/ROOFTOP/Images/VNM/VIRTUAL_NET_METERING_CONNECTION_AGREEMENT.docx",
+ "edition": "not stated",
+ "read": "2027-01-01",
+ "notes": "Made from the official Word file with LibreOffice. The words are untouched; changed is only: two tab stops (one line ran off the page, one blank was too short for a consumer number) and the sample number 123456789012 was taken out of the sharing table. Clause 8.7 a) has only four dots for the name of the lead person: no room, and no value is written. He is row 1 of the sharing table. The table has four rows: with more members add a list and say so in row 4. The shares must add up to 100 %. The form does not say which signature line is whose: the consumer stands first in the text.",
+ "sourceFile": "files/IN/MSEDCL/Virtual-net-metering-connection-agreement.docx",
+ "terms": {
+  "years": 20,
+  "customerNoticeDays": 90,
+  "gridCompanyNoticeDays": 30,
+  "witnesses": 0
+ }
+}

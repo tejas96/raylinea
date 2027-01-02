@@ -1,0 +1,210 @@
+{
+ "paper": "IN-MSEDCL-NBA",
+ "file": "files/IN/MSEDCL/Annexure-4-net-billing-connection-agreement.pdf",
+ "pages": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "kind": "places",
+ "stage": "net_metering_agreement",
+ "gridCompany": "MSEDCL",
+ "market": "IN",
+ "state": "MH",
+ "projectTypes": [
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 4,
+   "x": 90,
+   "y": 265,
+   "w": 150,
+   "h": 24
+  },
+  {
+   "who": "gridCompany",
+   "page": 4,
+   "x": 90,
+   "y": 229,
+   "w": 150,
+   "h": 24
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "(location)",
+   "fact": "agreement.place",
+   "page": 1,
+   "x": 342,
+   "y": 707.7,
+   "w": 120,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "(date)",
+   "fact": "agreement.signedOn",
+   "page": 1,
+   "x": 72,
+   "y": 690.2,
+   "w": 90,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "format": "DD"
+  },
+  {
+   "label": "(month)",
+   "fact": "agreement.signedOn",
+   "page": 1,
+   "x": 242,
+   "y": 690.2,
+   "w": 30,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "date",
+   "format": "MMMM"
+  },
+  {
+   "label": "(year)",
+   "fact": "agreement.signedOn",
+   "page": 1,
+   "x": 315,
+   "y": 690.2,
+   "w": 60,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "format": "YYYY"
+  },
+  {
+   "label": "(Name)",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 108,
+   "y": 671.9,
+   "w": 187,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "(address)",
+   "fact": "site.address",
+   "page": 1,
+   "x": 122,
+   "y": 654,
+   "w": 234,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Consumer No.",
+   "fact": "connection.consumerNumber",
+   "page": 1,
+   "x": 448,
+   "y": 654.7,
+   "w": 54,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "MSEDCL",
+   "fact": "connection.gridOffice",
+   "page": 1,
+   "x": 138,
+   "y": 564.8,
+   "w": 85,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Registered Office at (address)",
+   "fact": "connection.gridCompanyAddress",
+   "page": 1,
+   "x": 237,
+   "y": 546.2,
+   "w": 294,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "kilowatt",
+   "fact": "system.acKw",
+   "page": 1,
+   "x": 72,
+   "y": 367.1,
+   "w": 36,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "kW"
+  },
+  {
+   "label": "In the witness, where of (Name)",
+   "fact": "customer.name",
+   "page": 4,
+   "x": 246,
+   "y": 334.9,
+   "w": 185,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "for and on behalf of Eligible Consumer) and (Name)",
+   "fact": "connection.gridOfficerName",
+   "page": 4,
+   "x": 246,
+   "y": 317.5,
+   "w": 196,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "rule": "show only if connection.gridOfficerName is known"
+  },
+  {
+   "label": "(Licensee)",
+   "fact": "connection.gridCompanyShort",
+   "page": 4,
+   "x": 103,
+   "y": 299.9,
+   "w": 107,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  }
+ ],
+ "language": "en",
+ "source": "https://www.mahadiscom.in/consumer/wp-content/uploads/2020/01/Annexure-4.pdf",
+ "edition": "MERC regulations 2019",
+ "read": "2027-01-01",
+ "notes": "Use in place of Annexure 3 when connection.metering = NET_BILLING."
+}

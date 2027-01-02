@@ -8,14 +8,15 @@ export function useComboboxField({
   options,
   add,
   disabled = false,
+  startsOpen = false,
   helper,
   error,
 }: Omit<ComboboxShared, 'label' | 'placeholder'>) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [focus, setFocus] = useState(false);
-  const [open, setOpen] = useState(false);
-  const { query, found, rows, onInputValueChange } = useOptions(options, add);
+  const [open, setOpen] = useState(startsOpen);
+  const { query, found, none, rows, onInputValueChange } = useOptions(options, add);
 
   const onKeyDown = (event: BaseUIEvent<KeyboardEvent<HTMLInputElement>>) => {
     // On a shut list Base UI's Escape empties the field, and a dialog round it never hears the key.
@@ -58,7 +59,7 @@ export function useComboboxField({
       onBlur: () => setFocus(false),
       onKeyDown,
     },
-    list: { query, found, add, input },
+    list: { query, found, none, add, input },
     note: { id: `${id}-note`, error, helper },
   } as const;
 }

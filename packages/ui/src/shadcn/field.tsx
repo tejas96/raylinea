@@ -9,16 +9,26 @@ export const FIELD_LABEL = 'mb-1.5 block text-sm font-medium text-muted-foregrou
 export function FieldLabel({
   htmlFor,
   spokenOnly = false,
+  end,
   children,
 }: {
   htmlFor: string;
   spokenOnly?: boolean;
+  /** At the end of the same line, outside the label: a link that helps with this field. */
+  end?: ReactNode;
   children: TranslatedText;
 }) {
-  return (
+  const label = (
     <label htmlFor={htmlFor} className={spokenOnly ? 'rl-spoken-only' : FIELD_LABEL}>
       {children}
     </label>
+  );
+  if (end === undefined) return label;
+  return (
+    <div className="flex items-baseline justify-between gap-3">
+      {label}
+      {end}
+    </div>
   );
 }
 

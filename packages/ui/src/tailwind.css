@@ -64,6 +64,8 @@
   --color-chart: var(--chart);
   --color-chart-beside: var(--chart-beside);
   --color-chart-gridline: var(--chart-gridline);
+  /* A plant that makes power. */
+  --color-sun: var(--sun);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--on-ink);
   --color-sidebar: var(--nav);
@@ -74,7 +76,6 @@
   --color-sidebar-hover: var(--nav-hover);
   --color-sidebar-accent: var(--nav-active);
   --color-sidebar-accent-foreground: var(--on-nav-active);
-  --color-sidebar-logo-tile: var(--nav-logo-tile);
   /* A control's fill, and the fill of one that is off (primitives/Ground). */
   --color-control: var(--rl-control-fill);
   --color-control-off: var(--rl-control-fill-disabled);
@@ -99,6 +100,9 @@
   --text-lg: var(--fs-title);
   --text-lg--line-height: var(--lh-title);
   --text-lg--letter-spacing: var(--tr-title);
+  --text-reading: var(--fs-reading);
+  --text-reading--line-height: var(--lh-reading);
+  --text-reading--letter-spacing: var(--tr-reading);
   /* What a field holds; its label is `sm` and the note under it `xs`. */
   --text-field: var(--fs-field-value);
 
@@ -115,8 +119,10 @@
   --spacing-page: var(--screen-pad-desktop);
   --spacing-page-narrow: var(--screen-pad-narrow);
 
-  /* How wide a part that covers the page may be: `max-w-dialog`. */
+  /* How wide a page, its fields, and a part that covers it may be: `max-w-page-wide`, `max-w-dialog`. */
   --container-*: initial;
+  --container-page-wide: var(--page-w);
+  --container-form: var(--form-max);
   --container-dialog: var(--dialog-w);
   --container-palette: var(--palette-w);
   --container-panel: var(--panel-w);

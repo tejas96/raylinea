@@ -12,13 +12,16 @@ import {
   formatDayMonth,
   formatFileSize,
   formatLength,
+  formatLongDate,
   formatMinorUnits,
   formatMinorUnitsPlainly,
   formatMoney,
   formatMoneyPlainly,
   formatMonthYear,
   formatNumber,
+  formatPercent,
   formatPhone,
+  formatTemperature,
   formatTime,
   formatWeekday,
   formatWithUnit,
@@ -28,7 +31,6 @@ import {
   monthNames,
   type Numberish,
   type NumberOptions,
-  parseNumber,
   type TimeSlots,
   timesFor,
   weekdayNames,
@@ -52,6 +54,8 @@ export interface MarketFormat {
   number: (value: Numberish, options?: NumberOptions) => string;
   /** A figure with a unit every reader reads alike, never parted from it: `585 W`, `24 kWp`, `50 mm`. */
   withUnit: (value: Numberish, unit: string, options?: NumberOptions) => string;
+  /** A rate in hundredths of a percent, as a tax is kept: `890` is `8.9%`, or `8,9 %`. */
+  percent: (rate: number) => string;
   money: (value: Numberish, options?: { fractionDigits?: number }) => string;
   /**
    * A whole-minor-unit amount (`MinorUnits`) printed TO the minor unit. `money` is for a major-unit figure that makes no minor-unit claim.
@@ -85,6 +89,8 @@ export interface MarketFormat {
   dayMonth: (value: string | number) => string;
   /** A date in the pack's style and zone, its month in the reader's words — `12 मार्च 2026`. */
   date: (value: string | Date) => string;
+  /** A date as a letter or a contract writes it: `12 March 2026`, `12. März 2026`. */
+  longDate: (value: string | Date) => string;
   /** Two days and all between them, what they share said once: `1–31 Mar 2026`. */
   dateRange: (from: string, to: string) => string;
   /** The times a person can mean by what they typed, the likeliest first, as `HH:mm`. */
@@ -97,20 +103,23 @@ export interface MarketFormat {
   dayAt: (value: string | number) => string;
   /** A file's size: `640 KB`, `2.4 MB`. */
   fileSize: (bytes: number) => string;
-  /** A length held in metres, in the reader's system, to `digits` places (one by default) — `10 m`, `20 ft`. */
-  length: (metres: number, system: MeasurementSystem, digits?: number) => string;
+  /**
+   * A length held in metres, to `digits` places (one by default) — `10 m`, `20 ft`. It reads in the system
+   * that the pack has (`useCompanyPack` puts the person's own there), unless a part names another.
+   */
+  length: (metres: number, system?: MeasurementSystem, digits?: number) => string;
   /** An area held in square metres, whole unless `digits` asks for more: `66 m²`, `706 sq ft`. */
-  area: (squareMetres: number, system: MeasurementSystem, digits?: number) => string;
+  area: (squareMetres: number, system?: MeasurementSystem, digits?: number) => string;
+  /** A temperature held in degrees Celsius: `21 °C`, `70 °F`. */
+  temperature: (celsius: number, system?: MeasurementSystem, digits?: number) => string;
   /** A day's name in the reader's words, on the pack's zone — `Monday`. */
-  weekday: (value: string) => string;
+  weekday: (value: string, style?: 'long' | 'short') => string;
   /** Resolved ISO week start, 1 = Monday … 7 = Sunday. `Calendar`'s first column reads this. */
   firstDayOfWeek: number;
   /** 12 month names in calendar order, in the reader's words. */
   monthNames: (style?: 'long' | 'short' | 'narrow') => string[];
   /** 7 weekday names in the reader's words, **starting at `firstDayOfWeek`** — a grid's columns. */
   weekdayNames: (style?: 'narrow' | 'short' | 'long') => string[];
-  /** Strips grouping and symbols so a typed amount parses back to a number. */
-  parseNumber: (input: string | number) => number | null;
 }
 
 /**
@@ -133,6 +142,7 @@ export function createFormat(pack: FormatPack, language: UiLanguage): MarketForm
     pack,
     number: (value, options) => figure(formatNumber(pack, value, options)),
     withUnit: (value, unit, options) => figure(formatWithUnit(pack, value, unit, options)),
+    percent: (rate) => figure(formatPercent(pack, rate)),
     money: (value, options) =>
       figure(formatMoney(pack, value, { digits: options?.fractionDigits })),
     amount: (value) => figure(formatMinorUnits(pack, value)),
@@ -149,6 +159,7 @@ export function createFormat(pack: FormatPack, language: UiLanguage): MarketForm
     time: (hhmm) => figure(formatTime(pack, hhmm)),
     dayMonth: (value) => formatDayMonth(pack, value, language),
     date: (value) => formatDate(pack, value, language),
+    longDate: (value) => formatLongDate(pack, value, language),
     dateRange: (from, to) => formatDateRange(pack, from, to, language),
     timesFor: (typed, slots) => timesFor(pack, typed, slots),
     monthYear: (value) => formatMonthYear(pack, value, language),
@@ -157,10 +168,11 @@ export function createFormat(pack: FormatPack, language: UiLanguage): MarketForm
     fileSize: (bytes) => figure(formatFileSize(pack, bytes)),
     length: (metres, system, digits) => figure(formatLength(pack, metres, system, digits)),
     area: (squareMetres, system, digits) => figure(formatArea(pack, squareMetres, system, digits)),
-    weekday: (value) => formatWeekday(pack, value, language),
+    temperature: (celsius, system, digits) =>
+      figure(formatTemperature(pack, celsius, system, digits)),
+    weekday: (value, style) => formatWeekday(pack, value, language, style),
     firstDayOfWeek: pack.firstDayOfWeek,
     monthNames: (style) => monthNames(language, style),
     weekdayNames: (style) => weekdayNames(pack, language, style),
-    parseNumber,
   };
 }

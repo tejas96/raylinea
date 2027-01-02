@@ -1,0 +1,220 @@
+{
+ "paper": "IN-PMSG-VENDOR-AGREEMENT",
+ "file": "files/IN/PM-Surya-Ghar/Annex-2-model-agreement-consumer-vendor.pdf",
+ "pages": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "kind": "places",
+ "stage": "contract",
+ "gridCompany": "PM Surya Ghar (MNRE)",
+ "market": "IN",
+ "state": null,
+ "projectTypes": [
+  "home"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 4,
+   "x": 104,
+   "y": 128,
+   "w": 150,
+   "h": 20
+  },
+  {
+   "who": "company",
+   "page": 4,
+   "x": 462,
+   "y": 128,
+   "w": 100,
+   "h": 20
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "(Day)",
+   "fact": "agreement.signedOn",
+   "page": 1,
+   "x": 251,
+   "y": 679.7,
+   "w": 26,
+   "h": 10.8,
+   "size": 9,
+   "align": "center",
+   "kind": "date",
+   "format": "DD"
+  },
+  {
+   "label": "(Month)",
+   "fact": "agreement.signedOn",
+   "page": 1,
+   "x": 301,
+   "y": 679.7,
+   "w": 26,
+   "h": 9.6,
+   "size": 8,
+   "align": "center",
+   "kind": "date",
+   "format": "MMM"
+  },
+  {
+   "label": "(Year)",
+   "fact": "agreement.signedOn",
+   "page": 1,
+   "x": 366,
+   "y": 679.7,
+   "w": 25,
+   "h": 10.8,
+   "size": 9,
+   "align": "center",
+   "kind": "date",
+   "format": "YYYY"
+  },
+  {
+   "label": "(Name of Consumer)",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 67,
+   "y": 574.6,
+   "w": 144,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "having address at",
+   "fact": "customer.address",
+   "page": 1,
+   "x": 67,
+   "y": 552.6,
+   "w": 210,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "(Name of Vendor)",
+   "fact": "company.name",
+   "page": 1,
+   "x": 67,
+   "y": 470.7,
+   "w": 180,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "having registered office at",
+   "fact": "company.address",
+   "page": 1,
+   "x": 67,
+   "y": 448.7,
+   "w": 152,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Mutually Agreed Terms of Payment",
+   "fact": "quote.paymentTerms",
+   "page": 4,
+   "x": 290,
+   "y": 232,
+   "w": 240,
+   "h": 24,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "First Party Name",
+   "fact": "customer.name",
+   "page": 4,
+   "x": 104,
+   "y": 183.5,
+   "w": 196,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "First Party Address",
+   "fact": "customer.address",
+   "page": 4,
+   "x": 112,
+   "y": 154.5,
+   "w": 298,
+   "h": 21,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "First Party Date",
+   "fact": "agreement.signedOn",
+   "page": 4,
+   "x": 104,
+   "y": 117.5,
+   "w": 196,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Second Party Name",
+   "fact": "company.signatoryName",
+   "page": 4,
+   "x": 462,
+   "y": 183.5,
+   "w": 98,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Second Party Address",
+   "fact": "company.address",
+   "page": 4,
+   "x": 470,
+   "y": 154.5,
+   "w": 98,
+   "h": 21,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Second Party Date",
+   "fact": "agreement.signedOn",
+   "page": 4,
+   "x": 462,
+   "y": 117.5,
+   "w": 98,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  }
+ ],
+ "language": "en",
+ "source": "https://pmsg-production-public.s3.ap-south-1.amazonaws.com/download/Annex_2_Agreement_between_Consumer_Vendor.pdf",
+ "edition": "Operational guidelines of 7 June 2024",
+ "read": "2027-01-01",
+ "notes": "The annexure of the guidelines itself, with its page numbers 22 to 26 and \"Model Draft\" in the title: many vendors write it on their own letterhead, which the same text allows. Payment terms: three short steps fit; a longer plan goes on a page of its own (then the field prints \"As in annexure 1\"). The vendor uploads the signed copy from the vendor login."
+}

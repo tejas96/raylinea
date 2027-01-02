@@ -2,22 +2,30 @@
   "name": "@raylinea/i18n",
   "version": "0.0.1",
   "private": true,
+  "sideEffects": false,
   "description": "Every word the product says: one JSON file for each language, and the translator that reads them",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "module": "./dist/esm/index.js",
       "default": "./dist/index.js"
     },
     "./react": {
       "types": "./dist/react/index.d.ts",
+      "module": "./dist/esm/react/index.js",
       "default": "./dist/react/index.js"
+    },
+    "./words/*": {
+      "types": "./dist/made/languages/*.d.ts",
+      "module": "./dist/esm/made/languages/*.js",
+      "default": "./dist/made/languages/*.js"
     }
   },
   "scripts": {
     "words": "tsx tool/run.ts",
-    "build": "tsx tool/run.ts make && tsc -p tsconfig.emit.json",
+    "build": "tsx tool/run.ts make && tsc -p tsconfig.emit.json && tsc -p tsconfig.esm.json",
     "typecheck": "tsx tool/run.ts make && tsc -p tsconfig.json"
   },
   "dependencies": {

@@ -39,4 +39,18 @@ export class MarketPackReferenceRepository {
     if (!row) return null;
     return { ...row, publishedAt: row.publishedAt.toISOString() };
   }
+
+  /** The current revision of every market, by its code. */
+  async currentEnvelopes(): Promise<readonly PackEnvelope[]> {
+    const rows = await this.db
+      .selectDistinctOn([marketPackVersion.marketCode], {
+        market: marketPackVersion.marketCode,
+        revision: marketPackVersion.revision,
+        publishedAt: marketPackVersion.publishedAt,
+        pack: marketPackVersion.pack,
+      })
+      .from(marketPackVersion)
+      .orderBy(marketPackVersion.marketCode, desc(marketPackVersion.revision));
+    return rows.map((row) => ({ ...row, publishedAt: row.publishedAt.toISOString() }));
+  }
 }

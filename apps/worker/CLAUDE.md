@@ -9,6 +9,8 @@ No HTTP. Temporal itself is in `infra/temporal/`.
 - `<area>.public.ts`: what the root composes. It asserts that the names match.
 - `<area>.activities.ts` and `<area>.activities.types.ts`: the side effects, only when they run here.
 - The examples: `modules/platform/` when the steps run here, `modules/outbox/` when they run in the api.
+- `modules/business-event/` runs the listeners of an event, `modules/clock/` the jobs of the clock. A new listener or clock job is a line in the api, never a workflow here.
+- `modules/lead-import/`: long work that a person asked for, in rounds. Copy it for the next one: each round is one transaction in the api that goes on where the last one ended.
 
 ## Rules
 
@@ -17,6 +19,7 @@ No HTTP. Temporal itself is in `infra/temporal/`.
 - A payload only grows. Never remove or retype a field.
 - Put a changed workflow behind `patched(id)`. After 30 days ship `deprecatePatch(id)`, then remove the branch. Nothing checks this for you.
 - A job on a clock is a Temporal schedule that the api makes.
+- To see tonight's work now, for one company: `pnpm --filter @raylinea/worker nightly --company <id> --day <YYYY-MM-DD>`. In production it takes no day but today.
 
 ## Traps
 

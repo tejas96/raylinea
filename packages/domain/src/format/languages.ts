@@ -7,7 +7,8 @@
  * Per-USER, not per-tenant, and distinct from the tenant's MARKET: a Marathi-reading user
  * in an Indian tenant still reads INR in lakh/crore grouping. Never derive one from the other.
  *
- * **A new language is one line in `LANGUAGES` and one file, `packages/i18n/words/<code>.json`.**
+ * **A new language is one line in `LANGUAGES` and one file, `packages/i18n/words/<code>.json`.** A kind of
+ * one that is there names it in `over`, and its file holds only the lines that differ.
  */
 
 /** How a script is written. A language names its script, so one of an unlisted script adds a line here. */
@@ -55,6 +56,11 @@ export interface LanguageFacts {
   readonly status: 'live' | 'draft';
   /** Other codes a device gives for it: `no` for `nb`, `zh-TW` for `zh-Hant`. */
   readonly also?: readonly string[];
+  /**
+   * The language that this one is a kind of: American over English. No device is matched to it, because
+   * half the world's browsers ask for `en-US`. It comes with the company's market, or a person chooses it.
+   */
+  readonly over?: string;
 }
 
 /**
@@ -63,11 +69,18 @@ export interface LanguageFacts {
  */
 export const LANGUAGES = {
   en: { name: 'English', script: 'Latn', status: 'live' },
+  'en-US': { name: 'English (US)', script: 'Latn', status: 'live', over: 'en' },
   hi: { name: 'हिन्दी', script: 'Deva', status: 'live' },
   mr: { name: 'मराठी', script: 'Deva', status: 'live' },
+  de: { name: 'Deutsch', script: 'Latn', status: 'live' },
 } as const satisfies Readonly<Record<string, LanguageFacts>>;
 
 export type UiLanguage = keyof typeof LANGUAGES;
+
+/** A language whose words stand on no other's. */
+export type WholeLanguage = {
+  [Code in UiLanguage]: (typeof LANGUAGES)[Code] extends { readonly over: string } ? never : Code;
+}[UiLanguage];
 
 /** The same set, each line read as plain facts. */
 const FACTS: Readonly<Record<UiLanguage, LanguageFacts>> = LANGUAGES;
@@ -77,6 +90,16 @@ export const UI_LANGUAGES = Object.keys(LANGUAGES) as readonly UiLanguage[];
 
 /** The languages a reader is offered. */
 export const LIVE_LANGUAGES = UI_LANGUAGES.filter((code) => FACTS[code].status === 'live');
+
+const isWhole = (code: UiLanguage): code is WholeLanguage => FACTS[code].over === undefined;
+
+/** The whole language under a kind of one, and a whole one itself. */
+export function wholeLanguageOf(code: UiLanguage): WholeLanguage {
+  const under = FACTS[code].over;
+  return WHOLE_LANGUAGES.find((each) => each === (under ?? code)) ?? UI_SOURCE_LOCALE;
+}
+
+const WHOLE_LANGUAGES = UI_LANGUAGES.filter(isWhole);
 
 /** The language a developer writes, and the one shown where a translation is missing. */
 export const UI_SOURCE_LOCALE = 'en' satisfies UiLanguage;
@@ -100,11 +123,11 @@ const codesOf = (code: UiLanguage) =>
 /**
  * The live language for the codes a device or a browser asks for, the first wish first, or `null` when
  * none fits. For each code: the code itself, then each shorter one (`hi-IN` → `hi`), then a live
- * language of the same family (`es-MX` → `es-419`).
+ * language of the same family (`es-MX` → `es-419`). A kind of a language (`over`) is never the answer.
  */
 export function matchLanguage(
   asked: readonly string[],
-  live: readonly UiLanguage[] = LIVE_LANGUAGES,
+  live: readonly UiLanguage[] = LIVE_LANGUAGES.filter(isWhole),
 ): UiLanguage | null {
   for (const wish of asked) {
     const parts = wish.toLowerCase().split('-');
@@ -117,6 +140,25 @@ export function matchLanguage(
     if (family !== undefined) return family;
   }
   return null;
+}
+
+/** What the market says of languages: the usual ones of its people. */
+interface Spoken {
+  readonly languages: readonly UiLanguage[];
+}
+
+/** The kind of a language that is the usual one in this market, where the market has one of its own. */
+const kindIn = (code: UiLanguage, market: Spoken) =>
+  market.languages.find((each) => FACTS[each].over === code && FACTS[each].status === 'live');
+
+/** What a person reads who chose this language: English is American in a company in the USA. */
+export function languageRead(chosen: UiLanguage, market: Spoken | null): UiLanguage {
+  return (market === null ? undefined : kindIn(chosen, market)) ?? chosen;
+}
+
+/** The languages that a reader chooses from: where English is American, there is one English. */
+export function languagesOffered(market: Spoken | null): readonly UiLanguage[] {
+  return LIVE_LANGUAGES.filter((code) => languageRead(code, market) === code);
 }
 
 /**

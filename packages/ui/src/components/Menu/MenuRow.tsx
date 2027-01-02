@@ -40,7 +40,7 @@ export function MenuRow({ item, single, onSelect, toOpener }: MenuRowProps) {
       <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
         <span className="flex max-w-full flex-wrap items-center gap-2">
           <span className={cn('min-w-0 wrap-break-word', item.selected === true && 'font-medium')}>
-            {item.label}
+            {item.label ?? item.name}
           </span>
           {item.mark}
         </span>

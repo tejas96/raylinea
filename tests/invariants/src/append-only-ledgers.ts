@@ -10,4 +10,10 @@ export const APPEND_ONLY_LEDGERS: Record<string, string> = {
   orchestration_outbox:
     'a handoff to Temporal, written in its change’s transaction; only the dispatcher marks it, on ' +
     'the admin path',
+  event:
+    'what happened, to what, by whom; only the nightly job of the log removes an old entry, on the ' +
+    'admin path',
+  consent:
+    'each yes and each stop of a person, which is the proof: a later word is a new row, and it stays ' +
+    'when the data of the person goes',
 };

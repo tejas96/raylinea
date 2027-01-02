@@ -42,8 +42,11 @@ function toEpoch(value: string | Date | number): number | null {
 /** A day with no time of its own — `2026-03-12`. */
 const BARE_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
+/** All that a day needs of a pack. */
+export type Zoned = Pick<FormatPack, 'timeZone'>;
+
 /** The zone a value is written in: the tenant's; a bare day's is the one it is read in, so it stays itself. */
-function zoneOf(pack: FormatPack, value: string | Date | number): string {
+function zoneOf(pack: Zoned, value: string | Date | number): string {
   return typeof value === 'string' && BARE_DAY.test(value) ? 'UTC' : pack.timeZone;
 }
 
@@ -89,10 +92,19 @@ function dayOf(pack: FormatPack, value: string | Date | number): Day | null {
   return { year, month, day: String(day) };
 }
 
-/** A market's pattern with its parts put in. */
+/** Whether the language puts a dot after a day before a month's name: `31. März`, and `31 March`. */
+function hasDayDot(language: UiLanguage): boolean {
+  const asked = { day: 'numeric', month: 'long', timeZone: 'UTC' } as const;
+  return /\d\./.test(dateFormatOf(`${language}-u-ca-gregory-nu-latn`, asked).format(SUNDAY));
+}
+
+/** A market's pattern with its parts put in. Its dot before a month's name only for who writes it so. */
 function written(pattern: string, day: Day, language: UiLanguage, style: NameStyle): string {
   return pattern
+    .replace('{day}. {month}', () => (hasDayDot(language) ? '{day}. {month}' : '{day} {month}'))
     .replace('{day}', day.day)
+    .replace('{dd}', day.day.padStart(2, '0'))
+    .replace('{mm}', String(day.month).padStart(2, '0'))
     .replace('{year}', String(day.year))
     .replace('{month}', () => monthName(language, day.month, style));
 }
@@ -108,6 +120,23 @@ export function formatDate(
   return written(pack.datePatterns.full, day, language, 'short');
 }
 
+/** `2026-03-12` → `12 March 2026`, as a paper says it. */
+export function formatLongDate(
+  pack: FormatPack,
+  value: string | Date | number,
+  language: UiLanguage,
+): string {
+  const day = dayOf(pack, value);
+  return day === null ? '' : written(pack.datePatterns.long, day, language, 'long');
+}
+
+/** The part of a day-first pattern that says the day, `{dd}.` in `{dd}.{mm}.{year}`, or `null`. */
+function dayAlone(pattern: string): string | null {
+  const day = pattern.search(/\{(?:day|dd)\}/);
+  const month = pattern.search(/\{(?:month|mm)\}/);
+  return day < month ? pattern.slice(0, month).trimEnd() : null;
+}
+
 /** `2026-03-01`, `2026-03-31` → `1–31 Mar 2026`: what both ends share is said once. */
 export function formatDateRange(
   pack: FormatPack,
@@ -121,6 +150,8 @@ export function formatDateRange(
   const say = (pattern: string, day: Day) => written(pattern, day, language, 'short');
   const sameMonth = start.year === end.year && start.month === end.month;
   if (sameMonth && start.day === end.day) return say(full, start);
+  const first = dayAlone(full);
+  if (sameMonth && first !== null) return `${say(first, start)}–${say(full, end)}`;
   if (sameMonth) return say(full, { ...end, day: `${start.day}–${end.day}` });
   if (start.year !== end.year || !full.includes(dayMonth)) {
     return `${say(full, start)}${TO}${say(full, end)}`;
@@ -139,15 +170,16 @@ export function formatDayMonth(
   return day === null ? '' : written(pack.datePatterns.dayMonth, day, language, 'short');
 }
 
-/** `2026-08-17` → `Monday`, the day's name in the reader's words, on the tenant's zone. */
+/** `2026-08-17` → `Monday`, or `Mon`: the day's name in the reader's words, on the tenant's zone. */
 export function formatWeekday(
   pack: FormatPack,
   value: string | number,
   language: UiLanguage,
+  style: 'long' | 'short' = 'long',
 ): string {
   const day = dayOf(pack, value);
   if (day === null) return '';
-  return nameOf(language, { weekday: 'long' }, Date.UTC(day.year, day.month - 1, Number(day.day)));
+  return nameOf(language, { weekday: style }, Date.UTC(day.year, day.month - 1, Number(day.day)));
 }
 
 /**
@@ -155,15 +187,20 @@ export function formatWeekday(
  * An event's time (an item emitted, a call placed), where `formatTime` takes a slot's digits.
  */
 export function formatClockAt(pack: FormatPack, value: string | number): string {
+  const hhmm = timeAt(pack, value);
+  return hhmm === '' ? '' : formatTime(pack, hhmm);
+}
+
+/** The time the company's clock shows at an instant, as `HH:mm`. */
+export function timeAt({ timeZone }: Zoned, value: string | number): string {
   const epoch = toEpoch(value);
   if (epoch === null) return '';
-  const minutes = localMinutes(epoch, pack.timeZone);
-  const hhmm = `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
-  return formatTime(pack, hhmm);
+  const minutes = localMinutes(epoch, timeZone);
+  return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 }
 
 /** The company's day an instant falls on, as `YYYY-MM-DD`; a bare day is its own. */
-export function dayAt(pack: FormatPack, value: string | Date | number): string {
+export function dayAt(pack: Zoned, value: string | Date | number): string {
   const epoch = toEpoch(value);
   if (epoch === null) return '';
   // Sweden writes a day as ISO does.

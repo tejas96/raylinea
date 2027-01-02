@@ -8,8 +8,9 @@ import { Press } from '../../shadcn/press';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { IconButton } from '../IconButton/IconButton';
 import { useFormat } from '../LanguageProvider/use-format';
+import { Select } from '../Select/Select';
 import { lastPage, pageRange, pageSlots, showsNumbers } from './Pagination.logic';
-import type { PaginationProps } from './Pagination.types';
+import type { Pager, PaginationProps } from './Pagination.types';
 
 /** What is in view at the start, the pages at the end. A narrow row keeps the two arrows alone. */
 export function Pagination({ pager, className }: PaginationProps & { className?: string }) {
@@ -23,6 +24,7 @@ export function Pagination({ pager, className }: PaginationProps & { className?:
       <span role="status" className="min-w-0 flex-1 text-sm text-muted-foreground tabular-nums">
         {t('pages.range', { from, to, total: totalCount })}
       </span>
+      <Sizes {...pager} />
       {last === 1 ? null : (
         // The fill is measured from the row, or a page with fewer records would throw it across.
         <motion.nav
@@ -53,6 +55,22 @@ export function Pagination({ pager, className }: PaginationProps & { className?:
         </motion.nav>
       )}
     </div>
+  );
+}
+
+/** How many rows a page holds. */
+function Sizes({ sizes, limit, onLimit }: Pager) {
+  const t = useT();
+  if (sizes === undefined || onLimit === undefined) return null;
+  return (
+    <Select
+      ariaLabel={t('pages.sizes')}
+      density="functional"
+      className="shrink-0"
+      value={String(limit)}
+      options={sizes.map((count) => ({ value: String(count), label: t('pages.size', { count }) }))}
+      onChange={(next) => onLimit(Number(next))}
+    />
   );
 }
 

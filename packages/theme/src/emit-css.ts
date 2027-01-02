@@ -16,6 +16,7 @@ import {
   type Shadow,
   SPACING,
 } from './tokens/layout';
+import { MAIN_COLOUR_START, MAIN_COLOURS } from './tokens/main-colour';
 import { AMBIENT, cssEasing, DURATION, EASING, REDUCED_DURATION } from './tokens/motion';
 import {
   BUNDLED_FACES,
@@ -104,7 +105,7 @@ function fontFaces(): string {
   return BUNDLED_FACES.flatMap((face) =>
     face.web.map((w) => {
       const range = 'unicodeRange' in w ? `unicode-range:${w.unicodeRange};` : '';
-      return `@font-face{font-family:"${face.family}";src:url("./fonts/${w.file}") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;${range}}`;
+      return `@font-face{font-family:"${face.family}";src:url("./fonts/${w.file}") format("woff2");font-weight:${WEIGHTS.regular} ${WEIGHTS.medium};font-style:normal;font-display:swap;${range}}`;
     }),
   ).join('\n');
 }
@@ -125,6 +126,23 @@ const touch: Declarations = {
   'fs-field-value': px(FIELD_VALUE_TOUCH),
 };
 
+/** A main colour that a person chose for their device. Each dark place it can stand in names it again. */
+function mainColours(): string {
+  return Object.entries(MAIN_COLOURS)
+    .filter(([name]) => name !== MAIN_COLOUR_START)
+    .map(([name, { light, dark }]) => {
+      const root = `:root[data-colour="${name}"]`;
+      const device = `${root}:not([data-theme="light"])`;
+      return [
+        block(root, light),
+        `@media (prefers-color-scheme:dark){\n${block(device, dark)}}\n`,
+        block(`${root}[data-theme="dark"],${root} [data-scheme="dark"]`, dark),
+        `@media print{\n${block(`${root}[data-theme="dark"],${device}`, light)}}\n`,
+      ].join('');
+    })
+    .join('');
+}
+
 /** `dist/tokens.css`: the faces, every token in light and dark, and reduced motion. */
 export function renderTokensCss(keyframes: string): string {
   const dark = (selector: string) =>
@@ -135,6 +153,11 @@ export function renderTokensCss(keyframes: string): string {
     untracked,
     `@media (prefers-color-scheme:dark){\n${dark(':root:not([data-theme="light"])')}}\n`,
     dark(':root[data-theme="dark"]'),
+    mainColours(),
+    // One part that is paper on a dark page: a letterhead, a page of a proposal.
+    block('[data-paper]', PAPER_DECLS).replace('{\n', '{\n  color-scheme:light;\n'),
+    // One part that is dark beside a light page: the side menu, for who wants it so.
+    `@media screen{\n${dark('[data-scheme="dark"]')}}\n`,
     `@media print{\n${block(':root,:root[data-theme="dark"],:root:not([data-theme="light"])', PAPER_DECLS).replace('{\n', '{\n  color-scheme:light;\n')}}\n`,
     `@media (prefers-reduced-motion:reduce){\n${block(':root', reducedMotion)}}\n`,
     `@media (pointer:coarse){\n${block(':root', touch)}}\n`,
@@ -144,7 +167,11 @@ export function renderTokensCss(keyframes: string): string {
 
 /** `dist/breakpoints.css`: a media query cannot read a custom property, so Tailwind gets the numbers. */
 export function renderBreakpointsCss(): string {
-  const steps = { md: LAYOUT['bp-tablet'], lg: LAYOUT['bp-desktop'] };
+  const steps = {
+    md: LAYOUT['bp-tablet'],
+    lg: LAYOUT['bp-desktop'],
+    xl: LAYOUT['bp-wide'],
+  };
   const lines = Object.entries(steps).map(
     ([step, width]) => `  --breakpoint-${step}:${px(width)};`,
   );

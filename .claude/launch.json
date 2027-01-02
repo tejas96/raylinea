@@ -11,6 +11,15 @@
       "port": 3003
     },
     {
+      "name": "web",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "lsof -ti tcp:3002 -sTCP:LISTEN >/dev/null && { echo 'port 3002 is busy: reuse that server, or free it with clean-dev-ports'; exit 1; }; log=\"$(git rev-parse --show-toplevel)/.qa/web.log\"; mkdir -p \"${log%/*}\"; exec > >(tee \"$log\") 2>&1; exec pnpm --filter @raylinea/web dev"
+      ],
+      "port": 3002
+    },
+    {
       "name": "api",
       "runtimeExecutable": "bash",
       "runtimeArgs": [

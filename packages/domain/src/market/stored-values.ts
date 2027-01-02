@@ -42,3 +42,11 @@ export const packLabel = z.object({ en: z.string() });
 export function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
+
+/** A whole key that a pack stored before it was asked for lacks, read as `start`. */
+export function orStart<Key>(
+  start: Key,
+  schema: z.ZodType<Key, z.ZodTypeDef, unknown>,
+): z.ZodType<Key, z.ZodTypeDef, unknown> {
+  return z.preprocess((stored) => stored ?? start, schema);
+}

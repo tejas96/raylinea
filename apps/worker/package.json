@@ -7,6 +7,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "dev": "tsx watch --env-file-if-exists=../../.env.local src/main.ts",
     "start": "node --env-file-if-exists=../../.env.local dist/main.js",
+    "nightly": "pnpm --filter @raylinea/api nightly",
     "build:workflows": "node scripts/build-workflow-bundle.mjs"
   },
   "dependencies": {

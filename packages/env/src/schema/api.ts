@@ -67,6 +67,37 @@ const apiEnvObject = z.object({
     .enum(['true', 'false'])
     .default('true')
     .transform((value) => value === 'true'),
+
+  /**
+   * The mail service, as one address with its name and password (`smtps://name:password@host:465`), and
+   * the address a mail comes from (`Raylinea <hello@example.com>`). Both or none: without them nothing is
+   * sent, and the screens show each link to copy instead.
+   */
+  MAIL_SMTP_URL: z
+    .string()
+    .regex(/^smtps?:\/\/\S+$/, 'must start with smtp:// or smtps://')
+    .optional(),
+  MAIL_FROM: z.string().min(3).optional(),
+
+  /**
+   * The service that finds an address while somebody types it, one that speaks as Photon does. The public
+   * one is for a little use; `off` asks none, and an address is typed.
+   */
+  GEOCODER_URL: z.union([z.literal('off'), z.string().url()]).default('https://photon.komoot.io'),
+
+  /**
+   * Where an only owner writes who cannot sign in: nobody in their company can help them. Without it the
+   * page names no address.
+   */
+  SUPPORT_EMAIL: z.string().email().optional(),
+
+  /**
+   * The headers in which the edge in front of the api names the country (`IN`) and the region (`MH`) of an
+   * address; each CDN has its own names. Without them the list of devices shows the address alone.
+   */
+  EDGE_COUNTRY_HEADER: z.string().min(1).toLowerCase().optional(),
+  EDGE_REGION_HEADER: z.string().min(1).toLowerCase().optional(),
+
   /**
    * How many proxies stand in front of the api — a load balancer, a CDN. A request's
    * address (`req.ip`) comes from the forwarded header those hops add, and only from them: 0 (the
@@ -93,6 +124,13 @@ export const apiEnvSchema = apiEnvObject.superRefine((env, ctx) => {
       path: ['OBJECT_STORE_PROVIDER'],
       message:
         'The OBJECT_STORE_ provider, endpoint, region, bucket and both keys are set together, or not at all.',
+    });
+  }
+  if ((env.MAIL_SMTP_URL === undefined) !== (env.MAIL_FROM === undefined)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['MAIL_SMTP_URL'],
+      message: 'MAIL_SMTP_URL and MAIL_FROM are set together, or not at all.',
     });
   }
 });

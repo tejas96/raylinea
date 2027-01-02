@@ -1,0 +1,71 @@
+# Lists (in the order given)
+- Employee status: Joining, Active, On notice, Left
+- Employment type: Permanent, Probation, Fixed term, Contract, Intern, Daily wage
+- Skill: Unskilled, Semi-skilled, Skilled, Highly skilled
+- Gender: Female, Male, Other · Marital: Single, Married, Widowed, Divorced
+- Pay method: Bank, Cash, Cheque, UPI
+- Employee record tabs: Profile, Documents, Letters, Attendance & leave, Pay, Joining & exit, Tax, Assets, History
+- Document kinds: ID, Address, Education, Experience, Certificate, Letter, Contract, Photo, Other
+- Letter kinds: Offer, Appointment, Confirmation, Increment, Experience, Relieving, Warning, Other
+- Pay run status: Draft, Locked, Approved, Paid (steps Prepare, Check, Approve, Pay) · kinds: Monthly, Full and final, Off cycle
+- Tax regime: New, Old · Salary reasons: Joining, Increment, Promotion, Correction
+- Pay head treatment: Taxable, HRA, Exempt, Reimbursement · calc: % of gross, % of basic, Fixed, Rest
+- Adjustment codes: Incentive, Reimbursement, Arrears, Overtime, Bonus, Loan EMI, Advance recovery, Notice recovery, Other, Leave encashment, Gratuity
+- Adjustment source: By hand, Expense claim, Loan, Advance, Salary revision, Bonus, Settlement, Attendance
+- Settlement status: Not worked out, Worked out, Paid
+- Transfer modes: Auto, IMPS, NEFT, RTGS
+- Payout blockers: Paid, In progress, Held, Not bank, No net pay, Paid manually, No employee, No account, No IFSC, Bad IFSC, Bad name
+- Payout status: Queued, Sending, Processing, Paid, Failed, Returned, Checking · connection: Connected, Not working, Not tested
+- Day status: Present, Absent, Half day, On leave, Holiday, Week-off, On site, Remote, Not in yet, Does not check in
+- Place: Office, Job site, Remote · Punch source: App, Field job, By hand, Biometric import, Corrected
+- Correction kinds: Forgot punch, Client visit, On duty, Work from home, Comp-off, Other
+- Overtime status: None, Pending, Approved, Rejected
+- Leave status: Waiting, Approved, Not approved, Cancelled · ledger: Credit, Taken, Carried forward, Lapsed, Paid out, Adjustment
+- Leave credit: Yearly, Monthly, By days worked, None · for: Everyone, Women, Men, Other
+- Attendance mode: Leave only (default/recommended), Strict
+- Machine makes: eSSL, ZKTeco, Matrix COSEC, Other
+- Task owners: HR, Manager, Joiner, IT, Finance
+- Claim status: Draft, With manager, With payroll, Approved to pay, With next salary, Paid with salary, Paid, Rejected
+- Claim pricing: As spent, By km, By day · payout: With salary, Direct
+- Loan status: With manager, With payroll, Approved, Being repaid, Closed, Declined, Withdrawn · kinds: Advance, Loan
+- Exit status: Resignation sent, Serving notice, Not accepted, Withdrawn, Clearance, Settled
+- Exit types: Resignation, Termination, Retirement, Death, Contract end, Absconding
+- Exit reasons: Pay, Career, Manager, Workload, Site conditions, Safety, Relocation, Studies, Health, Personal, Other
+- Compliance items: PF/ECR, ESIC, TDS, PT, LWF, Form 138, Form 130 · status: Done, Overdue, Due soon, Upcoming
+- Declaration groups: Savings, Health, NPS, Housing, Other, Other income, Previous employer
+- CTC bands (INR lakh): <=3, 3-5, 5-8, 8-12, 12-20, >20
+- Asset status: Assigned, Available, In repair, Lost, Retired · condition: Damaged, Fair, Good, New, Poor
+- Review cycle stages: Draft, Goal setting, Self review, Manager review, Calibration, Closed · types: Annual, Half-yearly, Probation, Quarterly
+- IC roles: Presiding officer, Member, External member
+- Goal role templates: Designer, Installer, Project manager, Sales, Service
+- Kudos tags: Customer first, Ownership, Quality, Safety, Teamwork, Other
+- Interview status: Cancelled, Done, No-show, Scheduled · modes: In person, Phone, Site, Video
+- Offer: Accepted, Declined, Draft, Sent, Withdrawn · peer request: Declined, Requested, Submitted
+- Hire recommendation: Strong hire, Hire, No hire, Strong no hire
+- Opening: Pending approval, Open, On hold, Filled, Closed, Rejected
+- Candidate stage: Applied, Screening, Interview, Offer, Hired, Rejected, Withdrawn
+- Source: Agency, Indeed, LinkedIn, Naukri, Other, Referral, Walk-in
+- Ticket status: Open, In progress, Resolved, Closed · categories: Attendance, Documents, IT, Leave, Payroll, Policy, Other
+- HR rights: seeEmployees, editEmployees, manageAttendance, approveHr, manageHr, hrSettings, seeSalaries, runPayroll, approvePayroll, manageHiring, manageReviews, manageAssets, manageHelpdesk, hrReports
+- HR role templates: HR manager, HR executive, Payroll officer, Recruiter, Attendance in-charge, HR viewer, Empty
+- HR log verbs: added, changed, removed, downloaded, refused
+- Approval types: Discount, Purchase order, Design option · status: Pending, Approved, Rejected, Withdrawn
+- Audit actions: Create, Update, Delete, Login, Export, Approve, Reject, AI scan, Action, Denied
+
+# Numbers and formulas
+- ESI by wages: ₹21,000 or less. PF compulsory from 20 people, ESI from 10. PF wage ceiling stated as ₹25,000 a month.
+- Salary pay-by: up to 7th of next month. Cut-off day 0 = calendar month; 25 = 26th to 25th.
+- Statutory bonus: basic+DA ₹21,000 or less; 8.33% to 20% of wages counted at ₹7,000 or minimum wage if higher; approved months only.
+- Full and final: due within two working days of last day.
+- IMPS cap ₹5 lakh; RTGS from ₹2 lakh; auto on RazorpayX: IMPS to ₹5 lakh, NEFT above. Payout poll every 5 minutes.
+- Comp-off used within 60 days. Overtime paid at 2x. Earned leave: 1 day per 20 worked after 180 days in a calendar year.
+- Holidays: three national (26 Jan, 15 Aug, 2 Oct by name).
+- Attachments and receipts: up to 5 MB.
+- Interest-free loans above ₹2 lakh in all: taxable perquisite.
+- New regime: no tax up to ₹12 lakh income. 80C group ₹1.5 lakh; health ₹25,000 each family/parents, ₹50,000 senior; own NPS ₹50,000 extra; home loan interest ₹2 lakh; landlord PAN above ₹1 lakh rent a year.
+- PF ECR admin minimum ₹500; A/c 1, 2, 10, 21, 22 (nil since 2017).
+- Gratuity: (basic+DA) / 26 x 15 per year of service, cap ₹20 lakh.
+- Asset inspection default 6 months (harness, ladder); due list window 30 days. Asset tag AST-0001. Employee code EMP001.
+- Goal weights total 100%. POSH IC needed at 10+ employees, at least half women.
+- Probation summary window 60 days; upcoming ends 30 days.
+- Audit retention 90 to 3650 days, nightly delete (starting value elsewhere: 2 years).

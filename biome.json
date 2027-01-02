@@ -401,6 +401,7 @@
       "includes": [
         "**/packages/ui/src/**/*.{ts,tsx}",
         "!**/packages/ui/src/components/AppShell/ShellGlyph.icons.ts",
+        "!**/packages/ui/src/components/DoorScene/DoorScene.shapes.ts",
         "!**/packages/ui/src/components/EmptyScene/EmptyScene.shapes.ts",
         "!**/packages/ui/src/components/Wordmark/Wordmark.shapes.ts"
       ]
@@ -409,8 +410,10 @@
       "path": "./packages/config/biome/inline-svg-mark.grit",
       "includes": [
         "**/packages/ui/src/**/*.tsx",
+        "!**/packages/ui/src/components/DoorScene/DoorScene.tsx",
         "!**/packages/ui/src/components/EmptyScene/EmptyScene.tsx",
         "!**/packages/ui/src/components/EmptyScene/SceneMarks.tsx",
+        "!**/packages/ui/src/components/WayLine/WayDrawing.tsx",
         "!**/packages/ui/src/components/Wordmark/Wordmark.tsx"
       ]
     },

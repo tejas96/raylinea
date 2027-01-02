@@ -2,21 +2,24 @@
   "name": "@raylinea/data",
   "version": "0.0.1",
   "private": true,
+  "sideEffects": false,
   "description": "The frontend SDK — the ONLY data path for the frontends",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "module": "./dist/esm/index.js",
       "default": "./dist/index.js"
     },
     "./react": {
       "types": "./dist/react/index.d.ts",
+      "module": "./dist/esm/react/index.js",
       "default": "./dist/react/index.js"
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.esm.json",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

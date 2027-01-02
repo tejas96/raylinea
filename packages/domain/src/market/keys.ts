@@ -6,6 +6,19 @@
  * Every key is served to the company it concerns, so the contract and the read share this one list
  * and a new key is served the day it is authored. Internal identifiers, never user-facing copy.
  */
-export const PACK_KEYS = ['tax', 'formats'] as const;
+export const PACK_KEYS = [
+  'tax',
+  'formats',
+  'address',
+  'identity',
+  'terms',
+  'channels',
+  'energy',
+  'privacy',
+  'payments',
+  'company',
+  'countries',
+  'sources',
+] as const;
 
 export type PackKey = (typeof PACK_KEYS)[number];

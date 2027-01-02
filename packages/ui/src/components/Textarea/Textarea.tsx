@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
+import { useFocusRequest } from '../../primitives/use-focus-request';
 import { cn } from '../../shadcn/cn';
 import { FieldLabel, FieldMessage } from '../../shadcn/field';
 import { Textarea as BaseTextarea } from '../../shadcn/textarea';
@@ -17,7 +18,7 @@ const COUNT_INK: Record<CountLevel, string> = {
   full: 'text-destructive',
 };
 
-/** A field of several lines, which grows with its words. With `maxLength` it counts them. */
+/** A field of several lines, which grows with its words. Near `maxLength` it counts them. */
 export function Textarea({
   value,
   onChange,
@@ -31,10 +32,13 @@ export function Textarea({
   helper,
   error,
   name,
+  focusRequest,
   className,
   style,
 }: WebTextareaProps) {
   const id = useId();
+  const control = useRef<HTMLTextAreaElement>(null);
+  useFocusRequest(control, focusRequest);
   const [focused, setFocused] = useState(false);
   const length = (value ?? '').length;
 
@@ -46,6 +50,7 @@ export function Textarea({
         </FieldLabel>
       )}
       <BaseTextarea
+        ref={control}
         id={id}
         name={name}
         value={value}
@@ -66,7 +71,7 @@ export function Textarea({
       />
       <div className="flex items-baseline justify-between gap-3">
         <FieldMessage id={`${id}-note`} error={error} helper={helper} />
-        {maxLength === undefined ? null : (
+        {maxLength === undefined || countLevel(length, maxLength) === 'ok' ? null : (
           <span
             className={cn(
               'ms-auto mt-1.5 text-xs tabular-nums transition-colors',

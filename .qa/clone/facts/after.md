@@ -1,0 +1,57 @@
+## Fixed lists (in the order met)
+- Add-on kinds: panels, battery, EV charger. Add-on states: talking (being planned), booked.
+- Request follow: sent, team has it, on the way, done.
+- Visit booking types: cleaning, preventive maintenance, complaint. Rating words: bad, not good, okay, good, great.
+- Report verdicts: above, on, a little below, below. Day marks: good (sunny), fair, low (cloudy).
+- Customer alert topics: monthly report, plant, visits, payments, project steps, documents, service requests.
+- Customer alert kinds: on the way, report, plant stopped, plant back, visit tomorrow, payment, step, paper ok, paper again, paper asked, request done, test.
+- Portal colours: company, blue, green, orange, purple, pink; light, dark, as phone.
+- Friend states: sent, talking, booked.
+- Money states: paid, due, later. Invoice kinds: tax, proforma, credit note.
+- Customer papers: electricity bill, Aadhaar, PAN, bank proof, property proof, roof photos, meter photo, site photo, vendor agreement, net-meter agreement, other.
+- Portal steps: accepted, approvals, installation, meter, running.
+- Sign-in code channels: WhatsApp, SMS, email, dev. Equipment parts: module, inverter, battery. Doc kinds: datasheet, manual, warranty.
+- Portal tabs: report, alerts, refer, system, monitoring, payments, home, project, documents, service.
+- Status-page plant states: working, resting, delayed, attention, connecting. Promise basis: proposal, design, state yield.
+- Status-page request types: complaint, warranty claim, cleaning. Who holds the job: EPC, customer, DISCOM, MNRE, none (done).
+- Lead steps: enquiry, survey, proposal, booking.
+- Project stages (met order): booked, portal applied, feasibility pending, vendor agreement, material dispatch, installation, installation submitted, net meter applied, inspection, net meter installed, commissioned, subsidy requested, completed; agreement confirmation (listed last).
+- Central subsidy states: not applied, requested, bank details pending, disbursement initiated, credited, rejected. State subsidy: not applied, requested, credited, rejected.
+- Customer paper states: needed, sent, redo, ok. Send-back reasons: blurred, wrong, cut, old.
+- Client activity filters: all, papers, payment due, open requests, low rating, plan ending, never opened.
+- Plant states: online, sleeping, delayed, offline, alarm, error, waiting.
+- Plant alert types: guarantee shortfall, offline, zero generation, underperforming (cleaning or fault).
+- Forecast sources: state yield, proposal, design. Skip reasons: commissioning, current, gaps, downtime.
+- Inverter clouds: Hoymiles, SolisCloud, iSolarCloud, SOLARMAN, FusionSolar, Growatt, GoodWe, SolarEdge, Fox ESS, Enphase, SMA, Fronius, Victron, Deye Cloud, SolaX, APsystems, Solplanet, Polycab, demo.
+- AMC states: active, renewed, cancelled.
+- WhatsApp ready messages: plantAlert, service, intro, proposal, payment, stage, survey, subsidyTimeline, paymentReceived, generationReport, invoice, statusLink, visit, portalAction, googleReview, siteSurvey.
+- Bot request states: ready, chatting, sent, closed. Bot question kinds: name, bill, type, place, roof, text, choice. Kits: home, shop, factory.
+- Message states: received, sent, delivered, read, failed. Media: image, video, audio, sticker, document.
+- Template states: not created, pending, approved, rejected, failed, disabled, paused, in appeal.
+- Template variables: name, company, kw, savings, link, amount, stage, when, number, month, kwh (also fullName, what, crew, crewPhone).
+- Customer PIN states: set, locked, none.
+- Permission groups: accounts, leads, designs and proposals, projects, money, invoices and partners, stock and monitoring, HR and payroll, pages, to-dos, automations, other accounts.
+- Tariff fixed charge types: none, by phase, per kW, flat, by units. Settlement: annual, monthly. Billing cycle: monthly, bi-monthly.
+- Import row results: create, update, unchanged, error. Import fields: category, brand, model, price, unit, GST %, HSN/SAC.
+- Import errors: bad category, no brand, no model, too long, bad price, bad GST, bad spec, duplicate, category mismatch. Warnings: no price, wattage, string specs, size, AC kW, kWh.
+- PVsyst errors: not PVsyst, old format (before v6), unknown kind, missing field.
+- Settings tabs: portal, company, users, roles, territories, catalog, DISCOM tariffs, channel partners, proposal template, loans, settings. Groups: company, people, selling, admin.
+
+## Formulas and numbers
+- Appliance equivalents per unit: 1.5-ton AC 1.5 units/hour; fridge 1 unit/day; e-scooter about 30 km/unit; bucket of hot water about 0.6 unit.
+- Customer PIN 4 digits; locked after 5 wrong tries. Sign-in code 6 digits. Phone 10 digits. Customer upload 10 MB.
+- Monthly report alert/message on the 2nd (10:00 IST). Visit alert the evening before. Tips: wash twice a month.
+- Subsidy credit usually 30–60 days after commissioning certificate.
+- Portal: up to 6 family members, up to 6 problem photos, renewal from 30 days before plan end, pictures 1600 px or wider.
+- Free maintenance (CMC) 5 years; AMC reminder a month before end; commercial jobs have no free CMC.
+- MNRE complaint clocks: reminder day 8, show-cause day 15, then risk of deactivation.
+- Expected yield about 1,450 kWh/kWp per year. PR = actual / expected. Polled every 15 minutes in daylight. Offline alert after 24 h.
+- Monsoon tolerance applies June–September (points off the threshold). Capacity mismatch warning over 15%.
+- Accuracy: band ±10%; outlier over 20%; skip months with over 10% missing or down days; error = mean absolute % error.
+- SolarEdge free tier 2,000 calls/month (about 1–2 sites); APsystems free 1,000 calls/month (about 1 system hourly); v1 SolarEdge keys stopped 3 Nov 2026.
+- WhatsApp: 24-hour free reply window; photo 5 MB, video 16 MB, document under 25 MB.
+- Temporary password min 8 characters; invite/reset link works once, 7 days.
+- GSTIN 15 characters starting with state code; state decides CGST+SGST or IGST. Catalog GST 0–28%; 70:30 GST split on quotes.
+- Datasheet PDF up to 10 MB, reading 10–40 s.
+- Rajasthan by-units fixed charge example: ≤150 ₹150, ≤300 ₹300, ≤500 ₹500, above ₹800.
+- Quote validity 15 days by default. Survey-at-site radius default advice 200 m (min and max set elsewhere).

@@ -7,6 +7,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "dev": "tsx watch --env-file-if-exists=../../.env.local src/main.ts",
     "start": "node --env-file-if-exists=../../.env.local dist/main.js",
+    "nightly": "tsx --env-file-if-exists=../../.env.local src/scripts/nightly.ts",
+    "support": "tsx --env-file-if-exists=../../.env.local src/scripts/support.ts",
     "pack:publish": "tsx --env-file-if-exists=../../.env.local src/scripts/publish-pack.ts"
   },
   "dependencies": {
@@ -19,13 +21,16 @@
     "@raylinea/db": "workspace:*",
     "@raylinea/domain": "workspace:*",
     "@raylinea/env": "workspace:*",
+    "@raylinea/i18n": "workspace:*",
     "@temporalio/client": "1.22.0",
     "@temporalio/worker": "1.22.0",
     "@ts-rest/core": "3.52.1",
     "@ts-rest/nest": "3.52.1",
     "drizzle-orm": "0.44.7",
+    "exceljs": "4.4.0",
     "express": "5.2.1",
     "nestjs-pino": "4.6.1",
+    "nodemailer": "11.4.1",
     "pino": "9.14.0",
     "pino-http": "11.0.0",
     "reflect-metadata": "0.2.2",
@@ -36,6 +41,7 @@
     "@raylinea/config": "workspace:*",
     "@types/express": "5.0.6",
     "@types/node": "22.20.1",
+    "@types/nodemailer": "8.0.2",
     "tsx": "4.23.1",
     "typescript": "5.8.3"
   }

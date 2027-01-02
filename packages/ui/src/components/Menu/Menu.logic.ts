@@ -2,7 +2,7 @@ import type { MenuItem, MenuProps } from './Menu.types';
 
 /** What the menu calls a row: its key, else its words. */
 export function menuItemName(item: MenuItem): string | undefined {
-  return item.key ?? item.label;
+  return item.key ?? item.label ?? item.name;
 }
 
 /** A row's name, else its place among the rows. */

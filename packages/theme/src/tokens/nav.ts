@@ -10,8 +10,6 @@ export const NAV_TOKENS = [
   'on-nav-quiet',
   'on-nav-strong',
   'nav-hover',
-  // A company's own logo is drawn for paper, so its tile is white in the dark too.
-  'nav-logo-tile',
 ] as const;
 
 type NavPalette = Readonly<Record<(typeof NAV_TOKENS)[number], string>>;
@@ -23,7 +21,6 @@ export const NAV_LIGHT: NavPalette = {
   'on-nav-quiet': '#696969',
   'on-nav-strong': '#171717',
   'nav-hover': '#EFEFEF',
-  'nav-logo-tile': '#FFFFFF',
 };
 
 export const NAV_DARK: NavPalette = {
@@ -33,5 +30,4 @@ export const NAV_DARK: NavPalette = {
   'on-nav-quiet': '#959595',
   'on-nav-strong': '#EBEBEB',
   'nav-hover': '#19191A',
-  'nav-logo-tile': '#FFFFFF',
 };

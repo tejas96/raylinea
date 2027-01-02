@@ -2,17 +2,24 @@
   "name": "@raylinea/domain",
   "version": "0.0.1",
   "private": true,
+  "sideEffects": false,
   "description": "Pure isomorphic domain logic — no framework, no storage, no env, no fetch (packages/domain/CLAUDE.md)",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "module": "./dist/esm/index.js",
       "default": "./dist/index.js"
+    },
+    "./packs": {
+      "types": "./dist/packs/index.d.ts",
+      "module": "./dist/esm/packs/index.js",
+      "default": "./dist/packs/index.js"
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.esm.json",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {

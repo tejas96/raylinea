@@ -98,6 +98,15 @@ export function prepare(english: Lines, file: WordFile, dir: 'ltr' | 'rtl'): Pre
   };
 }
 
+/**
+ * A kind of a language: its file holds only the lines that differ, and what the app loads is whole. The
+ * English is never missing in it, because what it does not say, the language under it says.
+ */
+export function preparedOver(under: Prepared, own: Prepared, file: WordFile): Prepared {
+  const said = Object.entries(own.words).filter(([name]) => file.words[name] !== undefined);
+  return { ...own, words: { ...under.words, ...Object.fromEntries(said) }, missing: [] };
+}
+
 /** The English itself. Each line must read, and a phone line must fit its shared line. */
 export function prepareEnglish(english: Lines): Prepared {
   const mistakes: string[] = [];

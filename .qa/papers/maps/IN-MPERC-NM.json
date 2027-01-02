@@ -1,0 +1,293 @@
+{
+ "paper": "IN-MPERC-NM",
+ "file": "files/IN/MPERC/RG-39-2024-grid-interactive-regulations.pdf",
+ "pages": [
+  20,
+  21
+ ],
+ "kind": "places",
+ "stage": "net_meter_application",
+ "gridCompany": "MPPKVVCL East, Central, West",
+ "market": "IN",
+ "state": "MP",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 21,
+   "x": 409,
+   "y": 572,
+   "w": 130,
+   "h": 26
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [],
+ "lastDay": "Feasibility 15 to 20 days; letter of approval 30 days; agreement, meter and commissioning within 15 days of the installation certificate",
+ "fields": [
+  {
+   "label": "(O&M)/ City, Division, MP (1)",
+   "fact": "connection.gridOffice",
+   "page": 20,
+   "x": 213,
+   "y": 662,
+   "w": 117,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "1. Name of Applicant",
+   "fact": "customer.name",
+   "page": 20,
+   "x": 294,
+   "y": 518.7,
+   "w": 212,
+   "h": 17.9,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "2. Address of Applicant",
+   "fact": "customer.address",
+   "page": 20,
+   "x": 294,
+   "y": 498.7,
+   "w": 212,
+   "h": 17.9,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "3. Service Connection No.",
+   "fact": "connection.consumerNumber",
+   "page": 20,
+   "x": 294,
+   "y": 476.0,
+   "w": 212,
+   "h": 20.7,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "4. Email ID (In Capital Letters)",
+   "fact": "customer.email",
+   "page": 20,
+   "x": 294,
+   "y": 462.7,
+   "w": 212,
+   "h": 11.3,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "format": "UPPER"
+  },
+  {
+   "label": "5. Telephone/ Mobile No.",
+   "fact": "customer.phone",
+   "page": 20,
+   "x": 294,
+   "y": 436.7,
+   "w": 212,
+   "h": 24.0,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "6. Tariff Category",
+   "fact": "connection.category",
+   "page": 20,
+   "x": 294,
+   "y": 411.2,
+   "w": 212,
+   "h": 23.5,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "7. Supply Voltage Level",
+   "fact": "connection.supplyVoltageWithUnit",
+   "page": 20,
+   "x": 294,
+   "y": 383.5,
+   "w": 212,
+   "h": 25.7,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "8. Sanctioned Load/ Contract Demand (kW/kVA)",
+   "fact": "connection.sanctionedLoadWithUnit",
+   "page": 20,
+   "x": 294,
+   "y": 345.9,
+   "w": 212,
+   "h": 35.7,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "9. Type of Renewable Energy System",
+   "fact": "connection.sourceKind",
+   "page": 20,
+   "x": 294,
+   "y": 307.1,
+   "w": 212,
+   "h": 36.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "SOLAR": "Solar"
+   }
+  },
+  {
+   "label": "10. Capacity of the System (kW)",
+   "fact": "system.dcKwp",
+   "page": 20,
+   "x": 294,
+   "y": 267.2,
+   "w": 212,
+   "h": 37.9,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "pad": 4,
+   "unit": "kWp"
+  },
+  {
+   "label": "10. Applied capacity < or = 10 kW",
+   "fact": "system.isUpTo10Kw",
+   "page": 20,
+   "x": 330,
+   "y": 237.9,
+   "w": 176,
+   "h": 27.4,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "YES": "Yes",
+    "NO": "No"
+   }
+  },
+  {
+   "label": "10. Applied capacity < or = sanctioned load",
+   "fact": "system.isWithinSanctionedLoad",
+   "page": 20,
+   "x": 330,
+   "y": 209.1,
+   "w": 176,
+   "h": 26.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "YES": "Yes",
+    "NO": "No"
+   }
+  },
+  {
+   "label": "11. Automatic isolation protection",
+   "fact": "system.antiIslanding",
+   "page": 20,
+   "x": 294,
+   "y": 180.3,
+   "w": 212,
+   "h": 26.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "YES": "Yes",
+    "NO": "No"
+   }
+  },
+  {
+   "label": "12. Separate Generation Meter installed",
+   "fact": "system.hasGenerationMeter",
+   "page": 20,
+   "x": 294,
+   "y": 137.6,
+   "w": 212,
+   "h": 40.6,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "YES": "Yes",
+    "NO": "No"
+   }
+  },
+  {
+   "label": "13. Expected date of Commissioning",
+   "fact": "job.plannedOn",
+   "page": 20,
+   "x": 294,
+   "y": 95.5,
+   "w": 212,
+   "h": 40.1,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "pad": 4
+  },
+  {
+   "label": "14. Details of Test Certificate of the RE Plant",
+   "fact": "document.testCertificates",
+   "page": 20,
+   "x": 294,
+   "y": 63.4,
+   "w": 212,
+   "h": 30.1,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "Name of consumer",
+   "fact": "customer.name",
+   "page": 21,
+   "x": 409,
+   "y": 617.5,
+   "w": 131,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  }
+ ],
+ "language": "en",
+ "source": "https://mperc.in/uploads/regulation_document/MPERC-RG-39-2024-English.pdf",
+ "edition": "MPERC RG-39, gazette of 15 March 2024",
+ "read": "2027-01-01",
+ "notes": "Annexure 2 in the gazette of 15 March 2024, a scan: the places are measured on the picture and hold to about 2 points. The page carries the head of the gazette: the three companies (MPEZ, MPCZ, MPWZ) may have their own print, their sites refused. \"Yes/no\" is printed in two rows: the answer stands after it. The name stands under the words \"Name of consumer\". The receipt on page 21 is for the office. The rules print no agreement and no completion report. Annexures 3, 4 and 5 (gross, virtual and group metering) have the same shape."
+}

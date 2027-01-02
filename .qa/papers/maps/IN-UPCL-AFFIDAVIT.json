@@ -1,0 +1,185 @@
+{
+ "paper": "IN-UPCL-AFFIDAVIT",
+ "file": "files/IN/UPCL/UREDA-NOC-application-and-affidavit.pdf",
+ "pages": [
+  2
+ ],
+ "kind": "places",
+ "stage": "declaration",
+ "gridCompany": "UPCL",
+ "market": "IN",
+ "state": "UK",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "company",
+   "page": 2,
+   "x": 110,
+   "y": 137,
+   "w": 140,
+   "h": 15
+  },
+  {
+   "who": "customer",
+   "page": 2,
+   "x": 365,
+   "y": 137,
+   "w": 140,
+   "h": 15
+  }
+ ],
+ "seal": [],
+ "stampPaper": {
+  "value": 10,
+  "kind": "non-judicial",
+  "text": "on non judicial stamp paper Rs 10/-"
+ },
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "Installation Firm: Date",
+   "fact": "paper.date",
+   "page": 2,
+   "x": 150,
+   "y": 126.5,
+   "w": 60,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Beneficiary: Date",
+   "fact": "paper.date",
+   "page": 2,
+   "x": 394,
+   "y": 126.5,
+   "w": 60,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Name of Person",
+   "fact": "company.signatoryName",
+   "page": 2,
+   "x": 146,
+   "y": 100.5,
+   "w": 174,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Name of firm",
+   "fact": "company.name",
+   "page": 2,
+   "x": 134,
+   "y": 87.5,
+   "w": 186,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Address of firm",
+   "fact": "company.address",
+   "page": 2,
+   "x": 142,
+   "y": 58,
+   "w": 180,
+   "h": 25,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Contact Details (firm)",
+   "fact": "company.phone",
+   "page": 2,
+   "x": 142,
+   "y": 33.5,
+   "w": 178,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Name of Beneficiary",
+   "fact": "customer.name",
+   "page": 2,
+   "x": 427,
+   "y": 100.5,
+   "w": 148,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Contact Details",
+   "fact": "customer.phone",
+   "page": 2,
+   "x": 404,
+   "y": 87.5,
+   "w": 171,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Address of beneficiary",
+   "fact": "customer.address",
+   "page": 2,
+   "x": 436,
+   "y": 58,
+   "w": 140,
+   "h": 25,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Capacity of solar power plant",
+   "fact": "system.dcKwpWithUnit",
+   "page": 2,
+   "x": 467,
+   "y": 33.5,
+   "w": 108,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Location of solar power plant",
+   "fact": "site.address",
+   "page": 2,
+   "x": 467,
+   "y": 16,
+   "w": 120,
+   "h": 15,
+   "size": 6.5,
+   "align": "start",
+   "kind": "text",
+   "pad": 0
+  }
+ ],
+ "language": "en",
+ "source": "https://cdnbbsr.s3waas.gov.in/s373f490f3f868edbcd80b5d3f7cedc403/uploads/2025/01/202501281748662562.pdf",
+ "edition": "UERC order of 01/11/2017; on the site of UREDA since January 2025",
+ "read": "2027-01-01",
+ "notes": "On Rs 10 stamp paper and before a notary, as line 3 of the application says; the form has no place for the seal of the notary. Signed by both the installer and the customer. The foot of the page is tight: a long address goes to 6 pt.",
+ "notarised": true
+}

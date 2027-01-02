@@ -6,9 +6,9 @@ import {
   formatLength,
   formatMoney,
   formatPhone,
-  IN_FORMATS,
   packOnTenantTime,
 } from '@raylinea/domain';
+import { IN_FORMATS } from '@raylinea/domain/packs';
 import { gitFiles } from './repo-files';
 import { REPO_ROOT } from './repo-root';
 

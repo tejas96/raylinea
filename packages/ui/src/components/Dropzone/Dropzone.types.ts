@@ -44,9 +44,12 @@ export interface DropzoneLimits {
  */
 export interface DropzoneProps {
   readonly label: TranslatedText;
+  /** The browser's own window to choose files opens at once: somebody has just asked for it. */
+  readonly startsOpen?: boolean;
   readonly limits: DropzoneLimits;
   readonly files: readonly DropzoneFile[];
-  readonly onAdd: (files: readonly File[]) => void;
+  /** What can be taken of a new lot, and how many of it were refused. */
+  readonly onAdd: (files: readonly File[], refused: number) => void;
   /** Takes one away, also while it is being sent. */
   readonly onRemove: (key: string) => void;
   readonly disabled?: boolean;

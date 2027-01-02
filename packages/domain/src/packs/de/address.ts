@@ -1,0 +1,72 @@
+import type { AddressPack } from '../../address/pack';
+
+const TEXT = { isAsked: true, kind: 'text', isDigits: false, pattern: null, format: null } as const;
+
+export const DE_ADDRESS: AddressPack = {
+  parts: [
+    {
+      ...TEXT,
+      name: 'street',
+      label: { en: 'Street' },
+      example: 'Ehrenstraße',
+      isRequired: true,
+    },
+    {
+      ...TEXT,
+      name: 'houseNumber',
+      label: { en: 'House number' },
+      example: '52a',
+      isRequired: true,
+      pattern: '^[0-9][0-9A-Za-z /-]{0,7}$',
+      format: { en: 'A number, with a letter or a range if it has one, as in 52a or 12-14' },
+    },
+    {
+      ...TEXT,
+      name: 'unit',
+      label: { en: 'Flat or extra line' },
+      example: 'Wohnung 3',
+      isRequired: false,
+    },
+    { ...TEXT, name: 'area', label: { en: 'Part of town' }, example: 'Mülheim', isRequired: false },
+    {
+      ...TEXT,
+      name: 'postCode',
+      label: { en: 'Postcode' },
+      example: '50667',
+      isRequired: true,
+      isDigits: true,
+      pattern: '^[0-9]{5}$',
+      format: { en: 'Five digits, as in 50667' },
+    },
+    { ...TEXT, name: 'city', label: { en: 'Town' }, example: 'Köln', isRequired: true },
+    {
+      ...TEXT,
+      name: 'region',
+      label: { en: 'State' },
+      example: 'Nordrhein-Westfalen',
+      isRequired: false,
+      kind: 'region',
+    },
+  ],
+  printed: ['{street} {houseNumber} // {unit}', '{area}', '{postCode} {city}'],
+  hasRegionWords: false,
+  regions: [
+    { code: 'SH', name: 'Schleswig-Holstein', officeCode: '01', timeZone: null },
+    { code: 'HH', name: 'Hamburg', officeCode: '02', timeZone: null },
+    { code: 'NI', name: 'Niedersachsen', officeCode: '03', timeZone: null },
+    { code: 'HB', name: 'Bremen', officeCode: '04', timeZone: null },
+    { code: 'NW', name: 'Nordrhein-Westfalen', officeCode: '05', timeZone: null },
+    { code: 'HE', name: 'Hessen', officeCode: '06', timeZone: null },
+    { code: 'RP', name: 'Rheinland-Pfalz', officeCode: '07', timeZone: null },
+    { code: 'BW', name: 'Baden-Württemberg', officeCode: '08', timeZone: null },
+    { code: 'BY', name: 'Bayern', officeCode: '09', timeZone: null },
+    { code: 'SL', name: 'Saarland', officeCode: '10', timeZone: null },
+    { code: 'BE', name: 'Berlin', officeCode: '11', timeZone: null },
+    { code: 'BB', name: 'Brandenburg', officeCode: '12', timeZone: null },
+    { code: 'MV', name: 'Mecklenburg-Vorpommern', officeCode: '13', timeZone: null },
+    { code: 'SN', name: 'Sachsen', officeCode: '14', timeZone: null },
+    { code: 'ST', name: 'Sachsen-Anhalt', officeCode: '15', timeZone: null },
+    { code: 'TH', name: 'Thüringen', officeCode: '16', timeZone: null },
+  ],
+  languageByRegion: {},
+};

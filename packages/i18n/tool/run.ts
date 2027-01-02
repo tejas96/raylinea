@@ -1,17 +1,20 @@
-import { directionOf, UI_LANGUAGES, type UiLanguage } from '@raylinea/domain';
+import { directionOf, UI_LANGUAGES, type UiLanguage, wholeLanguageOf } from '@raylinea/domain';
 import { writeMade } from './made-files';
-import { askable, type Prepared, prepare, prepareEnglish, sourceOf } from './prepare';
+import { packOf } from './packs';
+import { askable, type Prepared, prepare, preparedOver, prepareEnglish, sourceOf } from './prepare';
 import {
   englishOf,
   hashOf,
   isTidy,
   type Lines,
+  readEverywhere,
   readWords,
   strayFiles,
   type WordFile,
+  writeEverywhere,
   writeWords,
 } from './word-files';
-import { unusedIn } from './word-uses';
+import { everywhereIn, unusedIn } from './word-uses';
 
 /**
  * `pnpm words`                          tidies the files, makes what the apps read, and reports
@@ -60,7 +63,9 @@ function report(english: Lines, languages: ReadonlyMap<UiLanguage, Prepared>): v
   const lines = OTHERS.flatMap((code) => {
     const { missing = [], old = [], unused = [] } = languages.get(code) ?? {};
     return [
-      `  ${code}  ${Math.floor((100 * (all - missing.length)) / all)}% translated`,
+      wholeLanguageOf(code) === code
+        ? `  ${code}  ${Math.floor((100 * (all - missing.length)) / all)}% translated`
+        : `  ${code}  over ${wholeLanguageOf(code)}`,
       ...listed('in English', missing),
       ...listed('to check again, the English changed', old),
       ...listed('for a word that is gone', unused),
@@ -71,6 +76,12 @@ function report(english: Lines, languages: ReadonlyMap<UiLanguage, Prepared>): v
     console.log(line);
   }
 }
+
+const NOT_YET: ReadonlySet<string> = new Set();
+
+/** The single words that are on every page now, by what the frame and the shared parts say. */
+const everywhereNow = (english: Lines) =>
+  everywhereIn(askable(english), (name) => packOf(name, NOT_YET));
 
 type Files = Map<UiLanguage, WordFile>;
 
@@ -89,6 +100,12 @@ function readied(english: Lines, files: Files): Map<UiLanguage, Prepared> {
   refuse('these lines of en.json are wrong', source.mistakes);
   const ready = new Map<UiLanguage, Prepared>([[SOURCE, source]]);
   for (const [code, file] of files) ready.set(code, prepare(english, file, directionOf(code)));
+  for (const [code, file] of files) {
+    const under = ready.get(wholeLanguageOf(code));
+    const own = ready.get(code);
+    if (under === undefined || own === undefined || under === own) continue;
+    ready.set(code, preparedOver(under, own, file));
+  }
   const mistakes = [...ready].flatMap(([code, each]) =>
     each.mistakes.map((mistake) => `${code}.json ${mistake}`),
   );
@@ -111,6 +128,7 @@ function main([command = 'tidy', language = '', ...names]: readonly string[]): v
   const written: Files = new Map([[SOURCE, source], ...files]);
   if (command === 'tidy' || command === 'checked') {
     for (const [code, file] of written) writeWords(code, file);
+    writeEverywhere(everywhereNow(english));
   }
   if (command === 'check') {
     const untidy = [...written].filter(([code, file]) => !isTidy(code, file));
@@ -118,8 +136,12 @@ function main([command = 'tidy', language = '', ...names]: readonly string[]): v
       'run `pnpm words` and commit what it writes',
       untidy.map(([code]) => `words/${code}.json`),
     );
+    const isOld = readEverywhere().join() !== everywhereNow(english).join();
+    refuse('run `pnpm words` and commit what it writes', isOld ? ['everywhere.json'] : []);
   }
-  writeMade(english, Object.fromEntries([...ready].map(([code, { words }]) => [code, words])));
+  const everywhere = new Set(readEverywhere());
+  const languages = Object.fromEntries([...ready].map(([code, { words }]) => [code, words]));
+  writeMade(english, languages, (name) => packOf(name, everywhere));
   if (command !== 'make') report(english, ready);
 }
 

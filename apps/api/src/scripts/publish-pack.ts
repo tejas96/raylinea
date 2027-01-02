@@ -1,24 +1,24 @@
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
-import { IN_PACK } from '@raylinea/domain';
+import { ALL_PACKS } from '@raylinea/domain/packs';
 import { AppModule } from '../app.module';
 import { MarketPackService, type PublishOutcome } from '../modules/market/market.public';
 import { redactCredentials } from './redact-credentials';
 
 /**
- * `pnpm --filter @raylinea/api pack:publish` — publishes the typed India pack as its market's
- * next revision: revision 1 on an empty market, the next number when the literal
+ * `pnpm --filter @raylinea/api pack:publish` — publishes the typed pack of every market as the
+ * next revision there: revision 1 on an empty market, the next number when the literal
  * differs from the stored row, nothing when it does not. A rate change is this command, not a
  * deploy. It boots the application context the API itself runs, so the write takes the admin path
  * through its own module and no second wiring exists.
  */
-function describe({ current, written }: PublishOutcome): string {
+function describe(market: string, { current, written }: PublishOutcome): string {
   if (written === null) {
     const revision = current === null ? 'none' : String(current.revision);
-    return `IN_PACK: no difference from revision ${revision}; nothing written`;
+    return `${market}: no difference from revision ${revision}; nothing written`;
   }
   const seeded = current === null ? ' (the seed)' : '';
-  return `IN_PACK: published revision ${written.revision}${seeded} at ${written.publishedAt}`;
+  return `${market}: published revision ${written.revision}${seeded} at ${written.publishedAt}`;
 }
 
 async function main(): Promise<void> {
@@ -36,8 +36,10 @@ async function main(): Promise<void> {
   });
   try {
     const now = new Date();
-    const outcome = await app.get(MarketPackService).publish(IN_PACK, now.toISOString());
-    console.log(describe(outcome));
+    for (const pack of ALL_PACKS) {
+      const outcome = await app.get(MarketPackService).publish(pack, now.toISOString());
+      console.log(describe(pack.market, outcome));
+    }
   } finally {
     await app.close();
   }

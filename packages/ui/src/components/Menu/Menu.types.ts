@@ -5,6 +5,8 @@ import type { OpenerProps } from '../../shadcn/opener';
 export interface MenuItem {
   key?: string;
   label?: TranslatedText;
+  /** In place of `label` where the row is a thing with a name of its own: a company, a person. */
+  name?: string;
   icon?: ReactNode;
   /** Right-aligned micro text — a shortcut, a count. */
   meta?: string;

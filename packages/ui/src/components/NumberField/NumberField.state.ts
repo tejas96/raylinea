@@ -1,4 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import type { FormatPack } from '@raylinea/domain';
 import type { Translate } from '@raylinea/i18n';
 import { useT } from '@raylinea/i18n/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -15,6 +16,8 @@ import {
 import type { NumberFieldCommits, NumberFieldProps, OutOfRangeMode } from './NumberField.types';
 
 export interface NumberDraftOptions {
+  /** Its market's marks: what a comma and a point in the draft say. */
+  pack: Pick<FormatPack, 'locale'>;
   /** None: the field is unset and edits as an empty draft. */
   value: number | undefined;
   /** `NumberFieldProps.startDraft`: typed before the field was drawn, held until its first focus. */
@@ -68,7 +71,8 @@ export interface NumberDraftState {
  */
 export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState {
   const { value, onCommit } = opts;
-  const plainText = (figure: number | undefined) => displayNumber(figure, opts.precision);
+  const plainText = (figure: number | undefined) =>
+    displayNumber(opts.pack, figure, opts.precision);
   const resting = (figure: number | undefined) =>
     figure === undefined || opts.idle === undefined ? plainText(figure) : opts.idle(figure);
   const [draft, showDraft] = useState(() => opts.startDraft ?? resting(value));
@@ -177,7 +181,7 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
   };
 
   const type = (typed: string) => {
-    const next = typedFigureOf(typed);
+    const next = typedFigureOf(opts.pack, typed);
     if (next === latestDraft.current) return;
     setDraft(next);
     if (opts.commits === 'as-typed') hear(next);
@@ -257,6 +261,7 @@ export function useNumberField(props: NumberFieldProps): {
   const format = useFormat();
   const formCommits = useFieldCommits();
   const draft = useNumberFieldDraft({
+    pack: format.pack,
     value,
     ...(props.startDraft === undefined ? {} : { startDraft: props.startDraft }),
     onCommit,

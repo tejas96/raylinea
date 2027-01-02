@@ -27,6 +27,7 @@ export function SideMenuLine({ item, current, folded, lit, onNavigate }: SideMen
         <a
           href={href}
           aria-current={current ? 'page' : undefined}
+          data-tour={`menu-${item.key}`}
           onClick={(event) => {
             if (!isPlainPress(event)) return;
             event.preventDefault();

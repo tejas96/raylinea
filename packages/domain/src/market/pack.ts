@@ -1,8 +1,17 @@
-import type { PackLabel } from '../format/languages';
-import { type FormatPack, IN_FORMATS } from '../format/pack';
-import { IN_TAX, type TaxPack } from '../tax/pack';
-import { IN_MARKET, type MarketCode } from './code';
-import { type PackVersion, packVersion } from './version';
+import type { AddressPack } from '../address/pack';
+import type { ChannelsPack } from '../channels/pack';
+import type { CompanyPack } from '../company/pack';
+import type { CountriesPack } from '../countries/pack';
+import type { EnergyPack } from '../energy/pack';
+import type { FormatPack } from '../format/pack';
+import type { IdentityPack } from '../identity/pack';
+import type { PaymentsPack } from '../payments/pack';
+import type { PrivacyPack } from '../privacy/pack';
+import type { TaxPack } from '../tax/pack';
+import type { TermsPack } from '../terms/pack';
+import type { MarketCode } from './code';
+import type { PackSource } from './sources';
+import type { PackVersion } from './version';
 
 /**
  * The market pack, the versioned unit of market configuration. Every market fact the product
@@ -21,30 +30,26 @@ export interface MarketPack {
   readonly version: PackVersion;
   /** `pack.formats`: locale, format and display data. */
   readonly formats: FormatPack;
-  /** `pack.tax`: the scheme, its strategy, its registrations and its place rule. */
+  /** `pack.tax`: the scheme, its strategy, its rates, its registrations and its place rule. */
   readonly tax: TaxPack;
-}
-
-/**
- * India, the one authored pack today. `market` and `formats.id` are the same constant on
- * purpose; the market's code is spelled once, in `code.ts`.
- */
-export const IN_PACK: MarketPack = {
-  market: IN_MARKET,
-  version: packVersion(IN_MARKET, 1),
-  formats: IN_FORMATS,
-  tax: IN_TAX,
-};
-
-/**
- * The pack's labels that a language translates, each by the name its translation has in a word file
- * (`packages/i18n/words`). A statutory name, as `GSTIN`, is never translated and is not among them.
- */
-export function packLabels(pack: MarketPack): Readonly<Record<string, PackLabel>> {
-  return {
-    [`market.${pack.market}.name`]: pack.formats.name,
-    ...Object.fromEntries(
-      pack.tax.registrationTypes.map(({ type, format }) => [`market.${type}.format`, format]),
-    ),
-  };
+  /** `pack.address`: the form, the printed lines and the regions. */
+  readonly address: AddressPack;
+  /** `pack.identity`: a company's other numbers, and what of a customer's papers may be kept. */
+  readonly identity: IdentityPack;
+  /** `pack.terms`: the names that differ from market to market. */
+  readonly terms: TermsPack;
+  /** `pack.channels`: how and when people may be reached, and where leads come from. */
+  readonly channels: ChannelsPack;
+  /** `pack.energy`: the connection to the grid, its companies, and how use is known. */
+  readonly energy: EnergyPack;
+  /** `pack.privacy`: what the company owes the people whose data it keeps. */
+  readonly privacy: PrivacyPack;
+  /** `pack.payments`: ways to pay, the pay code and the form for a bank account. */
+  readonly payments: PaymentsPack;
+  /** `pack.company`: how long records are kept, days to step back, the shape of an invoice number. */
+  readonly company: CompanyPack;
+  /** `pack.countries`: in the general pack, where a company in each country starts. */
+  readonly countries: CountriesPack;
+  /** Where each fact above was read, and which of them somebody still has to confirm. */
+  readonly sources: readonly PackSource[];
 }

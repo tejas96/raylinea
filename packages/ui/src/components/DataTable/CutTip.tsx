@@ -1,6 +1,6 @@
 import { theme } from '@raylinea/theme';
 import { type RefObject, useEffect, useState } from 'react';
-import { Tooltip, TooltipContent } from '../../shadcn/tooltip';
+import { PointTip } from '../../primitives/Tip/PointTip';
 
 interface Cut {
   cell: Element;
@@ -44,10 +44,8 @@ export function CutTip({ within }: { within: RefObject<HTMLElement | null> }) {
     };
   }, [within]);
   return (
-    <Tooltip open={cut !== null}>
-      <TooltipContent anchor={cut?.cell} aria-hidden="true">
-        {cut?.words}
-      </TooltipContent>
-    </Tooltip>
+    <PointTip open={cut !== null} at={cut?.cell}>
+      {cut?.words}
+    </PointTip>
   );
 }

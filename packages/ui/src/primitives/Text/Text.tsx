@@ -10,6 +10,7 @@ const DEFAULT_ELEMENT: Record<TextVariant, TextElement> = {
   display: 'h1',
   title: 'h1',
   heading: 'h2',
+  reading: 'p',
   body: 'p',
   label: 'span',
   caption: 'p',

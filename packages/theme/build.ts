@@ -18,6 +18,7 @@ import { lightTokenMap, renderBreakpointsCss, renderTokensCss } from './src/emit
 import { buildThemeObject, renderThemeTs } from './src/emit-theme';
 import { assertWeightsShipped, readBundledFaces } from './src/font-metrics';
 import { COLOR_TOKENS, DARK, LIGHT } from './src/tokens/colors';
+import { MAIN_COLOURS } from './src/tokens/main-colour';
 import { BUNDLED_FACES, FONT_STACKS, WEIGHTS } from './src/tokens/typography';
 
 const pkgDir = dirname(fileURLToPath(import.meta.url));
@@ -26,7 +27,13 @@ const distDir = join(pkgDir, 'dist');
 const fontsDir = join(pkgDir, 'assets', 'fonts');
 const css = (name: string) => readFileSync(join(srcDir, 'css', name), 'utf8');
 
-const MODES = { light: LIGHT, dark: DARK } as const;
+/** Light and dark, each with every main colour a person can choose. */
+const MODES = Object.fromEntries(
+  Object.entries(MAIN_COLOURS).flatMap(([name, main]) => [
+    [`light ${name}`, { ...LIGHT, ...main.light }],
+    [`dark ${name}`, { ...DARK, ...main.dark }],
+  ]),
+);
 
 function measureEveryMode() {
   const measured = Object.entries(MODES).map(([mode, palette]) => ({
@@ -102,7 +109,7 @@ function main() {
     ].join('\n'),
   );
   console.log(
-    `theme build OK — ${COLOR_TOKENS.length} colours × 2 modes, ${measured[0]?.pairs.length} pairs green in each`,
+    `theme build OK — ${COLOR_TOKENS.length} colours × ${measured.length} modes, ${measured[0]?.pairs.length} pairs green in each`,
   );
 }
 

@@ -2,16 +2,21 @@
   "name": "@raylinea/ui",
   "version": "0.0.1",
   "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "description": "The web design system. Ships SOURCE: Next transpiles it.",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./menu-beside": "./src/index-menu-beside.ts",
     "./styles.css": "./src/styles.css",
     "./tailwind.css": "./src/tailwind.css"
   },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json"
+    "build": "cn build --full --css src/tailwind.css --config cn.config.mjs --out src/made/cn-tables.ts --quiet",
+    "typecheck": "pnpm build && tsc -p tsconfig.json"
   },
   "dependencies": {
     "@animate-ui/react": "2.5.2",
@@ -24,6 +29,7 @@
     "cn": "0.5.2",
     "input-otp": "1.5.0",
     "lucide-react": "1.60.0",
+    "maplibre-gl": "6.23.1",
     "motion": "15.0.3",
     "react-day-picker": "10.0.3"
   },

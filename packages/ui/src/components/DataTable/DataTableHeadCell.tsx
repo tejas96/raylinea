@@ -1,15 +1,19 @@
+import type { ReactNode } from 'react';
 import { cn } from '../../shadcn/cn';
 import { Press } from '../../shadcn/press';
 import { TableHead, type TablePin } from '../../shadcn/table';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { nextSort } from './DataTable.logic';
-import type { DataTableProps, SortWay } from './DataTable.types';
+import type { DataTableHead, DataTableProps } from './DataTable.types';
 
 interface DataTableHeadCellProps<Key extends string> {
-  column: { key: Key; head: DataTableProps<unknown>['label']; sorts?: SortWay };
+  column: DataTableHead<Key>;
   sorting: DataTableProps<unknown, Key>['sorting'];
   figure?: boolean;
   pin?: TablePin;
+  className?: string;
+  /** Before the name of the column: the box that chooses all rows in view. */
+  before?: ReactNode;
 }
 
 /** A column's name, and the press that sorts by it. The arrow of the column in force stays drawn. */
@@ -18,22 +22,32 @@ export function DataTableHeadCell<Key extends string>({
   sorting,
   figure,
   pin,
+  className,
+  before,
 }: DataTableHeadCellProps<Key>) {
-  const { key, head, sorts } = column;
-  if (sorting === undefined || sorts === undefined) {
+  const { head } = column;
+  if (sorting === undefined || column.sorts === undefined) {
     return (
-      <TableHead end={figure} pin={pin}>
-        <span className="block truncate">{head}</span>
+      <TableHead end={figure} pin={pin} className={className}>
+        <span className="flex items-center gap-3">
+          {before}
+          <span className="block truncate">{head}</span>
+        </span>
       </TableHead>
     );
   }
+  const { key, sorts } = column;
   const way = sorting.by?.key === key ? sorting.by.way : undefined;
   return (
     <TableHead
       end={figure}
       pin={pin}
+      className={className}
       aria-sort={way === undefined ? 'none' : way === 'up' ? 'ascending' : 'descending'}
     >
+      {before === undefined ? null : (
+        <span className="me-5 inline-flex align-middle">{before}</span>
+      )}
       <Press
         className={cn(
           'group/sort -mx-2 inline-flex h-control-sm max-w-[calc(100%+var(--sp-4))] cursor-pointer items-center gap-1 rounded-sm border-0 bg-transparent px-2 text-xs font-normal text-inherit hover:bg-accent hover:text-foreground',

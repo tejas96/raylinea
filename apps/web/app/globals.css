@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "@raylinea/ui/tailwind.css";
+
+/* Every visual value is the theme's and every part's look is the ui package's. Nothing is written here. */

@@ -18,6 +18,16 @@ export function moveItems<Stage extends string>(
     }));
 }
 
+/** With no card a column is a narrow strip, and it opens under a card that may come in. */
+export const isNarrow = ({ count }: { count: number }, drop: string | undefined) =>
+  count === 0 && drop !== 'over';
+
+/** The tracks of a board that shows all its columns: one with cards gets twice the room of one without. */
+export const sharedTracks = (narrow: readonly boolean[]): string =>
+  narrow
+    .map((each) => (each ? 'var(--board-strip)' : 'minmax(var(--board-column), 2fr)'))
+    .join(' ');
+
 /** What a card in hand makes of a column. Its own stays as it is: letting go there moves nothing. */
 export function dropStateOf(
   drag: { to: readonly string[]; over: string | null } | null,

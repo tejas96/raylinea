@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { fieldBox } from '../../primitives/FieldBox';
 import { cn } from '../../shadcn/cn';
-import { PopoverTrigger } from '../../shadcn/popover';
+import type { OpenerProps } from '../../shadcn/opener';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 
 interface DateTriggerProps {
@@ -15,13 +15,18 @@ interface DateTriggerProps {
   open: boolean;
   wrong: boolean;
   disabled: boolean;
+  /** What its calendar adds to it. */
+  opener: OpenerProps;
 }
 
 /** The field that opens a calendar. */
 export function DateTrigger(props: DateTriggerProps) {
-  const { id, shown, placeholder, labelled, noted, open, wrong, disabled } = props;
+  const { id, shown, placeholder, labelled, noted, open, wrong, disabled, opener } = props;
   return (
-    <PopoverTrigger
+    <button
+      type="button"
+      {...opener}
+      id={id}
       className={cn(
         'flex min-h-control w-full cursor-pointer items-center justify-between gap-3 px-3 text-start text-field text-foreground tabular-nums off:cursor-not-allowed',
         shown === null && 'not-off:text-placeholder',
@@ -40,11 +45,6 @@ export function DateTrigger(props: DateTriggerProps) {
       <span className="inline-flex shrink-0 text-placeholder">
         <ShellGlyph name="calendar" size="sm" tone="current" />
       </span>
-    </PopoverTrigger>
+    </button>
   );
-}
-
-/** Where the keyboard lands: the calendar's one tab stop among its days (the one chosen, else today). */
-export function dayInHand(calendar: HTMLElement | null): HTMLElement | true {
-  return calendar?.querySelector<HTMLElement>('[role="grid"] button[tabindex="0"]') ?? true;
 }

@@ -5,8 +5,8 @@
  * Text tokens clear WCAG AA (4.5:1) on every surface they land on; marks clear 3:1. The pairs and
  * their floors are `contrast.ts`, measured in every mode by `build.ts`.
  */
-import { LOGO_DARK, LOGO_LIGHT, LOGO_TOKENS } from './brand';
-import { GRAPHITE_DARK, GRAPHITE_LIGHT, MAIN_TOKENS } from './main-colour';
+import { LOGO_DARK, LOGO_LIGHT, LOGO_TOKENS, SUN_DARK, SUN_LIGHT, SUN_TOKENS } from './brand';
+import { MAIN_COLOUR_START, MAIN_COLOURS, MAIN_TOKENS } from './main-colour';
 import { NAV_DARK, NAV_LIGHT, NAV_TOKENS } from './nav';
 export const COLOR_TOKENS = [
   // A page outside the frame, a well in it (a track, a box that is off), a card, a field.
@@ -40,6 +40,7 @@ export const COLOR_TOKENS = [
   ...NAV_TOKENS,
   // The logo (`brand.ts`).
   ...LOGO_TOKENS,
+  ...SUN_TOKENS,
   // The main colour (`main-colour.ts`).
   ...MAIN_TOKENS,
   // Blue, where a person looks for it: a link, and the ring of what the keyboard is on.
@@ -107,7 +108,8 @@ export const LIGHT: ThemePalette = {
   'on-ink': '#FCFCFC',
   ...NAV_LIGHT,
   ...LOGO_LIGHT,
-  ...GRAPHITE_LIGHT,
+  ...SUN_LIGHT,
+  ...MAIN_COLOURS[MAIN_COLOUR_START].light,
   link: '#0F67E0',
   'link-hover': '#0A53B7',
   'focus-ring': '#0F67E0',
@@ -165,7 +167,8 @@ export const DARK: ThemePalette = {
   'on-ink': '#0E0E0F',
   ...NAV_DARK,
   ...LOGO_DARK,
-  ...GRAPHITE_DARK,
+  ...SUN_DARK,
+  ...MAIN_COLOURS[MAIN_COLOUR_START].dark,
   link: '#59A4FF',
   'link-hover': '#72B2FF',
   'focus-ring': '#59A4FF',

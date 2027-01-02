@@ -1,3 +1,4 @@
+import type { TranslatedText } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import type { FocusAfter } from '../../primitives/FocusAfter';
@@ -12,13 +13,14 @@ import { isAdd } from './use-options';
 interface ComboboxRowsProps {
   query: string;
   found: Read<readonly ComboboxOption[]>;
+  none: TranslatedText | undefined;
   add: ComboboxAdd | undefined;
   /** Where the keyboard goes once *Try again* has left. */
   input: FocusAfter;
 }
 
 /** The list under the field: what fits, or why nothing is there. */
-export function ComboboxRows({ query, found, add, input }: ComboboxRowsProps) {
+export function ComboboxRows({ query, found, none, add, input }: ComboboxRowsProps) {
   const t = useT();
   return (
     <ComboboxContent>
@@ -28,6 +30,8 @@ export function ComboboxRows({ query, found, add, input }: ComboboxRowsProps) {
             {t('combobox.failed')}
             <RetryButton size="sm" onRetry={found.retry} focusAfter={input} />
           </span>
+        ) : none !== undefined ? (
+          none
         ) : found.kind === 'loading' ? (
           t('common.searching')
         ) : query === '' ? (

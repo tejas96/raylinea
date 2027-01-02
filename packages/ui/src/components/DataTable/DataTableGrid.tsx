@@ -1,10 +1,15 @@
+import { useT } from '@raylinea/i18n/react';
+import { AnimatePresence } from 'motion/react';
 import { type ReactNode, useEffect, useRef } from 'react';
 import { SlideBox } from '../../primitives/SlideBox';
 import { useHiddenSides } from '../../primitives/use-hidden-sides';
+import { Checkbox } from '../../shadcn/checkbox';
 import { cn } from '../../shadcn/cn';
 import { Table, TableCell, TableHead } from '../../shadcn/table';
+import { toggled } from '../FilterBar/FilterBar.logic';
 import { CutTip } from './CutTip';
-import type { DataTableColumn, DataTableProps } from './DataTable.types';
+import { foldedOf } from './DataTable.logic';
+import type { DataTableChoice, DataTableColumn, DataTableProps } from './DataTable.types';
 import { DataTableHeadCell } from './DataTableHeadCell';
 import { DataTableRow } from './DataTableRow';
 
@@ -38,6 +43,7 @@ export function DataTableGrid<Row, Key extends string>({
   onOpen,
   sorting,
   acts,
+  choice,
 }: DataTableGridProps<Row, Key>) {
   return (
     <Slide from={`${page} ${sorting?.by?.key} ${sorting?.by?.way}`}>
@@ -48,21 +54,31 @@ export function DataTableGrid<Row, Key extends string>({
         className="transition-opacity data-[waiting=true]:opacity-60"
       >
         <colgroup>
-          <col className="w-52 md:w-72" />
-          {columns.map(({ key, figure, width = figure ? 'narrow' : 'middle' }) => (
-            <col key={key} className={WIDTH[width]} />
+          <col className="w-52 md:w-64" />
+          {columns.map(({ key, figure, width = figure ? 'narrow' : 'middle', folds }) => (
+            <col key={key} className={cn(WIDTH[width], foldedOf({ folds })?.column)} />
           ))}
           {acts === undefined ? null : <col className="w-13" />}
         </colgroup>
         <thead>
           <tr>
-            <DataTableHeadCell column={name} sorting={sorting} pin="start" />
+            <DataTableHeadCell
+              column={name}
+              sorting={sorting}
+              pin="start"
+              before={
+                choice === undefined ? undefined : (
+                  <ChooseAll keys={(rows ?? []).map(keyOf)} choice={choice} />
+                )
+              }
+            />
             {columns.map((column) => (
               <DataTableHeadCell
                 key={column.key}
                 column={column}
                 sorting={sorting}
                 figure={column.figure}
+                className={foldedOf(column)?.column}
               />
             ))}
             {acts === undefined ? null : <TableHead pin="end" aria-hidden="true" />}
@@ -72,16 +88,21 @@ export function DataTableGrid<Row, Key extends string>({
           {rows === null ? (
             <WaitingRows columns={columns} acts={acts !== undefined} />
           ) : (
-            rows.map((row) => (
-              <DataTableRow
-                key={keyOf(row)}
-                row={row}
-                name={name}
-                columns={columns}
-                onOpen={onOpen}
-                acts={acts}
-              />
-            ))
+            // The first rows stand in the server's page: only later ones come in.
+            <AnimatePresence initial={false}>
+              {rows.map((row) => (
+                <DataTableRow
+                  key={keyOf(row)}
+                  row={row}
+                  name={name}
+                  columns={columns}
+                  onOpen={onOpen}
+                  acts={acts}
+                  isChosen={choice?.chosen.includes(keyOf(row)) === true}
+                  onChoose={choice === undefined ? undefined : () => turn(choice, keyOf(row))}
+                />
+              ))}
+            </AnimatePresence>
           )}
         </tbody>
       </Table>
@@ -89,8 +110,28 @@ export function DataTableGrid<Row, Key extends string>({
   );
 }
 
+const turn = ({ chosen, onChange }: DataTableChoice, key: string) => onChange(toggled(chosen, key));
+
+/** All rows in view, or none of them: what was chosen on another page stays. */
+function ChooseAll({ keys, choice }: { keys: readonly string[]; choice: DataTableChoice }) {
+  const t = useT();
+  const { chosen, onChange } = choice;
+  const count = keys.filter((key) => chosen.includes(key)).length;
+  const isAll = count > 0 && count === keys.length;
+  return (
+    <Checkbox
+      aria-label={t('list.chooseAll')}
+      checked={isAll}
+      indeterminate={count > 0 && !isAll}
+      onCheckedChange={() =>
+        onChange([...chosen.filter((key) => !keys.includes(key)), ...(isAll ? [] : keys)])
+      }
+    />
+  );
+}
+
 interface WaitingRowsProps {
-  columns: readonly Pick<DataTableColumn<unknown>, 'key' | 'figure'>[];
+  columns: readonly Pick<DataTableColumn<unknown>, 'key' | 'figure' | 'folds'>[];
   acts: boolean;
 }
 
@@ -101,8 +142,8 @@ function WaitingRows({ columns, acts }: WaitingRowsProps) {
       <TableCell pin="start">
         <span className={`rl-skeleton block h-3.5 ${width}`} />
       </TableCell>
-      {columns.map(({ key, figure }) => (
-        <TableCell key={key} end={figure}>
+      {columns.map(({ key, figure, folds }) => (
+        <TableCell key={key} end={figure} className={foldedOf({ folds })?.column}>
           <span className={cn('rl-skeleton block h-3.5', width, figure && 'ms-auto')} />
         </TableCell>
       ))}

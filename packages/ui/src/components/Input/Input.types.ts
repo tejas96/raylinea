@@ -6,6 +6,12 @@ export type InputDensity = 'expressive' | 'functional';
 
 export interface InputProps {
   label?: TranslatedText;
+  /** What a form and the browser's own filling call the field. */
+  name?: string;
+  /** What the browser may fill in by itself: `username`, `name`, `organization`. */
+  autoComplete?: string;
+  /** What the device types with, where the kind alone does not say it. */
+  inputMode?: 'email' | 'tel' | 'text';
   /**
    * The label is spoken and not shown — a row of fields whose column already names them.
    * The field keeps its accessible name.

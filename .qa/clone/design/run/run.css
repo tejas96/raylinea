@@ -1,0 +1,58 @@
+/* The drawings of parts 4, 5 and 6: money, service and plants, team. Values come from theme.css, shared parts from work.css. */
+/* money in columns */
+.grid13{display:grid;grid-template-columns:118px repeat(14,minmax(0,1fr));font-variant-numeric:tabular-nums}
+.grid13>*{text-align:end;font-size:12px;line-height:16px;padding:8px 0;border-top:1px solid var(--line-soft);white-space:nowrap}
+.grid13>.h{text-align:start;font-size:13px;line-height:16px;font-variant-numeric:normal}
+.grid13>.t0{border-top:0}
+.key{display:inline-flex;align-items:center;gap:6px;color:var(--text-secondary);white-space:nowrap}.key i{width:10px;height:10px;border-radius:3px;flex:none}
+.segbar{display:flex;gap:2px;height:8px}.segbar i{border-radius:9px;display:block}
+.big i{height:100%;border-radius:4px}.big{height:28px}
+/* a message as the customer will read it */
+.msg{background:var(--canvas-sunken);border-radius:var(--r-card);border-start-end-radius:var(--r-2xs);padding:16px 20px;font-size:13px;line-height:20px;text-wrap:pretty}
+.msg p+p{margin-top:8px}
+.fin td{height:44px}.fin td,.fin th{padding-inline-end:20px}.fin td.e:last-child,.fin th.e:last-child{padding-inline-end:0}
+.fin tr.sum td{border-top:1px solid var(--line-strong);border-bottom:0;font-weight:500}
+.fin th.e{white-space:nowrap}
+.drv{text-decoration:underline dotted var(--mark-subtle);text-underline-offset:3px;text-decoration-thickness:1px}
+/* reminders: one lane for each debt, one step to the end each day */
+.remind{position:relative}
+.remind .l{display:grid;grid-template-columns:200px 500px 72px minmax(0,1fr) 100px;align-items:center;height:60px;border-top:1px solid var(--line-soft)}
+.remind .tr{position:relative;height:100%}
+.remind .tr i.b{position:absolute;top:28px;height:4px;border-radius:9px;background:var(--danger)}.remind .tr i.b.off{background:var(--mark-subtle)}
+.remind .tr i.s{position:absolute;top:23px;width:14px;height:14px;margin-inline-start:-7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
+.remind .tr i.s.o{background:var(--surface);box-shadow:0 0 0 2px var(--surface),inset 0 0 0 2px var(--line-strong)}
+.remind .tr i.s.n{background:var(--surface);box-shadow:0 0 0 2px var(--surface),inset 0 0 0 4px var(--accent)}
+/* an invoice, laid out for A4 at 794 wide, then made smaller as a whole */
+.inv{position:relative;flex:none;background:#fff;color:#171717;box-shadow:0 0 0 1px var(--line-soft),var(--e2);font-family:var(--font-sans);letter-spacing:0}
+[data-theme=dark] .inv{box-shadow:0 0 0 1px var(--line-strong)}
+.inv .a4{position:absolute;inset-inline-start:0;top:0;transform-origin:0 0;width:794px;height:1123px;padding:56px 56px 48px;display:flex;flex-direction:column;font-size:15px;line-height:22px}
+.inv .a4 h3{font:500 26px/32px var(--font-display);letter-spacing:-.02em}
+.inv .a4 .q{color:#525252}.inv .a4 .sm{font-size:13px;line-height:19px}
+.inv table{table-layout:auto;border-collapse:collapse}.inv th{height:32px;font-size:13px;color:#525252;border-bottom:1px solid #D7D7D7;padding:0 0 0 12px}.inv td{height:40px;font-size:15px;border-bottom:1px solid #ECECEC;padding:0 0 0 12px;white-space:normal;overflow:visible;color:#171717}
+.inv th:first-child,.inv td:first-child{padding-inline-start:0}.inv tr:last-child td{border-bottom:1px solid #ECECEC}
+.inv .tot{display:grid;grid-template-columns:1fr auto;gap:6px 0;margin-inline-start:auto;width:380px}.inv .tot>:nth-child(even){text-align:end;font-variant-numeric:tabular-nums}
+.inv .tot .l{border-top:1px solid #171717;padding-top:10px;margin-top:4px;font:500 18px/24px var(--font-display)}
+.chkl{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 12px;padding:11px 0;border-top:1px solid var(--line-soft)}.chkl:first-child{border-top:0}.chkl .ic{margin-top:2px}
+/* the month as small papers */
+.month{display:grid;grid-template-columns:repeat(31,1fr);align-items:end;height:172px}
+.month>div{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;position:relative}
+.month i{width:14px;height:17px;border-radius:2px;background:var(--mark-subtle);opacity:.55;display:block}
+.month i.no{background:none;opacity:1;box-shadow:inset 0 0 0 2px var(--danger)}
+.ground{height:3px;border-radius:9px;background:var(--accent)}
+/* plants */
+.looks{display:flex;gap:32px;align-items:center}.looks>span{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.street{display:flex;align-items:flex-end;height:50px}.street .nm{width:128px;flex:none;line-height:16px;padding-bottom:0;transform:translateY(0)}
+.sun1{fill:var(--sun)}.rf{fill:none;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round}.rf.q{stroke:var(--mark-subtle)}
+.still{fill:var(--accent);stroke:var(--accent);stroke-linejoin:round}
+/* hours: names stay in view */
+.hrs{position:relative;overflow-x:auto;scrollbar-width:none;border-block:1px solid var(--line-soft)}
+.hrs .rw{display:grid;min-width:1118px;height:40px;align-items:center;border-top:1px solid var(--line-soft);font-variant-numeric:tabular-nums}.hrs .rw:first-child{border-top:0}
+.hrs .rw>span{text-align:center;height:100%;display:grid;place-items:center;font-size:12px}
+.hrs .rw>.n{position:sticky;inset-inline-start:0;z-index:1;place-items:center start;text-align:start;font-size:13px;background:var(--surface);display:flex;gap:10px;align-items:center;border-inline-end:1px solid var(--line-strong)}
+.hrs .rw>.z{background:var(--canvas-sunken)}.hrs .rw>.e{place-items:center end;font-size:13px}
+.hole0{width:24px;height:24px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--danger);display:block}
+/* houses with people */
+.plate{font:500 30px/36px var(--font-display);letter-spacing:.02em}
+.nowrap{white-space:nowrap}
+.tl{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 16px}.tl>*{padding:9px 0;border-top:1px solid var(--line-soft)}.tl>:nth-child(-n+2){border-top:0}.tl>:nth-child(odd){color:var(--text-secondary)}
+.photo{object-fit:cover;border-radius:var(--r-control);display:block}

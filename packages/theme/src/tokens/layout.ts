@@ -28,9 +28,12 @@ export const LAYOUT = {
   /** A chip, and a badge or a tag. */
   'chip-h': 28,
   'badge-h': 22,
-  /** The window's two steps: from a narrow page to a wide one, and to the one with the side menu. */
+  /** The window's steps: to a wide page, to the one with the side menu, and to one with room for two columns beside it. */
   'bp-tablet': 768,
   'bp-desktop': 968,
+  'bp-wide': 1280,
+  /** The widest a page's content, and a line of fields on it, may be. */
+  'page-w': 1200,
   'form-max': 480,
   /** The widest a dialog, the search, a form's panel and a panel with columns in it may be. */
   'dialog-w': 448,

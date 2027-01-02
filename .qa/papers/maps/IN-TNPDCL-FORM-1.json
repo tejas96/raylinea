@@ -1,0 +1,303 @@
+{
+ "paper": "IN-TNPDCL-FORM-1",
+ "file": "files/IN/TNPDCL/Form-1-application-solar.pdf",
+ "pages": [
+  1
+ ],
+ "kind": "places",
+ "stage": "net_meter_application",
+ "gridCompany": "TNPDCL (TANGEDCO)",
+ "market": "IN",
+ "state": "TN",
+ "projectTypes": [
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 1,
+   "x": 418,
+   "y": 70,
+   "w": 140,
+   "h": 22
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "Name of applicant in full",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 353,
+   "y": 653,
+   "w": 154,
+   "h": 15,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "Address of the premises at which the solar energy generation system is to be installed",
+   "fact": "site.address",
+   "page": 1,
+   "x": 353,
+   "y": 624,
+   "w": 154,
+   "h": 30,
+   "size": 8,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "Address for communication",
+   "fact": "customer.postalAddress",
+   "page": 1,
+   "x": 353,
+   "y": 609,
+   "w": 154,
+   "h": 15,
+   "size": 8,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "Service connection number",
+   "fact": "connection.consumerNumber",
+   "page": 1,
+   "x": 353,
+   "y": 594,
+   "w": 154,
+   "h": 15,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "Service connection tariff",
+   "fact": "connection.category",
+   "page": 1,
+   "x": 353,
+   "y": 579,
+   "w": 154,
+   "h": 15,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "Sanctioned Load / Contracted Demand",
+   "fact": "connection.sanctionedLoadKw",
+   "page": 1,
+   "x": 353,
+   "y": 564,
+   "w": 154,
+   "h": 15,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "pad": 4,
+   "unit": "kW"
+  },
+  {
+   "label": "Mobile number(s)",
+   "fact": "customer.phone",
+   "page": 1,
+   "x": 353,
+   "y": 549,
+   "w": 154,
+   "h": 15,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "Email lD",
+   "fact": "customer.email",
+   "page": 1,
+   "x": 353,
+   "y": 534,
+   "w": 154,
+   "h": 15,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "Proposed AC capacity of the solar system to be installed( KW)",
+   "fact": "system.acKw",
+   "page": 1,
+   "x": 353,
+   "y": 504,
+   "w": 154,
+   "h": 30,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "pad": 4,
+   "unit": "kW"
+  },
+  {
+   "label": "Existing AC capacity of the solar system in (KW)",
+   "fact": "connection.existingSolarKw",
+   "page": 1,
+   "x": 353,
+   "y": 475,
+   "w": 154,
+   "h": 29,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "pad": 4,
+   "unit": "kW"
+  },
+  {
+   "label": "Roof Top or Ground Mounted",
+   "fact": "system.mounting",
+   "page": 1,
+   "x": 353,
+   "y": 460,
+   "w": 154,
+   "h": 15,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "ROOF": "Roof top",
+    "GROUND": "Ground mounted"
+   }
+  },
+  {
+   "label": "Net Feed-in / Gross Metering",
+   "fact": "connection.metering",
+   "page": 1,
+   "x": 353,
+   "y": 445,
+   "w": 154,
+   "h": 15,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "NET_METERING": "Net metering",
+    "NET_BILLING": "Net feed-in",
+    "GROSS_METERING": "Gross metering"
+   }
+  },
+  {
+   "label": "Solar grid inverter make, type and capacity",
+   "fact": "system.inverterMakeModelKw",
+   "page": 1,
+   "x": 353,
+   "y": 430,
+   "w": 154,
+   "h": 15,
+   "size": 8,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "Solar grid inverter has automatic isolation protection (Y/N)?",
+   "fact": "system.antiIslanding",
+   "page": 1,
+   "x": 353,
+   "y": 400,
+   "w": 154,
+   "h": 29,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "YES": "Y",
+    "NO": "N"
+   }
+  },
+  {
+   "label": "Has a Solar Generation Meter been installed (Y/N)?",
+   "fact": "system.hasGenerationMeter",
+   "page": 1,
+   "x": 353,
+   "y": 371,
+   "w": 154,
+   "h": 30,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "YES": "Y",
+    "NO": "N"
+   }
+  },
+  {
+   "label": "Make, capacity, Sl. No of the Generation meter",
+   "fact": "system.generationMeter",
+   "page": 1,
+   "x": 353,
+   "y": 341,
+   "w": 154,
+   "h": 29,
+   "size": 8,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "rule": "show only if system.hasGenerationMeter = YES"
+  },
+  {
+   "label": "Expected date of commissioning of solar PV system",
+   "fact": "job.plannedOn",
+   "page": 1,
+   "x": 353,
+   "y": 312,
+   "w": 154,
+   "h": 30,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "pad": 4
+  },
+  {
+   "label": "Date",
+   "fact": "paper.date",
+   "page": 1,
+   "x": 104,
+   "y": 99.0,
+   "w": 116,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Name :",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 412,
+   "y": 99.0,
+   "w": 148,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  }
+ ],
+ "language": "en",
+ "source": "https://www.tnpdcl.org/static/tnpdcl/assets/files/linkpdf/Form1HT.pdf",
+ "edition": "TNERC GISS rules 2021",
+ "read": "2027-01-01",
+ "notes": "For high-tension services only (the address is the Chief Engineer / NCES). Homes under PM Surya Ghar apply online. The frame at the top right takes a photo of the applicant."
+}

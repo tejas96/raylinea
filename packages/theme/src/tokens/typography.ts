@@ -11,26 +11,66 @@ export const FONT_STACKS = {
 
 export type FontStack = keyof typeof FONT_STACKS;
 
+/** The letters of each part that a face is split into: a browser loads a part when a page shows one of them. */
+const PARTS = {
+  /** English and its signs: the one part that every page shows. */
+  latin:
+    'U+0000-007F,U+00A0,U+00B2,U+00B7,U+00D7,U+2009,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+20AC',
+  /** Western Europe's letters, and the rarer signs. */
+  'latin-rest':
+    'U+0080-009F,U+00A1-00B1,U+00B3-00B6,U+00B8-00D6,U+00D8-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-2008,U+200A-2012,U+2015-2017,U+201A-201B,U+201E-2025,U+2027-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
+  'latin-ext':
+    'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+2113,U+2C60-2C7F,U+A720-A7FF',
+  /** The signs of money, apart: a price does not bring all letters of Eastern Europe. */
+  money: 'U+20A0-20AB,U+20AD-20C4',
+  vietnamese:
+    'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB',
+  cyrillic: 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116',
+  'cyrillic-ext': 'U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F',
+} as const;
+
 /** The bundled faces: each a variable face, split by `unicodeRange` where the source is. */
 export const BUNDLED_FACES = [
-  { family: 'Geist', web: [{ file: 'Geist[wght].woff2' }] },
+  {
+    family: 'Geist',
+    web: [
+      { file: 'Geist-latin[wght].woff2', unicodeRange: PARTS.latin },
+      { file: 'Geist-latin-rest[wght].woff2', unicodeRange: PARTS['latin-rest'] },
+      { file: 'Geist-latin-ext[wght].woff2', unicodeRange: PARTS['latin-ext'] },
+      { file: 'Geist-money[wght].woff2', unicodeRange: PARTS.money },
+      { file: 'Geist-vietnamese[wght].woff2', unicodeRange: PARTS.vietnamese },
+      { file: 'Geist-cyrillic[wght].woff2', unicodeRange: PARTS.cyrillic },
+      { file: 'Geist-cyrillic-ext[wght].woff2', unicodeRange: PARTS['cyrillic-ext'] },
+      // The whole face, for the signs that no part draws.
+      {
+        file: 'Geist[wght].woff2',
+        unicodeRange:
+          'U+02D8-02D9,U+02DB,U+0302,U+0306-0307,U+030A-030C,U+0312,U+031B,U+0326-0328,U+0335-0338,U+0391-03C9,U+0E3F,U+2021,U+2030,U+3003,U+2070-209F,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-2190,U+2192,U+2194-2211,U+2213-2214,U+2216-2BFF',
+      },
+    ],
+  },
   {
     family: 'Inter',
     web: [
       {
         file: 'Inter-latin[wght].woff2',
-        unicodeRange:
-          'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
+        unicodeRange: PARTS.latin,
+      },
+      {
+        file: 'Inter-latin-rest[wght].woff2',
+        unicodeRange: PARTS['latin-rest'],
       },
       {
         file: 'Inter-latin-ext[wght].woff2',
-        unicodeRange:
-          'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF',
+        unicodeRange: PARTS['latin-ext'],
+      },
+      {
+        file: 'Inter-money[wght].woff2',
+        unicodeRange: PARTS.money,
       },
       {
         file: 'Inter-vietnamese[wght].woff2',
-        unicodeRange:
-          'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB',
+        unicodeRange: PARTS.vietnamese,
       },
       {
         file: 'Inter-greek[wght].woff2',
@@ -42,11 +82,11 @@ export const BUNDLED_FACES = [
       },
       {
         file: 'Inter-cyrillic[wght].woff2',
-        unicodeRange: 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116',
+        unicodeRange: PARTS.cyrillic,
       },
       {
         file: 'Inter-cyrillic-ext[wght].woff2',
-        unicodeRange: 'U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F',
+        unicodeRange: PARTS['cyrillic-ext'],
       },
     ],
   },
@@ -72,8 +112,9 @@ export interface TypeRole {
 /**
  * The type scale. In Geist: `hero` the one figure a screen is about, `figure` a tile's figure,
  * `display` the title of a page that is one task, `title` a page's title, `heading` a panel's, a
- * dialog's, a section's and a card's. In Inter: `body` every line, option and table cell, `label` a
- * name over a thing, `caption` the small line under it. Every line leaves room for matras and conjuncts.
+ * dialog's, a section's and a card's. In Inter: `reading` a line read for itself (a letter, the part a
+ * job stands at on a phone), `body` every line, option and table cell, `label` a name over a thing,
+ * `caption` the small line under it. Every line leaves room for matras and conjuncts.
  */
 export const TYPE_ROLES = {
   hero: { size: 32, lineHeight: 40, tracking: -0.03 },
@@ -81,6 +122,7 @@ export const TYPE_ROLES = {
   display: { size: 24, lineHeight: 32, tracking: -0.03 },
   title: { size: 20, lineHeight: 26, tracking: -0.02 },
   heading: { size: 15, lineHeight: 20, tracking: -0.01 },
+  reading: { size: 16, lineHeight: 24, tracking: -0.01 },
   body: { size: 13, lineHeight: 19, tracking: -0.005 },
   label: { size: 13, lineHeight: 18, tracking: -0.005 },
   caption: { size: 12, lineHeight: 16, tracking: 0 },

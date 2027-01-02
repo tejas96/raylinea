@@ -828,7 +828,7 @@
       "imageAlt": "Raylinea logo",
       "heading": "Privacy",
       "line": "A short and true answer for this website.",
-      "items": "This website has no account and no form that sends something to us.\nThe demo page writes a message in your browser. It stays there until you send it from your own app.\nWe set no advertising cookies. The site keeps one thing in your browser: your choice of light or dark.\nWhen you write to us, we use your address only to answer you.\nYou can ask us to delete your message at any time.",
+      "items": "This website has no account and no form that sends something to us.\nThe demo page writes a message in your browser. It stays there until you send it from your own app.\nWe set no advertising cookies. The site keeps one thing in your browser: your choice of light or dark.\nWhen you write to us, we use your address only to answer you.\nYou can ask us to delete your message at any time.\nIn the app, a company keeps a log of who did what and when, with the network address and the device. Its owner and admins can read and export it. It is kept for 2 years, or for the time that the owner chooses. Lines about money, tax and papers stay as long as the law of the country asks.",
       "note": "The full privacy policy of the app will be here before anyone can sign up.",
       "contact": "Questions? Write to {email}."
     },

@@ -1,19 +1,18 @@
 import { useT } from '@raylinea/i18n/react';
 import { useId, useState } from 'react';
-import { useOverlay } from '../../primitives/use-overlay';
+import { lateOver } from '../../primitives/late';
 import { cn } from '../../shadcn/cn';
-import { Drawer, DrawerContent } from '../../shadcn/drawer';
-import { Sidebar } from '../../shadcn/sidebar';
 import { useDesktopShell } from '../AppShell/use-desktop-shell';
-import type { AppFrameProps, SideMenuProps } from './AppFrame.types';
-import { SideMenu } from './SideMenu';
+import type { AppFrameProps } from './AppFrame.types';
 import { TopBar } from './TopBar';
+
+const MenuOver = lateOver(() => import('./MenuOver').then((file) => file.MenuOver));
 
 /**
  * The frame round every page: shadcn's sidebar beside it, or over it where the window has no room for
  * both. Beside the menu the page is a white card on the menu's grey, and the window scrolls it.
  */
-export function AppFrame({ menu, bar, folded, onFolded, children }: AppFrameProps) {
+export function AppFrame({ menu, beside: Beside, bar, folded, onFolded, children }: AppFrameProps) {
   const t = useT();
   const page = useId();
   const wide = useDesktopShell();
@@ -37,13 +36,7 @@ export function AppFrame({ menu, bar, folded, onFolded, children }: AppFrameProp
         {t('frame.skip')}
       </a>
       {wide ? (
-        <Sidebar
-          open={!folded}
-          onOpenChange={(open) => onFolded(!open)}
-          className="sticky top-0 h-dvh"
-        >
-          <SideMenu {...menu} folded={folded} label={t('frame.menu')} />
-        </Sidebar>
+        <Beside menu={menu} folded={folded} onFolded={onFolded} />
       ) : (
         <MenuOver menu={menu} open={out} onClose={() => setOut(false)} />
       )}
@@ -53,7 +46,7 @@ export function AppFrame({ menu, bar, folded, onFolded, children }: AppFrameProp
           id={page}
           tabIndex={-1}
           className={cn(
-            'flex min-w-0 flex-1 scroll-mt-18 flex-col bg-card px-page-narrow py-6 outline-none! md:px-page',
+            'flex min-w-0 flex-1 scroll-mt-18 flex-col bg-card px-page-narrow pt-6 pb-[max(var(--sp-12),env(safe-area-inset-bottom))] outline-none! md:px-page',
             wide && 'rounded-b-page border border-t-0 border-solid border-border shadow-xs',
           )}
         >
@@ -61,42 +54,5 @@ export function AppFrame({ menu, bar, folded, onFolded, children }: AppFrameProp
         </main>
       </div>
     </div>
-  );
-}
-
-interface MenuOverProps {
-  menu: SideMenuProps;
-  open: boolean;
-  onClose: () => void;
-}
-
-/** The menu over a narrow page. All that is pressed in it, a press outside and a swipe put it away. */
-function MenuOver({ menu, open, onClose }: MenuOverProps) {
-  const t = useT();
-  const acts = menu.account.acts.map((act) => ({
-    ...act,
-    onSelect: () => {
-      onClose();
-      act.onSelect?.();
-    },
-  }));
-  return (
-    <Drawer {...useOverlay(open, onClose)} swipeDirection="left">
-      <DrawerContent side="left" aria-label={t('frame.menu')}>
-        <Sidebar open onOpenChange={onClose} className="h-full flex-1">
-          <SideMenu
-            {...menu}
-            account={{ ...menu.account, acts }}
-            folded={false}
-            label={t('frame.menu')}
-            close={{ label: t('frame.closeMenu'), onPress: onClose }}
-            onNavigate={(item) => {
-              onClose();
-              menu.onNavigate(item);
-            }}
-          />
-        </Sidebar>
-      </DrawerContent>
-    </Drawer>
   );
 }

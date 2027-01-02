@@ -1,0 +1,369 @@
+{
+ "paper": "IN-MSEDCL-JIR",
+ "file": "files/IN/MSEDCL/SoP-rooftop-solar.pdf",
+ "pages": [
+  20
+ ],
+ "kind": "places",
+ "stage": "inspection",
+ "gridCompany": "MSEDCL",
+ "market": "IN",
+ "state": "MH",
+ "projectTypes": [
+  "home",
+  "society"
+ ],
+ "signers": [
+  {
+   "who": "gridCompany",
+   "page": 20,
+   "x": 139,
+   "y": 374,
+   "w": 49,
+   "h": 18
+  },
+  {
+   "who": "company",
+   "page": 20,
+   "x": 270,
+   "y": 374,
+   "w": 129,
+   "h": 18
+  },
+  {
+   "who": "customer",
+   "page": 20,
+   "x": 481,
+   "y": 374,
+   "w": 49,
+   "h": 18
+  },
+  {
+   "who": "company",
+   "page": 20,
+   "x": 276,
+   "y": 146,
+   "w": 129,
+   "h": 18
+  },
+  {
+   "who": "customer",
+   "page": 20,
+   "x": 484,
+   "y": 146,
+   "w": 49,
+   "h": 18
+  }
+ ],
+ "seal": [
+  {
+   "who": "gridCompany",
+   "page": 20,
+   "x": 143,
+   "y": 338,
+   "w": 50,
+   "h": 28
+  },
+  {
+   "who": "company",
+   "page": 20,
+   "x": 274,
+   "y": 338,
+   "w": 128,
+   "h": 28
+  },
+  {
+   "who": "company",
+   "page": 20,
+   "x": 274,
+   "y": 112,
+   "w": 128,
+   "h": 26
+  }
+ ],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "Name of the beneficiary",
+   "fact": "customer.name",
+   "page": 20,
+   "x": 229,
+   "y": 640,
+   "w": 147,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Address of installation with pin code",
+   "fact": "site.address",
+   "page": 20,
+   "x": 288,
+   "y": 627.4,
+   "w": 257,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Electricity consumer number",
+   "fact": "connection.consumerNumber",
+   "page": 20,
+   "x": 252,
+   "y": 614.7,
+   "w": 165,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Solar PV module capacity (DC)",
+   "fact": "system.dcKwp",
+   "page": 20,
+   "x": 262,
+   "y": 602.1,
+   "w": 135,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "kWp"
+  },
+  {
+   "label": "Inverter capacity (AC) (Nominal output power)",
+   "fact": "system.acKw",
+   "page": 20,
+   "x": 337,
+   "y": 589.4,
+   "w": 110,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "kW"
+  },
+  {
+   "label": "Date of installation/commissioning",
+   "fact": "job.installedOn",
+   "page": 20,
+   "x": 279,
+   "y": 576.8,
+   "w": 111,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Date of Joint inspection",
+   "fact": "job.inspectedOn",
+   "page": 20,
+   "x": 227,
+   "y": 564.2,
+   "w": 104,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Metering arrangement",
+   "fact": "connection.metering",
+   "page": 20,
+   "x": 221,
+   "y": 551.4,
+   "w": 141,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "words": {
+    "NET_METERING": "Net metering",
+    "NET_BILLING": "Net billing",
+    "GROSS_METERING": "Gross metering"
+   }
+  },
+  {
+   "label": "checked for its performance on",
+   "fact": "job.inspectedOn",
+   "page": 20,
+   "x": 86,
+   "y": 513.5,
+   "w": 74,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "EMPANELLED AGENCY Name",
+   "fact": "company.signatoryName",
+   "page": 20,
+   "x": 272,
+   "y": 450.3,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "CONSUMER Name",
+   "fact": "customer.name",
+   "page": 20,
+   "x": 470,
+   "y": 450.3,
+   "w": 82,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "EMPANELLED AGENCY Designation",
+   "fact": "company.signatoryRole",
+   "page": 20,
+   "x": 270,
+   "y": 424.9,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "EMPANELLED AGENCY Date",
+   "fact": "job.inspectedOn",
+   "page": 20,
+   "x": 269,
+   "y": 399.6,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "CONSUMER Date",
+   "fact": "job.inspectedOn",
+   "page": 20,
+   "x": 479,
+   "y": 399.6,
+   "w": 56,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Total project cost ₹",
+   "fact": "quote.total",
+   "page": 20,
+   "x": 206,
+   "y": 298.4,
+   "w": 98,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "money"
+  },
+  {
+   "label": "Subsidy amount ₹",
+   "fact": "subsidy.amount",
+   "page": 20,
+   "x": 204,
+   "y": 285.8,
+   "w": 98,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "money"
+  },
+  {
+   "label": "Amount paid by beneficiary ₹",
+   "fact": "quote.customerShare",
+   "page": 20,
+   "x": 255,
+   "y": 273.1,
+   "w": 98,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "money"
+  },
+  {
+   "label": "EMPANELLED AGENCY Name",
+   "fact": "company.signatoryName",
+   "page": 20,
+   "x": 278,
+   "y": 222.6,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "CONSUMER Name",
+   "fact": "customer.name",
+   "page": 20,
+   "x": 476,
+   "y": 222.6,
+   "w": 76,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "EMPANELLED AGENCY Designation",
+   "fact": "company.signatoryRole",
+   "page": 20,
+   "x": 279,
+   "y": 197.3,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "EMPANELLED AGENCY Date",
+   "fact": "paper.date",
+   "page": 20,
+   "x": 278,
+   "y": 171.9,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "CONSUMER Date",
+   "fact": "paper.date",
+   "page": 20,
+   "x": 486,
+   "y": 171.9,
+   "w": 56,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  }
+ ],
+ "language": "en",
+ "source": "https://www.mahadiscom.in/ismart/media/SoP%20Rooftop%20Solar.pdf",
+ "edition": "not stated",
+ "read": "2027-01-01",
+ "notes": "Page 20 of the SoP, made for the MNRE phase II scheme: ask the section office if it still wants it beside the faceless pack of 2024. The printed \"(Net meter)\" shows it is for net metering. Name, designation and date of DISCOM are filled by the officer."
+}

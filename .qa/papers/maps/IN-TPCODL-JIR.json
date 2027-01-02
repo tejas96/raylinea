@@ -1,0 +1,369 @@
+{
+ "paper": "IN-TPCODL-JIR",
+ "file": "files/IN/TPCODL/Joint-inspection-report.pdf",
+ "pages": [
+  1
+ ],
+ "kind": "places",
+ "stage": "inspection",
+ "gridCompany": "TPCODL",
+ "market": "IN",
+ "state": "OD",
+ "projectTypes": [
+  "home",
+  "society"
+ ],
+ "signers": [
+  {
+   "who": "gridCompany",
+   "page": 1,
+   "x": 166,
+   "y": 363,
+   "w": 49,
+   "h": 18
+  },
+  {
+   "who": "company",
+   "page": 1,
+   "x": 297,
+   "y": 363,
+   "w": 128,
+   "h": 18
+  },
+  {
+   "who": "customer",
+   "page": 1,
+   "x": 508,
+   "y": 363,
+   "w": 49,
+   "h": 18
+  },
+  {
+   "who": "company",
+   "page": 1,
+   "x": 248,
+   "y": 85,
+   "w": 129,
+   "h": 18
+  },
+  {
+   "who": "customer",
+   "page": 1,
+   "x": 456,
+   "y": 85,
+   "w": 49,
+   "h": 18
+  }
+ ],
+ "seal": [
+  {
+   "who": "gridCompany",
+   "page": 1,
+   "x": 166,
+   "y": 328,
+   "w": 49,
+   "h": 30
+  },
+  {
+   "who": "company",
+   "page": 1,
+   "x": 297,
+   "y": 328,
+   "w": 128,
+   "h": 30
+  },
+  {
+   "who": "company",
+   "page": 1,
+   "x": 246,
+   "y": 48,
+   "w": 128,
+   "h": 32
+  }
+ ],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "Name of the beneficiary",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 201,
+   "y": 731.2,
+   "w": 147,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Address of installation with pin code",
+   "fact": "site.address",
+   "page": 1,
+   "x": 259,
+   "y": 705.9,
+   "w": 286,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Electricity consumer number",
+   "fact": "connection.consumerNumber",
+   "page": 1,
+   "x": 223,
+   "y": 680.6,
+   "w": 165,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Solar PV module capacity (DC)",
+   "fact": "system.dcKwp",
+   "page": 1,
+   "x": 234,
+   "y": 655.3,
+   "w": 134,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "kWp"
+  },
+  {
+   "label": "Inverter capacity (AC) (Nominal output power)",
+   "fact": "system.acKw",
+   "page": 1,
+   "x": 308,
+   "y": 629.9,
+   "w": 110,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "kW"
+  },
+  {
+   "label": "Date of installation/commissioning",
+   "fact": "job.installedOn",
+   "page": 1,
+   "x": 251,
+   "y": 604.7,
+   "w": 110,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Date of Joint inspection",
+   "fact": "job.inspectedOn",
+   "page": 1,
+   "x": 199,
+   "y": 579.4,
+   "w": 104,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Metering arrangement",
+   "fact": "connection.metering",
+   "page": 1,
+   "x": 193,
+   "y": 554.1,
+   "w": 140,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "words": {
+    "NET_METERING": "Net metering",
+    "NET_BILLING": "Net billing",
+    "GROSS_METERING": "Gross metering"
+   }
+  },
+  {
+   "label": "checked for its performance on",
+   "fact": "job.inspectedOn",
+   "page": 1,
+   "x": 43,
+   "y": 503.4,
+   "w": 73,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "EMPANELLED AGENCY Name",
+   "fact": "company.signatoryName",
+   "page": 1,
+   "x": 301,
+   "y": 439.6,
+   "w": 129,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "CONSUMER Name",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 500,
+   "y": 439.6,
+   "w": 80,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "EMPANELLED AGENCY Designation",
+   "fact": "company.signatoryRole",
+   "page": 1,
+   "x": 299,
+   "y": 414.4,
+   "w": 129,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "EMPANELLED AGENCY Date",
+   "fact": "job.inspectedOn",
+   "page": 1,
+   "x": 298,
+   "y": 389,
+   "w": 129,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "CONSUMER Date",
+   "fact": "job.inspectedOn",
+   "page": 1,
+   "x": 509,
+   "y": 389,
+   "w": 56,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Total project cost ₹",
+   "fact": "quote.total",
+   "page": 1,
+   "x": 178,
+   "y": 287.9,
+   "w": 98,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "money"
+  },
+  {
+   "label": "Subsidy amount ₹",
+   "fact": "subsidy.amount",
+   "page": 1,
+   "x": 176,
+   "y": 262.5,
+   "w": 98,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "money"
+  },
+  {
+   "label": "Amount paid by beneficiary ₹",
+   "fact": "quote.customerShare",
+   "page": 1,
+   "x": 227,
+   "y": 237.2,
+   "w": 98,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "money"
+  },
+  {
+   "label": "EMPANELLED AGENCY Name",
+   "fact": "company.signatoryName",
+   "page": 1,
+   "x": 249,
+   "y": 161.3,
+   "w": 129,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "CONSUMER Name",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 448,
+   "y": 161.3,
+   "w": 82,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "EMPANELLED AGENCY Designation",
+   "fact": "company.signatoryRole",
+   "page": 1,
+   "x": 250,
+   "y": 136.1,
+   "w": 129,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "EMPANELLED AGENCY Date",
+   "fact": "paper.date",
+   "page": 1,
+   "x": 249,
+   "y": 110.7,
+   "w": 129,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "CONSUMER Date",
+   "fact": "paper.date",
+   "page": 1,
+   "x": 457,
+   "y": 110.7,
+   "w": 56,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  }
+ ],
+ "language": "en",
+ "source": "https://www.tpcentralodisha.com/Editor_UploadedDocuments/Content/6.Joint_Inspection_Report.pdf",
+ "edition": "not stated",
+ "read": "2027-01-01",
+ "notes": "The national proforma for net, gross and net billing. The grid company’s name, designation and date are filled by the officer."
+}

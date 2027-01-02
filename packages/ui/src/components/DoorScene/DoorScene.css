@@ -1,0 +1,90 @@
+/* DoorScene — the ground, the house and the sun of the door. Only the sun moves by itself, once; the
+   panel moves as it is laid. Its strokes keep their width however wide the drawing is. */
+
+.rl-door-scene {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The room that the form leaves. In a wide window the scene stands at the end of the whole page. */
+.rl-door-place {
+  position: absolute;
+  inset-inline-end: 9vw;
+  bottom: 0;
+  width: 43vw;
+  pointer-events: none;
+}
+
+.rl-door-place:dir(rtl) {
+  scale: -1 1;
+}
+
+/* On a phone the same room is what is left under the form: with little of it the ground goes on alone. */
+@media (width < 968px) {
+  .rl-door-room {
+    position: relative;
+    flex: 1;
+    min-height: var(--sp-12);
+  }
+
+  /* On a box of its own: a flex item is measured before it grows, and the query would read that height. */
+  .rl-door-size {
+    container-type: size;
+    position: absolute;
+    inset: 0;
+  }
+
+  .rl-door-place {
+    inset-inline-end: 8cqw;
+    width: min(62cqw, 300px);
+  }
+
+  @container (max-height: 219px) {
+    .rl-door-place {
+      inset-inline-end: 150cqw;
+    }
+  }
+}
+
+.rl-door-line {
+  vector-effect: non-scaling-stroke;
+}
+
+.rl-door-panel {
+  stroke-width: 10;
+  stroke-linecap: butt;
+  transition:
+    opacity var(--dur-emphasised) var(--ease-enter),
+    translate var(--dur-emphasised) var(--ease-enter);
+}
+
+/* Held over the roof, square to its slope, until it is laid down. */
+.rl-door-panel[data-laid="false"] {
+  opacity: 0;
+  translate: calc(var(--sp-6) * -1) calc(var(--sp-6) * -1);
+}
+
+.rl-door-sun {
+  fill: var(--logo-sun);
+  stroke: none;
+  animation: rl-door-sunrise var(--dur-scene) var(--ease-enter) backwards;
+}
+
+.rl-door-night {
+  stroke: var(--mark-subtle);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes rl-door-sunrise {
+  from {
+    fill-opacity: 0;
+    transform: translateY(var(--rl-door-sun-from));
+  }
+}

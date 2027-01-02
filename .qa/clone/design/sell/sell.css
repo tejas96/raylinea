@@ -1,0 +1,44 @@
+/* The drawings of part 2 (sell) and of our own plans. Values come from theme.css, shared parts from work.css and run.css. */
+/* a question with its answers as buttons: hollow = we guessed it, filled = the customer said it */
+.q{padding:13px 0;border-top:1px solid var(--line-soft)}.q:first-child{border-top:0;padding-top:0}
+.q .h{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}.q .h .med{flex:1}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;color:var(--text-secondary);background:var(--neutral-bg);white-space:nowrap}
+.pill.guess{background:transparent;color:var(--text-primary);box-shadow:inset 0 0 0 1.5px var(--mark-subtle)}
+.pill.yes{background:var(--accent);color:var(--on-action)}
+.bigf{display:flex;align-items:center;gap:8px;height:56px;padding:0 16px;border-radius:var(--r-control);background:var(--surface-form);box-shadow:inset 0 0 0 1px var(--line-strong);font:500 24px/32px var(--font-display);letter-spacing:-.03em}
+.bigf small{font:400 13px/19px var(--font-sans);letter-spacing:-.005em;color:var(--text-secondary);margin-inline-start:auto}
+.bigf.focus{box-shadow:inset 0 0 0 1px var(--focus-ring),0 0 0 3px color-mix(in srgb,var(--focus-ring) 20%,transparent)}
+.side .in{overflow:hidden}
+/* a closed part of a quote: name, what it says, state */
+.part{border-top:1px solid var(--line-soft)}.part:last-child{border-bottom:1px solid var(--line-soft)}
+.part>.hd{display:grid;grid-template-columns:128px minmax(0,1fr) auto 16px;gap:16px;align-items:center;min-height:52px}
+.part>.hd>.ic:last-child{color:var(--text-tertiary)}
+.part.open>.hd{min-height:56px}
+/* hollow place: something will come here */
+.hollow{border:1.5px dashed var(--mark-subtle);border-radius:var(--r-control)}
+/* words of a sentence that one can press */
+.w{border-bottom:1.5px solid var(--mark-subtle);padding-bottom:1px;white-space:nowrap}
+.w.on{border-bottom-color:var(--focus-ring);background:color-mix(in srgb,var(--focus-ring) 12%,transparent);border-radius:4px 4px 0 0}
+/* flow */
+.fbox{position:absolute;background:var(--surface);border-radius:var(--r-card,16px);box-shadow:inset 0 0 0 1px var(--line-strong);display:flex;align-items:center;gap:14px;padding:0 16px}
+.fbox.on{box-shadow:inset 0 0 0 2px var(--accent)}
+.fbox .k{font-size:12px;line-height:16px;color:var(--text-secondary)}
+.fplus{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-strong);display:grid;place-items:center}.fplus .ic{width:13px;height:13px}
+/* assistant */
+.asst{position:absolute;inset-block:8px;inset-inline-end:8px;width:560px;background:var(--surface-float);border-radius:var(--r-page);box-shadow:var(--e3),0 0 0 1px var(--line-soft);display:flex;flex-direction:column;z-index:4}
+.asst .hd{height:56px;flex:none;display:flex;align-items:center;gap:8px;padding:0 16px 0 24px;border-bottom:1px solid var(--line-soft)}
+.asst .in{flex:1;min-height:0;padding:20px 24px;overflow:hidden;display:flex;flex-direction:column}
+.asst .ft{flex:none;padding:12px 16px 16px}
+.mine{align-self:flex-end;max-width:400px;background:var(--neutral-bg);border-radius:var(--r-card,16px);border-end-end-radius:var(--r-2xs);padding:10px 16px}
+.src{display:flex;gap:6px 16px;flex-wrap:wrap}
+/* chat */
+.bub{max-width:420px;padding:10px 14px;border-radius:16px;line-height:20px;text-wrap:pretty}
+.bub.in0{background:var(--neutral-bg);border-end-start-radius:4px;align-self:flex-start}
+.bub.out{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-strong);border-end-end-radius:4px;align-self:flex-end}
+.bub.bot{box-shadow:none;border:1.5px dashed var(--mark-subtle)}
+.sel{background:var(--neutral-bg);border-radius:var(--r-control)}
+.h1s{max-width:640px}
+.hid{display:inline-block;height:10px;border-radius:9px;background:var(--neutral-bg);box-shadow:inset 0 0 0 1px var(--line-strong);vertical-align:-1px}
+.part>.hd{grid-template-columns:116px minmax(0,1fr) auto 16px}
+.endnum>:nth-child(even){text-align:end}

@@ -19,15 +19,42 @@ export function isRenderableNumber(value: Numberish): value is number | string {
 
 const GROUPING = /[,\s\u00a0\u202f]/g;
 
-/**
- * A figure as a person types it, money left out: the digits of any keyboard the app speaks, a lone
- * comma as the decimal mark where it can be one (`decimalPoints`: `4,5` is 4.5, never 45), every other
- * comma and space as grouping. The whole text is the figure, or it is `null`: nothing is read out of its middle.
- */
-export function readFigure(typed: string): number | null {
-  const plain = decimalPoints(westernDigits(typed).trim()).replace(GROUPING, '');
+type Locale = Pick<FormatPack, 'locale'>;
+
+/** What the market writes between a whole part and its fraction: a point or a comma. */
+export function decimalMarkOf(pack: Locale): string {
+  return numberFormatOf(pack.locale, { minimumFractionDigits: 1 }).format(1.1).charAt(1);
+}
+
+/** A typed text with its marks as a market of the decimal point writes them: `1.234,5` is `1,234.5`. */
+function pointMarked(pack: Locale, text: string): string {
+  if (decimalMarkOf(pack) === '.') return text;
+  return text.replace(/[.,]/g, (mark) => (mark === '.' ? ',' : '.'));
+}
+
+/** A grouping mark behind the decimal mark: `1,234.5` typed in Germany. It is never read as 1.2345. */
+const MIXED_MARKS = /\..*,/;
+
+function figureOf(marked: string): number | null {
+  const plain = marked.replace(GROUPING, '');
   const figure = Number(plain);
-  return plain === '' || !Number.isFinite(figure) ? null : figure;
+  return plain === '' || MIXED_MARKS.test(marked) || !Number.isFinite(figure) ? null : figure;
+}
+
+/**
+ * A figure as a person types it, money left out: the digits of any keyboard the app speaks, and the marks
+ * of the market. The market's grouping mark alone counts as the decimal mark where it can group nothing
+ * (`decimalPoints`: `4,5` is 4.5 in India, and `4.5` in Germany); every other one is grouping. The whole
+ * text is the figure, or it is `null`: nothing is read out of its middle.
+ */
+export function readFigure(pack: Locale, typed: string): number | null {
+  const marked = pointMarked(pack, westernDigits(typed).trim());
+  return figureOf(decimalPoints(marked));
+}
+
+/** An amount of money as a person types it: the market's grouping mark always groups. */
+export function readAmount(pack: Locale, typed: string): number | null {
+  return figureOf(pointMarked(pack, westernDigits(typed).trim()));
 }
 
 export interface NumberOptions {
@@ -54,6 +81,9 @@ export function numberFormatOf(
 /** The default ceiling on decimals. A caller that asks for more, or for a floor, overrides it. */
 const DEFAULT_MAX_FRACTION_DIGITS = 1;
 
+/** From here on a market groups the digits. */
+const FIRST_GROUPED = 1_000;
+
 /**
  * `452471` → `4,52,471` under the IN pack, in every language.
  *
@@ -61,12 +91,11 @@ const DEFAULT_MAX_FRACTION_DIGITS = 1;
  * default let `{ minimumFractionDigits: 2 }` produce min 2 / max 1, and `Intl` throws
  * `RangeError` on that — a formatter that throws mid-render blanks the screen it was called on.
  */
-export function formatNumber(
-  pack: Pick<FormatPack, 'locale'>,
-  value: Numberish,
-  options?: NumberOptions,
-): string {
+export function formatNumber(pack: Locale, value: Numberish, options?: NumberOptions): string {
   if (!isRenderableNumber(value)) return '';
+  // Every market writes a small whole number alike, and the first formatter of a page is slow to make.
+  const isSmall = Number.isInteger(value) && Number(value) >= 0 && Number(value) < FIRST_GROUPED;
+  if (isSmall && options === undefined) return String(value);
   const minimumFractionDigits = options?.minimumFractionDigits;
   const maximumFractionDigits =
     options?.maximumFractionDigits ??
@@ -76,13 +105,15 @@ export function formatNumber(
   );
 }
 
-/** Trims a compact figure to at most one decimal without printing a bare `.0`. */
-function trimCompact(value: number): string {
-  return String(Math.round(value * 10) / 10);
+/** Hundredths of a percent, as a rate is kept: `890` is `8.9%`, and `8,9 %` where the market writes it so. */
+export function formatPercent(pack: Locale, rate: number): string {
+  return numberFormatOf(pack.locale, { style: 'percent', maximumFractionDigits: 2 }).format(
+    rate / 10_000,
+  );
 }
 
 /**
- * `9200000` → `92L`; `14000000` → `1.4 Cr`.
+ * `9200000` → `92L`; `14000000` → `1.4 Cr`, with at most one decimal and never a bare `.0`.
  *
  * The suffix is the PACK's, so it is identical in every language — the rule puts a unit in the
  * never-translated set and forbids separating it from its value. Below the smallest rung there
@@ -93,16 +124,9 @@ export function formatCompact(pack: FormatPack, value: Numberish): string {
   const numeric = Number(value);
   const magnitude = Math.abs(numeric);
   for (const step of pack.compactSteps) {
-    if (magnitude >= step.from) return `${trimCompact(numeric / step.divisor)}${step.suffix}`;
+    if (magnitude >= step.from) {
+      return `${formatNumber(pack, numeric / step.divisor)}${step.suffix}`;
+    }
   }
   return formatNumber(pack, numeric);
-}
-
-/** Grouping separators and symbols come off so a typed amount parses back to a number. */
-export function parseNumber(input: string | number): number | null {
-  if (typeof input === 'number') return input;
-  const cleaned = input.replace(/[^\d.-]/g, '');
-  if (cleaned === '' || cleaned === '-') return null;
-  const parsed = Number(cleaned);
-  return Number.isNaN(parsed) ? null : parsed;
 }

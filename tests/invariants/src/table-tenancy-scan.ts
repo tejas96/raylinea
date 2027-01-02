@@ -23,6 +23,13 @@ const GLOBAL_TABLES: Record<string, string> = {
     'the tenant registry itself — ARMED: RLS restricts it to the caller’s own row; a new tenant ' +
     'is written on the admin path only, because signup crosses tenancy',
   schema_migrations: 'the migration ledger; server-internal, sha256-locked by the runner',
+  person:
+    'one login, whichever companies it works in — UNREACHABLE: a company reads the name and the ' +
+    'contact on its own membership row',
+  session: 'a signed-in device; read by the guard on the admin path before any company is known',
+  password_reset: 'a one-time link for a login, which belongs to no company',
+  recovery_code: 'opens a login once, which belongs to no company; it holds only a hash',
+  sign_in_attempt: 'counts tries at the door, before anybody is known; it holds only hashes',
 };
 
 /**
@@ -45,7 +52,12 @@ const GLOBAL_READABLE_TABLES: Record<string, string> = {
  * with a written reason. An exemption is listed by its real index name in the change that lands
  * the table, never ahead of it.
  */
-const GLOBAL_UNIQUES: Record<string, string> = {};
+const GLOBAL_UNIQUES: Record<string, string> = {
+  invitation_token_hash_key:
+    'the hash of 32 random bytes: a link is opened before its company is known, so it must find one row',
+  share_link_token_hash_key:
+    'the hash of 32 random bytes: a customer opens the link before its company is known',
+};
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(`table-tenancy: ${msg}`);

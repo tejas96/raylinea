@@ -1,0 +1,303 @@
+{
+ "paper": "IN-TNPDCL-B",
+ "file": "files/IN/TNPDCL/Solar-annexure-B.pdf",
+ "pages": [
+  1
+ ],
+ "kind": "places",
+ "stage": "net_meter_application",
+ "gridCompany": "TNPDCL (TANGEDCO)",
+ "market": "IN",
+ "state": "TN",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 1,
+   "x": 464,
+   "y": 84,
+   "w": 100,
+   "h": 26
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [
+  "declaration (Annexure C)",
+  "last bill",
+  "ownership or lease deed for a ground plant",
+  "proof of fee",
+  "layout diagram"
+ ],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "To (office)",
+   "fact": "connection.gridOffice",
+   "page": 1,
+   "x": 72,
+   "y": 668,
+   "w": 300,
+   "h": 12,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "1. Name(s) of applicant(s) in full",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 430,
+   "y": 562.5,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "2. Address of the premises",
+   "fact": "site.address",
+   "page": 1,
+   "x": 430,
+   "y": 529.5,
+   "w": 128,
+   "h": 30,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "3. Address for communication",
+   "fact": "customer.postalAddress",
+   "page": 1,
+   "x": 430,
+   "y": 512.5,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "4. Service connection number",
+   "fact": "connection.consumerNumber",
+   "page": 1,
+   "x": 430,
+   "y": 496.5,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "5. Service connection tariff",
+   "fact": "connection.category",
+   "page": 1,
+   "x": 430,
+   "y": 479.5,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "6. Sanctioned Load / Contracted Demand",
+   "fact": "connection.sanctionedLoadKw",
+   "page": 1,
+   "x": 430,
+   "y": 462.5,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "kW"
+  },
+  {
+   "label": "7. Mobile number(s)",
+   "fact": "customer.phone",
+   "page": 1,
+   "x": 430,
+   "y": 446.5,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "8. Email ID",
+   "fact": "customer.email",
+   "page": 1,
+   "x": 430,
+   "y": 429.5,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "9. Proposed AC capacity",
+   "fact": "system.acKwWithUnit",
+   "page": 1,
+   "x": 430,
+   "y": 412.5,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "10. RoofTop or Ground Mounted",
+   "fact": "system.mounting",
+   "page": 1,
+   "x": 430,
+   "y": 396.5,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "words": {
+    "ROOF": "Rooftop",
+    "GROUND": "Ground mounted"
+   }
+  },
+  {
+   "label": "11. Net Metering / Net Feed-in / Gross Metering",
+   "fact": "connection.metering",
+   "page": 1,
+   "x": 430,
+   "y": 379.5,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "words": {
+    "NET_METERING": "Net metering",
+    "NET_BILLING": "Net billing",
+    "NET_FEED_IN": "Net feed-in",
+    "GROSS_METERING": "Gross metering"
+   }
+  },
+  {
+   "label": "12. Solar grid inverter make, type and capacity",
+   "fact": "system.inverterMakeModelKw",
+   "page": 1,
+   "x": 430,
+   "y": 362.5,
+   "w": 128,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "13. Inverter has automatic isolation protection (Y/N)?",
+   "fact": "system.antiIslanding",
+   "page": 1,
+   "x": 430,
+   "y": 346.5,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "words": {
+    "YES": "Y",
+    "NO": "N"
+   }
+  },
+  {
+   "label": "14. Has a Solar Generation Meter been installed (Y/N)?",
+   "fact": "system.hasGenerationMeter",
+   "page": 1,
+   "x": 430,
+   "y": 329.5,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "words": {
+    "YES": "Y",
+    "NO": "N"
+   }
+  },
+  {
+   "label": "15. Make, capacity, Sl.No of the Generation meter",
+   "fact": "system.generationMeter",
+   "page": 1,
+   "x": 430,
+   "y": 312.5,
+   "w": 128,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text",
+   "rule": "show only if system.hasGenerationMeter = YES"
+  },
+  {
+   "label": "16. Expected date of commissioning",
+   "fact": "job.plannedOn",
+   "page": 1,
+   "x": 430,
+   "y": 296.5,
+   "w": 128,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Date",
+   "fact": "paper.date",
+   "page": 1,
+   "x": 138,
+   "y": 120.5,
+   "w": 162,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Name(s)",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 452,
+   "y": 120.5,
+   "w": 108,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  }
+ ],
+ "language": "en",
+ "source": "https://www.tnpdcl.org/static/tnpdcl/assets/files/linkpdf/Annexureb.pdf",
+ "edition": "TNERC GISS rules 2021",
+ "read": "2027-01-01",
+ "notes": "Low tension (homes). No lines are printed: the values stand in one column at the right. Clause V (separate line) is for gross metering only. The photograph goes to the upper right corner.",
+ "images": [
+  {
+   "what": "document.customerPhoto",
+   "page": 1,
+   "x": 400,
+   "y": 612,
+   "w": 90,
+   "h": 70
+  }
+ ]
+}

@@ -12,13 +12,31 @@
   min-width: 0;
 }
 
-.rl-tenant-mark-logo {
+.rl-tenant-mark-paper {
   display: block;
   flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--r-xs);
+  /* biome-ignore lint/plugin/raw-white-css: paper — a logo is drawn for it, on a dark page too */
+  background: var(--surface);
+}
+
+.rl-tenant-mark-paper[data-square] {
+  width: var(--rl-tenant-mark-size);
+  box-shadow: 0 0 0 1px var(--line-soft);
+  border-radius: var(--rl-tenant-mark-radius);
+}
+
+.rl-tenant-mark-logo {
+  display: block;
   height: var(--rl-tenant-mark-size);
   width: auto;
   max-width: var(--rl-tenant-mark-logo-max);
   object-fit: contain;
+}
+
+.rl-tenant-mark-paper[data-square] .rl-tenant-mark-logo {
+  width: 100%;
 }
 
 .rl-tenant-mark-node {

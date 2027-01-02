@@ -61,6 +61,7 @@ export function CheckboxGroup<Value extends string>({
           control={(names) => (
             <Checkbox
               {...names}
+              data-choice={option.value}
               checked={chosen.has(option.value)}
               disabled={disabled || option.disabled}
               aria-invalid={error === undefined ? undefined : true}

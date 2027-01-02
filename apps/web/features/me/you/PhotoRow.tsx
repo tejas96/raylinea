@@ -1,0 +1,118 @@
+'use client';
+import type { Me } from '@raylinea/contracts';
+import { useChangePhoto } from '@raylinea/data/react';
+import { Avatar, Button, Dialog, hueOf, SettingRow, useToast } from '@raylinea/ui';
+import { Failure, FileSend, useNewPicture } from '../../shared';
+import { usePicture } from '../../shell';
+import { useT } from './words';
+
+const FACE = 64;
+
+/** The face beside everything a person does, and how another one comes in. */
+export function PhotoRow({ me }: { me: Me }) {
+  const t = useT();
+  const toast = useToast();
+  const change = useChangePhoto();
+  const { isOpen, next, setNext, open, close, use } = useNewPicture({
+    change,
+    set: change.run,
+    onDone: (fileId) =>
+      toast.say({
+        tone: 'success',
+        title: fileId === null ? t('me.photoGone') : t('me.photoDone'),
+      }),
+  });
+  const photoId = me.member?.photoFileId ?? null;
+  const photo = usePicture(photoId);
+  return (
+    <SettingRow
+      name={t('me.photo')}
+      about={t('me.photoWhat', { company: me.company?.name ?? '' })}
+      mark={
+        <Avatar
+          size={FACE}
+          name={me.person.name}
+          hue={hueOf(me.member?.id ?? me.person.id)}
+          photo={photo}
+        />
+      }
+    >
+      {photoId === null ? null : (
+        <Button
+          size="sm"
+          variant="ghost"
+          loading={change.pending && !isOpen}
+          onClick={() => use(null)}
+        >
+          {t('me.photoRemove')}
+        </Button>
+      )}
+      <Button size="sm" variant="secondary" onClick={open}>
+        {photoId === null ? t('me.photoAdd') : t('me.photoChange')}
+      </Button>
+      <Dialog open={isOpen} onClose={close} title={t('me.photoNew')}>
+        <div className="flex flex-col gap-(--sp-3)">
+          {next === null ? (
+            <FileSend
+              kind="photo"
+              label={t('me.photo')}
+              kinds={t('me.photoKinds')}
+              most={1}
+              onSent={({ id }) => setNext(id)}
+            />
+          ) : (
+            <Preview
+              id={next}
+              me={me}
+              isOut={change.pending}
+              onUse={() => use(next)}
+              onOther={() => setNext(null)}
+            />
+          )}
+          <Failure of={change.failure} />
+        </div>
+      </Dialog>
+    </SettingRow>
+  );
+}
+
+interface PreviewProps {
+  readonly id: string;
+  readonly me: Me;
+  readonly isOut: boolean;
+  readonly onUse: () => void;
+  readonly onOther: () => void;
+}
+
+const IN_A_LIST = 40;
+const IN_THE_MENU = 24;
+const SIZES = [FACE, IN_A_LIST, IN_THE_MENU] as const;
+
+/** The photo in the sizes it is shown in: a face that is too small to know shows here. */
+function Preview({ id, me, isOut, onUse, onOther }: PreviewProps) {
+  const t = useT();
+  const photo = usePicture(id);
+  return (
+    <>
+      <div className="flex items-center gap-(--sp-4)">
+        {SIZES.map((size) => (
+          <Avatar
+            key={size}
+            size={size}
+            name={me.person.name}
+            hue={hueOf(me.member?.id ?? me.person.id)}
+            photo={photo}
+          />
+        ))}
+      </div>
+      <div className="flex flex-wrap justify-end gap-(--sp-2)">
+        <Button variant="ghost" disabled={isOut} onClick={onOther}>
+          {t('me.photoOther')}
+        </Button>
+        <Button loading={isOut} onClick={onUse}>
+          {t('me.photoUse')}
+        </Button>
+      </div>
+    </>
+  );
+}

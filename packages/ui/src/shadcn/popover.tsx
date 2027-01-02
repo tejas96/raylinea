@@ -8,13 +8,14 @@ export const Popover = PopoverPrimitive.Root;
 export const PopoverTrigger = PopoverPrimitive.Trigger;
 
 type PopoverContentProps = Styled<PopoverPrimitive.Popup.Props> &
-  Pick<PopoverPrimitive.Positioner.Props, 'align' | 'side' | 'sideOffset'>;
+  Pick<PopoverPrimitive.Positioner.Props, 'align' | 'side' | 'sideOffset' | 'anchor'>;
 
 export function PopoverContent({
   className,
   align = 'center',
   side = 'bottom',
   sideOffset = 6,
+  anchor,
   ...props
 }: PopoverContentProps) {
   const host = useFloatHost();
@@ -25,6 +26,7 @@ export function PopoverContent({
         align={align}
         side={side}
         sideOffset={sideOffset}
+        anchor={anchor}
         collisionPadding={FLOAT_EDGE}
       >
         <PopoverPrimitive.Popup

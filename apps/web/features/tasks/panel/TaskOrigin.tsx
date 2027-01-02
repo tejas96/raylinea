@@ -1,0 +1,18 @@
+'use client';
+import type { Task } from '@raylinea/contracts';
+import { Text } from '@raylinea/ui';
+import { AppLink, addressOf } from '../../shared';
+import { useT } from '../words';
+
+/** The record that a to-do belongs to, where it belongs to one. */
+export function TaskOrigin({ subject }: Pick<Task, 'subject'>) {
+  const t = useT();
+  if (subject === null) return null;
+  if (subject.label === null) return <Text color="secondary">{t('task.hiddenSubject')}</Text>;
+  const address = addressOf(subject.kind, subject.id);
+  return address === null ? null : (
+    <span className="text-sm">
+      <AppLink href={address}>{subject.label}</AppLink>
+    </span>
+  );
+}

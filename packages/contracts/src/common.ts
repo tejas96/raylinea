@@ -1,5 +1,6 @@
 import { extendZodWithOpenApi } from '@anatine/zod-openapi';
 import { z } from 'zod';
+import { DEFAULT_PAGE_LIMIT, MAX_PAGE_LIMIT } from './page-size';
 
 /** Shared conventions every feature contract builds on. */
 
@@ -40,12 +41,29 @@ export function extensibleEnum<const K extends readonly [string, ...string[]]>(
 }
 
 /** E.164 — the only phone shape stored or transported. */
-export const phoneE164Schema = z
-  .string()
-  .regex(/^\+[1-9]\d{6,14}$/, 'must be E.164, e.g. +919876543210');
+export const phoneE164Schema = z.string().regex(/^\+[1-9]\d{6,14}$/, 'must be E.164');
+
+const ISO_DAY = /^(19|20|21)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+
+/** `Date` rolls the 31st of February over into March. Anything that is no day at all is no day here too. */
+function isInCalendar(day: string): boolean {
+  const at = new Date(`${day}T00:00:00Z`);
+  return !Number.isNaN(at.getTime()) && at.toISOString().startsWith(day);
+}
+
+/** A day as `2027-03-31`, and one that the calendar has. */
+export const daySchema = z.string().regex(ISO_DAY).refine(isInCalendar, {
+  message: 'There is no such day.',
+});
 
 /** ISO 4217 — the tenant's one currency, server-assigned from its market's pack. */
 export const currencyCodeSchema = z.string().length(3);
+
+/** An amount in the currency's smallest unit: "1250000" is 12,500.00. A `currencyCode` stands beside it. */
+export const amountSchema = z.string().regex(/^(0|[1-9]\d{0,14})$/);
+
+/** `HH:MM` on the company's clock. */
+export const clockTimeSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 
 /**
  * Our request-correlation header. The API assigns one per request before CORS and body
@@ -60,19 +78,17 @@ export const currencyCodeSchema = z.string().length(3);
 export const REQUEST_ID_HEADER = 'x-request-id';
 
 /**
- * Pagination convention: offset-based, tenant-scoped, STABLE order (indexed sort key +
- * id tiebreaker — repository recipe in apps/api/CLAUDE.md). Offset over cursor, because per-tenant
- * volumes never hit offset's deep-page cost, and counts / jump-to-page / column sorting
- * are product needs.
- */
-export const DEFAULT_PAGE_LIMIT = 25;
-export const MAX_PAGE_LIMIT = 100;
-/**
  * The last page a list serves: past it the row offset outgrows what the database counts in, an
  * opaque 500. A million rows at the largest page is far beyond any list a person pages through.
  */
 const MAX_PAGE = 10_000;
 
+/**
+ * Pagination convention: offset-based, tenant-scoped, STABLE order (indexed sort key +
+ * id tiebreaker — repository recipe in apps/api/CLAUDE.md). Offset over cursor, because per-tenant
+ * volumes never hit offset's deep-page cost, and counts / jump-to-page / column sorting
+ * are product needs.
+ */
 export const paginationQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(MAX_PAGE_LIMIT).default(DEFAULT_PAGE_LIMIT),
   page: z.coerce

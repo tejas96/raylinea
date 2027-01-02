@@ -6,6 +6,9 @@ export interface Pager {
   /** Every record that matches, on all pages. */
   readonly totalCount: number;
   readonly onPage: (page: number) => void;
+  /** How many a page can hold, where the reader chooses: the smallest first. */
+  readonly sizes?: readonly number[];
+  readonly onLimit?: (limit: number) => void;
 }
 
 /** **The foot of a long list**: what is in view, and the way to the rest. `DataTable` has its own. */

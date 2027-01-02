@@ -8,15 +8,13 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { IN_PACK, LANGUAGES, packLabels, type UiLanguage } from '@raylinea/domain';
+import { LANGUAGES, packLabels, type UiLanguage } from '@raylinea/domain';
+import { ALL_PACKS } from '@raylinea/domain/packs';
 
 /** The word files, `words/<code>.json`: an area, then a name, then its text; and `from` at the end. */
 
 const WORDS = join(__dirname, '..', 'words');
 const FROM = 'from';
-/** The packs whose English a language may translate. A new market joins here. */
-const PACKS = [IN_PACK];
-
 /** Full names (`timeline.today`) and what stands behind each. */
 export type Lines = Readonly<Record<string, string>>;
 
@@ -28,6 +26,16 @@ export interface WordFile {
 
 export const hashOf = (english: string) =>
   createHash('sha256').update(english).digest('base64url').slice(0, 6);
+
+/** Words of an area that are on every page. The tool finds them, and a build only reads the list. */
+const EVERYWHERE = join(__dirname, '..', 'everywhere.json');
+
+export const readEverywhere = (): readonly string[] =>
+  existsSync(EVERYWHERE) ? (JSON.parse(readFileSync(EVERYWHERE, 'utf8')) as string[]) : [];
+
+export function writeEverywhere(names: readonly string[]): void {
+  writeIfNew(EVERYWHERE, `${JSON.stringify(names, null, 2)}\n`);
+}
 
 const pathOf = (code: string) => join(WORDS, `${code}.json`);
 
@@ -60,7 +68,7 @@ export function readWords(code: UiLanguage): WordFile {
 
 /** The English of every word: what `en.json` says, and the labels the market packs declare. */
 export function englishOf(source: WordFile): Lines {
-  const labels = PACKS.flatMap((pack) => Object.entries(packLabels(pack)));
+  const labels = ALL_PACKS.flatMap((pack) => Object.entries(packLabels(pack)));
   return {
     ...source.words,
     ...Object.fromEntries(labels.map(([name, label]) => [name, label.en])),

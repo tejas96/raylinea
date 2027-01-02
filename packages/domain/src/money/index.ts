@@ -12,6 +12,7 @@ export {
   type Share,
   shareOfBasisPoints,
   shareTextOf,
+  WHOLE_RATE,
 } from './basis-points';
 
 export {
@@ -19,4 +20,5 @@ export {
   type MinorUnits,
   minorUnits,
   minorUnitsOfDecimal,
+  minorUnitsToDecimal,
 } from './minor-units';

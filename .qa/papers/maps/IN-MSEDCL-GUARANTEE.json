@@ -1,0 +1,76 @@
+{
+ "paper": "IN-MSEDCL-GUARANTEE",
+ "file": "files/IN/MSEDCL/Faceless-paperless-guidelines-2024-11-07.pdf",
+ "pages": [
+  6
+ ],
+ "kind": "places",
+ "stage": "handover",
+ "gridCompany": "MSEDCL",
+ "market": "IN",
+ "state": "MH",
+ "projectTypes": [
+  "home"
+ ],
+ "signers": [
+  {
+   "who": "company",
+   "page": 6,
+   "x": 160,
+   "y": 592,
+   "w": 150,
+   "h": 40
+  },
+  {
+   "who": "customer",
+   "page": 6,
+   "x": 250,
+   "y": 290,
+   "w": 180,
+   "h": 26
+  }
+ ],
+ "seal": [
+  {
+   "who": "company",
+   "page": 6,
+   "x": 160,
+   "y": 545,
+   "w": 90,
+   "h": 42
+  }
+ ],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "Aadhar Number",
+   "fact": "customer.idNumber",
+   "page": 6,
+   "x": 149,
+   "y": 499.8,
+   "w": 150,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  }
+ ],
+ "language": "en",
+ "source": "https://www.mahadiscom.in/ismart/media/FACELESS_PAPERLESS_GUIDELINES_07.11.24.pdf",
+ "edition": "7 November 2024",
+ "read": "2027-01-01",
+ "notes": "Page 6. The frame takes a copy of the Aadhaar card (image place below), signed by the consumer. Aadhaar is private: show the last four digits only, and print the paper only inside the pack. A page with an Aadhaar copy must never stand in a shared link.",
+ "images": [
+  {
+   "what": "document.aadhaar",
+   "page": 6,
+   "x": 196,
+   "y": 285,
+   "w": 371,
+   "h": 170
+  }
+ ]
+}

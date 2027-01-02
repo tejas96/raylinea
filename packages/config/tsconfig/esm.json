@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noCheck": true,
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "outDir": "${configDir}/dist/esm",
+    "rootDir": "${configDir}/src",
+    "incremental": true,
+    "tsBuildInfoFile": "${configDir}/dist/esm/.tsbuildinfo"
+  }
+}

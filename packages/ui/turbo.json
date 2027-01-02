@@ -1,5 +1,8 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "extends": ["//"],
-  "tags": ["ui"]
+  "tags": ["ui"],
+  "tasks": {
+    "build": { "outputs": ["src/made/**"] }
+  }
 }

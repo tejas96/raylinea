@@ -16,11 +16,13 @@
    One @import for each component's own CSS file, added by hand. */
 @import "./components/AppShell/ShellGlyph.css";
 @import "./components/Avatar/Avatar.css";
+@import "./components/DoorScene/DoorScene.css";
 @import "./components/EmptyScene/EmptyScene.css";
 @import "./components/Card/Card.css";
 @import "./components/EmptyState/EmptyState.css";
 @import "./components/PageTrail/PageTrail.css";
 @import "./components/RollingNumber/RollingNumber.css";
+@import "./components/SignalMap/SignalMap.css";
 @import "./components/StateBody/StateBody.css";
 @import "./components/TenantHeader/TenantHeader.css";
 @import "./components/Wordmark/Wordmark.css";

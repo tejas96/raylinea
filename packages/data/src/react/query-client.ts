@@ -1,5 +1,6 @@
-import { QueryClient } from '@tanstack/react-query';
-import { DataError } from '../errors/errors';
+import { notifyManager, QueryCache, QueryClient } from '@tanstack/react-query';
+import { pageReads } from '../cache/keys';
+import { ApiError, DataError } from '../errors/errors';
 
 const MAX_QUERY_RETRIES = 2;
 
@@ -18,11 +19,24 @@ function queryRetryPolicy(failureCount: number, error: unknown): boolean {
   return failureCount < MAX_QUERY_RETRIES && error instanceof DataError && error.retryable;
 }
 
+/** The session ended or the role changed meanwhile: who is signed in, and what they may, is asked again. */
+const isDoorShut = (error: unknown) =>
+  error instanceof ApiError && (error.status === 401 || error.status === 403);
+
+// Before the app's own state is drawn, or a page is drawn for the last company and reads for the next one.
+notifyManager.setScheduler(queueMicrotask);
+
 export function createQueryClient(): QueryClient {
-  return new QueryClient({
+  const client: QueryClient = new QueryClient({
+    queryCache: new QueryCache({
+      onError: (error) => {
+        if (isDoorShut(error)) void client.invalidateQueries({ queryKey: pageReads.me().key });
+      },
+    }),
     defaultOptions: {
       mutations: { retry: false },
       queries: { retry: queryRetryPolicy, staleTime: 30_000 },
     },
   });
+  return client;
 }

@@ -6,7 +6,7 @@ import type { SideMenuAccount as Account } from './AppFrame.types';
 
 /** The person's line at the menu's foot: their name, and a list of what is theirs. */
 export function SideMenuAccount({ account }: { account: Account }) {
-  const { name, line, hue, acts, label } = account;
+  const { name, line, hue, photo, acts, label } = account;
   return (
     <Menu
       items={acts}
@@ -14,7 +14,7 @@ export function SideMenuAccount({ account }: { account: Account }) {
       align="start"
       trigger={(opener) => (
         <SidebarButton {...opener} className="h-12 gap-2.5 px-1.5">
-          <Avatar name={name} hue={hue} />
+          <Avatar name={name} hue={hue} photo={photo} />
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate font-medium text-sidebar-strong">{name}</span>
             <span className="truncate text-xs font-normal text-sidebar-quiet">{line}</span>

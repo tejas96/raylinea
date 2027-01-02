@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { useT } from '@raylinea/i18n/react';
 import { AnimatePresence } from 'motion/react';
-import { type RefObject, useId, useRef, useState } from 'react';
+import { type RefObject, useEffect, useId, useRef, useState } from 'react';
 import { type FocusAfter, type FocusHandle, useFocusAfter } from '../../primitives/FocusAfter';
 import { cn } from '../../shadcn/cn';
 import { FIELD_LABEL, FieldMessage } from '../../shadcn/field';
@@ -28,6 +28,7 @@ export function Dropzone({
   onRemove,
   disabled = false,
   error,
+  startsOpen = false,
 }: DropzoneProps) {
   const t = useT();
   const format = useFormat();
@@ -37,12 +38,17 @@ export function Dropzone({
   const input = useRef<HTMLInputElement>(null);
   const [refused, setRefused] = useState<readonly Refused[]>([]);
   const lots = useRef(0);
+  const opens = useRef(startsOpen);
+  useEffect(() => {
+    if (opens.current) input.current?.click();
+    opens.current = false;
+  }, []);
   const add = (dropped: readonly File[]) => {
     const sorted = sortFiles(dropped, limits, files.length);
     // Each new lot takes the place of the last one's refusals.
     lots.current += 1;
     setRefused(sorted.refused.map((one, at) => ({ ...one, key: `refused ${lots.current} ${at}` })));
-    if (sorted.taken.length > 0) onAdd(sorted.taken);
+    onAdd(sorted.taken, sorted.refused.length);
   };
   const { over, zone } = useFileDrag(add, disabled);
   const most = format.fileSize(limits.bytes);
@@ -91,7 +97,7 @@ export function Dropzone({
                   {over ? t('files.letGo') : t('files.drop', { most: limits.files })}
                 </span>
                 <span className="text-xs text-pretty text-muted-foreground">
-                  {t('files.takes', { kinds: limits.kinds, size: most })}
+                  {t('files.takes', { kinds: limits.kinds, size: most, most: limits.files })}
                 </span>
               </span>
               <ChooseButton

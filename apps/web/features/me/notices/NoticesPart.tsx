@@ -1,0 +1,58 @@
+'use client';
+import type { Me } from '@raylinea/contracts';
+import { useNoticeChannels } from '@raylinea/data/react';
+import { NOTICE_CHANNELS } from '@raylinea/domain';
+import { PageHead, TickTable, useToast } from '@raylinea/ui';
+import { useSayFailure } from '../../shared';
+import { useT } from '../words';
+
+/** Whether this browser may tell of notices: it asks the person the first time. */
+async function isBrowserWilling(): Promise<boolean> {
+  if (!('Notification' in window)) return false;
+  return (await Notification.requestPermission()) === 'granted';
+}
+
+/** What the person is told of, and by which way. Each tick is kept at once. */
+export function NoticesPart({ me }: { me: Me }) {
+  const t = useT();
+  const sayFailure = useSayFailure();
+  const toast = useToast();
+  const { rows, toggle } = useNoticeChannels();
+  const tick = async (rowKey: string, columnKey: string): Promise<void> => {
+    const row = rows.find(({ kind }) => kind === rowKey);
+    const channel = NOTICE_CHANNELS.find((each) => each === columnKey);
+    if (row === undefined || channel === undefined) return;
+    if (channel === 'browser' && !row.browser && !(await isBrowserWilling())) {
+      toast.say({
+        tone: 'warning',
+        title: t('me.browserRefuses'),
+        message: t('me.browserRefusesWhat'),
+      });
+      return;
+    }
+    sayFailure(await toggle(row.kind, channel));
+  };
+  // No way that nothing can come by: mail has a column once a mail service is connected.
+  const ways = NOTICE_CHANNELS.filter((channel) => channel !== 'mail' || me.services.mail);
+  return (
+    <div>
+      <PageHead
+        title={t('me.notices')}
+        lead={t('me.noticesWhat', { company: me.company?.name ?? '' })}
+      />
+      <TickTable
+        label={t('me.notices')}
+        columns={ways.map((channel) => ({
+          key: channel,
+          label: t(`me.channel.${channel}`),
+        }))}
+        rows={rows.map((row) => ({
+          key: row.kind,
+          label: t(`noticeKind.${row.kind}`),
+          on: ways.filter((channel) => row[channel]),
+        }))}
+        onTick={(row, column) => void tick(row, column)}
+      />
+    </div>
+  );
+}

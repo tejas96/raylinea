@@ -8,27 +8,34 @@
  * them (`ui` may import `domain`).
  */
 
+export { DATE_FORMS, type DateForm, inDateForm } from './date-forms';
 export {
   dayAt,
   formatClockAt,
   formatDate,
   formatDateRange,
   formatDayMonth,
+  formatLongDate,
   formatMonthYear,
   formatTime,
   formatWeekday,
   monthNames,
+  timeAt,
   weekdayNames,
+  type Zoned,
 } from './datetime';
 export { westernDigits } from './digits';
 export { FIGURE_SLOT } from './figure-slot';
 export { formatFileSize } from './file-size';
+export { dayAfter, instantOf, minutesOf, monthsAfter, weekdayOf } from './instant';
 export {
   directionOf,
   isUiLanguage,
   LANGUAGES,
   type LanguageFacts,
   LIVE_LANGUAGES,
+  languageRead,
+  languagesOffered,
   matchLanguage,
   type PackLabel,
   type Script,
@@ -36,8 +43,10 @@ export {
   UI_LANGUAGES,
   UI_SOURCE_LOCALE,
   type UiLanguage,
+  type WholeLanguage,
+  wholeLanguageOf,
 } from './languages';
-export { formatArea, formatLength, formatWithUnit } from './measurement';
+export { formatArea, formatLength, formatTemperature, formatWithUnit } from './measurement';
 export {
   formatCompactMoney,
   formatMinorUnits,
@@ -49,12 +58,14 @@ export {
 } from './money';
 
 export {
+  decimalMarkOf,
   formatCompact,
   formatNumber,
+  formatPercent,
   isRenderableNumber,
   type Numberish,
   type NumberOptions,
-  parseNumber,
+  readAmount,
   readFigure,
 } from './number';
 export type {
@@ -64,10 +75,13 @@ export type {
   MeasurementSystem,
   PhoneFormats,
 } from './pack';
-export { IN_FORMATS, MEASUREMENT_SYSTEMS, withLatinDigits } from './pack';
+export { MEASUREMENT_SYSTEMS, withLatinDigits } from './pack';
 export {
   formatPhone,
+  isMobile,
+  isPhone,
   type PhoneOptions,
+  phoneBoxCode,
   phoneFieldE164Of,
 } from './phone';
 
@@ -79,7 +93,8 @@ export {
   type ScriptStack,
   splitScriptRuns,
 } from './scripts';
-export { packOnTenantTime } from './tenant-pack';
+export { isTimeZone, packOnTenantTime, startZone } from './tenant-pack';
 export { TRANSPORT_FAILURES, type TransportFailure } from './transport-failure';
 export { type TimeSlots, timesFor } from './typed-time';
-export { localMinutes } from './zone';
+export { isFirstWorkday, workDaysOf } from './week';
+export { localMinutes, zoneName } from './zone';

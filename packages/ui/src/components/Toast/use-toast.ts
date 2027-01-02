@@ -1,25 +1,10 @@
-import { useMemo } from 'react';
-import { useToastManager } from '../../shadcn/toast';
-import { nextTurn, stayOf } from './Toast.logic';
-import type { ToastMessage, ToastSay } from './Toast.types';
+import { use } from 'react';
+import type { ToastSay } from './Toast.types';
+import { ToastContext } from './toast-bus';
 
 /** Says what was just done, in the corner. What a person must settle on the page is a `Banner`. */
 export function useToast(): ToastSay {
-  const { add, close } = useToastManager<ToastMessage>();
-  return useMemo(
-    () => ({
-      say: (message) =>
-        add({
-          id: message.id,
-          type: message.tone,
-          title: message.title,
-          description: message.message,
-          timeout: stayOf(message, nextTurn()),
-          priority: message.tone === 'danger' ? 'high' : 'low',
-          data: message,
-        }),
-      close,
-    }),
-    [add, close],
-  );
+  const bus = use(ToastContext);
+  if (bus === null) throw new Error('useToast needs a ToastHost round the app');
+  return bus;
 }

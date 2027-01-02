@@ -24,6 +24,9 @@ interface WebInputProps extends InputProps {
  */
 export function Input({
   label,
+  name,
+  autoComplete,
+  inputMode,
   labelSpokenOnly = false,
   value,
   maxLength,
@@ -88,7 +91,9 @@ export function Input({
           type={TYPED_AS_TEXT.has(type) ? 'text' : type}
           // A number takes the decimal pad on a phone's browser:
           // digits and a point, never the symbols keyboard that `type="number"` alone brings.
-          inputMode={type === 'number' || type === 'decimal' ? 'decimal' : undefined}
+          inputMode={type === 'number' || type === 'decimal' ? 'decimal' : inputMode}
+          name={name}
+          autoComplete={autoComplete}
           dir={EXACT_INPUT.has(type) ? 'ltr' : undefined}
           autoCapitalize={EXACT_INPUT.has(type) ? 'off' : undefined}
           spellCheck={EXACT_INPUT.has(type) ? false : undefined}

@@ -72,6 +72,21 @@
           "allow": ["app-api", "contracts", "domain", "db", "env", "i18n", "config"]
         }
       },
+      "app-web": {
+        "dependencies": {
+          "allow": [
+            "app-web",
+            "contracts",
+            "data",
+            "domain",
+            "env",
+            "i18n",
+            "theme",
+            "ui",
+            "config"
+          ]
+        }
+      },
       "app-worker": {
         "dependencies": {
           "allow": ["app-worker", "contracts", "domain", "db", "env", "i18n", "config"]

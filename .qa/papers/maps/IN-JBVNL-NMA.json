@@ -1,0 +1,316 @@
+{
+ "paper": "IN-JBVNL-NMA",
+ "file": "files/IN/JBVNL/Net-metering-solar-PV-rooftop.docx",
+ "pages": [],
+ "kind": "blocks",
+ "stage": "net_metering_agreement",
+ "gridCompany": "JBVNL",
+ "market": "IN",
+ "state": "JH",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "block": 43
+  },
+  {
+   "who": "gridCompany",
+   "block": 43
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": 2,
+ "enclosures": [],
+ "lastDay": "30 days from registration",
+ "language": "en",
+ "source": "https://www.jbvnl.co.in/upload/Net-Metering_Solar_PV_Rooftop.docx",
+ "edition": "not stated",
+ "read": "2027-01-01",
+ "notes": "Annexure VI of the JBVNL circular, a Word file without page numbers: \"part\" stands in place of the page. Signed in two originals. No years in the text. Names the 2015 rules of the state: ask JBVNL if a newer text is out.",
+ "terms": {
+  "years": null,
+  "customerNoticeDays": 90,
+  "gridCompanyNoticeDays": 30,
+  "witnesses": 0
+ },
+ "blocks": [
+  {
+   "type": "center",
+   "text": "Annexure-VI",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "title",
+   "text": "Inter connection agreement (Net Metering Arrangement)",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "paragraph",
+   "text": "This Agreement is made and entered into at (location) {{agreement.place}} on this (date) {{agreement.signedOn|D}} day of (month) {{agreement.signedOn|MMMM}} year {{agreement.signedOn|YYYY}} between",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "paragraph",
+   "text": "The Eligible Consumer by the name of {{customer.name}} having or leasing the premises at (address) {{site.address}} as first party",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "center",
+   "text": "AND",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "paragraph",
+   "text": "JBVNL (herein after called as Licensee) and represented by {{connection.gridOfficerRole}} (Designation of office) and having its registered office at Engineering Building, H.E.C., Dhurwa, Ranchi-834004 as second party of the agreement",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "paragraph",
+   "text": "And whereas, the Jharkhand Bijli Vitran Nigam Limited agrees to provide grid connectivity to the eligible consumer for injection of the electricity generated from his SPV plant of capacity {{system.acKw}} kilowatts into the power system of Licensee and as per conditions of this agreement and net/gross - metering regulations/orders issued by the Jharkhand State Electricity Regulatory Commission.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "paragraph",
+   "text": "Both the parties hereby agree to as follows:",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "heading",
+   "no": "1",
+   "text": "Eligibility",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "1.1",
+   "text": "Eligibility for net-metering has been specified in the JSERC (Rooftop Solar PV Grid Interactive System Gross / Net Metering) Regulations, 2015 (hereinafter referred to as RSPV Regulations, 2015). Eligible consumer is required to be aware, in advance, of the standards and conditions his system has to meet for being integrated into grid/distribution system.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "heading",
+   "no": "2",
+   "text": "Technical and Interconnection Requirements",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "2.1",
+   "text": "The eligible consumer agrees that his Rooftop Solar PV generation plant and net metering system will conform to the standards and requirements specified in these regulations and in the following Regulations and codes as amended from time to time.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "item",
+   "no": "i",
+   "text": "Central Electricity Authority (Technical Standards for connectivity of the Distributed Generating Resources) Regulations, 2013 and subsequent amendments thereof;",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "item",
+   "no": "ii",
+   "text": "Central Electricity Authority (Installation and Operation of Meters) Regulation 2006 and subsequent amendments thereof;",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "item",
+   "no": "iii",
+   "text": "Central Electricity Authority (Measures of Safety and Electricity Supply) Regulations, 2010 and subsequent amendments thereof;",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "item",
+   "no": "iv",
+   "text": "JSERC State Grid Code, 2008 and subsequent amendments thereof to the extent specified in the JSERC RSPV Regulations 2015;",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "item",
+   "no": "v",
+   "text": "JSERC Supply Code Regulations 2005 and subsequent amendments thereof;",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "item",
+   "no": "vi",
+   "text": "Any other provisions applicable to the electricity consumer of the Distribution Licensee.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "2.2",
+   "text": "Eligible consumer agrees that he has installed or will install, prior to connection of Photovoltaic system to Licensee’s distribution system, an isolation device (both automatic and inbuilt within inverter and external manual relays) and agrees for the Licensee to have access to and operation of this, if required and for repair & maintenance of the distribution system.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "2.3",
+   "text": "Eligible consumer agrees that in case of a power outage on Licensee’s system, photovoltaic system will disconnect/isolate automatically and his plant will not inject power into Licensee’s distribution system.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "2.4",
+   "text": "All the equipment connected to distribution system shall be compliant with relevant International (IEEE/IEC) or Indian standards (BIS) and installations of electrical equipment must comply with Central Electricity Authority (Measures of Safety and Electricity Supply) Regulations, 2010.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "2.5",
+   "text": "Eligible consumer agrees that Licensee will specify the interface/interconnection point and metering point.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "2.6",
+   "text": "Eligible consumer and Licensee agree to comply with the relevant CEA and JSERC Regulations in respect of operation and maintenance of the plant, drawing and diagrams, site responsibility schedule, harmonics, synchronization, voltage, frequency, flicker etc.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "2.7",
+   "text": "Due to Licensee’s obligation to maintain a safe and reliable distribution system, eligible consumer agrees that if it is determined by the Licensee that eligible consumer’s photovoltaic system either causes damage to and/or produces adverse effects affecting other consumers or Licensee’s assets, eligible consumer will have to disconnect photovoltaic system immediately from the distribution system upon direction from the Licensee and correct the problem at his own expense prior to a reconnection.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "heading",
+   "no": "3",
+   "text": "Clearances and Approvals",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "3.1",
+   "text": "The eligible consumer agrees to obtain all the necessary approvals and clearances (environmental and grid connection related) before connecting the photovoltaic system to the distribution system.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "heading",
+   "no": "4",
+   "text": "Access and Disconnection",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "4.1",
+   "text": "Licensee shall have access to metering equipment and disconnecting means of the solar photovoltaic system, both automatic and manual, at all times.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "4.2",
+   "text": "In emergency or outage situation, where there is no access to the disconnecting means, both automatic and manual, such as a switch or breaker, Licensee may disconnect service to the premises of the eligible consumer.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "heading",
+   "no": "5",
+   "text": "Liabilities",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "5.1",
+   "text": "Eligible consumer and Licensee will indemnify each other for damages or adverse effects from either party’s negligence or intentional misconduct in the connection and operation of photovoltaic system or Licensee’s distribution system.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "5.2",
+   "text": "Licensee and eligible consumer will not be liable to each other for any loss of profits or revenues, business interruption losses, loss of contract or loss of goodwill, or for indirect, consequential, incidental or special damages, including, but not limited to, punitive or exemplary damages, whether any of the said liability, loss or damages arise in contract, or otherwise.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "5.3",
+   "text": "Licensee shall not be liable for delivery or realization by eligible consumer for any fiscal or other incentive provided by the Central/State Government beyond the scope specified by the Commission in its relevant Order",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "5.4",
+   "text": "The Licensee may consider the quantum of electricity generation from the Rooftop Solar PV system towards RPO.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "heading",
+   "no": "6",
+   "text": "Commercial Settlement",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "6.1",
+   "text": "All the commercial settlement under this agreement shall follow the RSPV Regulations, 2015 issued by the JSERC.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "heading",
+   "no": "7",
+   "text": "Connection Costs",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "7.1",
+   "text": "The eligible consumer shall bear all costs related to setting up of photovoltaic system including metering and interconnection costs. The eligible consumer agrees to pay the actual cost of modifications and upgrades to the service line required to connect photovoltaic system to the grid in case it is required.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "heading",
+   "no": "8",
+   "text": "Termination",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "8.1",
+   "text": "The eligible consumer can terminate agreement at any time by providing Licensee with 90 days prior notice.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "8.2",
+   "text": "Licensee has the right to terminate Agreement on 30 days prior written notice, if eligible consumer commits breach of any of the term of this Agreement and does not remedy the breach within 30 days of receiving written notice from Licensee of the breach.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "clause",
+   "no": "8.3",
+   "text": "Eligible consumer shall upon termination of this Agreement, disconnect the photovoltaic system from Licensee’s distribution system in a timely manner and to Licensee’s satisfaction.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "paragraph",
+   "text": "In witness, whereof, Mr {{customer.name}} for and on behalf of (Eligible consumer) and Mr {{connection.gridOfficerName}} for and on behalf of (Licensee) sign this agreement in two originals.",
+   "part": "Annexure VI"
+  },
+  {
+   "type": "signatures",
+   "columns": [
+    {
+     "who": "customer",
+     "text": "Eligible Consumer",
+     "lines": [
+      "Name {{customer.name}}",
+      "Address {{customer.address}}",
+      "Service connection No. {{connection.consumerNumber}}"
+     ]
+    },
+    {
+     "who": "gridCompany",
+     "text": "JBVNL",
+     "lines": [
+      "Name {{connection.gridOfficerName}}",
+      "Designation {{connection.gridOfficerRole}}",
+      "Office Address {{connection.gridOffice}}"
+     ]
+    }
+   ],
+   "part": "Annexure VI"
+  }
+ ]
+}

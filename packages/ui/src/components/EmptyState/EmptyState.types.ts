@@ -1,4 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import type { ReadFailure } from '@raylinea/domain';
 import type { ReactNode } from 'react';
 import type { FocusAfter } from '../../primitives/FocusAfter';
 import type { EmptySceneName } from '../EmptyScene/EmptyScene.types';
@@ -32,7 +33,8 @@ export interface EmptyStateProps {
  */
 export interface FailedReadProps {
   title: TranslatedText;
-  message: TranslatedText;
+  /** Why: it decides whether the internet of the person is to be looked at, or the fault is ours. */
+  failure: ReadFailure;
   onRetry: () => void;
   focusAfter: FocusAfter;
 }

@@ -1,0 +1,273 @@
+{
+ "paper": "IN-PSPCL-FORM-D",
+ "file": "files/IN/PSPCL/Commercial-circular-22-2022.pdf",
+ "pages": [
+  18,
+  19,
+  20
+ ],
+ "kind": "places",
+ "stage": "net_metering_agreement",
+ "gridCompany": "PSPCL",
+ "market": "IN",
+ "state": "PB",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 20,
+   "x": 402,
+   "y": 536,
+   "w": 130,
+   "h": 26
+  },
+  {
+   "who": "gridCompany",
+   "page": 20,
+   "x": 72,
+   "y": 578,
+   "w": 194,
+   "h": 20
+  }
+ ],
+ "seal": [],
+ "stampPaper": {
+  "value": null,
+  "kind": "not stated",
+  "text": ""
+ },
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "NET METERING (tick whichever applicable)",
+   "fact": "connection.metering",
+   "page": 18,
+   "x": 409,
+   "y": 712,
+   "w": 12,
+   "h": 10,
+   "size": 9,
+   "align": "center",
+   "kind": "tick",
+   "rule": "show only if connection.metering = NET_METERING"
+  },
+  {
+   "label": "NET BILLING",
+   "fact": "connection.metering",
+   "page": 18,
+   "x": 484,
+   "y": 712,
+   "w": 12,
+   "h": 10,
+   "size": 9,
+   "align": "center",
+   "kind": "tick",
+   "rule": "show only if connection.metering = NET_BILLING"
+  },
+  {
+   "label": "GROSS METERING",
+   "fact": "connection.metering",
+   "page": 18,
+   "x": 160,
+   "y": 680,
+   "w": 12,
+   "h": 10,
+   "size": 9,
+   "align": "center",
+   "kind": "tick",
+   "rule": "show only if connection.metering = GROSS_METERING"
+  },
+  {
+   "label": "Original A/c No.",
+   "fact": "connection.consumerNumber",
+   "page": 18,
+   "x": 455,
+   "y": 676.5,
+   "w": 71,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Category",
+   "fact": "connection.category",
+   "page": 18,
+   "x": 451,
+   "y": 659.5,
+   "w": 89,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "at (location)",
+   "fact": "agreement.place",
+   "page": 18,
+   "x": 345,
+   "y": 640.5,
+   "w": 109,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "on this (date)",
+   "fact": "agreement.signedOn",
+   "page": 18,
+   "x": 73,
+   "y": 627.5,
+   "w": 81,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "format": "DD"
+  },
+  {
+   "label": "day of (month)",
+   "fact": "agreement.signedOn",
+   "page": 18,
+   "x": 225,
+   "y": 627.5,
+   "w": 29,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "date",
+   "format": "MMM",
+   "pad": 0.5
+  },
+  {
+   "label": "(year)",
+   "fact": "agreement.signedOn",
+   "page": 18,
+   "x": 284,
+   "y": 627.5,
+   "w": 58,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "format": "YYYY"
+  },
+  {
+   "label": "The Eligible Consumer (Name)",
+   "fact": "customer.name",
+   "page": 18,
+   "x": 285,
+   "y": 610.5,
+   "w": 168,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "residing at (address)",
+   "fact": "customer.address",
+   "page": 18,
+   "x": 116,
+   "y": 596.5,
+   "w": 292,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Distribution Licensee",
+   "fact": "connection.gridCompanyShort",
+   "page": 18,
+   "x": 166,
+   "y": 562.5,
+   "w": 76,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "registered office at (address)",
+   "fact": "connection.gridCompanyAddress",
+   "page": 18,
+   "x": 334,
+   "y": 549.5,
+   "w": 191,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "In the witness, where of Mr.",
+   "fact": "customer.name",
+   "page": 20,
+   "x": 206,
+   "y": 626.5,
+   "w": 48,
+   "h": 8.4,
+   "size": 7,
+   "align": "start",
+   "kind": "text",
+   "pad": 0
+  },
+  {
+   "label": "for and on behalf of … Eligible consumer",
+   "fact": "customer.name",
+   "page": 20,
+   "x": 351,
+   "y": 626.5,
+   "w": 87,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "and Mr.",
+   "fact": "connection.gridOfficerName",
+   "page": 20,
+   "x": 104,
+   "y": 612.5,
+   "w": 54,
+   "h": 9.0,
+   "size": 7.5,
+   "align": "start",
+   "kind": "text",
+   "pad": 0,
+   "rule": "show only if connection.gridOfficerName is known"
+  },
+  {
+   "label": "for and on behalf of … (Licensee)",
+   "fact": "connection.gridCompanyShort",
+   "page": 20,
+   "x": 251,
+   "y": 612.5,
+   "w": 98,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  }
+ ],
+ "language": "en",
+ "source": "https://docs.pspcl.in/docs/cecommercial2220220509172128266.pdf",
+ "edition": "Commercial circular 22/2022",
+ "read": "2027-01-01",
+ "notes": "Form D of circular 22/2022, a supplement to the supply agreement. The blank for the name after \"Mr.\" has room for about 10 letters at 7 pt: a longer name is reported, never cut. The two long lines at the end have no label: we take them for the licensee; the consumer signs at the right, where it says so. The term is that of the supply agreement.",
+ "terms": {
+  "years": null,
+  "customerNoticeDays": 30,
+  "gridCompanyNoticeDays": 30,
+  "witnesses": 0
+ }
+}
