@@ -20,6 +20,7 @@ export function DatePicker({
   disabled = false,
   helper,
   error,
+  far,
 }: DatePickerProps) {
   const t = useT();
   const mkt = useFormat();
@@ -51,7 +52,7 @@ export function DatePicker({
         >
           <div ref={calendar} className="p-3">
             <Calendar
-              {...{ value, min, max }}
+              {...{ value, min, max, far }}
               onChange={(next) => {
                 onChange(next);
                 setOpen(false);

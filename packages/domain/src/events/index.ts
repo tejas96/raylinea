@@ -18,6 +18,7 @@ export {
   type PlainValue,
   secretNameIn,
   type ValueChange,
+  withoutIdentity,
   withoutMoney,
 } from './changes';
 export {

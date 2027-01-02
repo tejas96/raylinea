@@ -2,7 +2,7 @@
 import type { Paginated } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
-import { queryKeys } from '../cache/keys';
+import { companyKey, type ReadKey } from '../cache/keys';
 import type { ListState } from '../client/filters';
 import { readOf } from './read';
 import { type Seat, useSeat } from './seat';
@@ -23,18 +23,17 @@ export interface CompanyReadOptions<T> {
 }
 
 /**
- * **The one way a hook reads a company's data.** `name` is the module's own, with every value the answer
- * depends on: `useCompanyRead(['task', id], (signal) => task.read(id, signal))`.
+ * **The one way a hook reads a company's data.** `name` comes from `companyReads` with every value the
+ * answer depends on: `useCompanyRead(companyReads.task(id), (signal) => task.read(id, signal))`.
  */
 export function useCompanyRead<T>(
-  name: readonly unknown[],
+  name: ReadKey<T>,
   read: (signal: AbortSignal) => Promise<T>,
   { enabled = true, isEmpty, every, isUnseen = false }: CompanyReadOptions<T> = {},
 ): Read<T> {
   const seat = useSeat();
-  const { companyId, memberId } = seat ?? NOBODY;
   const query = useQuery({
-    queryKey: queryKeys.company(companyId, memberId, name),
+    queryKey: companyKey(seat ?? NOBODY, name),
     queryFn: ({ signal }) => read(signal),
     enabled: enabled && seat !== null,
     refetchInterval: every === undefined ? false : ({ state }) => every(state.data as T),
@@ -49,7 +48,7 @@ export function useCompanyRead<T>(
  * filters that leave none give a page with no rows.
  */
 export function useCompanyList<T, S extends ListState>(
-  name: readonly unknown[],
+  name: ReadKey<T, 'list'>,
   state: S,
   read: (state: S, signal: AbortSignal) => Promise<Paginated<T>>,
   { enabled = true }: { readonly enabled?: boolean } = {},
@@ -60,7 +59,7 @@ export function useCompanyList<T, S extends ListState>(
   const search = useSettled(state.search ?? '');
   const sent = { ...state, search };
   const query = useQuery({
-    queryKey: queryKeys.company(companyId, memberId, [...name, sent]),
+    queryKey: [...companyKey({ companyId, memberId }, name), sent],
     queryFn: ({ signal }) => read(sent, signal),
     enabled: enabled && seat !== null,
     placeholderData: (last, before) =>
@@ -72,14 +71,13 @@ export function useCompanyList<T, S extends ListState>(
 
 /** A list that grows downwards: a history, the notices. */
 export function useCompanyFeed<T extends { id: string }>(
-  name: readonly unknown[],
+  name: ReadKey<T, 'feed'>,
   read: (page: number) => Promise<Paginated<T>>,
   { enabled = true }: { readonly enabled?: boolean } = {},
 ) {
   const seat = useSeat();
-  const { companyId, memberId } = seat ?? NOBODY;
   return usePaginatedList({
-    queryKey: queryKeys.company(companyId, memberId, name),
+    queryKey: companyKey(seat ?? NOBODY, name),
     fetchPage: read,
     enabled: enabled && seat !== null,
   });

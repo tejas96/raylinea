@@ -76,6 +76,7 @@ export {
   isMobile,
   isPhone,
   type PhoneOptions,
+  phoneBoxCode,
   phoneFieldE164Of,
 } from './phone';
 

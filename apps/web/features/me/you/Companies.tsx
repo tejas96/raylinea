@@ -34,6 +34,13 @@ export function Companies({ me }: { me: Me }) {
           )}
         </SettingRow>
       ))}
+      {me.closedPlaces.map(({ id, name, why }) => (
+        <SettingRow
+          key={id}
+          name={name}
+          about={why === 'ended' ? t('me.companyEnded') : t('me.companyWaits')}
+        />
+      ))}
       <div className="pt-(--sp-4)">
         <Button size="sm" variant="secondary" onClick={() => go('/new-company')}>
           {t('shell.anotherCompany')}

@@ -1,17 +1,146 @@
+import type {
+  CompanyAccount,
+  CompanyDownload,
+  CompanyProfile,
+  CompanyRegistration,
+  Device,
+  FactBookRead,
+  FileLink,
+  Found,
+  Home,
+  InvitationList,
+  LogEntry,
+  LogFilter,
+  Market,
+  Me,
+  Member,
+  Notice,
+  NumberSeries,
+  Paginated,
+  Role,
+  SignInHelp,
+  Task,
+  TaskCounts,
+  TaskFile,
+  TaskPerson,
+  TimelineEvent,
+  Waiting,
+} from '@raylinea/contracts';
+import type { MarketPack, NoticeSide, SubjectKind, TaskSection } from '@raylinea/domain';
+import type { TaskScope } from '../task/repository';
+import type { OpenInvitation } from '../team/repository';
+
+declare const HOLDS: unique symbol;
+
+/** One value, one page of a list, or the pages of a feed: what the cache keeps in three ways. */
+type Way = 'one' | 'list' | 'feed';
+
 /**
- * The query keys that no company owns. A company's read is keyed by `useCompanyRead`: the company, then
- * the member who reads, then the module's own words. Each call carries that member too, and the api
- * refuses one that the session has left (`transport/transport.ts`): so an answer under a key is always that
- * company's, also when another window of the browser went on to another one.
+ * A name in the cache, bound to what is kept under it and to the way it is kept. Two reads with one name
+ * and two shapes break a page long after the mistake, so a hook takes nothing else for a name.
  */
-export const queryKeys = {
-  /** A market's published pack: reference data with no company's fact in it, so keyed by market alone. */
-  marketPack: (marketCode: string) => ['market', marketCode, 'pack'] as const,
-  markets: () => ['market'] as const,
-  me: () => ['me'] as const,
-  signInHelp: () => ['sign-in-help'] as const,
-  /** What belongs to the person, whatever company they work in. */
-  own: (personId: string, name: string) => ['own', personId, name] as const,
-  company: (companyId: string, memberId: string, name: readonly unknown[]) =>
-    ['company', companyId, memberId, ...name] as const,
-} as const;
+export interface ReadKey<T, How extends Way = 'one'> {
+  readonly key: readonly unknown[];
+  readonly [HOLDS]?: (value: T, how: How) => [T, How];
+}
+
+type Values = readonly unknown[];
+
+const kept =
+  <T, How extends Way, Of extends Values>() =>
+  (area: string, name: string) =>
+  (...of: Of): ReadKey<T, How> => ({ key: [area, name, ...of] });
+/** `Of`: every value that the answer depends on. */
+const one = <T, Of extends Values = []>() => kept<T, 'one', Of>();
+const list = <T, Of extends Values = []>() => kept<T, 'list', Of>();
+const feed = <T, Of extends Values = []>() => kept<T, 'feed', Of>();
+
+const AREAS = { market: 'market', page: 'page', own: 'own', company: 'company' } as const;
+
+/** The name is the property's own, and an object has each of them once: so no two reads share a key. */
+function namedIn<Names extends Readonly<Record<string, (area: string, name: string) => unknown>>>(
+  area: keyof typeof AREAS,
+  names: Names,
+) {
+  const keys = Object.entries(names).map(([name, build]) => [name, build(area, name)]);
+  return Object.fromEntries(keys) as { readonly [Name in keyof Names]: ReturnType<Names[Name]> };
+}
+
+/** What a market publishes: reference data with no company's fact in it. */
+export const marketReads = namedIn('market', {
+  markets: one<readonly Market[]>(),
+  marketPack: one<MarketPack, [marketCode: string, revision?: number]>(),
+});
+
+/** What the page itself asks, whoever looks at it. */
+export const pageReads = namedIn('page', {
+  me: one<Me | null>(),
+  signInHelp: one<SignInHelp>(),
+  resetLink: one<boolean, [token: string]>(),
+  inviteLink: one<OpenInvitation | null, [token: string, personId: string | null]>(),
+  release: one<string | null, [address: string]>(),
+});
+
+/** What belongs to the person, whatever company they work in. */
+export const ownReads = namedIn('own', {
+  ownDevices: one<readonly Device[], [personId: string]>(),
+});
+
+/**
+ * What belongs to a company. `useCompanyRead` puts the company and the member who reads in front. Each
+ * call carries that member too, and the api refuses one that the session has left
+ * (`transport/transport.ts`): so an answer under a key is always that company's, also when another window
+ * of the browser went on to another one.
+ */
+export const companyReads = namedIn('company', {
+  company: one<CompanyProfile>(),
+  companyDownload: one<CompanyDownload>(),
+  registrations: one<readonly CompanyRegistration[]>(),
+  accounts: one<readonly CompanyAccount[]>(),
+  numbers: one<readonly NumberSeries[]>(),
+  roles: one<readonly Role[]>(),
+  member: one<Member, [id: string]>(),
+  memberWork: one<readonly { readonly kind: string; readonly count: number }[], [id: string]>(),
+  memberDevices: one<readonly Device[], [id: string]>(),
+  members: list<Member>(),
+  colleagues: list<Member>(),
+  actable: list<Member>(),
+  invitations: one<InvitationList>(),
+  home: one<Home, [limit: number]>(),
+  waiting: one<readonly Waiting[]>(),
+  task: one<Task, [id: string]>(),
+  taskFiles: one<readonly TaskFile[], [id: string]>(),
+  taskCounts: one<TaskCounts, [scope: TaskScope]>(),
+  taskPeople: one<readonly TaskPerson[]>(),
+  tasks: list<Task>(),
+  taskSection: feed<
+    Task,
+    [scope: TaskScope & { readonly search?: string }, section: TaskSection, limit: number]
+  >(),
+  fileLink: one<FileLink, [id: string | null]>(),
+  fileLinks: one<ReadonlyMap<string, string>, [ids: readonly string[]]>(),
+  fileBytes: one<Blob, [id: string | null]>(),
+  facts: one<FactBookRead, [kind: SubjectKind, id: string]>(),
+  found: one<readonly Found[], [typed: string]>(),
+  timeline: feed<TimelineEvent, [subjectKind: string, subjectId: string]>(),
+  log: one<Paginated<LogEntry>, [filter: LogFilter & { page: number; limit: number }]>(),
+  notices: feed<Notice, [only: 'all' | 'unread', side?: NoticeSide]>(),
+  freshNotices: one<Paginated<Notice>>(),
+  unreadCount: one<{ readonly count: number; readonly general: number }>(),
+});
+
+/** The whole key of a company's read. */
+export const companyKey = (
+  { companyId, memberId }: { readonly companyId: string; readonly memberId: string },
+  { key: [area, ...name] }: { readonly key: Values },
+): Values => [area, companyId, memberId, ...name];
+
+interface Keyed {
+  readonly queryKey: Values;
+}
+
+export const isMarketRead = ({ queryKey: [area] }: Keyed): boolean => area === AREAS.market;
+
+/** What was read for a person or a company. */
+export const isSomebodysRead = ({ queryKey: [area] }: Keyed): boolean =>
+  area === AREAS.company || area === AREAS.own;

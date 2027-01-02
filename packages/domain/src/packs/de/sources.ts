@@ -69,6 +69,11 @@ export const DE_SOURCES = [
     'Read in a search result only.',
   ),
   unproven(
+    'payments.accountFields.iban',
+    'https://www.swift.com/standards/data-standards/iban-international-bank-account-number',
+    'The registry itself did not open. Two public lists made from edition 99 agree on the length of all 89 countries.',
+  ),
+  unproven(
     'payments.cash.most',
     'https://www.springlex.eu/en/packages/aml/amlr-regulation/article-80/',
     'A copy of the regulation, from July 2027.',

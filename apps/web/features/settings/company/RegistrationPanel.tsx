@@ -100,6 +100,7 @@ function LicenceFields({
       {kind.ends ? (
         <DatePicker
           label={t('settings.licenceLastDay')}
+          far
           value={typed.validUntil === '' ? undefined : typed.validUntil}
           onChange={(validUntil) => set({ validUntil })}
           helper={t('settings.licenceLastDayWhat')}

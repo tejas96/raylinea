@@ -1,120 +1,134 @@
 'use client';
-import type { SentInvitation } from '@raylinea/contracts';
-import { useInvitationActs, useMarketRules, useRoles } from '@raylinea/data/react';
-import { PERSON_NAME_MAX, ROLE_PRESETS } from '@raylinea/domain';
+import type { InviteRequest, SentInvitation } from '@raylinea/contracts';
+import { useInvitationActs } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
-import { Input, PhoneField, Select } from '@raylinea/ui';
+import { Button, Text, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
 import { StepFoot } from '../../home';
-import { FormPanel, useCheck, useRoleAbout, useRoleName } from '../../shared';
+import { copyWhenIn, FormPanel, useCopy, useGo } from '../../shared';
+import { InviteFields } from './InviteFields';
 import { SendLink } from './SendLink';
+import { type InviteTyped, useInviteForm } from './use-invite-form';
 
-const EMPTY = { name: '', email: '', phone: '', roleId: '' } as const;
-type Typed = Readonly<Record<keyof typeof EMPTY, string>>;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+type Done =
+  | { readonly kind: 'link'; readonly sent: SentInvitation; readonly isCopied: boolean }
+  | { readonly kind: 'password'; readonly id: string; readonly typed: InviteTyped };
 
-/** Nobody is asked to be the owner: that is handed over. */
-const OWNER = ROLE_PRESETS[0];
+const requestOf = ({ name, roleId, email, phone }: InviteTyped): InviteRequest => ({
+  name,
+  roleId,
+  ...(email === '' ? {} : { email }),
+  ...(phone === '' ? {} : { phoneE164: phone }),
+});
 
-/** Three fields make a link, and the link goes out by the sender's own mail or chat. */
+/** A new person: one press makes the link and copies it, or puts them in with a password to start with. */
 export function InvitePanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const t = useT();
-  const roleName = useRoleName();
-  const aboutOf = useRoleAbout();
-  const roles = useRoles();
-  const rules = useMarketRules();
-  const { invite } = useInvitationActs();
-  const check = useCheck<keyof Typed>();
-  const [typed, setTyped] = useState<Typed>(EMPTY);
-  const [sent, setSent] = useState<SentInvitation | null>(null);
-  const set = (part: Partial<Typed>) => setTyped({ ...typed, ...part });
-  const choices =
-    roles.kind === 'ready' ? roles.value.filter(({ preset }) => preset !== OWNER) : [];
+  const form = useInviteForm();
+  const { invite, add } = useInvitationActs();
+  const [done, setDone] = useState<Done | null>(null);
+  const isLink = form.way === 'link';
+  const { clear, pending, failure } = isLink ? invite : add;
   const again = () => {
-    setSent(null);
-    setTyped(EMPTY);
-    invite.clear();
+    setDone(null);
+    form.clear();
+    clear();
   };
-  const isPhone = (phone: string) => rules.kind !== 'ready' || rules.value.isPhone(phone);
-  const emailProblem = (email: string, phone: string) => {
-    if (email === '') return phone === '' ? t('team.loginMissing') : null;
-    return EMAIL.test(email) ? null : t('me.emailUnread');
-  };
-  const passes = ({ name, email, phone, roleId }: Typed) =>
-    check.passes([
-      ['name', name === '' ? t('team.nameMissing') : null],
-      ['email', emailProblem(email, phone)],
-      ['phone', phone === '' || isPhone(phone) ? null : t('me.phoneUnread')],
-      ['roleId', roleId === '' ? t('team.roleMissing') : null],
-    ]);
-  const send = async (): Promise<void> => {
-    const whole = { ...typed, name: typed.name.trim(), email: typed.email.trim() };
-    if (!passes(whole)) return;
-    const { name, email, phone, roleId } = whole;
-    const answer = await invite.run({
-      name,
-      roleId,
-      ...(email === '' ? {} : { email }),
-      ...(phone === '' ? {} : { phoneE164: phone }),
+  const makeLink = async (): Promise<void> => {
+    const answer = invite.run(requestOf(form.whole));
+    const link = answer.then((made) => {
+      if (made.kind !== 'done') throw new Error('no link');
+      return made.output.secret.link;
     });
-    if (answer.kind === 'done') setSent(answer.output);
+    const isCopied = await copyWhenIn(link);
+    const made = await answer;
+    if (made.kind === 'done') setDone({ kind: 'link', sent: made.output, isCopied });
   };
-  const phone = check.field('phone', (value: string) => set({ phone: value }));
+  const putIn = async (): Promise<void> => {
+    const typed = form.whole;
+    const answer = await add.run({ ...requestOf(typed), password: typed.password });
+    if (answer.kind === 'done') setDone({ kind: 'password', id: answer.output.id, typed });
+  };
+  const send = () => {
+    if (form.passes()) void (isLink ? makeLink() : putIn());
+  };
   const close = () => {
     onClose();
     again();
   };
+  const title = () => {
+    if (done === null) return t('team.invite');
+    return done.kind === 'link'
+      ? t('team.linkFor', { name: done.sent.invitation.name })
+      : t('team.isAdded', { name: done.typed.name });
+  };
+  const act = () => {
+    if (done !== null) return t('team.inviteAnother');
+    return isLink ? t('team.inviteMake') : t('team.addNow');
+  };
   return (
     <FormPanel
       open={open}
-      title={sent === null ? t('team.invite') : t('team.linkFor', { name: sent.invitation.name })}
-      act={sent === null ? t('team.inviteMake') : t('team.inviteAnother')}
-      isDirty={sent === null && Object.values(typed).some((value) => value !== '')}
-      isOver={sent !== null}
-      isOut={invite.pending}
-      failure={invite.failure}
-      onSend={sent === null ? () => void send() : again}
+      title={title()}
+      act={act()}
+      isDirty={done === null && form.isDirty}
+      isOver={done !== null}
+      isOut={pending}
+      failure={failure}
+      onSend={done === null ? send : again}
       onClose={close}
     >
-      {sent === null ? (
-        <>
-          <Input
-            label={t('team.whoName')}
-            maxLength={PERSON_NAME_MAX}
-            value={typed.name}
-            {...check.field('name', (name) => set({ name }), true)}
-          />
-          <Input
-            label={t('team.whoEmail')}
-            type="email"
-            value={typed.email}
-            {...check.field('email', (email) => set({ email }))}
-          />
-          <PhoneField
-            label={t('team.whoPhone')}
-            value={typed.phone}
-            onChange={phone.onChange}
-            error={phone.error}
-            helper={t('team.whoPhoneWhat')}
-          />
-          <Select
-            label={t('field.role')}
-            placeholder={t('team.rolePlaceholder')}
-            value={typed.roleId}
-            {...check.field('roleId', (roleId: string) => set({ roleId }))}
-            options={choices.map((each) => ({
-              value: each.id,
-              label: roleName(each),
-              about: aboutOf(each.preset),
-            }))}
-          />
-        </>
-      ) : (
-        <>
-          <SendLink use="invite" to={sent.invitation} secret={sent.secret} />
-          <StepFoot step="team.invite" />
-        </>
-      )}
+      {done === null ? <InviteFields form={form} /> : null}
+      {done?.kind === 'link' ? (
+        <SendLink
+          use="invite"
+          to={done.sent.invitation}
+          secret={done.sent.secret}
+          isCopied={done.isCopied}
+        />
+      ) : null}
+      {done?.kind === 'password' ? <Added of={done} onClose={close} /> : null}
+      {done === null ? null : <StepFoot step="team.invite" />}
     </FormPanel>
+  );
+}
+
+/** What to tell the new person: nothing goes out by itself, and the password is shown here only once. */
+function Added({
+  of: { id, typed },
+  onClose,
+}: {
+  of: Extract<Done, { kind: 'password' }>;
+  onClose: () => void;
+}) {
+  const t = useT();
+  const go = useGo();
+  const copy = useCopy();
+  const format = useFormat();
+  const { name, email, phone, password } = typed;
+  const login = email === '' ? format.phone(phone) : email;
+  const words = t('team.addedMessage', { name, login, password, address: location.origin });
+  return (
+    <div className="flex flex-col gap-(--sp-4)">
+      <Text>{t('team.addedWhat', { name })}</Text>
+      <div className="rounded-md bg-muted px-(--sp-4) py-(--sp-3) text-sm select-all [overflow-wrap:anywhere]">
+        {words}
+      </div>
+      <div className="flex flex-wrap gap-(--sp-2)">
+        <Button size="sm" onClick={() => copy(words)}>
+          {t('copy.act')}
+        </Button>
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={() => {
+            onClose();
+            go(`/settings/team/${id}`);
+          }}
+        >
+          {t('team.openPerson', { name })}
+        </Button>
+      </div>
+    </div>
   );
 }

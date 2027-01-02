@@ -2,11 +2,14 @@ import { createParamDecorator, type ExecutionContext, UnauthorizedException } fr
 import type { ActorKind } from '@raylinea/contracts';
 import type { Permissions, RolePreset, UiLanguage } from '@raylinea/domain';
 import type { Request } from 'express';
+import { ENV } from '../../config/env';
 
 /** Where a request came from, as the log keeps it. */
 export interface RequestTrace {
   readonly address: string | null;
   readonly device: string;
+  /** `IN`, or `IN-MH`; `null` where no edge in front of the api says it. */
+  readonly region: string | null;
   readonly requestId: string;
 }
 
@@ -37,6 +40,8 @@ export interface Actor extends EventActor, Permissions {
   readonly name: string;
   readonly role: { readonly id: string; readonly name: string | null; readonly preset: RolePreset };
   readonly isOwner: boolean;
+  /** The roles whose people they may give work to, with the right for it; `null` is everybody. */
+  readonly givesTo: readonly string[] | null;
   /** What they may hand on to anybody: behind the mask of a teammate only what their own role has too. */
   readonly grants: Permissions;
   readonly language: UiLanguage;
@@ -57,6 +62,11 @@ export interface SignedIn {
   readonly mustChoosePassword: boolean;
   /** The person's own membership here, also while they act as a teammate. */
   readonly ownMemberId: string | null;
+  /**
+   * They worked as a teammate, and the right for it is gone. Nothing is written until they go on as
+   * themselves, or it would stand under a name that they did not mean.
+   */
+  readonly actingEnded: { readonly name: string | null } | null;
   readonly actor: Actor | null;
 }
 
@@ -129,11 +139,25 @@ export const CurrentSignedIn = createParamDecorator((_: unknown, context: Execut
 );
 
 const DEVICE_MAX = 300;
+const REGION = /^[A-Z]{2}(?:-[A-Z0-9]{1,3})?$/;
+
+const headerOf = (req: Request, name: string | undefined) => {
+  const value = name === undefined ? undefined : req.headers[name];
+  return typeof value === 'string' && value !== '' ? value.toUpperCase() : null;
+};
+
+function regionOf(req: Request): string | null {
+  const country = headerOf(req, ENV.EDGE_COUNTRY_HEADER);
+  const region = headerOf(req, ENV.EDGE_REGION_HEADER);
+  const place = [country, region].filter((part) => part !== null).join('-');
+  return REGION.test(place) ? place : null;
+}
 
 export function traceOf(req: Request): RequestTrace {
   return {
     address: req.ip ?? null,
     device: (req.headers['user-agent'] ?? '').slice(0, DEVICE_MAX),
+    region: regionOf(req),
     requestId: String(req.id),
   };
 }

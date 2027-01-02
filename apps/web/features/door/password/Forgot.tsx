@@ -2,14 +2,15 @@
 import type { SignInHelp } from '@raylinea/contracts';
 import { useForgot, useSignInHelp } from '@raylinea/data/react';
 import { RESET_LINK_LIFE_MS } from '@raylinea/domain';
-import { useRich, useT } from '@raylinea/i18n/react';
-import { Button, Text, TextAct, TextLink } from '@raylinea/ui';
+import { useT } from '@raylinea/i18n/react';
+import { Button, TextAct } from '@raylinea/ui';
 import { useState } from 'react';
 import { AppLink, Failure, isCode, useCheck } from '../../shared';
 import { DoorPage } from '../DoorPage';
 import { DoorRead } from '../DoorRead';
 import { LoginField } from '../login/LoginField';
 import { useLogin } from '../login/use-login';
+import { OwnerHelp } from './OwnerHelp';
 
 const HOUR_MS = 3_600_000;
 
@@ -95,19 +96,5 @@ function Asked({ help, login, onAgain }: AskedProps) {
     >
       <OwnerHelp help={help} />
     </DoorPage>
-  );
-}
-
-/** Nobody in the company opens the login of its owner, so an owner without a mail writes to us. */
-function OwnerHelp({ help: { isMailSet, supportEmail } }: { help: SignInHelp }) {
-  const rich = useRich();
-  if (isMailSet || supportEmail === null) return null;
-  return (
-    <Text color="secondary">
-      {rich('door.ownerHelp', {
-        email: supportEmail,
-        link: (words) => <TextLink href={`mailto:${supportEmail}`}>{words}</TextLink>,
-      })}
-    </Text>
   );
 }

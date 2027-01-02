@@ -1,12 +1,13 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { type Db, invitation, membership } from '@raylinea/db';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { type Db, invitation, membership, role } from '@raylinea/db';
 import { and, eq, gt, isNull, lte } from 'drizzle-orm';
-import type { EventActor, RequestTrace } from '../../common/auth/actor';
+import type { Actor, EventActor, RequestTrace } from '../../common/auth/actor';
 import { ADMIN_DB } from '../../common/db/admin.token';
 import type { AnyTx } from '../../common/db/company-db';
 import { recordEvent } from '../../common/events/event.repository';
 import { outboxIdsOf } from '../../common/temporal/outbox.repository';
 import { endOpenings, insertPerson, type NewPerson, type Person } from '../auth/auth.public';
+import { type RoleRow, roleLabel } from '../role/role.public';
 import {
   holdInvitation,
   type InvitationRow,
@@ -18,7 +19,21 @@ import { detailsOf, isVouched } from './team.rules';
 const isGood = (tokenHash: string, now: Date) =>
   and(eq(invitation.tokenHash, tokenHash), isOpen, gt(invitation.expiresAt, now));
 
-/** The public side of an invite: who comes with its link is in no company yet. */
+type NewMember = Omit<
+  typeof membership.$inferInsert,
+  'isOwner' | 'mutedNotices' | 'version' | 'updatedAt'
+>;
+
+async function addMember(tx: AnyTx, values: NewMember): Promise<string> {
+  const [added] = await tx
+    .insert(membership)
+    .values({ ...values, isOwner: false, mutedNotices: [], version: 1, updatedAt: new Date() })
+    .returning({ id: membership.id });
+  if (added === undefined) throw new Error('a membership was not written');
+  return added.id;
+}
+
+/** The ways into a company for somebody who is in none of ours yet. */
 @Injectable()
 export class InvitationAdminRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
@@ -118,22 +133,51 @@ export class InvitationAdminRepository {
       }
       return before.id;
     }
-    const [added] = await tx
-      .insert(membership)
-      .values({
-        tenantId: invite.tenantId,
+    return addMember(tx, {
+      tenantId: invite.tenantId,
+      personId: person.id,
+      roleId: invite.roleId,
+      ...detailsOf(person),
+      joinedAt: now,
+      lastSeenAt: now,
+    });
+  }
+
+  /**
+   * A new person with a password that somebody of the team chose, put into the company at once. `null` when
+   * there is an account with the address already: that person joins by an invite, and keeps their own.
+   */
+  async add(
+    actor: Actor,
+    joiner: NewPerson,
+    roleId: string,
+    check: (role: RoleRow) => void,
+  ): Promise<{ readonly id: string; readonly outboxIds: readonly string[] } | null> {
+    const { companyId } = actor;
+    return this.db.transaction(async (tx) => {
+      const [given] = await tx
+        .select()
+        .from(role)
+        .where(and(eq(role.tenantId, companyId), eq(role.id, roleId)))
+        .for('share');
+      if (given === undefined) throw new NotFoundException('There is no such role.');
+      check(given);
+      const person = await insertPerson(tx, joiner);
+      if (person === null) return null;
+      const id = await addMember(tx, {
+        tenantId: companyId,
         personId: person.id,
-        roleId: invite.roleId,
-        isOwner: false,
+        roleId,
         ...detailsOf(person),
-        mutedNotices: [],
-        joinedAt: now,
-        lastSeenAt: now,
-        version: 1,
-        updatedAt: now,
-      })
-      .returning({ id: membership.id });
-    if (added === undefined) throw new Error('a membership was not written');
-    return added.id;
+        joinedAt: new Date(),
+        lastSeenAt: null,
+      });
+      await recordEvent(tx, actor, {
+        type: 'team.added',
+        subject: { id, label: person.name },
+        facts: { role: roleLabel(given) },
+      });
+      return { id, outboxIds: outboxIdsOf(tx) };
+    });
   }
 }

@@ -15,16 +15,16 @@ Next.js App Router on port 3002. The door (`app/(door)`), the frame with every p
 ## A new page
 
 - A route under `app/(app)/`, its screen in a feature, and `<Page>` round it (`features/shell`): title, way back, acts.
-- Its line in `menuGroups` or `menuFoot` (`features/shell/menu/entries.ts`), on the day the page works. Search finds it from there.
+- Its line in `menuGroups` or `menuFoot` (`features/shell/menu/entries.ts`), on the day the page works. Search finds it from there, also by the other names in `finds`.
 - What can be made from anywhere: a line in `makeEntries`. A record with a page: a line in `recordPlaces` (`features/shared/records/places.ts`), and search and notices open it.
-- A page of the settings: a line in `settingsParts` (`features/settings/parts.ts`). It is in the menu, in the search and behind any one of its `rights` at once.
+- A page of the settings: a line in `settingsPlaces` (`features/shared/settings-places.ts`), and what it draws in `features/settings/parts.ts`. It is in the menu, in the search and behind any one of its `rights` at once.
 - On the first page: a step of the first days in `stepFaces`, what a line of the day says and does in `useDayLines`, something beside the day in `homeTiles` (`features/home`). A tile draws nothing while it has nothing to say.
-- In `features/shared`: a list, `useRecords` with `RecordList` (search, filters and order stand in the address). A form with a button, `useDraft` with `SaveFailure` (somebody else changed it). A form that saves as one types, `useDraft` with `useAutosave` and `SavedLine` (`features/settings`). Files, `FileSend`. What happened to a record, `RecordHistory`.
+- In `features/shared`: a list, `useRecords` with `RecordList` (search, filters and order stand in the address). A form with a button, `useDraft` with `SaveFailure` (somebody else changed it). A form that saves as one types, `useDraft` with `useAutosave` and `SavedLine` (`features/settings`). Files, `FileSend`. What happened to a record, `RecordHistory`. A stored file opens at `/files/<id>`, which asks for a fresh link each time: never keep the link of the store.
 - `useDraft` holds only what was typed, each field with the value that it started from. A save sends only the fields that were turned. An address and the like go in `inParts`. `keepAs` keeps the text on the device for when the session ends: name each password in `secret`.
 - When somebody else changed the same field meanwhile, nothing goes out by itself, also after a reload or a day later: the person sees both values and chooses. A list of ticks goes as "these on, these off", never whole.
 - Anything typed and not sent asks before it is lost: `useHold` (`isKept` when it stays on the device). Move with `AppLink` or `useGo`, never with the router, or nobody is asked. An act in `leave` that can fail answers whether it worked, or the text is given up for nothing.
 - A day, an hour or "today" on a screen: `useMoment`, in the company's zone. Steps of the first days end in `StepFoot`.
-- Nothing floats over a form. A message keeps off the foot of a page or panel that carries `data-foot`, and says nothing that the page shows already.
+- Nothing floats over a form: a page that saves what is typed passes `isForm` to `Page`, and the button for a quick to-do is not drawn on it. What opens over any page (that panel, an invite, "work as") is held by the frame: `useCorner`, `useInvite`, `useSeeAs`. A message keeps off the foot of a page or panel that carries `data-foot`, and says nothing that the page shows already.
 - An act whose failure has no place on the page: `useSayFailure`. A `void call.run()` alone says nothing.
 - One browser has one session: another window can change the company, the person or end it. `Elsewhere` (`features/shell/frame`) says so and follows, and waits while something typed is held. So a part that lets somebody type must hold it.
 - A form is `method="post"`: pressed before the page is alive, it goes out by itself, and its fields would stand in the address.

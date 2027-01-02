@@ -1,6 +1,11 @@
 'use client';
 import type { Me, ProfileChange } from '@raylinea/contracts';
-import { MUTABLE_NOTICE_KINDS, type MutableNoticeKind, type NoticeChannel } from '@raylinea/domain';
+import {
+  canReach,
+  MUTABLE_NOTICE_KINDS,
+  type MutableNoticeKind,
+  type NoticeChannel,
+} from '@raylinea/domain';
 import { useRef } from 'react';
 import type { Action } from './action';
 import { useRepositories, useWindowSeat } from './context';
@@ -49,12 +54,15 @@ export function useNoticeChannels() {
   const { shown } = useWindowSeat();
   const change = useChangeProfile();
   return {
-    rows: MUTABLE_NOTICE_KINDS.map((kind) => ({
-      kind,
-      bell: isOn(member, kind, 'bell'),
-      browser: isOn(member, kind, 'browser'),
-      mail: isOn(member, kind, 'mail'),
-    })),
+    // A switch for what can never come to this role would say that it does.
+    rows: MUTABLE_NOTICE_KINDS.filter((kind) => member != null && canReach(kind, member)).map(
+      (kind) => ({
+        kind,
+        bell: isOn(member, kind, 'bell'),
+        browser: isOn(member, kind, 'browser'),
+        mail: isOn(member, kind, 'mail'),
+      }),
+    ),
     change,
     toggle: (kind: MutableNoticeKind, channel: NoticeChannel) => {
       // As it is now: a second press can come before the page is drawn with the first.

@@ -42,7 +42,7 @@ export function Dropzone({
     // Each new lot takes the place of the last one's refusals.
     lots.current += 1;
     setRefused(sorted.refused.map((one, at) => ({ ...one, key: `refused ${lots.current} ${at}` })));
-    if (sorted.taken.length > 0) onAdd(sorted.taken);
+    onAdd(sorted.taken, sorted.refused.length);
   };
   const { over, zone } = useFileDrag(add, disabled);
   const most = format.fileSize(limits.bytes);

@@ -9,6 +9,8 @@ export interface CalendarProps {
   /** The first and the last day that can be chosen; no month past them can be opened. */
   min?: ISODate;
   max?: ISODate;
+  /** The day can be years from now, as the last day of a licence: the year has a list of its own. */
+  far?: boolean;
 }
 
 export interface DatePickerProps extends CalendarProps {

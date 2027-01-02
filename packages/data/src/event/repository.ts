@@ -1,4 +1,5 @@
 import type { LogFilter } from '@raylinea/contracts';
+import type { NoticeSide } from '@raylinea/domain';
 import { answerOf } from '../client/answer';
 import type { ApiClient } from '../client/client';
 
@@ -16,10 +17,11 @@ export function createEventRepository({ event, notice }: ApiClient) {
       answerOf(event.log({ query, fetchOptions: { signal } }), 200),
     /** The text of the CSV file. */
     exportLog: (query: LogFilter) => answerOf(event.exportLog({ query }), 200),
-    notices: (query: PageOf & { only: 'all' | 'unread' }, signal?: AbortSignal) =>
-      answerOf(notice.list({ query, fetchOptions: { signal } }), 200),
-    unread: async (signal?: AbortSignal) =>
-      (await answerOf(notice.unread({ fetchOptions: { signal } }), 200)).count,
+    notices: (
+      query: PageOf & { only: 'all' | 'unread'; side?: NoticeSide },
+      signal?: AbortSignal,
+    ) => answerOf(notice.list({ query, fetchOptions: { signal } }), 200),
+    unread: (signal?: AbortSignal) => answerOf(notice.unread({ fetchOptions: { signal } }), 200),
     markRead: (id: string) => answerOf(notice.markRead({ params: { id } }), 200),
     markAllRead: () => answerOf(notice.markAllRead(), 200),
   };

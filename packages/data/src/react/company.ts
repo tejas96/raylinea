@@ -1,6 +1,7 @@
 'use client';
 import type { CompanyDownload, CompanyProfile } from '@raylinea/contracts';
 import { BRAND_COLOUR_PATTERN, isPaleOnPaper, type Read, zoneName } from '@raylinea/domain';
+import { companyReads } from '../cache/keys';
 import { useCompanyRead } from './company-read';
 import { useRepositories } from './context';
 import { useEntry, useWrite } from './write';
@@ -9,7 +10,7 @@ const DOWNLOAD_ASK_MS = 3_000;
 
 export function useCompany(): Read<CompanyProfile> {
   const { company } = useRepositories();
-  return useCompanyRead(['company'], company.read);
+  return useCompanyRead(companyReads.company(), company.read);
 }
 
 /** Makes a company and enters it. Its clock starts as the founder's device has it, where the country has that zone. */
@@ -33,7 +34,7 @@ export function useChangeMarket() {
 /** Asks by itself while the file is being made. */
 export function useCompanyDownload(): Read<CompanyDownload> {
   const { company } = useRepositories();
-  return useCompanyRead(['company', 'download'], company.download, {
+  return useCompanyRead(companyReads.companyDownload(), company.download, {
     every: (download) => (download?.state === 'running' ? DOWNLOAD_ASK_MS : false),
   });
 }

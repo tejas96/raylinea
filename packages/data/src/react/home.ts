@@ -1,6 +1,7 @@
 'use client';
 import type { Home, Waiting } from '@raylinea/contracts';
 import { HOME_LINES_SHOWN, PUT_AWAY, type PutAway, type Read } from '@raylinea/domain';
+import { companyReads } from '../cache/keys';
 import { useCompanyRead } from './company-read';
 import { useRepositories, useWindowSeat } from './context';
 import { useChangeProfile } from './profile';
@@ -11,7 +12,7 @@ const EVERY_MS = 60_000;
 /** The first page: the steps of the first days, and the first `limit` lines of the day. */
 export function useHome(limit: number = HOME_LINES_SHOWN): Read<Home> {
   const { home } = useRepositories();
-  return useCompanyRead(['home', limit], (signal) => home.read(limit, signal), {
+  return useCompanyRead(companyReads.home(limit), (signal) => home.read(limit, signal), {
     every: () => EVERY_MS,
   });
 }
@@ -19,7 +20,7 @@ export function useHome(limit: number = HOME_LINES_SHOWN): Read<Home> {
 /** What waits behind the lines of the menu, by the page's name; `home` is the first page. */
 export function useWaiting(): Read<readonly Waiting[]> {
   const { home } = useRepositories();
-  return useCompanyRead(['home', 'waiting'], home.waiting, { every: () => EVERY_MS });
+  return useCompanyRead(companyReads.waiting(), home.waiting, { every: () => EVERY_MS });
 }
 
 /** What the person took off the first page and the frame, and how it goes away and comes back. */

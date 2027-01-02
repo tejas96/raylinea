@@ -18,7 +18,13 @@ import {
 import type { Actor } from '../../common/auth/actor';
 import { CreationReplies, creationKeyOf } from '../../common/creation-key';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
-import { firstVersion, memberFaces, nextVersion, refuseStale } from '../../common/db/versions';
+import {
+  firstVersion,
+  hasRoleOf,
+  memberFaces,
+  nextVersion,
+  refuseStale,
+} from '../../common/db/versions';
 import { refuse } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
 import { type Subject, type SubjectRef, Subjects } from '../../common/subjects/subjects';
@@ -183,6 +189,12 @@ export class TaskService {
   private async checkAssignee(tx: CompanyTx, actor: Actor, assigneeId: string): Promise<void> {
     if (!mayGiveTaskTo(actor, assigneeId)) {
       refuse('MAY_NOT_GIVE', 'You can write to-dos for yourself only.', { right: 'task.give' });
+    }
+    const { givesTo } = actor;
+    if (givesTo !== null && assigneeId !== actor.memberId) {
+      const isOne = await hasRoleOf(tx, actor.companyId, assigneeId, givesTo);
+      if (!isOne)
+        refuse('MAY_NOT_GIVE', 'Your role gives to-dos to some roles only.', { to: 'some' });
     }
     await refuseNoTaker(tx, actor.companyId, assigneeId, 'task');
   }

@@ -91,6 +91,21 @@ export async function isMember(
   return rows.length > 0;
 }
 
+/** What the next invite starts with: who takes on a crew gives the same role many times. */
+export async function lastRoleGiven(
+  tx: CompanyTx,
+  companyId: string,
+  byId: string,
+): Promise<string | null> {
+  const [row] = await tx
+    .select({ roleId: invitation.roleId })
+    .from(invitation)
+    .where(and(eq(invitation.tenantId, companyId), eq(invitation.invitedBy, byId)))
+    .orderBy(desc(invitation.createdAt), desc(invitation.id))
+    .limit(1);
+  return row?.roleId ?? null;
+}
+
 /** Two invites to one address at the same moment take their turns here. */
 export async function addInvitation(
   tx: CompanyTx,

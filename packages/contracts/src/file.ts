@@ -30,6 +30,8 @@ export type StoredFile = z.infer<typeof storedFileSchema>;
 
 const fileLinkSchema = z.object({
   id: uuidSchema,
+  name: z.string(),
+  contentType: z.string(),
   url: z.string().url(),
   expiresAt: z.string().datetime(),
 });

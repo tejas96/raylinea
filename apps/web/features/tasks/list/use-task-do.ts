@@ -10,6 +10,7 @@ export interface TaskInHand {
   readonly id: string;
   readonly title: string;
   readonly dueOn: string | null;
+  readonly dueTime?: string | null;
 }
 
 /** What one press does with a to-do. Each is done at once, and the message takes it back. */
@@ -18,7 +19,7 @@ export function useTaskDo() {
   const toast = useToast();
   const say = useRefusal();
   const due = useDue();
-  const { setDone, move, remove } = useTaskActs();
+  const { setDone, move, change, remove } = useTaskActs();
   /** What was pressed, by to-do: the circle fills with the press, not with the answer. */
   const [pressed, setPressed] = useState<Readonly<Record<string, boolean>>>({});
   const refused = (error: unknown) => toast.say({ tone: 'danger', title: say(error) });
@@ -39,7 +40,13 @@ export function useTaskDo() {
       act: { label: t('save.undo'), onPress: () => void tick(task, !isDone) },
     });
   };
-  const moveTo = async (task: TaskInHand, dueOn: string): Promise<void> => {
+  /** A day that was taken off took its time along, so both come back. */
+  const giveDayBack = async (task: TaskInHand, version: number): Promise<void> => {
+    const { id, dueOn, dueTime = null } = task;
+    const answer = await change.run({ id, version, dueOn, dueTime });
+    if (answer.kind === 'failed') refused(answer.error);
+  };
+  const moveTo = async (task: TaskInHand, dueOn: string | null): Promise<void> => {
     const answer = await move.run({ id: task.id, dueOn });
     if (answer.kind === 'failed') refused(answer.error);
     if (answer.kind !== 'done') return;
@@ -47,14 +54,18 @@ export function useTaskDo() {
     toast.say({
       id: task.id,
       tone: 'success',
-      title: t('task.movedTo', { day: due(dueOn, null).said }),
+      title:
+        dueOn === null ? t('task.dayIsOff') : t('task.movedTo', { day: due(dueOn, null).said }),
       message: t('task.named', { title: task.title }),
       act:
-        before === null || before === dueOn
+        before === dueOn
           ? undefined
           : {
               label: t('save.undo'),
-              onPress: () => void moveTo({ ...task, dueOn }, before),
+              onPress: () =>
+                void (dueOn === null
+                  ? giveDayBack(task, answer.output.version)
+                  : moveTo({ ...task, dueOn }, before)),
             },
     });
   };
@@ -67,7 +78,7 @@ export function useTaskDo() {
   };
   return {
     tick: (task: TaskInHand, isDone: boolean) => void tick(task, isDone),
-    moveTo: (task: TaskInHand, dueOn: string) => void moveTo(task, dueOn),
+    moveTo: (task: TaskInHand, dueOn: string | null) => void moveTo(task, dueOn),
     drop,
     /** How the circle stands: as it was pressed, until the list is read again and says the same. */
     isDone: (id: string, isSaved: boolean) => (pressed[id] === !isSaved ? !isSaved : isSaved),

@@ -73,6 +73,19 @@ export const meSchema = z.object({
   companies: z.array(
     z.object({ id: uuidSchema, name: z.string(), role: roleNameSchema, isCurrent: z.boolean() }),
   ),
+  /** Companies whose door is shut to the person, and why, so that they are not left to guess. */
+  closedPlaces: z.array(
+    z.object({
+      id: uuidSchema,
+      name: z.string(),
+      /**
+       * `ended`: the company took the access away. `waits`: another company helped with the password, and
+       * somebody there has to let them in again. `waitsOwner`: the same for its owner, whom nobody there
+       * can let in: a link to their own mail does.
+       */
+      why: extensibleEnum(['ended', 'waits', 'waitsOwner']),
+    }),
+  ),
   /** `null` until the person makes a company or accepts an invite. */
   member: z
     .object({
@@ -106,6 +119,13 @@ export const meSchema = z.object({
       deletesAt: z.string().datetime().nullable(),
     })
     .nullable(),
+  /** A mark of what the person may do here now. Every answer carries it too, in `RIGHTS_MARK_HEADER`. */
+  rightsMark: z.string(),
+  /**
+   * The teammate as whom the person worked until the right for it went. Nothing is written until they go
+   * on as themselves (`auth.stopActing`).
+   */
+  actingEnded: z.object({ name: z.string().nullable() }).nullable(),
   /** The name of the person who works as `member`, while somebody does. */
   actingName: z.string().nullable(),
   /** Set while the person only looks at the app as `member`, or as a role, sees it. Nothing is written then. */
@@ -126,6 +146,8 @@ export const deviceSchema = z.object({
   /** The browser and the system as the device names them. */
   device: z.string(),
   address: z.string().nullable(),
+  /** Where the address is: a country, or `US-TX`. `null` where no edge in front of the api says it. */
+  region: z.string().nullable(),
   signedInAt: z.string().datetime(),
   lastSeenAt: z.string().datetime(),
   isThis: z.boolean(),

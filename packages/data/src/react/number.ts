@@ -18,6 +18,7 @@ import {
   paperNumber,
   type Read,
 } from '@raylinea/domain';
+import { companyReads } from '../cache/keys';
 import { useCompany } from './company';
 import { useCompanyRead } from './company-read';
 import { useRepositories } from './context';
@@ -27,7 +28,7 @@ import { useWrite } from './write';
 /** Each kind of paper with its format, its next number and how that is printed. */
 export function useNumberSeries(): Read<readonly NumberSeries[]> {
   const { number } = useRepositories();
-  return useCompanyRead(['number'], number.list);
+  return useCompanyRead(companyReads.numbers(), number.list);
 }
 
 /** A refusal `NUMBER_GIVEN` says in `lowest` the first number that is still free. */

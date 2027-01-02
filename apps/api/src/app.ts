@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import type { INestApplication } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
-import { httpStatusFor, REQUEST_BODY_MAX_BYTES } from '@raylinea/contracts';
+import { httpStatusFor, REQUEST_BODY_MAX_BYTES, RIGHTS_MARK_HEADER } from '@raylinea/contracts';
 import type { NextFunction, Request, Response } from 'express';
 import { json, urlencoded } from 'express';
 import { Logger, PinoLogger } from 'nestjs-pino';
@@ -46,7 +46,7 @@ export async function createApp(): Promise<INestApplication> {
   app.enableCors({
     origin: ENV.WEB_ORIGIN,
     credentials: true,
-    exposedHeaders: [REQUEST_ID_HEADER],
+    exposedHeaders: [REQUEST_ID_HEADER, RIGHTS_MARK_HEADER],
   });
   // After CORS, so that our own page can read the refusal too.
   app.use(refuseForeignWrites);

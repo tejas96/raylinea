@@ -10,11 +10,42 @@ import { AppLink, Failure, useCheck, useMarketName, useSignOut } from '../../sha
 import { ForPerson } from '../DoorGate';
 import { DoorPage } from '../DoorPage';
 import { usePanel } from '../panel-context';
-
+import { ClosedPlaces } from './ClosedPlaces';
 import { CountrySets } from './CountrySets';
 
 export function NewCompany() {
-  return <ForPerson at="/new-company">{(me) => <NewCompanyForm me={me} />}</ForPerson>;
+  return <ForPerson at="/new-company">{(me) => <Opened me={me} />}</ForPerson>;
+}
+
+/** Whose companies are all closed to them reads that first, before they are asked to open their own. */
+function Opened({ me }: { me: Me }) {
+  const { t } = useReader();
+  const [isMaking, setMaking] = useState(false);
+  const isShut = me.companies.length === 0 && me.closedPlaces.length > 0;
+  if (!isShut || isMaking) return <NewCompanyForm me={me} />;
+  return (
+    <DoorPage title={t('door.closed')} other={<NotYou me={me} />}>
+      <ClosedPlaces me={me} />
+      <div>
+        <Button variant="secondary" onClick={() => setMaking(true)}>
+          {t('door.makeCompany')}
+        </Button>
+      </div>
+    </DoorPage>
+  );
+}
+
+function NotYou({ me }: { me: Me }) {
+  const rich = useRich();
+  const { signOut } = useSignOut();
+  return (
+    <span>
+      {rich('door.notYou', {
+        name: me.person.name,
+        link: (words) => <TextAct onPress={signOut}>{words}</TextAct>,
+      })}
+    </span>
+  );
 }
 
 function NewCompanyForm({ me }: { me: Me }) {
@@ -76,8 +107,6 @@ function NewCompanyForm({ me }: { me: Me }) {
 /** For somebody who did not mean to open a company: back to the ones they have, or out. */
 function OtherWays({ me }: { me: Me }) {
   const { t } = useReader();
-  const rich = useRich();
-  const { signOut } = useSignOut();
   if (me.company !== null) return <AppLink href="/">{t('door.backToApp')}</AppLink>;
   if (me.companies.length > 0) {
     return <AppLink href="/choose-company">{t('door.backToCompanies')}</AppLink>;
@@ -85,12 +114,7 @@ function OtherWays({ me }: { me: Me }) {
   return (
     <div className="flex flex-col gap-(--sp-3)">
       <span>{t('door.invitedInstead')}</span>
-      <span>
-        {rich('door.notYou', {
-          name: me.person.name,
-          link: (words) => <TextAct onPress={signOut}>{words}</TextAct>,
-        })}
-      </span>
+      <NotYou me={me} />
     </div>
   );
 }

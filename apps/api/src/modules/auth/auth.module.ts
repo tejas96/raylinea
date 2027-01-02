@@ -5,6 +5,7 @@ import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { MeService } from './me.service';
 import { PasswordsService } from './passwords.service';
+import { PlacesService } from './places.service';
 import { SessionsAdminRepository } from './sessions.admin.repository';
 import { SessionsService } from './sessions.service';
 
@@ -17,6 +18,7 @@ import { SessionsService } from './sessions.service';
     SessionsService,
     AuthService,
     PasswordsService,
+    PlacesService,
     MeService,
   ],
   exports: [
@@ -24,6 +26,7 @@ import { SessionsService } from './sessions.service';
     SessionsAdminRepository,
     SessionsService,
     PasswordsService,
+    PlacesService,
     MeService,
   ],
 })

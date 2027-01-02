@@ -1,6 +1,14 @@
+import type { Right } from '../rights';
+
 interface NoticeLine {
   /** Whether a person can switch it off. One about the whole company's end cannot be. */
   readonly mutable: boolean;
+  /** It tells whoever looks after something in the company, and not this one person. */
+  readonly isGeneral?: true;
+  /** One of these rights brings it; without the list it can reach everybody. */
+  readonly reaches?: readonly Right[];
+  /** Only the owner gets it. */
+  readonly isForOwner?: true;
 }
 
 /**
@@ -8,24 +16,26 @@ interface NoticeLine {
  * `noticeKind.<name>`. Which event makes one, and for whom, is the module's rule in the api.
  */
 export const NOTICE_KINDS = {
-  'task.given': { mutable: true },
-  'task.due': { mutable: true },
-  'task.teamDue': { mutable: true },
-  'task.done': { mutable: true },
-  'task.commented': { mutable: true },
-  'task.fileAdded': { mutable: true },
-  'task.moved': { mutable: true },
-  'task.returned': { mutable: true },
-  'task.deleted': { mutable: true },
-  'team.workHandedOver': { mutable: true },
-  'team.joined': { mutable: true },
-  'team.inviteExpired': { mutable: true },
+  'task.given': { mutable: true, reaches: ['task.use'] },
+  'task.due': { mutable: true, reaches: ['task.use'] },
+  'task.givenDue': { mutable: true, reaches: ['task.give'] },
+  'task.teamDue': { mutable: true, isGeneral: true, reaches: ['task.seeTeam'] },
+  'task.done': { mutable: true, reaches: ['task.give'] },
+  'task.commented': { mutable: true, reaches: ['task.use'] },
+  'task.fileAdded': { mutable: true, reaches: ['task.use'] },
+  'task.moved': { mutable: true, reaches: ['task.use'] },
+  'task.returned': { mutable: true, reaches: ['task.give'] },
+  'task.deleted': { mutable: true, reaches: ['task.use'] },
+  'team.workHandedOver': { mutable: true, reaches: ['task.use'] },
+  'team.joined': { mutable: true, reaches: ['team.manage'] },
+  'team.inviteExpired': { mutable: true, reaches: ['team.manage'] },
   'team.roleGiven': { mutable: true },
-  'auth.passwordForgotten': { mutable: true },
-  'company.accountChanged': { mutable: false },
-  'company.registrationEnding': { mutable: true },
-  'company.downloadReady': { mutable: true },
-  'company.deletionAsked': { mutable: false },
+  'team.placeClosed': { mutable: false, isGeneral: true, reaches: ['team.manage'] },
+  'auth.passwordForgotten': { mutable: true, isGeneral: true, reaches: ['team.manage'] },
+  'company.accountChanged': { mutable: false, isGeneral: true, isForOwner: true },
+  'company.registrationEnding': { mutable: true, isGeneral: true, reaches: ['company.numbers'] },
+  'company.downloadReady': { mutable: true, isForOwner: true },
+  'company.deletionAsked': { mutable: false, isGeneral: true },
 } as const satisfies Readonly<Record<string, NoticeLine>>;
 export type NoticeKind = keyof typeof NOTICE_KINDS;
 
@@ -46,6 +56,26 @@ export function isNoticeKind(name: string): name is NoticeKind {
 export const MUTABLE_NOTICE_KINDS = ALL_NOTICE_KINDS.filter(
   (kind): kind is MutableNoticeKind => LINES[kind].mutable,
 );
+
+/** Whether a notice of this kind can come to somebody with these rights, so that its switch means something. */
+export function canReach(
+  kind: NoticeKind,
+  person: { readonly isOwner: boolean; readonly rights: readonly string[] },
+): boolean {
+  const { reaches, isForOwner } = LINES[kind];
+  if (isForOwner) return person.isOwner;
+  return reaches === undefined || reaches.some((right) => person.rights.includes(right));
+}
+
+/** Whom a list of notices is about: this one person, or what they look after. */
+export const NOTICE_SIDES = ['mine', 'general'] as const;
+export type NoticeSide = (typeof NOTICE_SIDES)[number];
+
+export function noticeKindsOf(side: NoticeSide): readonly NoticeKind[] {
+  return ALL_NOTICE_KINDS.filter(
+    (kind) => (LINES[kind].isGeneral === true) === (side === 'general'),
+  );
+}
 
 /** Where a notice reaches a person. The bell keeps a copy of each, also of one it does not count. */
 export const NOTICE_CHANNELS = ['bell', 'browser', 'mail'] as const;

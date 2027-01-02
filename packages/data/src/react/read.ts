@@ -1,6 +1,7 @@
 'use client';
 import type { Read, ReadFailure } from '@raylinea/domain';
 import type { UseQueryResult } from '@tanstack/react-query';
+import type { ReadKey } from '../cache/keys';
 import { ApiError, DataError } from '../errors/errors';
 
 const NOT_FOUND = 404;
@@ -10,6 +11,12 @@ export function readFailureOf(error: unknown): ReadFailure {
   if (error instanceof ApiError && error.status === NOT_FOUND) return 'gone';
   return error instanceof DataError && error.failure !== null ? error.failure : 'refused';
 }
+
+/** The key and the read of an answer that no company owns, for `useQuery`; `useCompanyRead` has its own. */
+export const keptUnder = <T>(name: ReadKey<T>, read: (signal: AbortSignal) => Promise<T>) => ({
+  queryKey: name.key,
+  queryFn: ({ signal }: { readonly signal: AbortSignal }) => read(signal),
+});
 
 /**
  * **The one way a query becomes a `Read`** — every hook hands its screen this, never the query.

@@ -1,6 +1,6 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import type { Invitation, InviteRequest, SentInvitation } from '@raylinea/contracts';
-import { emailOf, INVITE_LINK_LIFE_MS, type UiLanguage } from '@raylinea/domain';
+import { INVITE_LINK_LIFE_MS, type UiLanguage } from '@raylinea/domain';
 import { createTranslator } from '@raylinea/i18n';
 import {
   type Actor,
@@ -33,11 +33,12 @@ import {
   changeInvitation,
   type InvitationRow,
   isMember,
+  lastRoleGiven,
   listInvitations,
   lockInvitation,
   takeExpired,
 } from './invitation.repository';
-import { isVouched } from './team.rules';
+import { contactOf, isVouched, refuseRole } from './team.rules';
 
 export interface Accept {
   readonly token: string;
@@ -94,26 +95,20 @@ export class InvitationService implements OnModuleInit {
     });
   }
 
-  list(actor: Actor): Promise<Invitation[]> {
-    return this.db.read(actor.companyId, async (tx) =>
-      (await listInvitations(tx, actor.companyId)).map(wireOf),
-    );
+  list(actor: Actor): Promise<{ items: Invitation[]; lastRoleId: string | null }> {
+    return this.db.read(actor.companyId, async (tx) => ({
+      items: (await listInvitations(tx, actor.companyId)).map(wireOf),
+      lastRoleId: await lastRoleGiven(tx, actor.companyId, ownIdOf(actor)),
+    }));
   }
 
   async invite(actor: Actor, sent: InviteRequest): Promise<SentInvitation> {
     const { companyId } = actor;
-    const contact = {
-      email: sent.email === undefined ? null : emailOf(sent.email),
-      phoneE164: sent.phoneE164 ?? null,
-    };
-    if (contact.email === null && contact.phoneE164 === null) {
-      return refuse('NO_ADDRESS', 'An invite needs an email address or a mobile number.');
-    }
+    const contact = contactOf(sent);
     const secret = randomSecret();
     const row = await this.db.write(companyId, async (tx) => {
       const role = await lockRole(tx, companyId, sent.roleId);
-      if (role.preset === 'owner') return refuse('OWNER_STAYS', 'A company has one owner.');
-      refuseBeyond(actor, role.rights);
+      refuseRole(actor, role);
       if (await isMember(tx, companyId, contact)) {
         return refuseConflict('ALREADY_MEMBER', 'This person is in the company already.');
       }

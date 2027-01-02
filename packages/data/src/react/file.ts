@@ -1,6 +1,8 @@
 'use client';
+import type { FileLink } from '@raylinea/contracts';
 import { READ_LINK_SECONDS, type Read } from '@raylinea/domain';
 import { useState } from 'react';
+import { companyReads } from '../cache/keys';
 import type { FileRepository } from '../file/repository';
 import { useAction } from './action';
 import { useCompanyRead } from './company-read';
@@ -25,10 +27,10 @@ export function useUpload() {
   return { ...upload, share };
 }
 
-/** An address to show or open a file; `null` asks for nothing. */
-export function useFileLink(id: string | null): Read<string> {
+/** A file with an address to show or open it, which is made anew before it ends; `null` asks for nothing. */
+export function useFileLink(id: string | null): Read<FileLink> {
   const { file } = useRepositories();
-  return useCompanyRead(['file', id], async (signal) => (await file.link(id ?? '', signal)).url, {
+  return useCompanyRead(companyReads.fileLink(id), (signal) => file.link(id ?? '', signal), {
     enabled: id !== null,
     every: () => LINK_EVERY_MS,
   });
@@ -37,7 +39,7 @@ export function useFileLink(id: string | null): Read<string> {
 /** The picture itself, for a page that reads its colours. */
 export function useFileBytes(id: string | null): Read<Blob> {
   const { file } = useRepositories();
-  return useCompanyRead(['file', id, 'bytes'], (signal) => file.bytes(id ?? '', signal), {
+  return useCompanyRead(companyReads.fileBytes(id), (signal) => file.bytes(id ?? '', signal), {
     enabled: id !== null,
   });
 }
@@ -47,7 +49,7 @@ export function useFileLinks(ids: readonly (string | null)[]): Read<ReadonlyMap<
   const { file } = useRepositories();
   const wanted = [...new Set(ids)].filter((id) => id !== null).sort();
   return useCompanyRead(
-    ['file', 'links', wanted],
+    companyReads.fileLinks(wanted),
     async (signal) =>
       new Map((await file.links(wanted, signal)).map(({ id, url }) => [id, url] as const)),
     { enabled: wanted.length > 0, every: () => LINK_EVERY_MS },

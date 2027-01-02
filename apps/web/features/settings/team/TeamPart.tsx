@@ -1,24 +1,28 @@
 'use client';
 import { useAccess } from '@raylinea/data/react';
-import { useGo } from '../../shared';
+import { useEffect, useRef } from 'react';
+import { useGo, useInvite } from '../../shared';
 import type { SettingsPartProps } from '../part-props';
-import { InvitePanel } from './InvitePanel';
 import { MemberPage } from './MemberPage';
 import { TeamList } from './TeamList';
 
 const INVITE = 'invite';
 
-/** The people of the company, one of them, or the list with the invite open over it. */
+/** The people of the company, or one of them. */
 export function TeamPart({ path: [id] }: SettingsPartProps) {
   const go = useGo();
   const { can } = useAccess();
-  if (id !== undefined && id !== INVITE) return <MemberPage key={id} id={id} />;
-  return (
-    <>
-      <TeamList onInvite={() => go('/settings/team/invite')} />
-      {can('team.manage') ? (
-        <InvitePanel open={id === INVITE} onClose={() => go('/settings/team')} />
-      ) : null}
-    </>
-  );
+  const { isOpen, open } = useInvite();
+  const isAsked = id === INVITE;
+  const wasOpen = useRef(false);
+  const mayInvite = can('team.manage');
+  // An address that somebody kept: it opens the invite over the list, and the list stays when that closes.
+  useEffect(() => {
+    if (!isAsked) return;
+    if (isOpen) wasOpen.current = true;
+    else if (wasOpen.current || !mayInvite) go('/settings/team');
+    else open();
+  }, [isAsked, isOpen, mayInvite, open, go]);
+  if (id !== undefined && !isAsked) return <MemberPage key={id} id={id} />;
+  return <TeamList onInvite={open} />;
 }

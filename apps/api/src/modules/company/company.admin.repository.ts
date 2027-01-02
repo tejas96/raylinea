@@ -171,6 +171,14 @@ export class CompanyAdminRepository {
   }
 
   /** The companies with a licence that ends up to a day and that nobody was told of yet. */
+  async isThere(companyId: string): Promise<boolean> {
+    const rows = await this.db
+      .select({ id: companyProfile.tenantId })
+      .from(companyProfile)
+      .where(eq(companyProfile.tenantId, companyId));
+    return rows.length > 0;
+  }
+
   async withEndingRegistration(upTo: string): Promise<string[]> {
     const rows = await this.db
       .selectDistinct({ id: companyRegistration.tenantId })

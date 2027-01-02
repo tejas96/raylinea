@@ -28,6 +28,7 @@ export function deviceOf(session: Session, currentId: string | null): Device {
     id: session.id,
     device: session.device,
     address: session.address,
+    region: session.region,
     signedInAt: session.createdAt.toISOString(),
     lastSeenAt: session.lastSeenAt.toISOString(),
     isThis: session.id === currentId,
@@ -55,6 +56,7 @@ export class SessionsService {
       companyId: company?.id ?? null,
       device: trace.device,
       address: trace.address,
+      region: trace.region,
     });
     const signedIn = await this.reader.readSecret(secret, trace);
     if (signedIn === null) throw new Error('a session just opened is not there');
@@ -119,8 +121,13 @@ export class SessionsService {
     }
   }
 
-  /** The same for somebody who is not signed in: a line in each of their companies. */
-  async noteInEach(personId: string, type: EventType, trace: RequestTrace): Promise<void> {
+  /** What a person did with their login: a line in each of their companies. */
+  async noteInEach(
+    personId: string,
+    type: EventType,
+    trace: RequestTrace,
+    facts: Readonly<Record<string, string>> = {},
+  ): Promise<void> {
     const person = await this.accounts.byId(personId);
     for (const { id, memberId, role } of await this.accounts.companiesOf(personId)) {
       const name = person?.name ?? null;
@@ -134,7 +141,7 @@ export class SessionsService {
         trace,
       };
       await this.db.write(id, (tx) =>
-        recordEvent(tx, actor, { type, subject: { id: memberId, label: name } }),
+        recordEvent(tx, actor, { type, subject: { id: memberId, label: name }, facts }),
       );
     }
   }

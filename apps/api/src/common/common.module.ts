@@ -2,6 +2,7 @@ import { Global, Module } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { LoggerErrorInterceptor } from 'nestjs-pino';
 import { AccessGuard } from './auth/access.guard';
+import { RefusalLog } from './auth/refusal-log';
 import { SessionAdminRepository } from './auth/session.admin.repository';
 import { SessionReader } from './auth/session-reader';
 import { TryLimit } from './auth/tries';
@@ -63,6 +64,7 @@ const registries = [
     { provide: APP_GUARD, useClass: AccessGuard },
     { provide: APP_FILTER, useClass: EnvelopeExceptionFilter },
     { provide: APP_INTERCEPTOR, useClass: LoggerErrorInterceptor },
+    { provide: APP_INTERCEPTOR, useClass: RefusalLog },
   ],
   exports: [
     ...dbProviderTokens,

@@ -38,6 +38,12 @@ export type BaseErrorCode = z.infer<typeof baseErrorCodeSchema>;
 export const MEMBER_HEADER = 'x-member-id' as const;
 export const SEAT_MOVED = 'SEAT_MOVED' as const;
 
+/**
+ * On each answer to a signed-in person: a mark of what they may do now. Another one than `Me` named says
+ * that their role changed, so the app asks who it shows again.
+ */
+export const RIGHTS_MARK_HEADER = 'x-rights-mark' as const;
+
 export const errorDetailSchema = z.object({
   path: z.string(),
   issue: z.string(),

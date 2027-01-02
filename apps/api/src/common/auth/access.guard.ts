@@ -7,13 +7,16 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { MEMBER_HEADER, SEAT_MOVED } from '@raylinea/contracts';
+import type { ErrorFacts } from '@raylinea/contracts';
+import { MEMBER_HEADER, RIGHTS_MARK_HEADER, SEAT_MOVED } from '@raylinea/contracts';
 import type { Request } from 'express';
 import { CompanyDb } from '../db/company-db';
 import { ContractException } from '../errors/contract-exception';
 import { recordEvent } from '../events/event.repository';
 import { accessOf, matchedRouteKey, ROUTE_ACCESS, type RouteAccess, routeKey } from './access';
-import { type Actor, attachSignedIn } from './actor';
+import { type Actor, attachSignedIn, type SignedIn } from './actor';
+import { responseOf } from './cookies';
+import { rightsMarkOf } from './rights-mark';
 import { SessionReader } from './session-reader';
 
 const READS = ['GET', 'HEAD'];
@@ -68,13 +71,14 @@ export class AccessGuard implements CanActivate {
       );
     }
     const signedIn = await this.sessions.read(req);
-    if (signedIn !== null) attachSignedIn(req, signedIn);
+    if (signedIn !== null) {
+      attachSignedIn(req, signedIn);
+      responseOf(req).setHeader(RIGHTS_MARK_HEADER, rightsMarkOf(signedIn));
+    }
     if (access === 'public') return true;
     if (signedIn === null) throw new UnauthorizedException('Sign in to continue.');
     // Before every kind of access: the own password is not changed from behind a look either.
-    if (signedIn.actor?.looking != null && !READS.includes(req.method) && !SENDS.test(req.path)) {
-      throw refusal('You only look at the app now.', 'looking');
-    }
+    if (!READS.includes(req.method) && !SENDS.test(req.path)) refuseBehindMask(signedIn);
     if (access === 'own-password') return true;
     if (signedIn.mustChoosePassword) throw refusal('Choose your own password first.', 'password');
     if (access !== 'any-seat') refuseMovedSeat(req, signedIn.actor);
@@ -114,5 +118,14 @@ function refuseMovedSeat(req: Request, actor: Actor | null): void {
   );
 }
 
-const refusal = (message: string, right: string) =>
-  new ContractException('FORBIDDEN', message, HttpStatus.FORBIDDEN, undefined, { right });
+/** Who only looks writes nothing, and neither does who still seems to work as somebody and may not. */
+function refuseBehindMask({ actor, actingEnded }: SignedIn): void {
+  if (actor?.looking != null) throw refusal('You only look at the app now.', 'looking');
+  if (actingEnded === null) return;
+  throw refusal('You do not work as this person any more. Nothing was saved.', 'actingEnded', {
+    name: actingEnded.name ?? '',
+  });
+}
+
+const refusal = (message: string, right: string, facts: ErrorFacts = {}) =>
+  new ContractException('FORBIDDEN', message, HttpStatus.FORBIDDEN, undefined, { ...facts, right });

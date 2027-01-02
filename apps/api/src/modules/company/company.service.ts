@@ -108,6 +108,10 @@ export class CompanyService implements OnModuleInit {
     const { companyId } = actor;
     const { version, ...fields } = sent;
     refuseOthersFields(actor, Object.keys(fields));
+    // The log watches the admins too, so they do not say how soon it forgets.
+    if (sent.logDays !== undefined && !actor.isOwner) {
+      refuse('OWNER_ONLY', 'Only the owner says how long the log is kept.');
+    }
     const pack = await this.packOf(actor.marketCode);
     const values = storedFields(pack, fields);
     return this.db.write(companyId, async (tx) => {
@@ -139,7 +143,7 @@ export class CompanyService implements OnModuleInit {
       await recordEvent(tx, actor, {
         type: 'company.changed',
         subject: { id: companyId, label: after.brandName },
-        changes: loggedChanges(pack, changes),
+        changes: loggedChanges(changes),
       });
       return this.wire(tx, actor, pack, after);
     });

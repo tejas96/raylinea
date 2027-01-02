@@ -6,6 +6,7 @@ import type {
   RegistrationChange,
 } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
+import { companyReads } from '../cache/keys';
 import { useCompanyRead } from './company-read';
 import { useRepositories } from './context';
 import { useWrite } from './write';
@@ -15,7 +16,7 @@ export function useRegistrations(
   { enabled }: { readonly enabled: boolean } = { enabled: true },
 ): Read<readonly CompanyRegistration[]> {
   const { companyPapers } = useRepositories();
-  return useCompanyRead(['registrations'], companyPapers.registrations, { enabled });
+  return useCompanyRead(companyReads.registrations(), companyPapers.registrations, { enabled });
 }
 
 /** Adds a new one, or changes the one that `id` and `version` name. */
@@ -39,7 +40,7 @@ export function useRemoveRegistration() {
 /** Where the company is paid, the hidden numbers by their last signs. */
 export function useAccounts(): Read<readonly CompanyAccount[]> {
   const { companyPapers } = useRepositories();
-  return useCompanyRead(['accounts'], companyPapers.accounts);
+  return useCompanyRead(companyReads.accounts(), companyPapers.accounts);
 }
 
 export function useSaveAccount() {

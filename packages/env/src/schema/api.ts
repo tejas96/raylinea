@@ -86,6 +86,13 @@ const apiEnvObject = z.object({
   SUPPORT_EMAIL: z.string().email().optional(),
 
   /**
+   * The headers in which the edge in front of the api names the country (`IN`) and the region (`MH`) of an
+   * address; each CDN has its own names. Without them the list of devices shows the address alone.
+   */
+  EDGE_COUNTRY_HEADER: z.string().min(1).toLowerCase().optional(),
+  EDGE_REGION_HEADER: z.string().min(1).toLowerCase().optional(),
+
+  /**
    * How many proxies stand in front of the api — a load balancer, a CDN. A request's
    * address (`req.ip`) comes from the forwarded header those hops add, and only from them: 0 (the
    * default) trusts none, so a forged header from a direct caller is ignored. Behind a proxy left at 0, every caller shares the proxy's one address.

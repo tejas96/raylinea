@@ -2,8 +2,11 @@ import { useT } from '@raylinea/i18n/react';
 import { useId, useRef, useState } from 'react';
 import { FIELD_LABEL, FieldMessage } from '../../shadcn/field';
 import { Glide } from '../../shadcn/glide';
-import { Popover, PopoverContent, PopoverTitle } from '../../shadcn/popover';
+import type { OpenerProps } from '../../shadcn/opener';
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '../../shadcn/popover';
 import { Press } from '../../shadcn/press';
+import { QuestionToggle } from '../FilterBar/QuestionToggle';
+import { TakeOff } from '../FilterBar/TakeOff';
 import { useFormat } from '../LanguageProvider/use-format';
 import type { DateRange, DateRangePickerProps, DateRangePreset, ISODate } from './DatePicker.types';
 import { DateTrigger, dayInHand } from './DateTrigger';
@@ -24,21 +27,46 @@ export function DateRangePicker({
   const id = useId();
   const [open, setOpen] = useState(false);
   const calendar = useRef<HTMLDivElement>(null);
+  const shown = value === null ? null : format.dateRange(value.from, value.to);
   return (
     <div className="min-w-0">
-      <span id={`${id}-label`} className={inBar ? 'rl-spoken-only' : FIELD_LABEL}>
-        {label}
-      </span>
+      {inBar ? null : (
+        <span id={`${id}-label`} className={FIELD_LABEL}>
+          {label}
+        </span>
+      )}
       <Popover open={open} onOpenChange={setOpen}>
-        <DateTrigger
-          id={id}
-          shown={value === null ? null : format.dateRange(value.from, value.to)}
-          placeholder={inBar ? label : t('date.selectRange')}
-          labelled
-          noted={(error ?? helper) !== undefined}
-          wrong={error !== undefined}
-          {...{ open, disabled }}
-        />
+        <div className="relative">
+          {inBar ? (
+            <PopoverTrigger
+              id={id}
+              disabled={disabled}
+              render={(opener: OpenerProps) => (
+                <QuestionToggle {...opener} question={label} answer={shown} />
+              )}
+            />
+          ) : (
+            <DateTrigger
+              id={id}
+              shown={shown}
+              placeholder={t('date.selectRange')}
+              labelled
+              noted={(error ?? helper) !== undefined}
+              wrong={error !== undefined}
+              {...{ open, disabled }}
+            />
+          )}
+          {inBar && value !== null ? (
+            <TakeOff
+              label={t('filter.takeOff', { filter: label })}
+              onPress={() => {
+                onChange(null);
+                // The cross goes with the days, and the keyboard stays at the question.
+                document.getElementById(id)?.focus({ preventScroll: true });
+              }}
+            />
+          ) : null}
+        </div>
         <PopoverContent align="start" initialFocus={() => dayInHand(calendar.current)}>
           {/* Shut, it forgets a first day that got no last one. */}
           <div ref={calendar}>

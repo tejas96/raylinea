@@ -3,7 +3,15 @@ import type { Task, TaskFile } from '@raylinea/contracts';
 import { useFileLinks, useTaskFileActs, useTaskFiles } from '@raylinea/data/react';
 import { FILES_AT_ONCE_MAX } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { AnimatePresence, Button, FileList, FileRow, Text, Unfold } from '@raylinea/ui';
+import {
+  AnimatePresence,
+  Button,
+  ConfirmDialog,
+  FileList,
+  FileRow,
+  Text,
+  Unfold,
+} from '@raylinea/ui';
 import { useState } from 'react';
 import { Failure, FileSend, useMoment, useSayFailure } from '../../shared';
 
@@ -15,9 +23,10 @@ export function TaskFiles({ task }: { task: Task }) {
   const files = read.kind === 'ready' ? read.value : [];
   const links = useFileLinks(files.map(({ id }) => id));
   const { add } = useTaskFileActs();
-  const hang = async (fileIds: string[]): Promise<void> => {
+  const hang = async (fileIds: string[], isWhole: boolean): Promise<void> => {
     const answer = await add.run({ id: task.id, fileIds });
-    if (answer.kind === 'done') setAdding(false);
+    // A file that was refused keeps its place open, with the reason.
+    if (answer.kind === 'done' && isWhole) setAdding(false);
   };
   return (
     <section className="flex flex-col gap-(--sp-2)">
@@ -26,7 +35,7 @@ export function TaskFiles({ task }: { task: Task }) {
           {t('task.files')}
         </Text>
         <Button size="sm" variant="secondary" onClick={() => setAdding(!isAdding)}>
-          {isAdding ? t('save.cancel') : t('task.filesAdd')}
+          {isAdding ? t('save.close') : t('task.filesAdd')}
         </Button>
       </div>
       <AnimatePresence initial={false}>
@@ -37,7 +46,12 @@ export function TaskFiles({ task }: { task: Task }) {
               label={t('task.filesAdd')}
               kinds={t('task.fileKinds')}
               most={FILES_AT_ONCE_MAX}
-              onAllSent={(sent) => void hang(sent.map(({ id }) => id))}
+              onAllSent={(sent, isWhole) =>
+                hang(
+                  sent.map(({ id }) => id),
+                  isWhole,
+                )
+              }
             />
             <Failure of={add.failure} />
           </Unfold>
@@ -50,7 +64,7 @@ export function TaskFiles({ task }: { task: Task }) {
               key={file.id}
               taskId={task.id}
               file={file}
-              href={links.kind === 'ready' ? links.value.get(file.id) : undefined}
+              picture={links.kind === 'ready' ? links.value.get(file.id) : undefined}
             />
           ))}
         </FileList>
@@ -62,32 +76,47 @@ export function TaskFiles({ task }: { task: Task }) {
 interface OneFileProps {
   readonly taskId: string;
   readonly file: TaskFile;
-  /** Nothing until the link is there. */
-  readonly href: string | undefined;
+  /** Where its bytes are. Nothing until the link is there. */
+  readonly picture: string | undefined;
 }
 
-function OneFile({ taskId, file, href }: OneFileProps) {
+function OneFile({ taskId, file, picture }: OneFileProps) {
   const t = useT();
   const { momentOf } = useMoment();
   const sayFailure = useSayFailure();
   const { remove } = useTaskFileActs();
+  const [isAsking, setAsking] = useState(false);
   const { id, name, contentType, addedByName, addedAt, mayRemove } = file;
   const day = momentOf(addedAt, 'inText');
   return (
-    <FileRow
-      name={name}
-      href={href}
-      picture={contentType.startsWith('image/') ? href : undefined}
-      about={addedByName === null ? day : t('task.fileBy', { who: addedByName, day })}
-      remove={
-        mayRemove
-          ? {
-              label: t('task.fileRemove', { name }),
-              onPress: () => void remove.run({ id: taskId, fileId: id }).then(sayFailure),
-              isOut: remove.pending,
-            }
-          : undefined
-      }
-    />
+    <>
+      <FileRow
+        name={name}
+        href={`/files/${id}`}
+        picture={contentType.startsWith('image/') ? picture : undefined}
+        about={addedByName === null ? day : t('task.fileBy', { who: addedByName, day })}
+        remove={
+          mayRemove
+            ? {
+                label: t('task.fileRemove', { name }),
+                onPress: () => setAsking(true),
+                isOut: remove.pending,
+              }
+            : undefined
+        }
+      />
+      <ConfirmDialog
+        open={isAsking}
+        title={t('task.fileRemoveAsk', { name })}
+        body={t('task.fileRemoveWhat')}
+        confirm={t('task.fileRemoveAct')}
+        cancel={t('save.cancel')}
+        onCancel={() => setAsking(false)}
+        onConfirm={() => {
+          setAsking(false);
+          void remove.run({ id: taskId, fileId: id }).then(sayFailure);
+        }}
+      />
+    </>
   );
 }

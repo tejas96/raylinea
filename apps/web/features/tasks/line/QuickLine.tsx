@@ -1,13 +1,14 @@
 'use client';
-import type { Task } from '@raylinea/contracts';
+import type { NewTask, Task } from '@raylinea/contracts';
 import { useTaskActs } from '@raylinea/data/react';
-import { TASK_TITLE_MAX } from '@raylinea/domain';
+import { TASK_SECTIONS, TASK_TITLE_MAX } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { AnimatePresence, Button, Input, Unfold, useToast } from '@raylinea/ui';
+import { AnimatePresence, Button, Chip, Input, Unfold, useToast } from '@raylinea/ui';
 import { type FormEvent, useState } from 'react';
 import { Failure, useHold, useKept } from '../../shared';
 import { LineDay } from './LineDay';
 import { LinePerson } from './LinePerson';
+import { useLineNote } from './use-line-note';
 import { useTypedTask } from './use-typed-task';
 
 interface QuickLineProps {
@@ -15,8 +16,10 @@ interface QuickLineProps {
   readonly isAsked?: boolean;
   /** Opens the one just written, where all of it can be filled in. */
   readonly onOpen?: (id: string) => void;
-  /** Whether the list under the line shows a new one: then the line says nothing about it. */
-  readonly isInView?: (task: Task) => boolean;
+  /** Whether a new one stands before the person's eyes now: else a message says where it went. */
+  readonly isInView?: (task: Task) => Promise<boolean>;
+  /** The record of the page that the line is on. The to-do belongs to it, unless that is pressed away. */
+  readonly about?: NonNullable<NewTask['subject']> | null;
 }
 
 const KEEP_AS = 'task:new';
@@ -26,7 +29,7 @@ const KEPT = { isKept: true };
  * **One line of text is a to-do.** "Call Ravi tomorrow at 4" sets the day and the time, which stand under
  * it and can be taken off. It is mine, unless somebody else is named or chosen.
  */
-export function QuickLine({ isAsked = false, onOpen, isInView }: QuickLineProps) {
+export function QuickLine({ isAsked = false, onOpen, isInView, about = null }: QuickLineProps) {
   const t = useT();
   const toast = useToast();
   const { create } = useTaskActs();
@@ -34,6 +37,9 @@ export function QuickLine({ isAsked = false, onOpen, isInView }: QuickLineProps)
   const [line, setLine] = useState(typeof kept.before === 'string' ? kept.before : '');
   const [isMissing, setMissing] = useState(false);
   const typed = useTypedTask(line);
+  const note = useLineNote(typed);
+  const [isLoose, setLoose] = useState(false);
+  const subject = isLoose ? null : about;
   const isTyped = line.trim() !== '';
   useHold(isTyped, KEPT);
 
@@ -46,14 +52,19 @@ export function QuickLine({ isAsked = false, onOpen, isInView }: QuickLineProps)
   };
   const write = async (): Promise<void> => {
     const { title, dueOn, dueTime, person } = typed;
-    const answer = await create.run({ title, dueOn, dueTime, assigneeId: person?.value });
+    const answer = await create.run({
+      ...{ title, dueOn, dueTime, assigneeId: person?.value },
+      ...(subject === null ? {} : { subject }),
+    });
     if (answer.kind !== 'done') return;
     type('');
-    const { id } = answer.output;
-    if (isInView?.(answer.output) === true) return;
+    const { id, section } = answer.output;
+    if ((await isInView?.(answer.output)) === true) return;
+    const named = TASK_SECTIONS.find((each) => each === section) ?? 'later';
+    const landed = t('task.landed', { section: t(`taskSection.${named}`) });
     toast.say({
       tone: 'success',
-      title: person === null ? t('task.isWritten') : t('task.isGiven', { who: person.label }),
+      title: person === null ? landed : t('task.isGiven', { who: person.label }),
       message: t('task.named', { title }),
       act: onOpen === undefined ? undefined : { label: t('task.open'), onPress: () => onOpen(id) },
     });
@@ -80,7 +91,7 @@ export function QuickLine({ isAsked = false, onOpen, isInView }: QuickLineProps)
             value={line}
             onChange={type}
             error={wrong()}
-            helper={typed.unread === null ? undefined : t('task.unread', { text: typed.unread })}
+            helper={note}
             focusRequest={isAsked ? 1 : undefined}
           />
         </div>
@@ -94,11 +105,18 @@ export function QuickLine({ isAsked = false, onOpen, isInView }: QuickLineProps)
             <div className="flex flex-wrap items-center gap-(--sp-2) pt-(--sp-2)">
               <LineDay typed={typed} />
               <LinePerson typed={typed} />
+              {about === null ? null : (
+                <Chip active={!isLoose} onClick={() => setLoose(!isLoose)}>
+                  {t('task.forHere')}
+                </Chip>
+              )}
             </div>
           </Unfold>
         ) : null}
       </AnimatePresence>
-      <Failure of={create.failure} />
+      <div className="has-[[data-slot=banner]]:pt-(--sp-2)">
+        <Failure of={create.failure} />
+      </div>
     </form>
   );
 }

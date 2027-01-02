@@ -22,6 +22,9 @@ export function useTaskMoves({ moveTo, onDay }: TaskMovesInput): (task: TaskInHa
       ...to('today', t('task.toToday'), days.today),
       ...to('tomorrow', t('task.toTomorrow'), days.tomorrow),
       { key: 'day', label: t('task.toDay'), onSelect: () => onDay(task) },
+      ...(task.dueOn === null
+        ? []
+        : [{ key: 'none', label: t('task.toNoDay'), onSelect: () => moveTo(task, null) }]),
     ];
   };
 }

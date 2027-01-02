@@ -7,6 +7,6 @@ import { NoticeBell } from '@raylinea/ui';
 export function Bell({ onOpen }: { onOpen: () => void }) {
   const t = useT();
   const unread = useUnread();
-  const count = unread.kind === 'ready' ? unread.value : 0;
+  const count = unread.kind === 'ready' ? unread.value.count : 0;
   return <NoticeBell label={t('notices.openWith', { count })} count={count} onPress={onOpen} />;
 }

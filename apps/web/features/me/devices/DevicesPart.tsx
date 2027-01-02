@@ -24,7 +24,7 @@ export function DevicesPart() {
               {all.map((device) => (
                 <OwnDevice key={device.id} device={device} />
               ))}
-              {all.length > 1 ? <Everywhere /> : null}
+              <Everywhere />
             </>
           )
         }

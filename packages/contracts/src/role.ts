@@ -1,4 +1,4 @@
-import { ALL_PAGES, ALL_RIGHTS, ROLE_NAME_MAX } from '@raylinea/domain';
+import { ALL_PAGES, ALL_RIGHTS, ROLE_NAME_MAX, ROLE_NOTE_MAX } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { extensibleEnum, uuidSchema } from './common';
@@ -10,6 +10,8 @@ const byId = z.object({ id: uuidSchema });
 const rights = z.array(z.enum(namesOf(ALL_RIGHTS)));
 const pages = z.array(z.enum(namesOf(ALL_PAGES)));
 const roleName = z.string().trim().min(1).max(ROLE_NAME_MAX);
+const roleNote = z.string().trim().max(ROLE_NOTE_MAX);
+const ROLES_MAX = 100;
 
 export const roleSchema = roleNameSchema.extend({
   /** One of the ready ones: it can be reset, and not deleted. */
@@ -19,6 +21,10 @@ export const roleSchema = roleNameSchema.extend({
   /** These and `peopleCount` are empty for who manages neither the roles nor the team. */
   rights: z.array(extensibleEnum(namesOf(ALL_RIGHTS))),
   hiddenPages: z.array(extensibleEnum(namesOf(ALL_PAGES))),
+  /** What it is for, in the company's own words. */
+  note: z.string().nullable(),
+  /** The roles whose people it may give work to, with the right for it. `null` is everybody. */
+  givesTo: z.array(uuidSchema).nullable(),
   peopleCount: z.number().int(),
   version: z.number().int(),
   updatedAt: z.string().datetime(),
@@ -30,6 +36,8 @@ export const roleChangeSchema = z.object({
   version: z.number().int(),
   /** `null` gives a ready role its own name back. */
   name: roleName.nullable().optional(),
+  note: roleNote.nullable().optional(),
+  givesTo: z.array(uuidSchema).max(ROLES_MAX).nullable().optional(),
   /** Only those that were turned. All others stay as they are, whoever changed them meanwhile. */
   rights: z.object({ on: rights, off: rights }).optional(),
   pages: z.object({ shown: pages, hidden: pages }).optional(),
@@ -48,7 +56,7 @@ export const roleRoutes = c.router(
     create: {
       method: 'POST',
       path: '',
-      body: z.object({ fromId: uuidSchema, name: roleName }),
+      body: z.object({ fromId: uuidSchema, name: roleName, note: roleNote.nullable().optional() }),
       summary: 'Make a role as a copy of another',
       responses: {
         201: roleSchema,
@@ -67,7 +75,13 @@ export const roleRoutes = c.router(
         200: roleSchema,
         ...changeRefusals,
         409: refusal('CONFLICT', 'NAME_TAKEN', SEAT_MOVED),
-        422: refusal('ROLE_CLOSED', 'BEYOND_OWN_RIGHTS', 'NEEDS_RIGHT', 'NAME_MISSING'),
+        422: refusal(
+          'ROLE_CLOSED',
+          'BEYOND_OWN_RIGHTS',
+          'NEEDS_RIGHT',
+          'RIGHT_LOCKED',
+          'NAME_MISSING',
+        ),
       },
     },
     reset: {

@@ -5,6 +5,26 @@
  */
 export { type DocumentLanguage, documentLanguageOf } from './document-language';
 export { loadWords } from './load-words';
+export {
+  changesText,
+  fieldsNamed,
+  pageText,
+  regionText,
+  rightText,
+  roleText,
+  type SaidChange,
+} from './log/change-text';
+export {
+  actionText,
+  areaText,
+  detailText,
+  deviceText,
+  eventText,
+  kindText,
+  lineText,
+  recordText,
+} from './log/event-text';
+export type { LogReader } from './log/reader';
 export { noticeText, type ToldNotice } from './notice-text';
 export type { PreparedWords } from './prepared';
 export {

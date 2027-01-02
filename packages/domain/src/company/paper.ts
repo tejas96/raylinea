@@ -45,9 +45,9 @@ export function companyPaper(
     const { type, orPart, printedWith } = spec;
     if (printedWith !== null && typed(printedWith) === '') return '';
     if (typed(type) === '') return orPart === null ? '' : (company.address[orPart]?.trim() ?? '');
-    // While it is being typed it already stands here as it will be stored.
+    // While it is being typed it stands here as soon as it is right: a wrong one is on no paper.
     const checked = checkOfficialNumber(spec, typed(type));
-    return checked.ok ? checked.value : typed(type);
+    return checked.ok ? checked.value : '';
   };
   const numbers = [...tax.registrationTypes, ...identity.companyNumbers].map((spec) => ({
     spec,

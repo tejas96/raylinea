@@ -10,8 +10,7 @@ import {
   type TimelineEntry,
   useFormat,
 } from '@raylinea/ui';
-import { useChangeWords } from './change-words';
-import { useEventWords } from './event-words';
+import { useLogWords } from './log-words';
 
 interface RecordHistoryProps {
   readonly kind: SubjectKind;
@@ -40,8 +39,7 @@ export function RecordHistory({ kind, id }: RecordHistoryProps) {
   const t = useT();
   const format = useFormat();
   const feed = useTimeline({ kind, id });
-  const changesOf = useChangeWords();
-  const { sentenceOf, personOf } = useEventWords();
+  const { sentenceOf, detailOf, changesOf, personOf } = useLogWords();
   const entryOf = (event: TimelineEvent): TimelineEntry => {
     const { id: key, at, type, facts } = event;
     const who = personOf(event);
@@ -50,14 +48,17 @@ export function RecordHistory({ kind, id }: RecordHistoryProps) {
       const title = t('history.wrote', { who });
       return { key, at, glyph: 'chat', title, note: String(facts.text ?? '') };
     }
-    const files = Array.isArray(facts.files) ? facts.files.map(String) : [];
+    const detail = detailOf(event);
     const changes = changesOf(event.changes);
     return {
       key,
       at,
-      glyph: files.length > 0 ? 'document' : glyphOf(type),
+      glyph: type.startsWith('task.file') ? 'document' : glyphOf(type),
       title: t('history.line', { what: sentenceOf(type), who }),
-      note: [...files, ...changes.map((each) => t('history.change', each))].join('\n') || undefined,
+      note:
+        [detail, ...changes.map((each) => t('history.change', each))]
+          .filter((line) => line !== null)
+          .join('\n') || undefined,
     };
   };
   return (

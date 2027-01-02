@@ -37,6 +37,7 @@ import { Subjects } from '../../common/subjects/subjects';
 import { ENV } from '../../config/env';
 import { FileAdminRepository } from './file.admin.repository';
 import { addFile, deleteFile, type FileRow, markUploaded, readFiles } from './file.repository';
+import { wireOf } from './file.wire';
 
 const SECOND_MS = 1_000;
 
@@ -69,27 +70,33 @@ export class FileService implements OnModuleInit {
     this.clock.register({
       name: 'file.forgetUnfinished',
       every: 'hour',
-      sweep: async (now) => {
-        const before = new Date(now.getTime() - UNFINISHED_FILE_LIFE_MS);
-        for (const { id, companyId } of await this.all.unfinished(before)) {
-          await this.store.removeAll(keyOf({ id, tenantId: companyId }));
-          await this.all.forget(id);
-        }
-      },
+      sweep: (now) => this.forgetUnfinished(now),
+      sweepOne: (now, companyId) => this.forgetUnfinished(now, companyId),
     });
     this.clock.register({
       name: 'file.removeOld',
       every: 'hour',
-      sweep: async (now) => {
-        for (const { kind, lifeMs } of SHORT_LIVED_KINDS) {
-          for (const { id, companyId } of await this.all.tooOld(kind, new Date(+now - lifeMs))) {
-            // The bytes first: a row without them is found again, and bytes without a row never.
-            await this.store.removeAll(keyOf({ id, tenantId: companyId }));
-            await this.all.drop(id);
-          }
-        }
-      },
+      sweep: (now) => this.removeOld(now),
+      sweepOne: (now, companyId) => this.removeOld(now, companyId),
     });
+  }
+
+  private async forgetUnfinished(now: Date, only?: string): Promise<void> {
+    const before = new Date(+now - UNFINISHED_FILE_LIFE_MS);
+    for (const { id, companyId } of await this.all.unfinished(before, only)) {
+      await this.store.removeAll(keyOf({ id, tenantId: companyId }));
+      await this.all.forget(id);
+    }
+  }
+
+  /** The bytes first: a row without them is found again, and bytes without a row never. */
+  private async removeOld(now: Date, only?: string): Promise<void> {
+    for (const { kind, lifeMs } of SHORT_LIVED_KINDS) {
+      for (const { id, companyId } of await this.all.tooOld(kind, new Date(+now - lifeMs), only)) {
+        await this.store.removeAll(keyOf({ id, tenantId: companyId }));
+        await this.all.drop(id);
+      }
+    }
   }
 
   /** Writes the file down and signs the link on which the device sends its bytes. */
@@ -170,16 +177,17 @@ export class FileService implements OnModuleInit {
 
   /** A link for who may not ask by themselves, as a customer on a shared page. Check the right first. */
   async linkTo(row: FileRow): Promise<FileLink> {
+    const { id, name, contentType } = row;
     const url = await this.fromStore(() =>
       this.store.signDownload({
         key: keyOf(row),
-        contentType: row.contentType,
-        fileName: row.name,
+        contentType,
+        fileName: name,
         expiresInSeconds: READ_LINK_SECONDS,
       }),
     );
     const expiresAt = new Date(Date.now() + READ_LINK_SECONDS * SECOND_MS).toISOString();
-    return { id: row.id, url, expiresAt };
+    return { id, name, contentType, url, expiresAt };
   }
 
   /**
@@ -289,15 +297,4 @@ export class FileService implements OnModuleInit {
 
 function refuseType(): never {
   return refuse('FILE_TYPE_REFUSED', 'This kind of file cannot be stored here.');
-}
-
-export function wireOf(row: FileRow): StoredFile {
-  return {
-    id: row.id,
-    kind: row.kind,
-    name: row.name,
-    contentType: row.contentType,
-    byteSize: row.byteSize,
-    addedAt: row.declaredAt.toISOString(),
-  };
 }

@@ -1,4 +1,5 @@
 /** What a file is for and may be, and the object store's own facts. */
+export { csvOf } from './csv';
 export {
   FILE_KINDS,
   FILE_NAME_MAX,

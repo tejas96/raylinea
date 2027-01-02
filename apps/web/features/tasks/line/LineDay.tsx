@@ -12,7 +12,7 @@ export function LineDay({ typed }: { typed: TypedLine }) {
   const due = useDue();
   const days = useTaskDays();
   const [isAsking, setAsking] = useState(false);
-  const { dueOn, dueTime, setDay } = typed;
+  const { dueOn, dueTime, setDay, unread } = typed;
   if (dueOn !== null) {
     return (
       <Chip active onClick={() => setDay(null)}>
@@ -21,8 +21,14 @@ export function LineDay({ typed }: { typed: TypedLine }) {
     );
   }
   if (days === null) return null;
+  const meant = unread?.why === 'maybe' ? unread.day : null;
   return (
     <>
+      {meant === null ? null : (
+        <Chip active={false} onClick={() => setDay(meant)}>
+          {due(meant, null).said}
+        </Chip>
+      )}
       <Chip active={false} onClick={() => setDay(days.today)}>
         {t('due.today')}
       </Chip>

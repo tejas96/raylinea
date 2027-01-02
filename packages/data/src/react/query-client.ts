@@ -1,5 +1,5 @@
 import { notifyManager, QueryCache, QueryClient } from '@tanstack/react-query';
-import { queryKeys } from '../cache/keys';
+import { pageReads } from '../cache/keys';
 import { ApiError, DataError } from '../errors/errors';
 
 const MAX_QUERY_RETRIES = 2;
@@ -30,7 +30,7 @@ export function createQueryClient(): QueryClient {
   const client: QueryClient = new QueryClient({
     queryCache: new QueryCache({
       onError: (error) => {
-        if (isDoorShut(error)) void client.invalidateQueries({ queryKey: queryKeys.me() });
+        if (isDoorShut(error)) void client.invalidateQueries({ queryKey: pageReads.me().key });
       },
     }),
     defaultOptions: {

@@ -24,6 +24,8 @@ export interface ListColumns {
   readonly start: { readonly sort: string; readonly direction: 'asc' | 'desc' };
   readonly filter?: Readonly<Record<string, FilterColumn>>;
   readonly search?: readonly Value[];
+  /** Rows that a search finds too by something else than these texts. */
+  readonly alsoFound?: SQL;
   readonly timeZone?: string;
 }
 
@@ -127,7 +129,7 @@ export function listClauses(query: ListQuery, columns: ListColumns): ListClauses
   const searched =
     query.search === undefined || query.search === '' || columns.search === undefined
       ? undefined
-      : holdsText(columns.search, query.search);
+      : or(holdsText(columns.search, query.search), columns.alsoFound);
   return {
     where: and(searched, ...clauses),
     // An empty one stands last either way.

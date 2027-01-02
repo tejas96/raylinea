@@ -12,6 +12,7 @@ export {
 export { AuthModule } from './auth.module';
 export { MeService } from './me.service';
 export { PasswordsService } from './passwords.service';
-export { readProfile, readSeat } from './seats.repository';
+export { PlacesService } from './places.service';
+export { openSeat, readProfile, readSeat } from './seats.repository';
 export { SessionsAdminRepository } from './sessions.admin.repository';
 export { deviceOf, SessionsService } from './sessions.service';

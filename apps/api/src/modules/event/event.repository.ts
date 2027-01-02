@@ -11,6 +11,7 @@ export type EventRow = typeof event.$inferSelect;
 
 /** As the index `event_tenant_at_idx` has it, or a big log is sorted whole for each page. */
 const newestFirst = [sql`${event.at} desc nulls last`, sql`${event.id} desc nulls last`];
+const oldestFirst = [sql`${event.at} asc nulls first`, sql`${event.id} asc nulls first`];
 
 /** The records whose history is more than their own events: what hangs on them is in it too. */
 const BRANCHES: Readonly<Partial<Record<SubjectKind, AnyPgColumn>>> = {
@@ -23,13 +24,14 @@ async function page(
   tx: CompanyTx,
   where: SQL | undefined,
   { limit, page: number }: PaginationQuery,
+  order: readonly SQL[] = newestFirst,
 ): Promise<{ rows: EventRow[]; totalCount: number }> {
   const [rows, totalCount] = await Promise.all([
     tx
       .select()
       .from(event)
       .where(where)
-      .orderBy(...newestFirst)
+      .orderBy(...order)
       .limit(limit)
       .offset((number - 1) * limit),
     tx.$count(event, where),
@@ -81,7 +83,8 @@ function logWhere({ companyId, timeZone }: Actor, filter: LogFilter): SQL | unde
 }
 
 export function readLog(tx: CompanyTx, actor: Actor, filter: LogFilter & PaginationQuery) {
-  return page(tx, logWhere(actor, filter), filter);
+  const order = filter.order === 'oldest' ? oldestFirst : newestFirst;
+  return page(tx, logWhere(actor, filter), filter, order);
 }
 
 /** One portion of the file that the log is exported to. */

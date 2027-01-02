@@ -32,6 +32,7 @@ const SENTENCES: Readonly<Record<NoticeKind, (t: Translate, told: ToldNotice) =>
   {
     'task.given': (t, { who, label }) => t('notice.task.given', { who, label }),
     'task.due': (t, { label }) => t('notice.task.due', { label }),
+    'task.givenDue': (t, { label }) => t('notice.task.givenDue', { label }),
     'task.teamDue': (t, { label }) => t('notice.task.teamDue', { label }),
     'task.done': (t, { who, label }) => t('notice.task.done', { who, label }),
     'task.commented': (t, { who, label, facts }) =>
@@ -51,6 +52,10 @@ const SENTENCES: Readonly<Record<NoticeKind, (t: Translate, told: ToldNotice) =>
     'team.inviteExpired': (t, { label }) => t('notice.team.inviteExpired', { label }),
     'team.roleGiven': (t, { who, facts }) =>
       t('notice.team.roleGiven', { who, role: roleIn(t, facts) }),
+    'team.placeClosed': (t, { label, facts }) =>
+      facts.isOwner === true
+        ? t('notice.team.placeClosedOwner', { label })
+        : t('notice.team.placeClosed', { label }),
     'auth.passwordForgotten': (t, { label }) => t('notice.auth.passwordForgotten', { label }),
     'company.accountChanged': (t, { who, label, facts }) =>
       t('notice.company.accountChanged', { who, label, account: String(facts.account ?? '') }),

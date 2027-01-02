@@ -1,13 +1,12 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import type { CompanyDownload } from '@raylinea/contracts';
-import { dayAt } from '@raylinea/domain';
+import { csvOf, dayAt } from '@raylinea/domain';
 import type { Actor } from '../../common/auth/actor';
 import { systemActor } from '../../common/auth/actor';
 import { CompanyDb } from '../../common/db/company-db';
 import type { StoredEvent } from '../../common/db/stored-event';
 import { recordEvent } from '../../common/events/event.repository';
 import { EventListeners } from '../../common/events/event-listeners';
-import { csvOf } from '../../common/files/csv';
 import { zipOf } from '../../common/files/zip';
 import { NoticeRules } from '../../common/notices/notice-rules';
 import { readProfile } from '../auth/auth.public';

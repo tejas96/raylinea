@@ -4,14 +4,24 @@ import { TASK_SECTIONS, TASK_VIEWS, type TaskView } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { FilterBar, NextStep, PageColumns, PageHead, SegmentedControl } from '@raylinea/ui';
 import { usePathname } from 'next/navigation';
-import { useLeave, usePersonFilter, useRecords } from '../shared';
+import { AppLink, useLeave, usePersonFilter, useRecords } from '../shared';
 import { Page } from '../shell';
 import { QuickLine } from './line/QuickLine';
 import { FoundTasks } from './list/FoundTasks';
+import { isRowInView } from './list/row-in-view';
+import { TaskDays } from './list/TaskDays';
 import { TaskSections } from './list/TaskSections';
 import { TaskPanel } from './panel/TaskPanel';
 
 const ID_PART = 2;
+
+/** Who cannot give a to-do to somebody gave none, and an empty list of them says nothing. */
+const RIGHT_OF = { mine: 'task.use', given: 'task.give', team: 'task.seeTeam' } as const;
+
+/** The to-dos one under another by when they are due, or a column for each day. */
+interface TasksState extends TaskListState {
+  readonly look?: 'days';
+}
 
 /** All to-dos: one's own, the ones given to others, and the team's. One is open beside them at a time. */
 export function TasksPage() {
@@ -33,10 +43,13 @@ function Tasks() {
   const { can } = useAccess();
   const { leave } = useLeave();
   const pathname = usePathname();
-  const list = useRecords<TaskListState>({ view: 'mine', assigneeId: undefined, search: '' });
-  const views = TASK_VIEWS.filter((view) => view !== 'team' || can('task.seeTeam'));
+  const list = useRecords<TasksState>({
+    ...{ view: 'mine', assigneeId: undefined, search: '', look: undefined },
+  });
+  const views = TASK_VIEWS.filter((each) => can(RIGHT_OF[each]));
   const view = viewOf(list.state.view, views);
   const { assigneeId, search = '' } = list.state;
+  const look = list.state.look === 'days' ? 'days' : 'list';
   const scope = { view, assigneeId };
   const open = pathname.split('/')[ID_PART] ?? null;
   // The list stays as it is beside the panel, so the page is not asked for again.
@@ -50,13 +63,7 @@ function Tasks() {
     <>
       <PageColumns>
         <Head scope={scope} />
-        <QuickLine
-          onOpen={show}
-          // A new one stands in the list below, unless another view is open.
-          isInView={({ assignee, giver }) =>
-            !isFinding && (view === 'mine') === (giver?.id === assignee.id)
-          }
-        />
+        <QuickLine onOpen={show} isInView={isRowInView} />
         <div className="flex flex-wrap items-center gap-(--sp-3) py-(--sp-6)">
           <SegmentedControl
             ariaLabel={t('task.views')}
@@ -65,15 +72,35 @@ function Tasks() {
             options={views.map((each) => ({ value: each, label: t(`taskView.${each}`) }))}
           />
           <TaskFilters list={list} isTeam={view === 'team'} />
+          {isFinding ? null : (
+            <SegmentedControl
+              ariaLabel={t('task.look')}
+              value={look}
+              onChange={(next) => list.set({ look: next === 'days' ? 'days' : undefined })}
+              options={[
+                { value: 'list', label: t('task.asList') },
+                { value: 'days', label: t('task.asDays') },
+              ]}
+            />
+          )}
         </div>
         {isFinding ? (
           <FoundTasks scope={{ ...scope, search }} onOpen={show} />
         ) : (
           <>
-            <TaskSections scope={scope} sections={TASK_SECTIONS} onOpen={show} />
+            {look === 'days' ? (
+              <TaskDays scope={scope} onOpen={show} />
+            ) : (
+              <TaskSections scope={scope} sections={TASK_SECTIONS} onOpen={show} />
+            )}
             <NoTasks scope={scope} />
           </>
         )}
+        {can('role.manage') ? (
+          <div className="pt-(--sp-12) text-sm">
+            <AppLink href="/settings/roles?ask=task.give">{t('task.whoMayGive')}</AppLink>
+          </div>
+        ) : null}
       </PageColumns>
       <TaskPanel id={open} onClose={() => show(null)} />
     </>
@@ -86,15 +113,15 @@ function Head({ scope }: { scope: Scope }) {
   const t = useT();
   const counts = useTaskCounts(scope);
   if (counts.kind !== 'ready') return <PageHead title={t('page.tasks')} />;
-  const { late, today, tomorrow, later, noDate } = counts.value;
-  const open = late + today + tomorrow + later + noDate;
+  const { late, today, tomorrow, soon, later, noDate } = counts.value;
+  const open = late + today + tomorrow + soon + later + noDate;
   return (
     <PageHead title={late > 0 ? t('task.headLate', { late, open }) : t('task.head', { open })} />
   );
 }
 
 interface TaskFiltersProps {
-  readonly list: ReturnType<typeof useRecords<TaskListState>>;
+  readonly list: ReturnType<typeof useRecords<TasksState>>;
   readonly isTeam: boolean;
 }
 

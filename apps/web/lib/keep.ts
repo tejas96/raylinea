@@ -1,4 +1,11 @@
-import { isUiLanguage, LOOKS, type Look, type UiLanguage } from '@raylinea/domain';
+import {
+  isUiLanguage,
+  LOOKS,
+  type Look,
+  MENU_LOOKS,
+  type MenuLook,
+  type UiLanguage,
+} from '@raylinea/domain';
 import { MAIN_COLOUR_START, MAIN_COLOURS, type MainColourName } from '@raylinea/theme';
 
 /**
@@ -11,6 +18,7 @@ const LOOK = 'raylinea_look';
 const COLOUR = 'raylinea_colour';
 const MENU = 'raylinea_menu';
 const FOLDED = 'folded';
+const MENU_LOOK = 'raylinea_menu_look';
 
 export const COLOUR_NAMES = Object.keys(MAIN_COLOURS) as readonly MainColourName[];
 
@@ -19,6 +27,8 @@ export interface Kept {
   readonly look: Look;
   readonly colour: MainColourName;
   readonly isMenuFolded: boolean;
+  /** `null`: nobody chose on this device yet. */
+  readonly menuLook: MenuLook | null;
 }
 
 /** From what the browser sent; a cookie is typed by anybody, so an unknown value is no value. */
@@ -30,6 +40,7 @@ export function keptFrom(cookie: (name: string) => string | undefined): Kept {
     look: look ?? 'device',
     colour: COLOUR_NAMES.find((each) => each === cookie(COLOUR)) ?? MAIN_COLOUR_START,
     isMenuFolded: cookie(MENU) === FOLDED,
+    menuLook: MENU_LOOKS.find((each) => each === cookie(MENU_LOOK)) ?? null,
   };
 }
 
@@ -39,6 +50,7 @@ function write(name: string, value: string): void {
 }
 
 export const keepLanguage = (language: UiLanguage) => write(LANGUAGE, language);
+export const keepMenuLook = (look: MenuLook) => write(MENU_LOOK, look);
 export const keepMenuFolded = (isFolded: boolean) => write(MENU, isFolded ? FOLDED : 'open');
 
 /** Puts the main colour on the page and keeps it. The first one is the page's own and needs no mark. */

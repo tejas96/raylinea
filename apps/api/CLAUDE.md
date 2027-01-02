@@ -16,7 +16,7 @@ A module adds itself in `onModuleInit`, and `common/` never names one. `modules/
 - `recordEvent(tx, actor, …)` (`common/events`): one for each change, in its transaction. Old and new values come from `changesBetween`. Its type is a line in `packages/domain/src/events/` and a word `event.<type>`.
 - `EventListeners`: what follows from an event, later and with retries. It can run twice.
 - `NoticeRules`: which event puts a line in whose bell. Its kind is a line in `packages/domain/src/notices/`.
-- `ClockJobs`: work that comes due by time, per company (`due`, `run`) or for the product (`sweep`).
+- `ClockJobs`: work that comes due by time, per company (`due`, `run`) or for the product (`sweep`, and `sweepOne` for the same work in one company, which the `nightly` command runs).
 - `Subjects`: how another module reads your record's name, and whether the actor may see it. To-dos, files and histories ask it.
 - `SearchSources`: the search box. `OpenWork`: what is handed over when a person leaves.
 - `makeTask` (`modules/task/task.public.ts`): a to-do that a rule writes, once for each `sourceKey`.

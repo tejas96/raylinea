@@ -30,7 +30,10 @@ export function BoardStrip<Stage extends string>({
 }: BoardStripProps<Stage>) {
   const format = useFormat();
   return (
-    <nav aria-label={label} className="mb-3 flex flex-wrap gap-1">
+    <nav
+      aria-label={label}
+      className="-mx-1 mb-2 flex gap-1 p-1 max-md:overflow-x-auto max-md:[scrollbar-width:none] md:flex-wrap"
+    >
       {columns.map(({ key, label: name, count, tone }) => (
         <Press
           key={key}
@@ -38,7 +41,7 @@ export function BoardStrip<Stage extends string>({
           data-shown={shown.has(key)}
           onClick={() => onColumn(key)}
           className={cn(
-            'inline-flex h-control-sm cursor-pointer items-center gap-2 rounded-md border-0 bg-transparent px-2.5 text-sm text-muted-foreground transition-[background-color] hover:bg-accent hover:text-foreground data-[shown=true]:bg-card data-[shown=true]:text-foreground data-[shown=true]:shadow-xs data-[shown=true]:ring data-[shown=true]:ring-edge',
+            'inline-flex h-control-sm shrink-0 cursor-pointer items-center gap-2 rounded-md border-0 bg-transparent px-2.5 text-sm text-muted-foreground transition-[background-color] hover:bg-accent hover:text-foreground data-[shown=true]:bg-card data-[shown=true]:text-foreground data-[shown=true]:shadow-xs data-[shown=true]:ring data-[shown=true]:ring-edge',
             over === key && 'outline-2 outline-ring',
           )}
         >
@@ -51,8 +54,9 @@ export function BoardStrip<Stage extends string>({
   );
 }
 
-/** The column's colour, as a dot in its words' ink. */
+/** The column's colour, as a dot in its words' ink. One without a colour has none. */
 export function ToneDot({ tone }: Pick<BoardColumn<unknown>, 'tone'>) {
+  if (tone === 'neutral') return null;
   return (
     <span aria-hidden="true" data-tone={tone} className="rl-tone inline-grid bg-transparent!">
       <span className="size-2 rounded-full border-4 border-solid border-current" />

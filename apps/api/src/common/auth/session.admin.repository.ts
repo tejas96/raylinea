@@ -20,7 +20,15 @@ export class SessionAdminRepository {
   async open(tokenHash: string, now: Date) {
     const [row] = await this.db
       .select({
-        session: { id: session.id, lastSeenAt: session.lastSeenAt, isLooking: session.isLooking },
+        session: {
+          id: session.id,
+          lastSeenAt: session.lastSeenAt,
+          isLooking: session.isLooking,
+          actingEndedAt: session.actingEndedAt,
+          worksAs: sql<
+            string | null
+          >`coalesce(${session.lookingMembershipId}, ${session.actingMembershipId}, ${session.lookingRoleId})`,
+        },
         person: {
           id: person.id,
           name: person.name,
@@ -43,6 +51,7 @@ export class SessionAdminRepository {
           eq(membership.tenantId, session.activeTenantId),
           eq(membership.personId, person.id),
           isNull(membership.offAt),
+          isNull(membership.closedAt),
         ),
       )
       .leftJoin(role, and(eq(role.tenantId, membership.tenantId), eq(role.id, membership.roleId)))
@@ -56,7 +65,6 @@ export class SessionAdminRepository {
             actingMember.id,
             sql`coalesce(${session.lookingMembershipId}, ${session.actingMembershipId})`,
           ),
-          isNull(actingMember.offAt),
         ),
       )
       .leftJoin(
@@ -74,11 +82,25 @@ export class SessionAdminRepository {
     return row ?? null;
   }
 
-  /** A used session lives on from now. */
-  async markSeen(sessionId: string, memberId: string | null, now: Date, expiresAt: Date) {
+  /** Once for each time: `false` when another request was first. */
+  async endActing(sessionId: string, now: Date): Promise<boolean> {
+    const { count } = await this.db
+      .update(session)
+      .set({ actingEndedAt: now })
+      .where(and(eq(session.id, sessionId), isNull(session.actingEndedAt)));
+    return count > 0;
+  }
+
+  /** A used session lives on from now. Where it was used goes with the time, or the two tell a wrong story. */
+  async markSeen(
+    sessionId: string,
+    memberId: string | null,
+    now: Date,
+    seen: Pick<typeof session.$inferSelect, 'expiresAt' | 'address' | 'region'>,
+  ) {
     await this.db
       .update(session)
-      .set({ lastSeenAt: now, expiresAt })
+      .set({ lastSeenAt: now, ...seen })
       .where(and(eq(session.id, sessionId), lt(session.lastSeenAt, now)));
     if (memberId !== null) {
       await this.db.update(membership).set({ lastSeenAt: now }).where(eq(membership.id, memberId));

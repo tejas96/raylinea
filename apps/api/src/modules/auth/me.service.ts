@@ -2,11 +2,13 @@ import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import type { Me } from '@raylinea/contracts';
 import { ALL_RIGHTS, isNoticeKind, PUT_AWAY } from '@raylinea/domain';
 import type { Actor, SignedIn } from '../../common/auth/actor';
+import { rightsMarkOf } from '../../common/auth/rights-mark';
 import { CompanyDb } from '../../common/db/company-db';
 import { MAILER, type Mailer } from '../../common/mail/mail.port';
 import { ENV } from '../../config/env';
 import { MarketPackService } from '../market/market.public';
 import { AccountsAdminRepository } from './accounts.admin.repository';
+import { PlacesService } from './places.service';
 import { readProfile, readSeat } from './seats.repository';
 
 /** The one answer the whole frame of the app is drawn from. */
@@ -15,15 +17,17 @@ export class MeService {
   // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(AccountsAdminRepository) private readonly accounts: AccountsAdminRepository,
+    @Inject(PlacesService) private readonly places: PlacesService,
     @Inject(CompanyDb) private readonly db: CompanyDb,
     @Inject(MarketPackService) private readonly markets: MarketPackService,
     @Inject(MAILER) private readonly mailer: Mailer,
   ) {}
 
   async of(signedIn: SignedIn): Promise<Me> {
-    const [person, companies] = await Promise.all([
+    const [person, companies, closedPlaces] = await Promise.all([
       this.accounts.byId(signedIn.personId),
       this.accounts.companiesOf(signedIn.personId),
+      this.places.closedFor(signedIn.personId),
     ]);
     if (person === null) throw new UnauthorizedException('Sign in to continue.');
     const { mustChoosePassword } = signedIn;
@@ -47,6 +51,9 @@ export class MeService {
         role,
         isCurrent: id === actor?.companyId,
       })),
+      closedPlaces: mustChoosePassword ? [] : closedPlaces,
+      rightsMark: rightsMarkOf(signedIn),
+      actingEnded: signedIn.actingEnded,
       ...(actor === null ? { member: null, company: null } : await this.inCompany(actor)),
       actingName: actor?.looking == null ? (actor?.acting?.name ?? null) : null,
       looking: actor?.looking ?? null,

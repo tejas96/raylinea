@@ -24,7 +24,7 @@ export class RoleController {
       list: async () => ({ status: 200, body: { items: await this.roles.list(actor) } }),
       create: async ({ body }) => ({
         status: 201,
-        body: await this.roles.copy(actor, body.fromId, body.name),
+        body: await this.roles.copy(actor, body),
       }),
       change: async ({ params, body }) => ({
         status: 200,

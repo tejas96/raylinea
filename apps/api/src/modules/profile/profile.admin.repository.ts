@@ -11,7 +11,20 @@ import {
   session,
 } from '@raylinea/db';
 import type { EventChanges } from '@raylinea/domain';
-import { and, eq, inArray, isNotNull, isNull, lte, or, type SQL, sql } from 'drizzle-orm';
+import {
+  and,
+  eq,
+  exists,
+  inArray,
+  isNotNull,
+  isNull,
+  lte,
+  ne,
+  notExists,
+  or,
+  type SQL,
+  sql,
+} from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import { type EventActor, type RequestTrace, systemActor } from '../../common/auth/actor';
 import { ADMIN_DB } from '../../common/db/admin.token';
@@ -139,8 +152,12 @@ export class ProfileAdminRepository {
         )
         .where(isTheirs)
         .orderBy(membership.id);
-      await tx.update(person).set(details).where(eq(person.id, personId));
-      if ('email' in details) await endOpenings(tx, [personId], null);
+      const isLogin = 'email' in details;
+      await tx
+        .update(person)
+        .set({ ...details, ...(isLogin ? { loginChangedAt: new Date() } : {}) })
+        .where(eq(person.id, personId));
+      if (isLogin) await endOpenings(tx, [personId], null);
       for (const seat of seats) {
         const { id, tenantId, name, offAt } = seat.member;
         // A company that the person left learns nothing new of them.
@@ -168,14 +185,32 @@ export class ProfileAdminRepository {
     });
   }
 
-  async dueForDeletion(now: Date): Promise<string[]> {
+  /** With a company, those who are in it and in no other: an erased login leaves every company. */
+  async dueForDeletion(now: Date, companyId?: string): Promise<string[]> {
     const rows = await this.db
       .select({ id: person.id })
       .from(person)
       .where(
-        and(isNotNull(person.deleteAfter), lte(person.deleteAfter, now), isNull(person.deletedAt)),
+        and(
+          isNotNull(person.deleteAfter),
+          lte(person.deleteAfter, now),
+          isNull(person.deletedAt),
+          companyId === undefined ? undefined : this.isOnlyIn(companyId),
+        ),
       );
     return rows.map(({ id }) => id);
+  }
+
+  private isOnlyIn(companyId: string): SQL | undefined {
+    const seats = (where: SQL) =>
+      this.db
+        .select({ id: membership.id })
+        .from(membership)
+        .where(and(eq(membership.personId, person.id), where));
+    return and(
+      exists(seats(eq(membership.tenantId, companyId))),
+      notExists(seats(ne(membership.tenantId, companyId))),
+    );
   }
 
   /**
@@ -212,7 +247,7 @@ export class ProfileAdminRepository {
         await recordEvent(tx, systemActor(member.tenantId), {
           type: 'team.switchedOff',
           subject: { id: member.id, label: member.name },
-          facts: { handedTo: null },
+          facts: { handedTo: null, isErased: true },
         });
       }
       await forgetAddresses(tx, found, members);

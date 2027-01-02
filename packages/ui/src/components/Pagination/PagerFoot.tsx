@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Pagination } from './Pagination';
-import { lastPage, pageBack } from './Pagination.logic';
+import { hasFoot, pageBack } from './Pagination.logic';
 import type { Pager } from './Pagination.types';
 
 /**
@@ -19,7 +19,7 @@ export function PagerFoot({
   useEffect(() => {
     if (back !== null) onPage?.(back);
   }, [back, onPage]);
-  return pager === undefined || (lastPage(pager) === 1 && pager.page === 1) ? null : (
+  return pager !== undefined && hasFoot(pager) ? (
     <Pagination pager={pager} className={className} />
-  );
+  ) : null;
 }

@@ -87,3 +87,12 @@ Never print the values of `.env.local` (no `cat`, no `grep` without `-o` of the 
 7. **The giver hears:** a notice goes to who gave the work, never to who did the act. One act on many records is one notice.
 8. **Window steps** are 768 (`md:`), 968 (`lg:`) and 1280 (`xl:`). `sm:` does nothing. What stands beside a form goes under it below 1280.
 9. **Somebody without the rights for a page** gets no button for it. Look at home as a channel partner after each new act there.
+
+## What the second repairs of journey 1 add (fixes-1e)
+1. **The log in words:** `packages/i18n/src/log/` writes each line for the log, a record's history and the export; on the web `useLogWords`. A new event needs its word, and a line in `DETAILS` when its facts say more. A line must read by itself: look at it on `/settings/log`.
+2. **Which notice reaches whom:** `reaches` in `NOTICE_KINDS` names the rights; a person sees no switch for a notice that cannot come.
+3. **Which right needs which:** `lockOf`, `PAGE_OF` in `packages/domain/src/rights/catalogue.ts`. The role page asks for what a tick needs and says what goes with it.
+4. **Search by other names:** `finds` and the `find.*` words: what people call a page, in each language.
+5. **To see a nightly job:** `pnpm --filter @raylinea/worker nightly --company <id> --day <YYYY-MM-DD>` with `.env.local` loaded, or it runs on the test database.
+6. **Container classes (`@3xl:`) do nothing:** the theme takes their sizes away. Use `xl:`.
+7. **A toast and a panel:** beside an open side panel the toast stands at the other side. Do not place one by hand.

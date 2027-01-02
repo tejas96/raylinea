@@ -1,6 +1,5 @@
 import { useT } from '@raylinea/i18n/react';
-import { useState } from 'react';
-import { cn } from '../../shadcn/cn';
+import { useRef } from 'react';
 import {
   Menu,
   MenuCheckItem,
@@ -10,12 +9,12 @@ import {
   MenuTrigger,
 } from '../../shadcn/menu';
 import type { OpenerProps } from '../../shadcn/opener';
-import { Toggle } from '../../shadcn/toggle';
-import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { useFormat } from '../LanguageProvider/use-format';
-import { SearchField } from '../SearchField/SearchField';
 import { answersOf, toggled } from './FilterBar.logic';
 import type { Filter, FilterOption } from './FilterBar.types';
+import { MenuFinder } from './MenuFinder';
+import { QuestionToggle } from './QuestionToggle';
+import { TakeOff } from './TakeOff';
 
 /** The value of the line that takes a filter off: no option of the caller's can have it. */
 const ANY = Symbol('any');
@@ -26,63 +25,49 @@ export function FilterButton({ filter }: { filter: Filter }) {
   const t = useT();
   const on = count > 0;
   const answers = names.length === count ? names.join(', ') : t('filter.many', { count });
+  const opener = useRef<HTMLSpanElement>(null);
+  const takeOff = () => {
+    if (filter.many === true) filter.onChange([]);
+    else filter.onChange(null);
+    // The cross goes with the answer, and the keyboard stays at its question.
+    opener.current?.querySelector('button')?.focus({ preventScroll: true });
+  };
+  return (
+    <span ref={opener} className="relative inline-flex max-w-full">
+      <QuestionMenu {...{ filter, on, count, answers }} />
+      {on ? (
+        <TakeOff label={t('filter.takeOff', { filter: filter.label })} onPress={takeOff} />
+      ) : null}
+    </span>
+  );
+}
+
+interface QuestionMenuProps {
+  readonly filter: Filter;
+  readonly on: boolean;
+  readonly count: number;
+  readonly answers: string;
+}
+
+function QuestionMenu({ filter, on, count, answers }: QuestionMenuProps) {
+  const t = useT();
   return (
     <Menu modal={false}>
       <MenuTrigger
         aria-label={on ? t('filter.chosen', { filter: filter.label, answers }) : filter.label}
         render={(opener: OpenerProps) => (
-          <Toggle
+          <QuestionToggle
             {...opener}
-            shape="control"
-            data-on={on}
-            className={cn(
-              'max-w-64 font-normal',
-              on && 'bg-chosen-soft inset-ring-chosen hover:not-aria-pressed:bg-chosen-soft',
-            )}
-          >
-            <span className={cn('shrink-0', on && 'text-muted-foreground')}>{filter.label}</span>
-            {on ? (
-              <span className="min-w-0 truncate font-medium">
-                {count === 1 ? answers : t('filter.many', { count })}
-              </span>
-            ) : null}
-            <ShellGlyph name="chevron" size="dense" tone="current" still />
-          </Toggle>
+            question={filter.label}
+            answer={on ? (count === 1 ? answers : t('filter.many', { count })) : null}
+          />
         )}
       />
       <MenuContent aria-labelledby={undefined} aria-label={filter.label} className="min-w-52">
-        {filter.finds === undefined ? null : <Finder {...filter.finds} />}
+        {filter.finds === undefined ? null : <MenuFinder {...filter.finds} />}
         <Options filter={filter} />
       </MenuContent>
     </Menu>
-  );
-}
-
-const LEAVES_FIELD: ReadonlySet<string> = new Set(['ArrowDown', 'ArrowUp', 'Escape', 'Tab']);
-
-/** Letters typed here are for the field: the menu would jump to the option that begins with them. */
-function Finder({ placeholder, onQuery }: NonNullable<Filter['finds']>) {
-  const [query, setQuery] = useState('');
-  const type = (next: string) => {
-    setQuery(next);
-    onQuery(next);
-  };
-  return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: it keeps the field's letters from the menu
-    <div
-      className="p-1"
-      onKeyDown={(event) => {
-        if (!LEAVES_FIELD.has(event.key)) event.stopPropagation();
-      }}
-    >
-      <SearchField
-        autoFocus
-        value={query}
-        onChange={type}
-        onClear={() => type('')}
-        placeholder={placeholder}
-      />
-    </div>
   );
 }
 

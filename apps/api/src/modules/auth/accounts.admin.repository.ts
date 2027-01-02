@@ -21,6 +21,8 @@ export interface NewPerson {
   readonly phoneE164: string | null;
   readonly passwordHash: string;
   readonly language: UiLanguage;
+  /** The membership of who chose the password for them. */
+  readonly temporaryPasswordBy?: string;
 }
 
 /** `null` when somebody has the address or the number already. For a transaction that does more. */
@@ -152,13 +154,45 @@ export class AccountsAdminRepository {
       .from(membership)
       .innerJoin(companyProfile, eq(companyProfile.tenantId, membership.tenantId))
       .innerJoin(role, and(eq(role.tenantId, membership.tenantId), eq(role.id, membership.roleId)))
-      .where(and(eq(membership.personId, personId), isNull(membership.offAt)))
+      .where(
+        and(
+          eq(membership.personId, personId),
+          isNull(membership.offAt),
+          isNull(membership.closedAt),
+        ),
+      )
       .orderBy(desc(membership.lastSeenAt), desc(membership.id));
   }
 
-  /** Every company the person was ever in: one that switched them off can let them in again. */
-  async countCompanies(personId: string): Promise<number> {
-    return this.db.$count(membership, eq(membership.personId, personId));
+  /** The companies whose door is shut to them: who ended their access, and where their place waits. */
+  async closedCompaniesOf(personId: string) {
+    return this.db
+      .select({
+        id: membership.tenantId,
+        memberId: membership.id,
+        isOwner: membership.isOwner,
+        name: companyProfile.brandName,
+        offAt: membership.offAt,
+        closedAt: membership.closedAt,
+      })
+      .from(membership)
+      .innerJoin(companyProfile, eq(companyProfile.tenantId, membership.tenantId))
+      .where(
+        and(
+          eq(membership.personId, personId),
+          or(isNotNull(membership.offAt), isNotNull(membership.closedAt)),
+        ),
+      )
+      .orderBy(companyProfile.brandName, membership.id);
+  }
+
+  /** Every other company the person was ever in: one that switched them off can let them in again. */
+  async companiesBeside(personId: string, companyId: string): Promise<string[]> {
+    const rows = await this.db
+      .select({ id: membership.tenantId })
+      .from(membership)
+      .where(and(eq(membership.personId, personId), ne(membership.tenantId, companyId)));
+    return rows.map(({ id }) => id);
   }
 
   endOpenings(personIds: readonly string[], changedBy: string): Promise<void> {
@@ -176,13 +210,18 @@ export class AccountsAdminRepository {
     );
   }
 
-  /** Only the newest link works. */
-  async addReset(personId: string, tokenHash: string, expiresAt: Date): Promise<void> {
+  /** Only the newest link works. `madeIn`: the company that helped, or `null` for the person's own mail. */
+  async addReset(
+    personId: string,
+    tokenHash: string,
+    expiresAt: Date,
+    madeIn: string | null,
+  ): Promise<void> {
     await this.db.transaction(async (tx) => {
       await tx.delete(passwordReset).where(eq(passwordReset.personId, personId));
       await tx
         .insert(passwordReset)
-        .values({ personId, tokenHash, createdAt: new Date(), expiresAt });
+        .values({ personId, tokenHash, createdAt: new Date(), expiresAt, madeIn });
     });
   }
 
@@ -195,13 +234,15 @@ export class AccountsAdminRepository {
   }
 
   /** Uses the link up, once: of two at the same moment only one gets the person. */
-  async useReset(tokenHash: string): Promise<string | null> {
+  async useReset(
+    tokenHash: string,
+  ): Promise<{ readonly personId: string; readonly madeIn: string | null } | null> {
     const [row] = await this.db
       .update(passwordReset)
       .set({ usedAt: new Date() })
       .where(this.openReset(tokenHash))
-      .returning({ personId: passwordReset.personId });
-    return row?.personId ?? null;
+      .returning({ personId: passwordReset.personId, madeIn: passwordReset.madeIn });
+    return row ?? null;
   }
 
   private openReset(tokenHash: string) {

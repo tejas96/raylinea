@@ -82,19 +82,17 @@ function Devices({ id, name }: PersonProps) {
           onOut={() => void told(() => signOutDevice.run({ id, deviceId: device.id }))}
         />
       ))}
-      {all.length > 1 ? (
-        <div className="pt-(--sp-4)">
-          <Button
-            size="sm"
-            variant="secondary"
-            tone="danger"
-            loading={signOut.pending}
-            onClick={() => void told(() => signOut.run(id))}
-          >
-            {t('me.everywhere')}
-          </Button>
-        </div>
-      ) : null}
+      <div className="pt-(--sp-4)">
+        <Button
+          size="sm"
+          variant="secondary"
+          tone="danger"
+          loading={signOut.pending}
+          onClick={() => void told(() => signOut.run(id))}
+        >
+          {t('me.everywhere')}
+        </Button>
+      </div>
     </>
   );
 }
@@ -137,6 +135,7 @@ function PasswordPanel({
       onClose={close}
     >
       <Text color="secondary">{t('team.passwordWhat', { name })}</Text>
+      <Text color="secondary">{t('team.otherCompanies', { name })}</Text>
       <PasswordField
         label={t('team.passwordTemporary')}
         value={password}

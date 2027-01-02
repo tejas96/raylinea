@@ -1,11 +1,13 @@
 import type { Me, ProfileChange } from '@raylinea/contracts';
 import type { QueryClient } from '@tanstack/react-query';
-import { queryKeys } from '../cache/keys';
+import { isMarketRead, isSomebodysRead, pageReads } from '../cache/keys';
 import type { ShownSeat } from '../transport/window-seat';
 import { createChoices } from './choices';
 
 /** What other windows of this browser hear. It carries nobody's name: each of them asks the server. */
 const CHANNEL = 'raylinea_seat';
+
+const ASK_AGAIN_MS = 20_000;
 
 interface Told {
   /** The person signed out themselves. */
@@ -29,12 +31,7 @@ const isSameSeat = (one: Me | null, other: Me | null) =>
   one?.company?.id === other?.company?.id &&
   one?.member?.id === other?.member?.id;
 
-const isMarket = ({ queryKey: [area] }: { readonly queryKey: readonly unknown[] }) =>
-  area === queryKeys.markets()[0];
-
-/** What was read for a person or a company. */
-const isSomebodys = ({ queryKey: [area] }: { readonly queryKey: readonly unknown[] }) =>
-  area === queryKeys.company('', '', [])[0] || area === queryKeys.own('', '')[0];
+const ME = pageReads.me().key;
 
 /**
  * **Who this window shows, and the one place that changes it.** One browser has one session and many
@@ -53,13 +50,14 @@ export function createWindowSeat(client: QueryClient) {
     state = next;
     for (const read of readers) read();
   };
-  const shown = () => client.getQueryData<Me | null>(queryKeys.me()) ?? null;
+  const shown = () => client.getQueryData<Me | null>(ME) ?? null;
   /** An answer that is still on its way is older than this one. */
   const show = (me: Me | null) => {
-    void client.cancelQueries({ queryKey: queryKeys.me() });
-    client.setQueryData(queryKeys.me(), me);
+    void client.cancelQueries({ queryKey: ME });
+    client.setQueryData(ME, me);
   };
-  const reread = () => void client.invalidateQueries({ predicate: (query) => !isMarket(query) });
+  const reread = () =>
+    void client.invalidateQueries({ predicate: (query) => !isMarketRead(query) });
 
   /** What the window shows after this answer of the server. */
   const settle = (me: Me | null): Me | null => {
@@ -91,7 +89,7 @@ export function createWindowSeat(client: QueryClient) {
 
   /** Somebody else, another company or nobody: what was read before is dropped, never shown again. */
   const turnTo = (me: Me | null, hasLeft: boolean) => {
-    client.removeQueries({ predicate: isSomebodys });
+    client.removeQueries({ predicate: isSomebodysRead });
     choices.stop();
     choices = choicesHere();
     show(me === null ? null : choices.over(me));
@@ -104,7 +102,19 @@ export function createWindowSeat(client: QueryClient) {
     reread();
   };
   const tell = (hasLeft: boolean) => channel?.postMessage({ hasLeft } satisfies Told);
-  const askAgain = () => void client.invalidateQueries({ queryKey: queryKeys.me() });
+  const askAgain = () => void client.invalidateQueries({ queryKey: ME });
+
+  /** The last difference that was asked about, so that answers on their way do not ask about it again. */
+  let asked = { marks: '', at: 0 };
+  /** Somebody gave or took a right: what the page shows follows without a new sign-in. */
+  const compareRights = (mark: string) => {
+    const now = shown();
+    if (now?.member == null || now.rightsMark === mark) return;
+    const marks = `${now.rightsMark} ${mark}`;
+    if (asked.marks === marks && Date.now() - asked.at < ASK_AGAIN_MS) return;
+    asked = { marks, at: Date.now() };
+    reread();
+  };
 
   /** For the transport: each call carries the member, and a refusal for it asks who is signed in. */
   const seat: ShownSeat = {
@@ -113,6 +123,7 @@ export function createWindowSeat(client: QueryClient) {
       isRefused ||= isWrite;
       askAgain();
     },
+    onRights: compareRights,
   };
 
   return {

@@ -3,9 +3,9 @@ import type { Me } from '@raylinea/contracts';
 import { isFromOutside, type Page, type Read, type Right } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useSyncExternalStore } from 'react';
-import { queryKeys } from '../cache/keys';
+import { pageReads } from '../cache/keys';
 import { useRepositories, useWindowSeat } from './context';
-import { readOf } from './read';
+import { keptUnder, readOf } from './read';
 
 /** In which company, and as which member, everything is read now. */
 export interface Seat {
@@ -17,11 +17,25 @@ export interface Seat {
 export function useMe(): Read<Me | null> {
   const { auth } = useRepositories();
   const { settle } = useWindowSeat();
-  const query = useQuery({
-    queryKey: queryKeys.me(),
-    queryFn: async ({ signal }) => settle(await auth.me(signal)),
-  });
+  const query = useQuery(
+    keptUnder(pageReads.me(), async (signal) => settle(await auth.me(signal))),
+  );
   return readOf(query);
+}
+
+const LOOK_AGAIN_MS = 60_000;
+
+/**
+ * Asks once a minute who the person is and what they may do, while the page is in view: who only reads makes
+ * no call that would tell of a right that was given or taken.
+ */
+export function useWatchMe(): void {
+  const { auth } = useRepositories();
+  const { settle } = useWindowSeat();
+  useQuery({
+    ...keptUnder(pageReads.me(), async (signal) => settle(await auth.me(signal))),
+    refetchInterval: LOOK_AGAIN_MS,
+  });
 }
 
 /** The same as a value: nobody while it is not known yet. */

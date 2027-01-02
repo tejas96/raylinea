@@ -2,6 +2,7 @@ import {
   ALL_EVENT_TYPES,
   ALL_NOTICE_KINDS,
   EVENT_ACTIONS,
+  NOTICE_SIDES,
   type PlainValue,
   SUBJECT_KINDS,
 } from '@raylinea/domain';
@@ -68,6 +69,8 @@ const logFilterSchema = z.object({
   /** Days of the company, both included. */
   from: daySchema.optional(),
   to: daySchema.optional(),
+  /** The newest first, or the other way. Lines of one person or one record also stand together by a filter. */
+  order: z.enum(['newest', 'oldest']).optional(),
 });
 export type LogFilter = z.infer<typeof logFilterSchema>;
 
@@ -118,7 +121,11 @@ export const noticeSchema = z.object({
 });
 export type Notice = z.infer<typeof noticeSchema>;
 
-const unreadSchema = z.object({ count: z.number().int() });
+const unreadSchema = z.object({
+  count: z.number().int(),
+  /** Those of them that are about what the person looks after, and not about them alone. */
+  general: z.number().int(),
+});
 
 /** The bell of one person in one company. */
 export const noticeRoutes = c.router(
@@ -126,7 +133,11 @@ export const noticeRoutes = c.router(
     list: {
       method: 'GET',
       path: '',
-      query: paginationQuerySchema.extend({ only: z.enum(['all', 'unread']).default('all') }),
+      query: paginationQuerySchema.extend({
+        only: z.enum(['all', 'unread']).default('all'),
+        /** To this one person, or to whoever looks after something. */
+        side: z.enum(NOTICE_SIDES).optional(),
+      }),
       summary: 'The own notices, the newest first',
       responses: { 200: paginated(noticeSchema), ...signedInRefusals },
     },

@@ -14,6 +14,7 @@ export interface ListControls<S extends ListState> {
   /** Any value of the list's own, such as a tab. */
   set(change: Partial<S>): void;
   goTo(page: number): void;
+  /** Takes off all that narrows the list. */
   clear(): void;
 }
 
@@ -78,7 +79,8 @@ export function useListState<S extends ListState>(
         change({ filters: filter === null ? others : [...others, filter] });
       },
       goTo: (page) => change({ page }),
-      clear: () => change({ search: '', filters: [] }),
+      // What the list asked with its own values too, a person or a day; its order and its length stay.
+      clear: () => change({ ...first, sort: sorted, direction, limit: state.limit }),
     };
-  }, [state, change]);
+  }, [state, change, first]);
 }

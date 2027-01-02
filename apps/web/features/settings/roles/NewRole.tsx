@@ -1,11 +1,11 @@
 'use client';
 import type { Role } from '@raylinea/contracts';
 import { useRoleActs } from '@raylinea/data/react';
-import { ROLE_NAME_MAX } from '@raylinea/domain';
+import { ROLE_NAME_MAX, ROLE_NOTE_MAX } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { Input, Select } from '@raylinea/ui';
+import { Input, Select, Textarea } from '@raylinea/ui';
 import { useState } from 'react';
-import { FormPanel, useCheck, useGo, useRoleAbout, useRoleName } from '../../shared';
+import { FormPanel, isCode, useCheck, useGo, useRoleAbout, useRoleName } from '../../shared';
 
 interface NewRoleProps {
   readonly open: boolean;
@@ -24,12 +24,14 @@ export function NewRole({ open, roles, from = '', onClose }: NewRoleProps) {
   const { create } = useRoleActs();
   const check = useCheck<'name' | 'fromId'>();
   const [name, setName] = useState('');
+  const [note, setNote] = useState('');
   const [fromId, setFromId] = useState(from);
   const choices = roles.filter(({ isOpen }) => isOpen);
   const chosen = choices.find(({ id }) => id === fromId);
   const close = () => {
     onClose();
     setName('');
+    setNote('');
     setFromId(from);
     create.clear();
   };
@@ -39,7 +41,16 @@ export function NewRole({ open, roles, from = '', onClose }: NewRoleProps) {
       ['fromId', fromId === '' ? t('roles.fromMissing') : null],
     ]);
     if (!passes) return;
-    const answer = await create.run({ name: name.trim(), fromId });
+    const about = note.trim();
+    const answer = await create.run({
+      ...{ name: name.trim(), fromId },
+      ...(about === '' ? {} : { note: about }),
+    });
+    if (answer.kind === 'failed' && isCode(answer.error, 'NAME_TAKEN')) {
+      // The name is what is wrong, so the words stand at the name.
+      create.clear();
+      check.passes([['name', t('roles.nameTaken')]]);
+    }
     if (answer.kind !== 'done') return;
     close();
     go(`/settings/roles/${answer.output.id}`, true);
@@ -49,7 +60,7 @@ export function NewRole({ open, roles, from = '', onClose }: NewRoleProps) {
       open={open}
       title={t('roles.new')}
       act={t('roles.make')}
-      isDirty={name !== '' || fromId !== from}
+      isDirty={name !== '' || note !== '' || fromId !== from}
       isOut={create.pending}
       failure={create.failure}
       onSend={() => void send()}
@@ -68,6 +79,14 @@ export function NewRole({ open, roles, from = '', onClose }: NewRoleProps) {
         {...check.field('fromId', setFromId)}
         options={choices.map((role) => ({ value: role.id, label: roleName(role) }))}
         helper={chosen === undefined ? t('roles.fromWhat') : aboutOf(chosen.preset)}
+      />
+      <Textarea
+        label={t('settings.mayBeEmpty', { name: t('field.note') })}
+        rows={2}
+        maxLength={ROLE_NOTE_MAX}
+        value={note}
+        onChange={setNote}
+        helper={t('roles.noteWhat')}
       />
     </FormPanel>
   );

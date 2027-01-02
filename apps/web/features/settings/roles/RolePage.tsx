@@ -2,9 +2,9 @@
 import type { Role } from '@raylinea/contracts';
 import { useLookAs, useRoleActs } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
-import { Button, type MenuItem, PageHead, Text, useToast } from '@raylinea/ui';
+import { Button, type MenuItem, PageHead, useToast } from '@raylinea/ui';
 import { useState } from 'react';
-import { useGo, useLeave, useRoleName, useSayFailure } from '../../shared';
+import { PageMessage, useGo, useLeave, useRoleName, useSayFailure } from '../../shared';
 import { useOpened } from '../opened';
 import { DeleteRole } from './DeleteRole';
 import { NewRole } from './NewRole';
@@ -18,8 +18,18 @@ interface RolePageProps {
 /** One role: what it may do, in words first and then right by right. */
 export function RolePage({ id, roles }: RolePageProps) {
   const t = useT();
+  const go = useGo();
   const role = roles.find((each) => each.id === id);
-  if (role === undefined) return <Text color="secondary">{t('roles.gone')}</Text>;
+  if (role === undefined) {
+    return (
+      <PageMessage
+        glyph="shield"
+        title={t('roles.gone')}
+        message={t('roles.goneWhat')}
+        act={<Button onClick={() => go('/settings/roles')}>{t('roles.all')}</Button>}
+      />
+    );
+  }
   return <OpenRole key={role.id} role={role} roles={roles} />;
 }
 
@@ -75,7 +85,7 @@ function OpenRole({ role, roles }: { role: Role; roles: readonly Role[] }) {
             : { label: t('list.acts', { name: roleName(role) }), items: more }
         }
       />
-      <RoleRights role={role} />
+      <RoleRights role={role} roles={roles} />
       <NewRole open={over === 'copy'} roles={roles} from={role.id} onClose={() => setOver(null)} />
       <DeleteRole
         open={over === 'delete'}

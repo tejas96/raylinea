@@ -29,6 +29,8 @@ export function CompanyNumbers({
   const { tax, identity } = rules.pack;
   const { told, setTax } = useToldNumbers({ value, set, rules, mayChangeAddress });
   const hasTaxNumber = Object.values(value.taxRegistrations).some((number) => number.trim() !== '');
+  const doubtsOf = (of: string) =>
+    isResting ? <NumberDoubts {...{ value, set, rules, mayChangeAddress, of }} /> : null;
   return (
     <FormSection name={t('settings.officialNumbers')}>
       <div className="flex flex-col gap-(--sp-2)">
@@ -40,6 +42,7 @@ export function CompanyNumbers({
             rules={rules}
             isResting={isResting}
             isFirst
+            under={doubtsOf}
           />
         </div>
         <ToldLine told={told} value={value} set={set} rules={rules} />
@@ -51,15 +54,13 @@ export function CompanyNumbers({
           />
         )}
       </div>
-      {isResting ? (
-        <NumberDoubts value={value} set={set} rules={rules} mayChangeAddress={mayChangeAddress} />
-      ) : null}
       <OfficialNumbers
         specs={identity.companyNumbers}
         value={value.companyNumbers}
         onChange={(companyNumbers) => set({ companyNumbers })}
         rules={rules}
         isResting={isResting}
+        under={doubtsOf}
       />
     </FormSection>
   );

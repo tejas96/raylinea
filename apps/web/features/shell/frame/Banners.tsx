@@ -2,6 +2,7 @@
 import type { Me, TranslatedText } from '@raylinea/contracts';
 import {
   type Action,
+  useElsewhere,
   useIsOnline,
   useKeepAccount,
   useKeepCompany,
@@ -17,6 +18,7 @@ export function Banners({ me }: { me: Me }) {
   return (
     <div className="flex flex-col gap-(--sp-2) not-empty:has-[[data-slot=banner]]:pb-(--sp-6)">
       <Acting me={me} />
+      <ActingEnded me={me} />
       <Offline />
       <Newer />
       <CompanyDeletion me={me} />
@@ -46,6 +48,8 @@ function Acting({ me }: { me: Me }) {
   const stop = useStopActing();
   const stopNow = useSettle(stop);
   const { leave } = useLeave();
+  // Once the server has ended it, the line that follows the session says so.
+  const isOver = useElsewhere() !== null;
   const { looking, actingName, member } = me;
   const name = member?.name ?? '';
   const seen =
@@ -54,7 +58,7 @@ function Acting({ me }: { me: Me }) {
       : t('shell.lookingPerson', { name });
   return (
     <Banner
-      open={actingName !== null || looking !== null}
+      open={!isOver && (actingName !== null || looking !== null)}
       tone="warning"
       title={looking === null ? t('shell.actingTitle', { name }) : seen}
       message={
@@ -63,6 +67,28 @@ function Acting({ me }: { me: Me }) {
       act={
         <Button size="sm" variant="secondary" loading={stop.pending} onClick={() => leave(stopNow)}>
           {t('shell.stopActing')}
+        </Button>
+      }
+    />
+  );
+}
+
+/** The right to work as this person went while somebody did: nothing is written until they go on as themselves. */
+function ActingEnded({ me }: { me: Me }) {
+  const t = useT();
+  const stop = useStopActing();
+  const stopNow = useSettle(stop);
+  const { leave } = useLeave();
+  const name = me.actingEnded?.name ?? '';
+  return (
+    <Banner
+      open={me.actingEnded !== null}
+      tone="warning"
+      title={t('shell.actingEnded', { name })}
+      message={t('shell.actingEndedWhat')}
+      act={
+        <Button size="sm" variant="secondary" loading={stop.pending} onClick={() => leave(stopNow)}>
+          {t('elsewhere.goOnAs', { name: me.person.name })}
         </Button>
       }
     />

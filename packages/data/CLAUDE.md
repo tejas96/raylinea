@@ -1,7 +1,7 @@
 # @raylinea/data — the only way a screen reaches the api
 
 - `.` has no framework. `./react` is the React Query adapter.
-- A new area is `src/<area>/repository.ts` (one line for each route: `answerOf(api.task.read({ … }), 200)`), its line in `src/composition.ts`, and `src/react/<area>.ts`, exported by `src/react/index.ts`. An app builds only through `createDataLayer`, and passes `baseUrl`.
+- A new area is `src/<area>/repository.ts` (one line for each route: `answerOf(api.task.read({ … }), 200)`), its line in `src/composition.ts`, a line for each read in `src/cache/keys.ts` (what is kept, and every value the answer depends on), and `src/react/<area>.ts`, exported by `src/react/index.ts`. An app builds only through `createDataLayer`, and passes `baseUrl`.
 - A hook reads with `useCompanyRead`, `useCompanyList` (pages, with `useListState`) or `useCompanyFeed` (grows downwards). They key by company and person and wait for both.
 - A hook writes with `useWrite`. After it **everything of the company is read again**: never keep a list of keys. `useMeWrite` takes over an answered `Me`; `useEntry` also drops what was read before, for another person or company, and tells the other windows.
 - `src/react/window-seat.ts` is the one place that changes who a window shows. Each call carries that member (`x-member-id`), and the api refuses it with 409 `SEAT_MOVED` when the session is another's by now. An answer about another seat waits in `useElsewhere` until the app follows it.

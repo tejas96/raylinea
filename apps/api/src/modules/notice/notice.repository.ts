@@ -1,5 +1,6 @@
 import type { PaginationQuery } from '@raylinea/contracts';
 import { membership, notice, tenant } from '@raylinea/db';
+import { type NoticeSide, noticeKindsOf } from '@raylinea/domain';
 import { and, desc, eq, inArray, isNull } from 'drizzle-orm';
 import type { Actor } from '../../common/auth/actor';
 import type { CompanyTx } from '../../common/db/company-db';
@@ -10,12 +11,22 @@ export type NoticeRow = typeof notice.$inferSelect;
 const ownOf = ({ companyId, memberId }: Actor) =>
   and(eq(notice.tenantId, companyId), eq(notice.membershipId, memberId));
 
+/** Which notices a list holds: all or the unread, and about the person or what they look after. */
+export interface NoticeScope {
+  readonly only: 'all' | 'unread';
+  readonly side?: NoticeSide;
+}
+
 export async function listNotices(
   tx: CompanyTx,
   actor: Actor,
-  { limit, page, only }: PaginationQuery & { readonly only: 'all' | 'unread' },
+  { limit, page, only, side }: PaginationQuery & NoticeScope,
 ): Promise<{ rows: NoticeRow[]; totalCount: number }> {
-  const where = and(ownOf(actor), only === 'unread' ? isNull(notice.readAt) : undefined);
+  const where = and(
+    ownOf(actor),
+    only === 'unread' ? isNull(notice.readAt) : undefined,
+    side === undefined ? undefined : inArray(notice.kind, [...noticeKindsOf(side)]),
+  );
   const [rows, totalCount] = await Promise.all([
     tx
       .select()
@@ -29,8 +40,17 @@ export async function listNotices(
   return { rows, totalCount };
 }
 
-export function countUnread(tx: CompanyTx, actor: Actor): Promise<number> {
-  return Promise.resolve(tx.$count(notice, and(ownOf(actor), isNull(notice.readAt))));
+export async function countUnread(
+  tx: CompanyTx,
+  actor: Actor,
+): Promise<{ count: number; general: number }> {
+  const unread = and(ownOf(actor), isNull(notice.readAt));
+  const isGeneral = inArray(notice.kind, [...noticeKindsOf('general')]);
+  const [count, general] = await Promise.all([
+    tx.$count(notice, unread),
+    tx.$count(notice, and(unread, isGeneral)),
+  ]);
+  return { count, general };
 }
 
 /** One notice read, or the shared 404. Read twice, it keeps its first time. */

@@ -29,7 +29,9 @@ export class TeamController {
     giveRole: 'team.manage',
     work: 'team.manage',
     switchOff: 'team.manage',
+    add: 'team.manage',
     switchOn: 'team.manage',
+    letIn: 'team.manage',
     makeResetLink: 'team.manage',
     setPassword: 'team.manage',
     devices: 'team.manage',
@@ -65,9 +67,17 @@ export class TeamController {
         status: 200,
         body: await this.team.switchOff(actorOf(req), params.id, body.handOverToId),
       }),
+      add: async ({ body }) => ({
+        status: 201,
+        body: await this.logins.add(actorOf(req), body),
+      }),
       switchOn: async ({ params }) => ({
         status: 200,
         body: await this.team.switchOn(actorOf(req), params.id),
+      }),
+      letIn: async ({ params }) => ({
+        status: 200,
+        body: await this.logins.letIn(actorOf(req), params.id),
       }),
       makeResetLink: async ({ params }) => ({
         status: 200,
@@ -95,7 +105,7 @@ export class TeamController {
       },
       invitations: async () => ({
         status: 200,
-        body: { items: await this.invites.list(actorOf(req)) },
+        body: await this.invites.list(actorOf(req)),
       }),
       invite: async ({ body }) => ({
         status: 200,

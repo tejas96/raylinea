@@ -3,7 +3,14 @@ import { useAccess, useWaiting } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import type { SideMenuGroup, SideMenuItem } from '@raylinea/ui';
 import { usePathname } from 'next/navigation';
-import { type MenuEntry, makeEntries, menuFoot, menuGroups, ownPages } from './entries';
+import {
+  type MenuEntry,
+  makeEntries,
+  menuFoot,
+  menuGroups,
+  ownPages,
+  settingsPages,
+} from './entries';
 
 /** `/` holds every address, and only its own page is meant. */
 const isUnder = (pathname: string, href: string) =>
@@ -62,6 +69,6 @@ export function useMenu(): Menu {
     foot: foot.map(itemOf),
     current: currentOf(pathname, inMenu),
     make: makeEntries.filter(isFor),
-    pages: [...inMenu, ...ownPages],
+    pages: [...inMenu, ...settingsPages.filter(isFor), ...ownPages],
   };
 }

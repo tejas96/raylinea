@@ -2,7 +2,7 @@
 import { useT } from '@raylinea/i18n/react';
 import { Banner, Button, CompareTable } from '@raylinea/ui';
 import { Failure } from '../Failure';
-import { useChangeWords } from '../history/change-words';
+import { useLogWords } from '../history/log-words';
 import type { Sending } from './use-sending';
 
 interface SaveFailureProps {
@@ -17,7 +17,7 @@ interface SaveFailureProps {
  */
 export function SaveFailure({ of, by = null }: SaveFailureProps) {
   const t = useT();
-  const wordsOf = useChangeWords();
+  const { changesOf: wordsOf } = useLogWords();
   const { crossed, failure, keepMine, takeTheirs } = of;
   if (crossed.length === 0) return <Failure of={failure} />;
   const lines = wordsOf(

@@ -1,91 +1,34 @@
 'use client';
 import type { LogFilter } from '@raylinea/contracts';
 import {
-  type ListState,
+  type ListControls,
   type NamedLogEntry,
   readAs,
   useExportLog,
   useLog,
 } from '@raylinea/data/react';
-import { EVENT_AREAS } from '@raylinea/domain';
+import { LOG_PAGE_SIZES } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import {
-  Button,
-  DateRangePicker,
-  DayList,
-  EmptyState,
-  FilterBar,
-  PageHead,
-  useFormat,
-  useToast,
-} from '@raylinea/ui';
+import { Button, DayList, EmptyState, PageHead, useFormat, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { saveFile } from '../../../lib/save-file';
-import {
-  useChangeWords,
-  useEventWords,
-  useFieldsNamed,
-  useMoment,
-  usePersonFilter,
-  useRecordName,
-  useRecords,
-  useRefusal,
-} from '../../shared';
+import { useLogWords, useMoment, useRecords, useRefusal } from '../../shared';
 import { LogEntryPanel } from './LogEntryPanel';
-
-interface LogState extends ListState {
-  readonly memberId: string;
-  readonly area: string;
-  readonly from: string;
-  readonly to: string;
-  readonly subjectId: string;
-}
-
-const START = { memberId: '', area: '', from: '', to: '', subjectId: '', search: '' } as const;
-
-const isDay = (text: string) => /^\d{4}-\d{2}-\d{2}$/.test(text);
-
-/** Only what is asked for: an empty value would ask for nothing. */
-function filterOf({ search = '', memberId, area, from, to, subjectId }: LogState) {
-  return {
-    ...(search === '' ? {} : { search }),
-    ...(memberId === '' ? {} : { memberId }),
-    ...(area === '' ? {} : { area }),
-    ...(subjectId === '' ? {} : { subjectId }),
-    ...(isDay(from) ? { from } : {}),
-    ...(isDay(to) ? { to } : {}),
-  };
-}
+import { LogFilters } from './LogFilters';
+import { filterOf, type LogState, logStart } from './log-state';
 
 /** Who changed what, and when: with the old value and the new one. Nobody can write in it. */
 export function LogPart() {
   const t = useT();
-  const format = useFormat();
-  const list = useRecords<LogState>(START);
-  const { page, limit } = list.state;
-  const { dayOf } = useMoment();
-  const fields = useFieldsNamed()(list.state.search ?? '');
+  const list = useRecords<LogState>(logStart);
+  const { fieldsNamed } = useLogWords();
+  const fields = fieldsNamed(list.state.search ?? '');
   const filter = {
     ...filterOf(list.state),
     ...(fields.length === 0 ? {} : { fields: fields.join(',') }),
+    ...(list.state.direction === 'asc' ? { order: 'oldest' as const } : {}),
   };
-  const log = useLog({ ...filter, page, limit });
-  const changesOf = useChangeWords();
-  const recordName = useRecordName();
-  const { sentenceOf, personOf } = useEventWords();
   const [open, setOpen] = useState<NamedLogEntry | null>(null);
-  const whatOf = (entry: NamedLogEntry): string => {
-    const what = sentenceOf(entry.type);
-    const fields = changesOf(entry.changes).map(({ field }) => field);
-    return fields.length === 0 ? what : t('log.whatOf', { what, fields: fields.join(', ') });
-  };
-  const empty = (
-    <EmptyState
-      scene="search"
-      title={t('records.noneFound')}
-      description={t('records.noneFoundWhat')}
-    />
-  );
   return (
     <div className="flex flex-col gap-(--sp-4)">
       <PageHead
@@ -94,76 +37,80 @@ export function LogPart() {
         act={<ExportLog filter={filter} />}
       />
       <LogFilters list={list} />
-      <DayList
-        label={t('settings.log')}
-        rows={readAs(log, ({ items }) => items)}
-        keyOf={({ id }) => id}
-        onOpen={setOpen}
-        lineOf={(entry) => ({
-          day: dayOf(entry.at),
-          time: format.clockAt(entry.at),
-          what: whatOf(entry),
-          record: recordName(entry.subject, entry.facts) ?? '',
-          who: personOf(entry),
-        })}
-        pager={
-          log.kind === 'ready'
-            ? { page, limit, totalCount: log.value.totalCount, onPage: list.goTo }
-            : undefined
-        }
-        empty={empty}
-      />
+      <LogLines {...{ list, filter }} onOpen={setOpen} />
       <LogEntryPanel entry={open} onClose={() => setOpen(null)} />
     </div>
   );
 }
 
-function LogFilters({ list }: { list: ReturnType<typeof useRecords<LogState>> }) {
+interface LogLinesProps {
+  readonly list: ListControls<LogState>;
+  readonly filter: LogFilter;
+  readonly onOpen: (entry: NamedLogEntry) => void;
+}
+
+function LogLines({ list, filter, onOpen }: LogLinesProps) {
   const t = useT();
-  const { memberId, area, from, to, search = '' } = list.state;
-  const person = usePersonFilter({
-    label: t('log.who'),
-    any: t('log.anybody'),
-    chosen: memberId,
-    onChange: (id) => list.set({ memberId: id ?? '' }),
-  });
-  const areas = EVENT_AREAS.map((name) => ({ name, word: areaWord(name) })).flatMap(
-    ({ name, word }) => (word === null ? [] : [{ value: name, label: t(`eventArea.${word}`) }]),
-  );
+  const format = useFormat();
+  const { dayOf } = useMoment();
+  const { page, limit } = list.state;
+  const log = useLog({ ...filter, page, limit });
+  const { lineOf, recordOf, personOf, roleOf, kindOf } = useLogWords();
+  const isOldestFirst = list.state.direction === 'asc';
   return (
-    <FilterBar
+    <DayList
       label={t('settings.log')}
-      search={{ value: search, onChange: list.search, placeholder: t('log.search') }}
-      onClear={list.clear}
-      filters={[
-        person,
-        {
-          key: 'area',
-          label: t('log.area'),
-          any: t('log.anyArea'),
-          chosen: area === '' ? null : area,
-          onChange: (next) => list.set({ area: next ?? '' }),
-          options: areas,
-        },
-      ]}
-      other={{
-        isAsked: isDay(from) || isDay(to),
-        field: (
-          <DateRangePicker
-            inBar
-            label={t('log.days')}
-            value={isDay(from) && isDay(to) ? { from, to } : null}
-            onChange={(range) => list.set({ from: range?.from ?? '', to: range?.to ?? '' })}
-            presets={[{ key: 'any', label: t('log.anyDay'), range: null }]}
-          />
-        ),
+      heads={{
+        time: t('log.when'),
+        what: t('log.what'),
+        who: t('log.who'),
+        kind: t('log.action'),
+        from: t('log.address'),
       }}
+      order={{
+        isOldestFirst,
+        turn: isOldestFirst ? t('log.newestFirst') : t('log.oldestFirst'),
+        onTurn: () => list.set({ direction: isOldestFirst ? 'desc' : 'asc' }),
+      }}
+      rows={readAs(log, ({ items }) => items)}
+      keyOf={({ id }) => id}
+      onOpen={onOpen}
+      lineOf={(entry) => {
+        const { action, area } = kindOf(entry.type);
+        const { role } = entry.actor;
+        return {
+          day: dayOf(entry.at),
+          time: format.clockAt(entry.at),
+          what: { main: lineOf(entry), more: recordOf(entry) },
+          who: { main: personOf(entry), more: role === null ? null : roleOf(role) },
+          kind: { main: action ?? '', more: area },
+          from: entry.address ?? '',
+        };
+      }}
+      pager={
+        log.kind === 'ready'
+          ? {
+              ...{ page, limit, totalCount: log.value.totalCount, onPage: list.goTo },
+              sizes: LOG_PAGE_SIZES,
+              onLimit: (next) => list.set({ limit: next }),
+            }
+          : undefined
+      }
+      empty={
+        <EmptyState
+          scene="search"
+          title={t('records.noneFound')}
+          description={t('records.noneFoundWhat')}
+          action={
+            <Button variant="secondary" onClick={list.clear}>
+              {t('records.clear')}
+            </Button>
+          }
+        />
+      }
     />
   );
 }
-
-const WORDS = ['auth', 'company', 'file', 'log', 'role', 'task', 'team'] as const;
-const areaWord = (name: string) => WORDS.find((each) => each === name) ?? null;
 
 /** The same lines as a file for a table: with the filters that are on. */
 function ExportLog({ filter }: { filter: LogFilter }) {

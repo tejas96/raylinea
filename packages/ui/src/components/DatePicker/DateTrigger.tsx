@@ -22,6 +22,7 @@ export function DateTrigger(props: DateTriggerProps) {
   const { id, shown, placeholder, labelled, noted, open, wrong, disabled } = props;
   return (
     <PopoverTrigger
+      id={id}
       className={cn(
         'flex min-h-control w-full cursor-pointer items-center justify-between gap-3 px-3 text-start text-field text-foreground tabular-nums off:cursor-not-allowed',
         shown === null && 'not-off:text-placeholder',

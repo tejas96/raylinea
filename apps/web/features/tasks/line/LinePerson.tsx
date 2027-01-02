@@ -1,15 +1,17 @@
 'use client';
+import { readAs, useColleagues, useKnownMe } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
-import { Chip, Dialog, Text } from '@raylinea/ui';
+import { Chip, ChipMenu, Text } from '@raylinea/ui';
 import { useState } from 'react';
-import { PersonPick } from '../person/PersonPick';
 import type { TypedLine } from './use-typed-task';
 
-/** Whose it will be. Who may not give work to others reads that it is their own. */
+/** Whose it will be: one press shows the people. Who may not give work to others reads that it is their own. */
 export function LinePerson({ typed }: { typed: TypedLine }) {
   const t = useT();
-  const [isAsking, setAsking] = useState(false);
+  const me = useKnownMe()?.member?.id;
+  const [search, setSearch] = useState('');
   const { person, setPerson, mayGive } = typed;
+  const people = useColleagues(search, 'task', { enabled: mayGive && person === null });
   if (!mayGive) return <Text color="secondary">{t('task.onlyForYou')}</Text>;
   if (person !== null) {
     return (
@@ -19,20 +21,17 @@ export function LinePerson({ typed }: { typed: TypedLine }) {
     );
   }
   return (
-    <>
-      <Chip glyph="user" onClick={() => setAsking(true)}>
-        {t('task.forMe')}
-      </Chip>
-      <Dialog open={isAsking} onClose={() => setAsking(false)} title={t('task.forWhom')}>
-        <PersonPick
-          label={t('field.assignee')}
-          value={null}
-          onChange={(next) => {
-            setPerson(next);
-            setAsking(false);
-          }}
-        />
-      </Dialog>
-    </>
+    <ChipMenu
+      glyph="user"
+      label={t('task.forWhom')}
+      finds={{ onQuery: setSearch, placeholder: t('task.whoPlaceholder') }}
+      options={readAs(people, (all) =>
+        all.filter(({ id }) => id !== me).map(({ id, name }) => ({ value: id, label: name })),
+      )}
+      none={t('team.none')}
+      onPick={({ value, label }) => setPerson({ value, label })}
+    >
+      {t('task.forMe')}
+    </ChipMenu>
   );
 }

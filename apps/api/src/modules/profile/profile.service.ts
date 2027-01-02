@@ -9,7 +9,12 @@ import { unlessTaken } from '../../common/db/duplicate';
 import { ContractException } from '../../common/errors/contract-exception';
 import { refuse, refuseConflict } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
-import { AccountsAdminRepository, PasswordsService, type Person } from '../auth/auth.public';
+import {
+  AccountsAdminRepository,
+  PasswordsService,
+  type Person,
+  SessionsService,
+} from '../auth/auth.public';
 import { FileService, hangFile } from '../file/file.public';
 import { ProfileAdminRepository } from './profile.admin.repository';
 import { changeOwn, lockOwn } from './profile.repository';
@@ -22,6 +27,7 @@ export class ProfileService implements OnModuleInit {
     @Inject(AccountsAdminRepository) private readonly accounts: AccountsAdminRepository,
     @Inject(ProfileAdminRepository) private readonly profiles: ProfileAdminRepository,
     @Inject(PasswordsService) private readonly passwords: PasswordsService,
+    @Inject(SessionsService) private readonly opener: SessionsService,
     @Inject(FileService) private readonly files: FileService,
     @Inject(CompanyDb) private readonly db: CompanyDb,
     @Inject(ClockJobs) private readonly clock: ClockJobs,
@@ -32,13 +38,8 @@ export class ProfileService implements OnModuleInit {
     this.clock.register({
       name: 'profile.erase',
       every: 'hour',
-      sweep: async (now) => {
-        for (const personId of await this.profiles.dueForDeletion(now)) {
-          for (const { companyId, photoFileId } of await this.profiles.erase(personId, now)) {
-            await this.files.remove(companyId, photoFileId);
-          }
-        }
-      },
+      sweep: (now) => this.erase(now),
+      sweepOne: (now, companyId) => this.erase(now, companyId),
     });
     this.clock.register({
       name: 'profile.clearSessions',
@@ -48,6 +49,14 @@ export class ProfileService implements OnModuleInit {
         await this.tries.clear();
       },
     });
+  }
+
+  private async erase(now: Date, only?: string): Promise<void> {
+    for (const personId of await this.profiles.dueForDeletion(now, only)) {
+      for (const { companyId, photoFileId } of await this.profiles.erase(personId, now)) {
+        await this.files.remove(companyId, photoFileId);
+      }
+    }
   }
 
   async change(signedIn: SignedIn, sent: ProfileChange): Promise<void> {
@@ -137,13 +146,20 @@ export class ProfileService implements OnModuleInit {
         company: owned.name,
       });
     }
-    const deleteAfter = person.deleteAfter ?? new Date(Date.now() + DELETION_WAIT_MS);
-    await this.accounts.change(person.id, { deleteAfter });
-    return { deletesAt: deleteAfter.toISOString() };
+    // Asked twice, it still ends on the day that the first time said.
+    if (person.deleteAfter !== null) return { deletesAt: person.deleteAfter.toISOString() };
+    const deletesAt = new Date(Date.now() + DELETION_WAIT_MS).toISOString();
+    await this.accounts.change(person.id, { deleteAfter: new Date(deletesAt) });
+    const day = deletesAt.slice(0, 'yyyy-mm-dd'.length);
+    await this.opener.noteInEach(person.id, 'auth.deletionAsked', signedIn.trace, { day });
+    return { deletesAt };
   }
 
-  async cancelDeletion({ personId }: SignedIn): Promise<void> {
-    await this.accounts.change(personId, { deleteAfter: null });
+  async cancelDeletion(signedIn: SignedIn): Promise<void> {
+    const person = await this.personOf(signedIn);
+    if (person.deleteAfter === null) return;
+    await this.accounts.change(person.id, { deleteAfter: null });
+    await this.opener.noteInEach(person.id, 'auth.deletionCancelled', signedIn.trace);
   }
 
   private async personOf({ personId }: SignedIn): Promise<Person> {

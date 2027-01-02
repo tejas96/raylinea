@@ -47,6 +47,7 @@ export function MePage({ part }: { part: MePart }) {
     <Page
       title={part === 'you' ? t('shell.profile') : here}
       above={part === 'you' ? undefined : [{ label: t('shell.profile'), href: '/me' }]}
+      isForm
     >
       <PartsPage
         label={t('me.parts')}

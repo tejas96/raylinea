@@ -1,6 +1,7 @@
 'use client';
 import type { Found } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
+import { companyReads } from '../cache/keys';
 import { useCompanyRead } from './company-read';
 import { useRepositories } from './context';
 import { useSettled } from './settled';
@@ -9,7 +10,7 @@ import { useSettled } from './settled';
 export function useSearch(typed: string): Read<readonly Found[]> {
   const { search } = useRepositories();
   const text = useSettled(typed.trim());
-  return useCompanyRead(['search', text], (signal) => search.find(text, signal), {
+  return useCompanyRead(companyReads.found(text), (signal) => search.find(text, signal), {
     enabled: text !== '',
     isEmpty: (found) => found.length === 0,
   });

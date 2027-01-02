@@ -8,11 +8,12 @@ interface StepFace {
   /** What to do, and what it is good for. */
   readonly sentence: (t: Translate) => TranslatedText;
   readonly act: (t: Translate) => TranslatedText;
-  /** Where it is done; `corner` opens the to-dos over this page. */
+  /** Where it is done: a page, or what opens over this one (`useStepAct`). */
   readonly at: string;
 }
 
 export const CORNER = 'corner';
+export const INVITE = 'invite';
 
 /**
  * **The first days, a step to a part of the product.** A later part adds its name to `HOME_STEPS`, its
@@ -35,7 +36,7 @@ export const stepFaces: Readonly<Record<HomeStep, StepFace>> = {
     label: (t) => t('home.step.team'),
     sentence: (t) => t('home.step.teamDo'),
     act: (t) => t('home.step.teamAct'),
-    at: '/settings/team/invite',
+    at: INVITE,
   },
   'task.first': {
     label: (t) => t('home.step.task'),

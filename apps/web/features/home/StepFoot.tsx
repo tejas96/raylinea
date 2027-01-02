@@ -4,9 +4,10 @@ import { useHome } from '@raylinea/data/react';
 import type { HomeStep } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { Button, Text, TextLink } from '@raylinea/ui';
-import { useCorner, useGo } from '../shared';
-import { CORNER, stepFaces } from './steps';
+import { useGo } from '../shared';
+import { stepFaces } from './steps';
 import { useFirstDays } from './use-first-days';
+import { useStepAct } from './use-step-act';
 
 /** On the page where a step of the first days is done: the way back, and then the way on. */
 export function StepFoot({ step }: { step: HomeStep }) {
@@ -17,7 +18,7 @@ export function StepFoot({ step }: { step: HomeStep }) {
 function Foot({ steps, step }: { steps: Home['steps']; step: HomeStep }) {
   const t = useT();
   const go = useGo();
-  const corner = useCorner();
+  const openStep = useStepAct();
   const { shown, state } = useFirstDays(steps);
   const here = shown.find(({ name }) => name === step);
   if (state === 'over' || here === undefined) return null;
@@ -40,11 +41,7 @@ function Foot({ steps, step }: { steps: Home['steps']; step: HomeStep }) {
           ? t('home.step.last', { done })
           : t('home.step.next', { done, next: face.label(t) })}
       </Text>
-      <Button
-        size="sm"
-        variant="secondary"
-        onClick={() => (face?.at === CORNER ? corner.open() : go(face?.at ?? '/'))}
-      >
+      <Button size="sm" variant="secondary" onClick={() => openStep(face?.at ?? '/')}>
         {face === undefined ? t('home.step.toHome') : face.act(t)}
       </Button>
     </div>

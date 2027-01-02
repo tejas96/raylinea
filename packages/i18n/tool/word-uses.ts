@@ -8,7 +8,16 @@ const REPO = join(__dirname, '..', '..', '..');
 export function unusedIn(names: readonly string[]): string[] {
   const listed = execFileSync(
     'git',
-    ['ls-files', '--cached', '--others', '--exclude-standard', '--', 'apps', 'packages/ui/src'],
+    [
+      'ls-files',
+      '--cached',
+      '--others',
+      '--exclude-standard',
+      '--',
+      'apps',
+      'packages/ui/src',
+      'packages/i18n/src',
+    ],
     { cwd: REPO, encoding: 'utf8' },
   );
   const sources = listed

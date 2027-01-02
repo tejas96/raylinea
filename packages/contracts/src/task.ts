@@ -96,10 +96,18 @@ const refusedTask = refusal(
   IDEMPOTENCY_KEY_REUSED,
 );
 
+const taskPersonSchema = z.object({
+  member: memberFaceSchema,
+  late: z.number().int(),
+  today: z.number().int(),
+});
+export type TaskPerson = z.infer<typeof taskPersonSchema>;
+
 const countsSchema = z.object({
   late: z.number().int(),
   today: z.number().int(),
   tomorrow: z.number().int(),
+  soon: z.number().int(),
   later: z.number().int(),
   noDate: z.number().int(),
   done: z.number().int(),
@@ -131,15 +139,7 @@ export const taskRoutes = c.router(
       path: '/people',
       summary: 'Who of the team has something late or due today, the most first',
       responses: {
-        200: z.object({
-          items: z.array(
-            z.object({
-              member: memberFaceSchema,
-              late: z.number().int(),
-              today: z.number().int(),
-            }),
-          ),
-        }),
+        200: z.object({ items: z.array(taskPersonSchema) }),
         ...signedInRefusals,
       },
     },

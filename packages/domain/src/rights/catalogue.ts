@@ -1,3 +1,4 @@
+import type { Page } from './pages';
 import type { RolePreset } from './roles';
 
 /** The groups the rights page shows, in its order. */
@@ -76,7 +77,7 @@ export const RIGHTS = {
   'monitoring.manage': { group: 'work', start: ['projectManager'] },
 
   'task.use': { group: 'tasks', start: ['sales', ...STAFF_BUT_FIELD, 'fieldTechnician'] },
-  'task.give': { group: 'tasks', start: ['sales', ...STAFF_BUT_FIELD], needs: ['task.use'] },
+  'task.give': { group: 'tasks', start: ['projectManager'], needs: ['task.use'] },
   'task.seeTeam': { group: 'tasks', start: [], needs: ['task.use'] },
   'task.manage': { group: 'tasks', start: [], needs: ['task.use', 'task.seeTeam'] },
   'automation.see': { group: 'tasks', start: [] },
@@ -124,6 +125,79 @@ export function rightGroupOf(right: Right): RightGroup {
 
 export function needsOf(right: Right): readonly Right[] {
   return (LINES[right].needs ?? []).filter(isRight);
+}
+
+/** The page a right is used on, where it has one only: with the page hidden it does nothing. */
+const PAGE_OF: Readonly<Partial<Record<Right, Page>>> = {
+  'lead.seeAll': 'leads',
+  'lead.assign': 'leads',
+  'lead.import': 'leads',
+  'lead.export': 'leads',
+  'lead.delete': 'leads',
+  'lead.editBoards': 'leads',
+  'proposal.delete': 'proposals',
+  'design.unlock': 'designs',
+  'payment.record': 'payments',
+  'payment.delete': 'payments',
+  'expense.office': 'officeExpenses',
+  'invoice.draft': 'invoices',
+  'invoice.issue': 'invoices',
+  'partner.pay': 'partners',
+  'books.keep': 'books',
+  'project.create': 'projects',
+  'project.moveBack': 'projects',
+  'project.editBoards': 'projects',
+  'monitoring.manage': 'monitoring',
+  'task.use': 'tasks',
+  'task.give': 'tasks',
+  'task.seeTeam': 'tasks',
+  'task.manage': 'tasks',
+  'automation.see': 'automations',
+  'automation.switch': 'automations',
+  'automation.edit': 'automations',
+};
+
+export function pageOf(right: Right): Page | null {
+  return PAGE_OF[right] ?? null;
+}
+
+/** What speaks for the company, opens its doors or shows what people earn. */
+const COMPANY_KEYS = [
+  'team.manage',
+  'role.manage',
+  'company.edit',
+  'company.numbers',
+  'log.see',
+  'person.actAs',
+  'salary.see',
+  'payroll.run',
+  'payroll.approve',
+] as const satisfies readonly Right[];
+
+/** What a crew never does, for they work from the roof with the phone that lies in the van. */
+const OFFICE_ONLY = [
+  ...COMPANY_KEYS,
+  'lead.export',
+  'lead.import',
+  'books.keep',
+  'books.see',
+  'partner.pay',
+] as const satisfies readonly Right[];
+
+/**
+ * The rights that a role never holds, by the ready role it came from: a role with one of them starts from
+ * another ready role, so a small tick cannot make a seller the keeper of the company.
+ */
+const LOCKED: Readonly<Partial<Record<RolePreset, readonly Right[]>>> = {
+  sales: ['person.actAs', 'salary.see', 'payroll.run', 'payroll.approve'],
+  designer: ['person.actAs', 'salary.see', 'payroll.run', 'payroll.approve'],
+  fieldTechnician: OFFICE_ONLY,
+  accounts: ['person.actAs'],
+};
+
+/** Why a right cannot be ticked in a role; `null` where it can. */
+export function lockOf(right: Right, preset: RolePreset): 'byRole' | null {
+  return (LOCKED[preset] ?? []).includes(right) ? 'byRole' : null;
 }
 
 /** What a ready role may do on the first day, and after a reset. */

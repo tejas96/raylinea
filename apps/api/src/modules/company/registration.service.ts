@@ -61,7 +61,7 @@ export class RegistrationService implements OnModuleInit {
       name: 'company.registrationEnds',
       every: 'day',
       due: (now) => this.companies.withEndingRegistration(lastDayToTell(now)),
-      run: (companyId, now) => this.tell(companyId, lastDayToTell(now)),
+      run: (companyId, now) => this.tell(companyId, now),
     });
     this.notices.register({
       name: 'company.registrationEnding',
@@ -147,10 +147,11 @@ export class RegistrationService implements OnModuleInit {
   }
 
   /** One line for each, weeks before its last day; a renewed one is told of again. */
-  private async tell(companyId: string, upTo: string): Promise<void> {
+  private async tell(companyId: string, now: Date): Promise<void> {
+    const upTo = lastDayToTell(now);
     await this.db.write(companyId, async (tx) => {
       const { brandName, timeZone } = await readProfile(tx, companyId);
-      const today = dayAt({ timeZone }, Date.now());
+      const today = dayAt({ timeZone }, now);
       for (const { type, number, region, validUntil } of await takeEnding(tx, companyId, upTo)) {
         if (validUntil === null || validUntil < today) continue;
         await recordEvent(tx, systemActor(companyId), {

@@ -25,6 +25,7 @@ export function createDataLayer(config: DataLayerConfig): DataLayer {
   const seat: ShownSeat = {
     memberId: () => shown.memberId(),
     onMoved: (isWrite) => shown.onMoved(isWrite),
+    onRights: (mark) => shown.onRights(mark),
   };
   return {
     repositories: createRepositoryRegistry({ ...config, seat }),

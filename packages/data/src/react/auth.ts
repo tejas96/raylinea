@@ -3,11 +3,11 @@ import type { Device, SignInHelp } from '@raylinea/contracts';
 import { type DeviceName, deviceNameOf, mailMeant, mapRead, type Read } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import type { AuthRepository } from '../auth/repository';
-import { queryKeys } from '../cache/keys';
+import { ownReads, pageReads } from '../cache/keys';
 import { type ActionOptions, useAction } from './action';
 import { useRepositories, useWindowSeat } from './context';
 import { isLinkOver } from './link';
-import { readOf } from './read';
+import { keptUnder, readOf } from './read';
 import { useKnownMe } from './seat';
 import { useEntry, useWrite } from './write';
 
@@ -61,9 +61,7 @@ export function useSwitchCompany() {
 /** What this installation can do for who cannot sign in: whether a mail goes out, and where to write. */
 export function useSignInHelp(): Read<SignInHelp> {
   const { auth } = useRepositories();
-  return readOf(
-    useQuery({ queryKey: queryKeys.signInHelp(), queryFn: ({ signal }) => auth.help(signal) }),
-  );
+  return readOf(useQuery(keptUnder(pageReads.signInHelp(), auth.help)));
 }
 
 /** The address that was most likely meant by one with a slip of the finger in it, or `null`. */
@@ -79,17 +77,16 @@ export function useForgot() {
 /** Whether the link of a mail still works, before anybody types a new password. */
 export function useResetLink(token: string): Read<boolean> {
   const { auth } = useRepositories();
-  const query = useQuery({
-    queryKey: ['link', 'reset', token],
-    queryFn: async () => {
+  const query = useQuery(
+    keptUnder(pageReads.resetLink(token), async () => {
       try {
         return await auth.isResetOpen(token);
       } catch (error) {
         if (isLinkOver(error)) return false;
         throw error;
       }
-    },
-  });
+    }),
+  );
   return readOf(query);
 }
 
@@ -109,8 +106,7 @@ export function useDevices(): Read<readonly NamedDevice[]> {
   const { auth } = useRepositories();
   const personId = useKnownMe()?.person.id;
   const query = useQuery({
-    queryKey: queryKeys.own(personId ?? '', 'device'),
-    queryFn: ({ signal }) => auth.devices(signal),
+    ...keptUnder(ownReads.ownDevices(personId ?? ''), auth.devices),
     enabled: personId !== undefined,
   });
   return mapRead(readOf(query), (devices) => devices.map(named));

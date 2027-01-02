@@ -11,6 +11,8 @@ import { recordPlaces, useMoment } from '../../shared';
 export interface SearchAct {
   readonly key: string;
   readonly label: TranslatedText;
+  /** What else people call it, with a `|` between the words. */
+  readonly finds?: string;
   readonly glyph: ShellGlyphName;
   readonly act: () => void;
   /** It only opens a page, which the search lists among the pages already. */
@@ -30,8 +32,16 @@ const bare = (text: string) =>
     .toLowerCase()
     .trim();
 
-const fitting = (typed: string, all: readonly SearchAct[]) =>
-  all.filter(({ label }) => bare(label).includes(bare(typed)));
+/** By its name, or by other words for it: each typed word begins one of them, so "bank acc" finds the account. */
+const fitting = (typed: string, all: readonly SearchAct[]) => {
+  const asked = bare(typed);
+  const parts = asked.split(/\s+/u);
+  return all.filter(({ label, finds = '' }) => {
+    if (bare(label).includes(asked)) return true;
+    const words = bare(`${label} ${finds}`).split(/[\s,]+/u);
+    return parts.every((part) => words.some((word) => word.startsWith(part)));
+  });
+};
 
 const groupOf = (key: string, label: TranslatedText, items: SearchHitGroup['items']) =>
   items.length === 0 ? [] : [{ key, label, items }];

@@ -1293,6 +1293,34 @@
                         ]
                       }
                     },
+                    "closedPlaces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "ended",
+                              "waits",
+                              "waitsOwner"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "why"
+                        ]
+                      }
+                    },
                     "member": {
                       "type": "object",
                       "properties": {
@@ -1439,6 +1467,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -1450,6 +1479,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -1465,6 +1495,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -1476,6 +1507,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -1491,6 +1523,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -1502,6 +1535,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -1609,6 +1643,22 @@
                       ],
                       "nullable": true
                     },
+                    "rightsMark": {
+                      "type": "string"
+                    },
+                    "actingEnded": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "actingName": {
                       "type": "string",
                       "nullable": true
@@ -1654,8 +1704,11 @@
                     "person",
                     "mustChoosePassword",
                     "companies",
+                    "closedPlaces",
                     "member",
                     "company",
+                    "rightsMark",
+                    "actingEnded",
                     "actingName",
                     "looking",
                     "services"
@@ -2190,6 +2243,34 @@
                                 ]
                               }
                             },
+                            "closedPlaces": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "why": {
+                                    "type": "string",
+                                    "x-extensible-enum": [
+                                      "ended",
+                                      "waits",
+                                      "waitsOwner"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "why"
+                                ]
+                              }
+                            },
                             "member": {
                               "type": "object",
                               "properties": {
@@ -2336,6 +2417,7 @@
                                     "x-extensible-enum": [
                                       "task.given",
                                       "task.due",
+                                      "task.givenDue",
                                       "task.teamDue",
                                       "task.done",
                                       "task.commented",
@@ -2347,6 +2429,7 @@
                                       "team.joined",
                                       "team.inviteExpired",
                                       "team.roleGiven",
+                                      "team.placeClosed",
                                       "auth.passwordForgotten",
                                       "company.accountChanged",
                                       "company.registrationEnding",
@@ -2362,6 +2445,7 @@
                                     "x-extensible-enum": [
                                       "task.given",
                                       "task.due",
+                                      "task.givenDue",
                                       "task.teamDue",
                                       "task.done",
                                       "task.commented",
@@ -2373,6 +2457,7 @@
                                       "team.joined",
                                       "team.inviteExpired",
                                       "team.roleGiven",
+                                      "team.placeClosed",
                                       "auth.passwordForgotten",
                                       "company.accountChanged",
                                       "company.registrationEnding",
@@ -2388,6 +2473,7 @@
                                     "x-extensible-enum": [
                                       "task.given",
                                       "task.due",
+                                      "task.givenDue",
                                       "task.teamDue",
                                       "task.done",
                                       "task.commented",
@@ -2399,6 +2485,7 @@
                                       "team.joined",
                                       "team.inviteExpired",
                                       "team.roleGiven",
+                                      "team.placeClosed",
                                       "auth.passwordForgotten",
                                       "company.accountChanged",
                                       "company.registrationEnding",
@@ -2506,6 +2593,22 @@
                               ],
                               "nullable": true
                             },
+                            "rightsMark": {
+                              "type": "string"
+                            },
+                            "actingEnded": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "name"
+                              ],
+                              "nullable": true
+                            },
                             "actingName": {
                               "type": "string",
                               "nullable": true
@@ -2551,8 +2654,11 @@
                             "person",
                             "mustChoosePassword",
                             "companies",
+                            "closedPlaces",
                             "member",
                             "company",
+                            "rightsMark",
+                            "actingEnded",
                             "actingName",
                             "looking",
                             "services"
@@ -2589,6 +2695,10 @@
                                 "type": "string",
                                 "nullable": true
                               },
+                              "region": {
+                                "type": "string",
+                                "nullable": true
+                              },
                               "signedInAt": {
                                 "type": "string",
                                 "format": "date-time"
@@ -2605,6 +2715,7 @@
                               "id",
                               "device",
                               "address",
+                              "region",
                               "signedInAt",
                               "lastSeenAt",
                               "isThis"
@@ -3171,6 +3282,34 @@
                             ]
                           }
                         },
+                        "closedPlaces": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "why": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "ended",
+                                  "waits",
+                                  "waitsOwner"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "why"
+                            ]
+                          }
+                        },
                         "member": {
                           "type": "object",
                           "properties": {
@@ -3317,6 +3456,7 @@
                                 "x-extensible-enum": [
                                   "task.given",
                                   "task.due",
+                                  "task.givenDue",
                                   "task.teamDue",
                                   "task.done",
                                   "task.commented",
@@ -3328,6 +3468,7 @@
                                   "team.joined",
                                   "team.inviteExpired",
                                   "team.roleGiven",
+                                  "team.placeClosed",
                                   "auth.passwordForgotten",
                                   "company.accountChanged",
                                   "company.registrationEnding",
@@ -3343,6 +3484,7 @@
                                 "x-extensible-enum": [
                                   "task.given",
                                   "task.due",
+                                  "task.givenDue",
                                   "task.teamDue",
                                   "task.done",
                                   "task.commented",
@@ -3354,6 +3496,7 @@
                                   "team.joined",
                                   "team.inviteExpired",
                                   "team.roleGiven",
+                                  "team.placeClosed",
                                   "auth.passwordForgotten",
                                   "company.accountChanged",
                                   "company.registrationEnding",
@@ -3369,6 +3512,7 @@
                                 "x-extensible-enum": [
                                   "task.given",
                                   "task.due",
+                                  "task.givenDue",
                                   "task.teamDue",
                                   "task.done",
                                   "task.commented",
@@ -3380,6 +3524,7 @@
                                   "team.joined",
                                   "team.inviteExpired",
                                   "team.roleGiven",
+                                  "team.placeClosed",
                                   "auth.passwordForgotten",
                                   "company.accountChanged",
                                   "company.registrationEnding",
@@ -3487,6 +3632,22 @@
                           ],
                           "nullable": true
                         },
+                        "rightsMark": {
+                          "type": "string"
+                        },
+                        "actingEnded": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ],
+                          "nullable": true
+                        },
                         "actingName": {
                           "type": "string",
                           "nullable": true
@@ -3532,8 +3693,11 @@
                         "person",
                         "mustChoosePassword",
                         "companies",
+                        "closedPlaces",
                         "member",
                         "company",
+                        "rightsMark",
+                        "actingEnded",
                         "actingName",
                         "looking",
                         "services"
@@ -4494,6 +4658,10 @@
                             "type": "string",
                             "nullable": true
                           },
+                          "region": {
+                            "type": "string",
+                            "nullable": true
+                          },
                           "signedInAt": {
                             "type": "string",
                             "format": "date-time"
@@ -4510,6 +4678,7 @@
                           "id",
                           "device",
                           "address",
+                          "region",
                           "signedInAt",
                           "lastSeenAt",
                           "isThis"
@@ -5453,6 +5622,34 @@
                         ]
                       }
                     },
+                    "closedPlaces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "ended",
+                              "waits",
+                              "waitsOwner"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "why"
+                        ]
+                      }
+                    },
                     "member": {
                       "type": "object",
                       "properties": {
@@ -5599,6 +5796,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -5610,6 +5808,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -5625,6 +5824,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -5636,6 +5836,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -5651,6 +5852,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -5662,6 +5864,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -5769,6 +5972,22 @@
                       ],
                       "nullable": true
                     },
+                    "rightsMark": {
+                      "type": "string"
+                    },
+                    "actingEnded": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "actingName": {
                       "type": "string",
                       "nullable": true
@@ -5814,8 +6033,11 @@
                     "person",
                     "mustChoosePassword",
                     "companies",
+                    "closedPlaces",
                     "member",
                     "company",
+                    "rightsMark",
+                    "actingEnded",
                     "actingName",
                     "looking",
                     "services"
@@ -7421,6 +7643,34 @@
                         ]
                       }
                     },
+                    "closedPlaces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "ended",
+                              "waits",
+                              "waitsOwner"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "why"
+                        ]
+                      }
+                    },
                     "member": {
                       "type": "object",
                       "properties": {
@@ -7567,6 +7817,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -7578,6 +7829,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -7593,6 +7845,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -7604,6 +7857,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -7619,6 +7873,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -7630,6 +7885,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -7737,6 +7993,22 @@
                       ],
                       "nullable": true
                     },
+                    "rightsMark": {
+                      "type": "string"
+                    },
+                    "actingEnded": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "actingName": {
                       "type": "string",
                       "nullable": true
@@ -7782,8 +8054,11 @@
                     "person",
                     "mustChoosePassword",
                     "companies",
+                    "closedPlaces",
                     "member",
                     "company",
+                    "rightsMark",
+                    "actingEnded",
                     "actingName",
                     "looking",
                     "services"
@@ -8805,6 +9080,34 @@
                         ]
                       }
                     },
+                    "closedPlaces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "ended",
+                              "waits",
+                              "waitsOwner"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "why"
+                        ]
+                      }
+                    },
                     "member": {
                       "type": "object",
                       "properties": {
@@ -8951,6 +9254,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -8962,6 +9266,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -8977,6 +9282,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -8988,6 +9294,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -9003,6 +9310,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -9014,6 +9322,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -9121,6 +9430,22 @@
                       ],
                       "nullable": true
                     },
+                    "rightsMark": {
+                      "type": "string"
+                    },
+                    "actingEnded": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "actingName": {
                       "type": "string",
                       "nullable": true
@@ -9166,8 +9491,11 @@
                     "person",
                     "mustChoosePassword",
                     "companies",
+                    "closedPlaces",
                     "member",
                     "company",
+                    "rightsMark",
+                    "actingEnded",
                     "actingName",
                     "looking",
                     "services"
@@ -9788,6 +10116,34 @@
                         ]
                       }
                     },
+                    "closedPlaces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "ended",
+                              "waits",
+                              "waitsOwner"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "why"
+                        ]
+                      }
+                    },
                     "member": {
                       "type": "object",
                       "properties": {
@@ -9934,6 +10290,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -9945,6 +10302,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -9960,6 +10318,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -9971,6 +10330,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -9986,6 +10346,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -9997,6 +10358,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -10104,6 +10466,22 @@
                       ],
                       "nullable": true
                     },
+                    "rightsMark": {
+                      "type": "string"
+                    },
+                    "actingEnded": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "actingName": {
                       "type": "string",
                       "nullable": true
@@ -10149,8 +10527,11 @@
                     "person",
                     "mustChoosePassword",
                     "companies",
+                    "closedPlaces",
                     "member",
                     "company",
+                    "rightsMark",
+                    "actingEnded",
                     "actingName",
                     "looking",
                     "services"
@@ -10664,6 +11045,34 @@
                         ]
                       }
                     },
+                    "closedPlaces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "ended",
+                              "waits",
+                              "waitsOwner"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "why"
+                        ]
+                      }
+                    },
                     "member": {
                       "type": "object",
                       "properties": {
@@ -10810,6 +11219,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -10821,6 +11231,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -10836,6 +11247,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -10847,6 +11259,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -10862,6 +11275,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -10873,6 +11287,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -10980,6 +11395,22 @@
                       ],
                       "nullable": true
                     },
+                    "rightsMark": {
+                      "type": "string"
+                    },
+                    "actingEnded": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "actingName": {
                       "type": "string",
                       "nullable": true
@@ -11025,8 +11456,11 @@
                     "person",
                     "mustChoosePassword",
                     "companies",
+                    "closedPlaces",
                     "member",
                     "company",
+                    "rightsMark",
+                    "actingEnded",
                     "actingName",
                     "looking",
                     "services"
@@ -11678,6 +12112,34 @@
                         ]
                       }
                     },
+                    "closedPlaces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "ended",
+                              "waits",
+                              "waitsOwner"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "why"
+                        ]
+                      }
+                    },
                     "member": {
                       "type": "object",
                       "properties": {
@@ -11824,6 +12286,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -11835,6 +12298,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -11850,6 +12314,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -11861,6 +12326,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -11876,6 +12342,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -11887,6 +12354,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -11994,6 +12462,22 @@
                       ],
                       "nullable": true
                     },
+                    "rightsMark": {
+                      "type": "string"
+                    },
+                    "actingEnded": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "actingName": {
                       "type": "string",
                       "nullable": true
@@ -12039,8 +12523,11 @@
                     "person",
                     "mustChoosePassword",
                     "companies",
+                    "closedPlaces",
                     "member",
                     "company",
+                    "rightsMark",
+                    "actingEnded",
                     "actingName",
                     "looking",
                     "services"
@@ -13600,7 +14087,8 @@
                           "type": "string",
                           "x-extensible-enum": [
                             "FILE_UNUSABLE",
-                            "NUMBERS_DIFFER"
+                            "NUMBERS_DIFFER",
+                            "OWNER_ONLY"
                           ]
                         },
                         "message": {
@@ -20375,6 +20863,24 @@
                 "task"
               ]
             }
+          },
+          {
+            "name": "may",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "actAs"
+              ]
+            }
+          },
+          {
+            "name": "roleIds",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f-]{36}(,[0-9a-f-]{36}){0,49}$"
+            }
           }
         ],
         "responses": {
@@ -20450,6 +20956,11 @@
                           "isOn": {
                             "type": "boolean"
                           },
+                          "waitsSince": {
+                            "type": "string",
+                            "format": "date-time",
+                            "nullable": true
+                          },
                           "joinedAt": {
                             "type": "string",
                             "format": "date-time"
@@ -20473,11 +20984,15 @@
                               },
                               "actAs": {
                                 "type": "boolean"
+                              },
+                              "letIn": {
+                                "type": "boolean"
                               }
                             },
                             "required": [
                               "change",
-                              "actAs"
+                              "actAs",
+                              "letIn"
                             ]
                           }
                         },
@@ -20491,6 +21006,7 @@
                           "isOwner",
                           "isMe",
                           "isOn",
+                          "waitsSince",
                           "joinedAt",
                           "lastSeenAt",
                           "showsLastSeen",
@@ -20940,6 +21456,11 @@
                     "isOn": {
                       "type": "boolean"
                     },
+                    "waitsSince": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
                     "joinedAt": {
                       "type": "string",
                       "format": "date-time"
@@ -20963,11 +21484,15 @@
                         },
                         "actAs": {
                           "type": "boolean"
+                        },
+                        "letIn": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
                         "change",
-                        "actAs"
+                        "actAs",
+                        "letIn"
                       ]
                     }
                   },
@@ -20981,6 +21506,7 @@
                     "isOwner",
                     "isMe",
                     "isOn",
+                    "waitsSince",
                     "joinedAt",
                     "lastSeenAt",
                     "showsLastSeen",
@@ -21510,6 +22036,11 @@
                     "isOn": {
                       "type": "boolean"
                     },
+                    "waitsSince": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
                     "joinedAt": {
                       "type": "string",
                       "format": "date-time"
@@ -21533,11 +22064,15 @@
                         },
                         "actAs": {
                           "type": "boolean"
+                        },
+                        "letIn": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
                         "change",
-                        "actAs"
+                        "actAs",
+                        "letIn"
                       ]
                     }
                   },
@@ -21551,6 +22086,7 @@
                     "isOwner",
                     "isMe",
                     "isOn",
+                    "waitsSince",
                     "joinedAt",
                     "lastSeenAt",
                     "showsLastSeen",
@@ -22606,6 +23142,11 @@
                     "isOn": {
                       "type": "boolean"
                     },
+                    "waitsSince": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
                     "joinedAt": {
                       "type": "string",
                       "format": "date-time"
@@ -22629,11 +23170,15 @@
                         },
                         "actAs": {
                           "type": "boolean"
+                        },
+                        "letIn": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
                         "change",
-                        "actAs"
+                        "actAs",
+                        "letIn"
                       ]
                     }
                   },
@@ -22647,6 +23192,7 @@
                     "isOwner",
                     "isMe",
                     "isOn",
+                    "waitsSince",
                     "joinedAt",
                     "lastSeenAt",
                     "showsLastSeen",
@@ -23140,6 +23686,1292 @@
         }
       }
     },
+    "/v2/team/members/{id}/let-in": {
+      "post": {
+        "summary": "Open the place of a person again that waits since another company helped them",
+        "tags": [
+          "team"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "phoneE164": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "photoFileId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "nullable": true
+                    },
+                    "role": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "preset": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "owner",
+                            "admin",
+                            "sales",
+                            "designer",
+                            "projectManager",
+                            "fieldTechnician",
+                            "accounts",
+                            "channelPartner"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "preset"
+                      ]
+                    },
+                    "isOwner": {
+                      "type": "boolean"
+                    },
+                    "isMe": {
+                      "type": "boolean"
+                    },
+                    "isOn": {
+                      "type": "boolean"
+                    },
+                    "waitsSince": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
+                    "joinedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "lastSeenAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
+                    "showsLastSeen": {
+                      "type": "boolean"
+                    },
+                    "version": {
+                      "type": "integer"
+                    },
+                    "may": {
+                      "type": "object",
+                      "properties": {
+                        "change": {
+                          "type": "boolean"
+                        },
+                        "actAs": {
+                          "type": "boolean"
+                        },
+                        "letIn": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "change",
+                        "actAs",
+                        "letIn"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "email",
+                    "phoneE164",
+                    "photoFileId",
+                    "role",
+                    "isOwner",
+                    "isMe",
+                    "isOn",
+                    "waitsSince",
+                    "joinedAt",
+                    "lastSeenAt",
+                    "showsLastSeen",
+                    "version",
+                    "may"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "UNAUTHENTICATED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_FOUND"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "SEAT_MOVED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "OWNER_STAYS",
+                            "BEYOND_OWN_RIGHTS",
+                            "OWN_SEAT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/team/members": {
+      "post": {
+        "summary": "Put a new person into the company with a password that they change at the first sign-in",
+        "tags": [
+          "team"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "description": "Body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "phoneE164": {
+                    "type": "string",
+                    "pattern": "^\\+[1-9]\\d{6,14}$"
+                  },
+                  "roleId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "name",
+                  "roleId",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "phoneE164": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "photoFileId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "nullable": true
+                    },
+                    "role": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "preset": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "owner",
+                            "admin",
+                            "sales",
+                            "designer",
+                            "projectManager",
+                            "fieldTechnician",
+                            "accounts",
+                            "channelPartner"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "preset"
+                      ]
+                    },
+                    "isOwner": {
+                      "type": "boolean"
+                    },
+                    "isMe": {
+                      "type": "boolean"
+                    },
+                    "isOn": {
+                      "type": "boolean"
+                    },
+                    "waitsSince": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
+                    "joinedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "lastSeenAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
+                    "showsLastSeen": {
+                      "type": "boolean"
+                    },
+                    "version": {
+                      "type": "integer"
+                    },
+                    "may": {
+                      "type": "object",
+                      "properties": {
+                        "change": {
+                          "type": "boolean"
+                        },
+                        "actAs": {
+                          "type": "boolean"
+                        },
+                        "letIn": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "change",
+                        "actAs",
+                        "letIn"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "email",
+                    "phoneE164",
+                    "photoFileId",
+                    "role",
+                    "isOwner",
+                    "isMe",
+                    "isOn",
+                    "waitsSince",
+                    "joinedAt",
+                    "lastSeenAt",
+                    "showsLastSeen",
+                    "version",
+                    "may"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "UNAUTHENTICATED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_FOUND"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "ALREADY_MEMBER",
+                            "LOGIN_TAKEN",
+                            "SEAT_MOVED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "NO_ADDRESS",
+                            "BEYOND_OWN_RIGHTS",
+                            "OWNER_STAYS"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/team/members/{id}/on": {
       "post": {
         "summary": "Let a person in again",
@@ -23225,6 +25057,11 @@
                     "isOn": {
                       "type": "boolean"
                     },
+                    "waitsSince": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
                     "joinedAt": {
                       "type": "string",
                       "format": "date-time"
@@ -23248,11 +25085,15 @@
                         },
                         "actAs": {
                           "type": "boolean"
+                        },
+                        "letIn": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
                         "change",
-                        "actAs"
+                        "actAs",
+                        "letIn"
                       ]
                     }
                   },
@@ -23266,6 +25107,7 @@
                     "isOwner",
                     "isMe",
                     "isOn",
+                    "waitsSince",
                     "joinedAt",
                     "lastSeenAt",
                     "showsLastSeen",
@@ -24160,8 +26002,7 @@
                             "OWNER_STAYS",
                             "BEYOND_OWN_RIGHTS",
                             "OWN_SEAT",
-                            "NOT_ACTIVE",
-                            "IN_OTHER_COMPANIES"
+                            "NOT_ACTIVE"
                           ]
                         },
                         "message": {
@@ -24684,8 +26525,7 @@
                             "OWNER_STAYS",
                             "BEYOND_OWN_RIGHTS",
                             "OWN_SEAT",
-                            "NOT_ACTIVE",
-                            "IN_OTHER_COMPANIES"
+                            "NOT_ACTIVE"
                           ]
                         },
                         "message": {
@@ -24852,6 +26692,10 @@
                             "type": "string",
                             "nullable": true
                           },
+                          "region": {
+                            "type": "string",
+                            "nullable": true
+                          },
                           "signedInAt": {
                             "type": "string",
                             "format": "date-time"
@@ -24868,6 +26712,7 @@
                           "id",
                           "device",
                           "address",
+                          "region",
                           "signedInAt",
                           "lastSeenAt",
                           "isThis"
@@ -26539,6 +28384,34 @@
                         ]
                       }
                     },
+                    "closedPlaces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "ended",
+                              "waits",
+                              "waitsOwner"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "why"
+                        ]
+                      }
+                    },
                     "member": {
                       "type": "object",
                       "properties": {
@@ -26685,6 +28558,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -26696,6 +28570,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -26711,6 +28586,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -26722,6 +28598,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -26737,6 +28614,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -26748,6 +28626,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -26855,6 +28734,22 @@
                       ],
                       "nullable": true
                     },
+                    "rightsMark": {
+                      "type": "string"
+                    },
+                    "actingEnded": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "actingName": {
                       "type": "string",
                       "nullable": true
@@ -26900,8 +28795,11 @@
                     "person",
                     "mustChoosePassword",
                     "companies",
+                    "closedPlaces",
                     "member",
                     "company",
+                    "rightsMark",
+                    "actingEnded",
                     "actingName",
                     "looking",
                     "services"
@@ -27551,10 +29449,16 @@
                           "isExpired"
                         ]
                       }
+                    },
+                    "lastRoleId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "nullable": true
                     }
                   },
                   "required": [
-                    "items"
+                    "items",
+                    "lastRoleId"
                   ]
                 }
               }
@@ -30202,6 +32106,34 @@
                         ]
                       }
                     },
+                    "closedPlaces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "ended",
+                              "waits",
+                              "waitsOwner"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "why"
+                        ]
+                      }
+                    },
                     "member": {
                       "type": "object",
                       "properties": {
@@ -30348,6 +32280,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -30359,6 +32292,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -30374,6 +32308,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -30385,6 +32320,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -30400,6 +32336,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -30411,6 +32348,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -30518,6 +32456,22 @@
                       ],
                       "nullable": true
                     },
+                    "rightsMark": {
+                      "type": "string"
+                    },
+                    "actingEnded": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "actingName": {
                       "type": "string",
                       "nullable": true
@@ -30563,8 +32517,11 @@
                     "person",
                     "mustChoosePassword",
                     "companies",
+                    "closedPlaces",
                     "member",
                     "company",
+                    "rightsMark",
+                    "actingEnded",
                     "actingName",
                     "looking",
                     "services"
@@ -31127,6 +33084,18 @@
                               ]
                             }
                           },
+                          "note": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "givesTo": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "nullable": true
+                          },
                           "peopleCount": {
                             "type": "integer"
                           },
@@ -31150,6 +33119,8 @@
                           "isOpen",
                           "rights",
                           "hiddenPages",
+                          "note",
+                          "givesTo",
                           "peopleCount",
                           "version",
                           "updatedAt",
@@ -31528,6 +33499,11 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 60
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "nullable": true
                   }
                 },
                 "required": [
@@ -31668,6 +33644,18 @@
                         ]
                       }
                     },
+                    "note": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "givesTo": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "nullable": true
+                    },
                     "peopleCount": {
                       "type": "integer"
                     },
@@ -31691,6 +33679,8 @@
                     "isOpen",
                     "rights",
                     "hiddenPages",
+                    "note",
+                    "givesTo",
                     "peopleCount",
                     "version",
                     "updatedAt",
@@ -32214,6 +34204,20 @@
                     "maxLength": 60,
                     "nullable": true
                   },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "nullable": true
+                  },
+                  "givesTo": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "maxItems": 100,
+                    "nullable": true
+                  },
                   "rights": {
                     "type": "object",
                     "properties": {
@@ -32560,6 +34564,18 @@
                         ]
                       }
                     },
+                    "note": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "givesTo": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "nullable": true
+                    },
                     "peopleCount": {
                       "type": "integer"
                     },
@@ -32583,6 +34599,8 @@
                     "isOpen",
                     "rights",
                     "hiddenPages",
+                    "note",
+                    "givesTo",
                     "peopleCount",
                     "version",
                     "updatedAt",
@@ -32950,6 +34968,7 @@
                             "ROLE_CLOSED",
                             "BEYOND_OWN_RIGHTS",
                             "NEEDS_RIGHT",
+                            "RIGHT_LOCKED",
                             "NAME_MISSING"
                           ]
                         },
@@ -33241,6 +35260,18 @@
                         ]
                       }
                     },
+                    "note": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "givesTo": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "nullable": true
+                    },
                     "peopleCount": {
                       "type": "integer"
                     },
@@ -33264,6 +35295,8 @@
                     "isOpen",
                     "rights",
                     "hiddenPages",
+                    "note",
+                    "givesTo",
                     "peopleCount",
                     "version",
                     "updatedAt",
@@ -34324,6 +36357,7 @@
                       "enum": [
                         "task.given",
                         "task.due",
+                        "task.givenDue",
                         "task.teamDue",
                         "task.done",
                         "task.commented",
@@ -34348,6 +36382,7 @@
                       "enum": [
                         "task.given",
                         "task.due",
+                        "task.givenDue",
                         "task.teamDue",
                         "task.done",
                         "task.commented",
@@ -34372,6 +36407,7 @@
                       "enum": [
                         "task.given",
                         "task.due",
+                        "task.givenDue",
                         "task.teamDue",
                         "task.done",
                         "task.commented",
@@ -34539,6 +36575,34 @@
                         ]
                       }
                     },
+                    "closedPlaces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "ended",
+                              "waits",
+                              "waitsOwner"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "why"
+                        ]
+                      }
+                    },
                     "member": {
                       "type": "object",
                       "properties": {
@@ -34685,6 +36749,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -34696,6 +36761,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -34711,6 +36777,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -34722,6 +36789,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -34737,6 +36805,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -34748,6 +36817,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -34855,6 +36925,22 @@
                       ],
                       "nullable": true
                     },
+                    "rightsMark": {
+                      "type": "string"
+                    },
+                    "actingEnded": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "actingName": {
                       "type": "string",
                       "nullable": true
@@ -34900,8 +36986,11 @@
                     "person",
                     "mustChoosePassword",
                     "companies",
+                    "closedPlaces",
                     "member",
                     "company",
+                    "rightsMark",
+                    "actingEnded",
                     "actingName",
                     "looking",
                     "services"
@@ -35421,6 +37510,34 @@
                         ]
                       }
                     },
+                    "closedPlaces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "ended",
+                              "waits",
+                              "waitsOwner"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "why"
+                        ]
+                      }
+                    },
                     "member": {
                       "type": "object",
                       "properties": {
@@ -35567,6 +37684,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -35578,6 +37696,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -35593,6 +37712,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -35604,6 +37724,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -35619,6 +37740,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -35630,6 +37752,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -35737,6 +37860,22 @@
                       ],
                       "nullable": true
                     },
+                    "rightsMark": {
+                      "type": "string"
+                    },
+                    "actingEnded": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "actingName": {
                       "type": "string",
                       "nullable": true
@@ -35782,8 +37921,11 @@
                     "person",
                     "mustChoosePassword",
                     "companies",
+                    "closedPlaces",
                     "member",
                     "company",
+                    "rightsMark",
+                    "actingEnded",
                     "actingName",
                     "looking",
                     "services"
@@ -36428,6 +38570,34 @@
                         ]
                       }
                     },
+                    "closedPlaces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "why": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "ended",
+                              "waits",
+                              "waitsOwner"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "why"
+                        ]
+                      }
+                    },
                     "member": {
                       "type": "object",
                       "properties": {
@@ -36574,6 +38744,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -36585,6 +38756,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -36600,6 +38772,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -36611,6 +38784,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -36626,6 +38800,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -36637,6 +38812,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -36744,6 +38920,22 @@
                       ],
                       "nullable": true
                     },
+                    "rightsMark": {
+                      "type": "string"
+                    },
+                    "actingEnded": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "actingName": {
                       "type": "string",
                       "nullable": true
@@ -36789,8 +38981,11 @@
                     "person",
                     "mustChoosePassword",
                     "companies",
+                    "closedPlaces",
                     "member",
                     "company",
+                    "rightsMark",
+                    "actingEnded",
                     "actingName",
                     "looking",
                     "services"
@@ -39709,6 +41904,12 @@
                       "type": "string",
                       "format": "uuid"
                     },
+                    "name": {
+                      "type": "string"
+                    },
+                    "contentType": {
+                      "type": "string"
+                    },
                     "url": {
                       "type": "string",
                       "format": "uri"
@@ -39720,6 +41921,8 @@
                   },
                   "required": [
                     "id",
+                    "name",
+                    "contentType",
                     "url",
                     "expiresAt"
                   ]
@@ -40255,6 +42458,12 @@
                             "type": "string",
                             "format": "uuid"
                           },
+                          "name": {
+                            "type": "string"
+                          },
+                          "contentType": {
+                            "type": "string"
+                          },
                           "url": {
                             "type": "string",
                             "format": "uri"
@@ -40266,6 +42475,8 @@
                         },
                         "required": [
                           "id",
+                          "name",
+                          "contentType",
                           "url",
                           "expiresAt"
                         ]
@@ -40771,7 +42982,10 @@
                               "auth.actingStopped",
                               "auth.lookedAs",
                               "auth.lookedAsRole",
+                              "auth.actingEnded",
                               "auth.refused",
+                              "auth.deletionAsked",
+                              "auth.deletionCancelled",
                               "company.created",
                               "company.changed",
                               "company.marketChanged",
@@ -40792,6 +43006,9 @@
                               "team.inviteRevoked",
                               "team.inviteExpired",
                               "team.joined",
+                              "team.added",
+                              "team.placeClosed",
+                              "team.letIn",
                               "team.roleGiven",
                               "team.switchedOff",
                               "team.workHandedOver",
@@ -41464,6 +43681,17 @@
               "type": "string",
               "pattern": "^(19|20|21)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
             }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "newest",
+                "oldest"
+              ]
+            }
           }
         ],
         "responses": {
@@ -41501,7 +43729,10 @@
                               "auth.actingStopped",
                               "auth.lookedAs",
                               "auth.lookedAsRole",
+                              "auth.actingEnded",
                               "auth.refused",
+                              "auth.deletionAsked",
+                              "auth.deletionCancelled",
                               "company.created",
                               "company.changed",
                               "company.marketChanged",
@@ -41522,6 +43753,9 @@
                               "team.inviteRevoked",
                               "team.inviteExpired",
                               "team.joined",
+                              "team.added",
+                              "team.placeClosed",
+                              "team.letIn",
                               "team.roleGiven",
                               "team.switchedOff",
                               "team.workHandedOver",
@@ -42122,6 +44356,17 @@
               "type": "string",
               "pattern": "^(19|20|21)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
             }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "newest",
+                "oldest"
+              ]
+            }
           }
         ],
         "responses": {
@@ -42508,6 +44753,17 @@
                 "unread"
               ]
             }
+          },
+          {
+            "name": "side",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "mine",
+                "general"
+              ]
+            }
           }
         ],
         "responses": {
@@ -42532,6 +44788,7 @@
                             "x-extensible-enum": [
                               "task.given",
                               "task.due",
+                              "task.givenDue",
                               "task.teamDue",
                               "task.done",
                               "task.commented",
@@ -42543,6 +44800,7 @@
                               "team.joined",
                               "team.inviteExpired",
                               "team.roleGiven",
+                              "team.placeClosed",
                               "auth.passwordForgotten",
                               "company.accountChanged",
                               "company.registrationEnding",
@@ -42988,10 +45246,14 @@
                   "properties": {
                     "count": {
                       "type": "integer"
+                    },
+                    "general": {
+                      "type": "integer"
                     }
                   },
                   "required": [
-                    "count"
+                    "count",
+                    "general"
                   ]
                 }
               }
@@ -43367,10 +45629,14 @@
                   "properties": {
                     "count": {
                       "type": "integer"
+                    },
+                    "general": {
+                      "type": "integer"
                     }
                   },
                   "required": [
-                    "count"
+                    "count",
+                    "general"
                   ]
                 }
               }
@@ -43804,10 +46070,14 @@
                   "properties": {
                     "count": {
                       "type": "integer"
+                    },
+                    "general": {
+                      "type": "integer"
                     }
                   },
                   "required": [
-                    "count"
+                    "count",
+                    "general"
                   ]
                 }
               }
@@ -44281,6 +46551,7 @@
                 "late",
                 "today",
                 "tomorrow",
+                "soon",
                 "later",
                 "noDate",
                 "done"
@@ -44371,6 +46642,7 @@
                               "late",
                               "today",
                               "tomorrow",
+                              "soon",
                               "later",
                               "noDate",
                               "done"
@@ -44992,6 +47264,7 @@
                         "late",
                         "today",
                         "tomorrow",
+                        "soon",
                         "later",
                         "noDate",
                         "done"
@@ -45588,6 +47861,9 @@
                     "tomorrow": {
                       "type": "integer"
                     },
+                    "soon": {
+                      "type": "integer"
+                    },
                     "later": {
                       "type": "integer"
                     },
@@ -45602,6 +47878,7 @@
                     "late",
                     "today",
                     "tomorrow",
+                    "soon",
                     "later",
                     "noDate",
                     "done"
@@ -46455,6 +48732,7 @@
                         "late",
                         "today",
                         "tomorrow",
+                        "soon",
                         "later",
                         "noDate",
                         "done"
@@ -47137,6 +49415,7 @@
                         "late",
                         "today",
                         "tomorrow",
+                        "soon",
                         "later",
                         "noDate",
                         "done"
@@ -48271,6 +50550,7 @@
                         "late",
                         "today",
                         "tomorrow",
+                        "soon",
                         "later",
                         "noDate",
                         "done"
@@ -48881,6 +51161,7 @@
                         "late",
                         "today",
                         "tomorrow",
+                        "soon",
                         "later",
                         "noDate",
                         "done"
@@ -49489,6 +51770,7 @@
                         "late",
                         "today",
                         "tomorrow",
+                        "soon",
                         "later",
                         "noDate",
                         "done"

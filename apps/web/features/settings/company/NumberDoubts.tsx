@@ -12,6 +12,8 @@ interface NumberDoubtsProps {
   readonly set: (part: Partial<CompanyForm>) => void;
   readonly rules: MarketRules;
   readonly mayChangeAddress: boolean;
+  /** The number that is asked about: each question stands under its own. */
+  readonly of: string;
 }
 
 type Differs = Extract<NumberDoubt, { kind: 'differs' }>;
@@ -20,7 +22,7 @@ type Differs = Extract<NumberDoubt, { kind: 'differs' }>;
  * Two numbers that do not fit together, or one that looks wrong: named, and nothing is saved until the
  * person says which one is right. The state alone decides which tax stands on each invoice.
  */
-export function NumberDoubts({ value, set, rules, mayChangeAddress }: NumberDoubtsProps) {
+export function NumberDoubts({ value, set, rules, mayChangeAddress, of }: NumberDoubtsProps) {
   const t = useT();
   const { nameOf: regionOf } = useRegions();
   const { tax, identity } = rules.pack;
@@ -52,27 +54,29 @@ export function NumberDoubts({ value, set, rules, mayChangeAddress }: NumberDoub
         ? { address: { ...value.address, region: told } }
         : { companyNumbers: { ...value.companyNumbers, [what]: told } },
     );
-  return doubts.map((doubt) => (
-    <Banner
-      key={doubt.key}
-      tone="warning"
-      title={sentenceOf(doubt)}
-      act={
-        <>
-          {doubt.kind === 'differs' && (mayChangeAddress || doubt.what !== TELLS_REGION) ? (
-            <Button size="sm" variant="secondary" onClick={() => take(doubt)}>
-              {t('settings.doubt.take', { told: wordsOf(doubt).told })}
+  return doubts
+    .filter(({ type }) => type === of)
+    .map((doubt) => (
+      <Banner
+        key={doubt.key}
+        tone="warning"
+        title={sentenceOf(doubt)}
+        act={
+          <>
+            {doubt.kind === 'differs' && (mayChangeAddress || doubt.what !== TELLS_REGION) ? (
+              <Button size="sm" variant="secondary" onClick={() => take(doubt)}>
+                {t('settings.doubt.take', { told: wordsOf(doubt).told })}
+              </Button>
+            ) : null}
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => set({ answeredDoubts: [...value.answeredDoubts, doubt.key] })}
+            >
+              {doubt.kind === 'differs' ? t('settings.doubt.both') : t('settings.doubt.isRight')}
             </Button>
-          ) : null}
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() => set({ answeredDoubts: [...value.answeredDoubts, doubt.key] })}
-          >
-            {doubt.kind === 'differs' ? t('settings.doubt.both') : t('settings.doubt.isRight')}
-          </Button>
-        </>
-      }
-    />
-  ));
+          </>
+        }
+      />
+    ));
 }

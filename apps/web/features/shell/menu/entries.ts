@@ -2,11 +2,14 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { Page, Right } from '@raylinea/domain';
 import type { Translate } from '@raylinea/i18n';
 import type { ShellGlyphName } from '@raylinea/ui';
+import { settingsPlaces } from '../../shared';
 
 /** What a page of the app is called and where it is. The side menu and the search both read it. */
 export interface MenuEntry {
   readonly key: string;
   readonly label: (t: Translate) => TranslatedText;
+  /** What else people call it, with a comma between them. The search finds it by them too. */
+  readonly finds?: (t: Translate) => string;
   readonly glyph: ShellGlyphName;
   readonly href: string;
   /** The page's own name in the roles: a role that hides it has no line for it. */
@@ -39,6 +42,7 @@ export const menuGroups: readonly MenuGroup[] = [
       {
         key: 'home',
         label: (t) => t('home.title'),
+        finds: (t) => t('find.home'),
         glyph: 'house',
         href: '/',
         waiting: 'home',
@@ -47,6 +51,7 @@ export const menuGroups: readonly MenuGroup[] = [
       {
         key: 'tasks',
         label: (t) => t('page.tasks'),
+        finds: (t) => t('find.tasks'),
         glyph: 'check',
         href: '/tasks',
         page: 'tasks',
@@ -62,19 +67,29 @@ export const menuGroups: readonly MenuGroup[] = [
   { key: 'care', label: (t) => t('menu.care'), entries: [] },
 ];
 
-/** Lines at the foot of the menu: the team, the settings. */
+/** Lines at the foot of the menu: the team, the log, the settings. */
 export const menuFoot: readonly MenuEntry[] = [
   {
     key: 'team',
     label: (t) => t('menu.team'),
+    finds: (t) => t('find.team'),
     glyph: 'people',
     href: '/settings/team',
     isForTeam: true,
     letter: 'p',
   },
   {
+    key: 'log',
+    label: (t) => t('settings.log'),
+    finds: (t) => t('find.log'),
+    glyph: 'clock',
+    href: '/settings/log',
+    right: 'log.see',
+  },
+  {
     key: 'settings',
     label: (t) => t('settings.title'),
+    finds: (t) => t('find.settings'),
     glyph: 'sliders',
     href: '/settings',
     right: ['company.edit', 'role.manage', 'log.see'],
@@ -82,25 +97,66 @@ export const menuFoot: readonly MenuEntry[] = [
   },
 ];
 
+/** The pages of the settings that the menu has no line for: the search opens each of them at once. */
+export const settingsPages: readonly MenuEntry[] = settingsPlaces
+  .filter(({ key }) => !menuFoot.some(({ href }) => href === `/settings/${key}`))
+  .map(({ key, ...place }) => ({
+    key: `settings-${key}`,
+    href: `/settings/${key}`,
+    ...{ label: place.label, finds: place.finds, glyph: place.glyph },
+    right: 'rights' in place ? place.rights : undefined,
+  }));
+
 /** Pages that the search finds and the menu does not show, as they open from the person's own name. */
 export const ownPages: readonly MenuEntry[] = [
-  { key: 'me', label: (t) => t('shell.profile'), glyph: 'user', href: '/me' },
-  { key: 'me-sign-in', label: (t) => t('me.login'), glyph: 'key', href: '/me/sign-in' },
-  { key: 'me-look', label: (t) => t('me.look'), glyph: 'palette', href: '/me/look' },
-  { key: 'me-notices', label: (t) => t('me.notices'), glyph: 'bell', href: '/me/notices' },
-  { key: 'me-devices', label: (t) => t('me.devices'), glyph: 'monitor', href: '/me/devices' },
+  {
+    key: 'me',
+    label: (t) => t('shell.profile'),
+    finds: (t) => t('find.me'),
+    glyph: 'user',
+    href: '/me',
+  },
+  {
+    key: 'me-sign-in',
+    label: (t) => t('me.login'),
+    finds: (t) => t('find.meLogin'),
+    glyph: 'key',
+    href: '/me/sign-in',
+  },
+  {
+    key: 'me-look',
+    label: (t) => t('me.look'),
+    finds: (t) => t('find.meLook'),
+    glyph: 'palette',
+    href: '/me/look',
+  },
+  {
+    key: 'me-notices',
+    label: (t) => t('me.notices'),
+    finds: (t) => t('find.meNotices'),
+    glyph: 'bell',
+    href: '/me/notices',
+  },
+  {
+    key: 'me-devices',
+    label: (t) => t('me.devices'),
+    finds: (t) => t('find.meDevices'),
+    glyph: 'monitor',
+    href: '/me/devices',
+  },
 ];
 
-/** The to-dos open over the page in view, so one is written with no way back to go. */
-export const OVER_PAGE = 'over';
+/** What opens over the page in view, so that nobody has a way back to go: the to-dos, and the invite. */
+export const overPage = { tasks: 'over:tasks', invite: 'over:invite' } as const;
 
 /** What can be made from any page: the "New" menu, and the search finds it too. */
 export const makeEntries: readonly MenuEntry[] = [
   {
     key: 'make-task',
     label: (t) => t('task.one'),
+    finds: (t) => t('find.makeTask'),
     glyph: 'check',
-    href: OVER_PAGE,
+    href: overPage.tasks,
     page: 'tasks',
     right: 'task.use',
     letter: 't',
@@ -108,8 +164,9 @@ export const makeEntries: readonly MenuEntry[] = [
   {
     key: 'make-invite',
     label: (t) => t('team.invite'),
+    finds: (t) => t('find.makeInvite'),
     glyph: 'user-plus',
-    href: '/settings/team/invite',
+    href: overPage.invite,
     right: 'team.manage',
   },
 ];

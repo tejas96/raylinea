@@ -1,8 +1,15 @@
-import type { Member } from '@raylinea/contracts';
-import { isRight, mayActAs, permissionsOf, rightBeyond, type StoredRole } from '@raylinea/domain';
+import type { InviteRequest, Member } from '@raylinea/contracts';
+import {
+  emailOf,
+  isRight,
+  mayActAs,
+  permissionsOf,
+  rightBeyond,
+  type StoredRole,
+} from '@raylinea/domain';
 import type { Actor } from '../../common/auth/actor';
 import { refuse } from '../../common/errors/refuse';
-import { refuseBeyond } from '../role/role.public';
+import { type RoleRow, refuseBeyond } from '../role/role.public';
 import type { MemberRow, Seat } from './team.repository';
 
 /** What the company holds of a login, as the login has it now. */
@@ -29,6 +36,24 @@ export function refuseUntouchable(actor: Actor, { member, role }: Seat): void {
   refuseBeyond(actor, role.rights);
 }
 
+/** How somebody new can be reached, as the company wrote it down. */
+export function contactOf({ email, phoneE164 }: InviteRequest) {
+  const contact = {
+    email: email === undefined ? null : emailOf(email),
+    phoneE164: phoneE164 ?? null,
+  };
+  if (contact.email === null && contact.phoneE164 === null) {
+    return refuse('NO_ADDRESS', 'Somebody new needs an email address or a mobile number.');
+  }
+  return contact;
+}
+
+/** The role that somebody new gets: never the owner's, and never more than the giver has. */
+export function refuseRole(actor: Actor, { preset, rights }: RoleRow): void {
+  if (preset === 'owner') refuse('OWNER_STAYS', 'A company has one owner.');
+  refuseBeyond(actor, rights);
+}
+
 /** An invite counts while its sender is here, looks after the team, and may do all that it gives. */
 export function isVouched(invite: {
   readonly role: StoredRole;
@@ -50,6 +75,11 @@ const mayWatch = (actor: Actor, isMe: boolean) => isMe || actor.rights.has('team
 export function memberWire(actor: Actor, { member, role }: Seat): Member {
   const { rights } = permissionsOf(role, member.isOwner);
   const isMe = member.id === actor.memberId;
+  const mayChange =
+    !isOwnSeat(actor, member.id) &&
+    !member.isOwner &&
+    actor.rights.has('team.manage') &&
+    rightBeyond(actor.grants.rights, role.rights.filter(isRight)) === null;
   return {
     id: member.id,
     name: member.name,
@@ -64,12 +94,10 @@ export function memberWire(actor: Actor, { member, role }: Seat): Member {
     lastSeenAt: mayWatch(actor, isMe) ? (member.lastSeenAt?.toISOString() ?? null) : null,
     showsLastSeen: mayWatch(actor, isMe),
     version: member.version,
+    waitsSince: actor.rights.has('team.manage') ? (member.closedAt?.toISOString() ?? null) : null,
     may: {
-      change:
-        !isOwnSeat(actor, member.id) &&
-        !member.isOwner &&
-        actor.rights.has('team.manage') &&
-        rightBeyond(actor.grants.rights, role.rights.filter(isRight)) === null,
+      change: mayChange,
+      letIn: mayChange && member.closedAt !== null,
       actAs:
         !isMe &&
         member.offAt === null &&

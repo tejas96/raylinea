@@ -13,6 +13,7 @@ import { secretLink } from '../../common/web-links';
 import { ENV } from '../../config/env';
 import { AccountsAdminRepository, type Person } from './accounts.admin.repository';
 import { AuthService, type TypedLogin } from './auth.service';
+import { PlacesService } from './places.service';
 import { SessionsAdminRepository } from './sessions.admin.repository';
 import { type OpenedSession, SessionsService } from './sessions.service';
 
@@ -25,6 +26,7 @@ export class PasswordsService {
     @Inject(SessionsAdminRepository) private readonly sessions: SessionsAdminRepository,
     @Inject(SessionsService) private readonly opener: SessionsService,
     @Inject(AuthService) private readonly auth: AuthService,
+    @Inject(PlacesService) private readonly places: PlacesService,
     @Inject(TryLimit) private readonly tries: TryLimit,
     @Inject(MAILER) private readonly mailer: Mailer,
     @Inject(PinoLogger) private readonly logger: PinoLogger,
@@ -56,14 +58,14 @@ export class PasswordsService {
     if (person.email === null || !this.mailer.isSet) {
       return this.opener.noteForgotten(person, trace);
     }
-    await this.mailLink(person, await this.makeLink(person.id));
+    await this.mailLink(person, await this.makeLink(person.id, null));
   }
 
-  /** A new one-time link; the last one ends. */
-  async makeLink(personId: string): Promise<Omit<SecretLink, 'isMailed'>> {
+  /** A new one-time link; the last one ends. `madeIn`: the company whose team made it, and can read it. */
+  async makeLink(personId: string, madeIn: string | null): Promise<Omit<SecretLink, 'isMailed'>> {
     const secret = randomSecret();
     const expiresAt = new Date(Date.now() + RESET_LINK_LIFE_MS);
-    await this.accounts.addReset(personId, hashSecret(secret), expiresAt);
+    await this.accounts.addReset(personId, hashSecret(secret), expiresAt, madeIn);
     return { link: secretLink('reset', secret), expiresAt: expiresAt.toISOString() };
   }
 
@@ -82,10 +84,14 @@ export class PasswordsService {
     // Before the slow hash, so a wrong link costs nothing.
     if (!(await this.accounts.isResetOpen(tokenHash))) return refuseOver();
     const passwordHash = await hashPassword(password);
-    const personId = await this.accounts.useReset(tokenHash);
-    if (personId === null) return refuseOver();
+    const used = await this.accounts.useReset(tokenHash);
+    if (used === null) return refuseOver();
+    const { personId, madeIn } = used;
+    if (madeIn !== null) await this.places.closeBeside(personId, madeIn);
     await this.accounts.setPassword(personId, passwordHash);
     await this.sessions.endAll(personId);
+    const person = madeIn === null ? await this.accounts.byId(personId) : null;
+    if (person !== null) await this.places.openByOwnMail(person, trace);
     await this.opener.noteInEach(personId, 'auth.passwordReset', trace);
     return this.opener.open(personId, trace);
   }

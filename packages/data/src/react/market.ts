@@ -10,9 +10,9 @@ import {
 } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
-import { queryKeys } from '../cache/keys';
+import { marketReads } from '../cache/keys';
 import { useRepositories } from './context';
-import { readOf } from './read';
+import { keptUnder, readOf } from './read';
 import { useKnownMe } from './seat';
 
 /** A published pack changes a few times a year. */
@@ -23,8 +23,7 @@ const NO_MARKETS: readonly Market[] = [];
 export function useMarkets(): Read<readonly Market[]> {
   const { market } = useRepositories();
   const query = useQuery({
-    queryKey: queryKeys.markets(),
-    queryFn: ({ signal }) => market.list(signal),
+    ...keptUnder(marketReads.markets(), market.list),
     staleTime: PACK_STALE_MS,
   });
   return readOf(query);
@@ -57,8 +56,9 @@ export function useLikelyMarket(): {
 export function useMarketOf(marketCode: string | null): Read<MarketPack> {
   const { market } = useRepositories();
   const query = useQuery({
-    queryKey: queryKeys.marketPack(marketCode ?? ''),
-    queryFn: ({ signal }) => market.currentPack(marketCode ?? '', signal),
+    ...keptUnder(marketReads.marketPack(marketCode ?? ''), (signal) =>
+      market.currentPack(marketCode ?? '', signal),
+    ),
     enabled: marketCode !== null,
     staleTime: PACK_STALE_MS,
   });
@@ -80,8 +80,9 @@ export function useCompanyPack(): Read<MarketPack> {
   const system = me?.person.measurementSystem ?? company?.measurementSystem;
   const marketCode = company?.marketCode ?? '';
   const query = useQuery({
-    queryKey: [...queryKeys.marketPack(marketCode), company?.packRevision],
-    queryFn: ({ signal }) => market.currentPack(marketCode, signal),
+    ...keptUnder(marketReads.marketPack(marketCode, company?.packRevision), (signal) =>
+      market.currentPack(marketCode, signal),
+    ),
     enabled: company != null,
     staleTime: PACK_STALE_MS,
   });

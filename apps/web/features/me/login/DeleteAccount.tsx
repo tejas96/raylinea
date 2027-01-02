@@ -5,6 +5,7 @@ import { useT } from '@raylinea/i18n/react';
 import { Button, Dialog, PasswordField, SettingRow, Text, useFormat, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { Failure, useCheck } from '../../shared';
+import { OwnDataRow } from './OwnDataRow';
 
 const DAY_MS = 86_400_000;
 
@@ -63,7 +64,9 @@ function DeleteForm({ onClose }: { onClose: () => void }) {
         if (check.passes([['password', error]])) void send();
       }}
     >
-      <Text color="secondary">{t('me.deleteWhat', { days: DELETION_WAIT_MS / DAY_MS })}</Text>
+      <Text>{t('me.deleteAll', { days: DELETION_WAIT_MS / DAY_MS })}</Text>
+      <Text>{t('me.deleteKept')}</Text>
+      <OwnDataRow />
       <PasswordField
         label={t('me.passwordCheck')}
         value={password}

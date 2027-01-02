@@ -2,7 +2,9 @@
 export {
   ALL_RIGHTS,
   isRight,
+  lockOf,
   needsOf,
+  pageOf,
   RIGHT_GROUPS,
   RIGHTS,
   type Right,
@@ -11,11 +13,19 @@ export {
   startRightsOf,
 } from './catalogue';
 export { ALL_PAGES, isPage, PAGES, type Page, startHiddenPagesOf } from './pages';
-export { isFromOutside, isRoleOpen, ROLE_NAME_MAX, ROLE_PRESETS, type RolePreset } from './roles';
+export {
+  isFromOutside,
+  isRoleOpen,
+  ROLE_NAME_MAX,
+  ROLE_NOTE_MAX,
+  ROLE_PRESETS,
+  type RolePreset,
+} from './roles';
 export {
   brokenNeed,
   mayActAs,
   mayLookAs,
+  PAY_RIGHTS,
   type Permissions,
   pagesShown,
   permissionsAs,

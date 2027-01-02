@@ -23,6 +23,8 @@ export const person = pgTable(
     passwordChangedAt: at('password_changed_at'),
     /** The membership that chose the password; `null` once the person chose their own. */
     temporaryPasswordBy: uuid('temporary_password_by'),
+    /** When the address or the number last changed: a mail proves the person only to who knew it before. */
+    loginChangedAt: at('login_changed_at'),
     language: text('language').notNull(),
     look: text('look').$type<Look>().notNull(),
     menuLook: text('menu_look').$type<MenuLook>().notNull(),
@@ -57,6 +59,9 @@ export const session = pgTable(
     isLooking: boolean('is_looking').notNull().default(false),
     device: text('device').notNull(),
     address: text('address'),
+    /** ISO 3166-2, or the country alone, as the edge in front of the api reads it from the address. */
+    region: text('region'),
+    actingEndedAt: timestamp('acting_ended_at', { withTimezone: true }),
     createdAt: at('created_at').notNull(),
     lastSeenAt: at('last_seen_at').notNull(),
     expiresAt: at('expires_at').notNull(),
@@ -81,6 +86,8 @@ export const passwordReset = pgTable(
     createdAt: at('created_at').notNull(),
     expiresAt: at('expires_at').notNull(),
     usedAt: at('used_at'),
+    /** The company whose owner or admin made it; `null` for one that went to the person's own mail. */
+    madeIn: uuid('made_in'),
   },
   (table) => [
     uniqueIndex('password_reset_token_hash_key').on(table.tokenHash),

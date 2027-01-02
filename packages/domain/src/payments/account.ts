@@ -1,6 +1,7 @@
 import type { PackLabel } from '../format/languages';
 import { passesCheck } from '../identity/check-digits';
 import { hiddenNumber } from '../identity/number-check';
+import { ibanProblem } from './iban';
 import type { AccountField, PaymentsPack } from './pack';
 
 export type AccountProblem =
@@ -9,7 +10,28 @@ export type AccountProblem =
       readonly field: string;
       readonly reason: 'malformed' | 'wrongCheck';
       readonly format: PackLabel;
+    }
+  /** An IBAN has the signs that its own country gives it, in every market. */
+  | { readonly field: string; readonly reason: 'unknownCountry'; readonly country: string }
+  | {
+      readonly field: string;
+      readonly reason: 'wrongLength';
+      readonly country: string;
+      readonly signs: number;
+      readonly typedSigns: number;
     };
+
+const COUNTRY = /^[A-Z]{2}/;
+
+/** What an IBAN says of itself before its sum is tried; `null` leaves it to the pattern and the sum. */
+function ibanDoubt(field: string, value: string): AccountProblem | null {
+  const country = COUNTRY.exec(value)?.[0];
+  const problem = country === undefined ? null : ibanProblem(value);
+  if (country === undefined || problem === null) return null;
+  if (problem.kind === 'country') return { field, reason: 'unknownCountry', country };
+  const { signs, typedSigns } = problem;
+  return signs === typedSigns ? null : { field, reason: 'wrongLength', country, signs, typedSigns };
+}
 
 export interface AccountCheck {
   /** The values as they are stored. */
@@ -27,7 +49,10 @@ function problemOf(field: AccountField, value: string): AccountProblem | null {
   const { name, pattern, isRequired, check } = field;
   const format = field.format ?? field.label;
   if (value === '') return isRequired ? { field: name, reason: 'missing' } : null;
-  if (pattern !== null && !new RegExp(pattern).test(value.toUpperCase())) {
+  const doubt = check === 'iban' ? ibanDoubt(name, value) : null;
+  if (doubt !== null) return doubt;
+  const isOdd = check === 'iban' && ibanProblem(value) !== null;
+  if (isOdd || (pattern !== null && !new RegExp(pattern).test(value.toUpperCase()))) {
     return { field: name, reason: 'malformed', format };
   }
   return passesCheck(check, value) ? null : { field: name, reason: 'wrongCheck', format };

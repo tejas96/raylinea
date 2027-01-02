@@ -2,7 +2,7 @@
 import type { Invitation, SecretLink } from '@raylinea/contracts';
 import { useInvitationActs, useInvitations } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
-import { Button, Dialog, Menu, SettingRow, Text, useToast } from '@raylinea/ui';
+import { Button, ConfirmDialog, Dialog, Menu, SettingRow, Text, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { useMoment, useRefusal, useRoleName } from '../../shared';
 import { SendLink } from './SendLink';
@@ -45,6 +45,7 @@ function InvitationRow({ invitation, onSent }: InvitationRowProps) {
   const say = useRefusal();
   const toast = useToast();
   const { renew, revoke } = useInvitationActs();
+  const [isAsking, setAsking] = useState(false);
   const { id, name, role, sentAt, expiresAt, isExpired } = invitation;
   const values = { role: roleName(role), when: momentOf(sentAt, 'inText') };
   const again = async (): Promise<void> => {
@@ -72,10 +73,23 @@ function InvitationRow({ invitation, onSent }: InvitationRowProps) {
         variant="secondary"
         spokenName={t('team.linkFor', { name })}
         loading={renew.pendingFor(id)}
-        onClick={() => void again()}
+        // One that has run out works for nobody, so nothing is lost with it.
+        onClick={() => (isExpired ? void again() : setAsking(true))}
       >
         {t('team.newLink')}
       </Button>
+      <ConfirmDialog
+        open={isAsking}
+        title={t('team.newLinkAsk', { name })}
+        body={t('team.newLinkWhat', { name, when: momentOf(sentAt, 'inText') })}
+        confirm={t('team.newLink')}
+        cancel={t('save.cancel')}
+        onCancel={() => setAsking(false)}
+        onConfirm={() => {
+          setAsking(false);
+          void again();
+        }}
+      />
       <Menu
         label={t('list.acts', { name })}
         items={[

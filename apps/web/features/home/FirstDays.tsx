@@ -4,9 +4,10 @@ import { HOME_STEPS, type HomeStep } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { NextStep, StepsLine, TextAct } from '@raylinea/ui';
 import { useState } from 'react';
-import { useCorner, useGo, useSayFailure, useTour } from '../shared';
-import { CORNER, stepFaces } from './steps';
+import { useSayFailure, useTour } from '../shared';
+import { stepFaces } from './steps';
 import type { ShownStep } from './use-first-days';
+import { useStepAct } from './use-step-act';
 
 interface StepsProps {
   readonly steps: readonly ShownStep[];
@@ -35,8 +36,7 @@ export function Steps({ steps, at, onPick }: StepsProps) {
 /** A new company's way into the app: one step at a time, each ticked by the data and not by hand. */
 export function FirstDays({ steps }: { steps: readonly ShownStep[] }) {
   const t = useT();
-  const go = useGo();
-  const corner = useCorner();
+  const openStep = useStepAct();
   const tour = useTour();
   const away = usePutAway();
   const sayFailure = useSayFailure();
@@ -52,7 +52,7 @@ export function FirstDays({ steps }: { steps: readonly ShownStep[] }) {
         sentence={face.sentence(t)}
         act={{
           label: face.act(t),
-          onPress: () => (face.at === CORNER ? corner.open() : go(face.at)),
+          onPress: () => openStep(face.at),
         }}
         other={
           away.mayPut

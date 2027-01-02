@@ -1,5 +1,6 @@
 'use client';
 import { useCompanyPack, useIsOnline, useMe } from '@raylinea/data/react';
+import type { MenuLook } from '@raylinea/domain';
 import { useReader, useT } from '@raylinea/i18n/react';
 import { AppFrameWait, Button } from '@raylinea/ui';
 import { usePathname, useSearchParams } from 'next/navigation';
@@ -10,6 +11,8 @@ import { FrameView } from './FrameView';
 interface FrameProps {
   /** Whether the menu was folded on the last visit. */
   readonly isFolded: boolean;
+  /** How the menu looks on this device, if somebody chose it. */
+  readonly menuLook: MenuLook | null;
   readonly children: ReactNode;
 }
 
@@ -17,7 +20,7 @@ interface FrameProps {
  * **The one gate of the app.** Nobody signed in, a password that somebody else chose, or no company yet:
  * each goes to its own page first. Only then is the frame drawn, with the page in it.
  */
-export function Frame({ isFolded, children }: FrameProps) {
+export function Frame({ isFolded, menuLook, children }: FrameProps) {
   const me = useMe();
   const pack = useCompanyPack();
   const { market } = useReader();
@@ -31,8 +34,13 @@ export function Frame({ isFolded, children }: FrameProps) {
   if (pack.kind === 'failed') return <NoAnswer onRetry={pack.retry} />;
   if (me.value === null || market === null) return <AppFrameWait />;
   return (
-    // Another company is another app: nothing of the last one stays open.
-    <FrameView key={me.value.company?.id} me={me.value} isFolded={isFolded}>
+    // Another company, or another person's place in it, is another app: nothing of the last one stays open.
+    <FrameView
+      key={`${me.value.company?.id} ${me.value.member?.id}`}
+      me={me.value}
+      isFolded={isFolded}
+      menuLook={menuLook}
+    >
       {children}
     </FrameView>
   );

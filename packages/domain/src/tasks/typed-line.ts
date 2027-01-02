@@ -3,48 +3,35 @@ import { asciiDigits } from '../format/digits';
 import { dayAfter } from '../format/instant';
 import type { UiLanguage } from '../format/languages';
 import type { FormatPack } from '../format/pack';
-import { createDayFinder, type FoundDay } from './typed-line-day';
+import { createDayFinder, type FoundDay, type UnreadDay } from './typed-line-day';
 import { createTimeFinder, type FoundTime } from './typed-line-time';
 import { besides, likeliest, type Span, type Words, widened } from './typed-line-words';
-
-/** The small words of the reader's language round a day and a time. */
-export interface LineWords {
-  readonly language: UiLanguage;
-  /** They lead to a day and go with it: "on Friday", "um 10 Uhr". */
-  readonly before: readonly string[];
-  /** They follow it and go with it: "10 Uhr", "कल तक". */
-  readonly after: readonly string[];
-  /** With `*` for the day: it is the day, and the sentence needs the words: "the crew for *". */
-  readonly keep: readonly string[];
-  /** With `*`: a day that is only spoken of: "the invoice of *". */
-  readonly about: readonly string[];
-}
 
 /** One typed line as a to-do: what is to be done, and the day and the time that were said in it. */
 export interface TypedTask {
   readonly title: string;
   readonly dueOn: string | null;
   readonly dueTime: string | null;
-  /** A figure that looks like a date and was not taken as the day. */
-  readonly unread: string | null;
+  readonly unread: UnreadDay | null;
 }
 
 const MARKS = /[.,;:!?]+$/u;
 
 const isApart = (one: Span, other: Span) => one.to <= other.from || one.from >= other.to;
 
-/** Reads typed lines for one day of one company; `now` is its clock as `HH:mm`. */
+/**
+ * Reads typed lines for one day of one company; `now` is its clock as `HH:mm`. The words are those of the
+ * reader's language and of every language of the market: people type both into one line.
+ */
 export function createLineReader(
   pack: FormatPack,
-  { language, before, after, keep, about }: LineWords,
+  language: UiLanguage,
   today: string,
 ): (line: string, now: string) => TypedTask {
   const plain = (word: string) => asciiDigits(word).toLocaleLowerCase(language).replace(MARKS, '');
   const known = dayWords([language, ...pack.languages], today, plain);
-  const small = {
-    leads: new Set(before.map(plain)),
-    trails: new Set([...after, ...known.after].map(plain)),
-  };
+  const { before, after, keep, about } = known.small;
+  const small = { leads: new Set(before.map(plain)), trails: new Set(after.map(plain)) };
   const times = createTimeFinder(pack, { ...small, known });
   const days = createDayFinder({
     pack,

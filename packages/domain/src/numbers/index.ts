@@ -25,4 +25,5 @@ export {
   type NumberRestart,
   startFormatOf,
 } from './kinds';
+export { LOG_PAGE_SIZES, LOG_SPANS, type LogSpan, logSpans } from './log-spans';
 export { type MoneyYear, moneyYearOf } from './money-year';

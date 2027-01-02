@@ -1,9 +1,11 @@
 'use client';
 import type { Notice } from '@raylinea/contracts';
 import { useNoticeActs, useNotices, useUnread } from '@raylinea/data/react';
+import type { NoticeSide } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import {
   Button,
+  Chip,
   EmptyState,
   type NoticeLine,
   NoticeList,
@@ -15,23 +17,32 @@ import { useState } from 'react';
 import { AppLink, addressOf, useGo, useMoment, useSayFailure } from '../../shared';
 import { useNoticeFace } from './notice-words';
 
+const NONE_NEW = { count: 0, general: 0 } as const;
+
 interface NoticesPanelProps {
   readonly open: boolean;
   readonly onClose: () => void;
 }
 
-/** What came for this person, the newest first. A press reads one and opens what it is about. */
+/**
+ * What came, the newest first: for this person, and apart from it what the company hears. A press reads one
+ * and opens what it is about.
+ */
 export function NoticesPanel({ open, onClose }: NoticesPanelProps) {
   const t = useT();
   const { momentOf } = useMoment();
   const go = useGo();
   const face = useNoticeFace();
-  const [only, setOnly] = useState<'all' | 'unread'>('all');
-  const feed = useNotices(only, { enabled: open });
+  const [isNewOnly, setNewOnly] = useState(false);
+  const [chosen, setChosen] = useState<NoticeSide | null>(null);
   const unread = useUnread();
+  const { count, general } = unread.kind === 'ready' ? unread.value : NONE_NEW;
+  const mine = count - general;
+  // It opens where the news is, and stays where the person looks.
+  const side = chosen ?? (mine === 0 && general > 0 ? 'general' : 'mine');
+  const feed = useNotices({ only: isNewOnly ? 'unread' : 'all', side }, { enabled: open });
   const { markRead, markAllRead } = useNoticeActs();
   const sayFailure = useSayFailure();
-  const hasNew = unread.kind === 'ready' && unread.value > 0;
 
   const lineOf = (notice: Notice): NoticeLine => ({
     key: notice.id,
@@ -50,20 +61,26 @@ export function NoticesPanel({ open, onClose }: NoticesPanelProps) {
   return (
     <SidePanel
       open={open}
-      onClose={onClose}
+      onClose={() => {
+        setChosen(null);
+        onClose();
+      }}
       title={t('notices.title')}
       meta={
-        <div className="flex flex-wrap items-center justify-between gap-(--sp-2)">
+        <div className="flex flex-wrap items-center gap-(--sp-2)">
           <SegmentedControl
-            ariaLabel={t('notices.title')}
-            value={only}
-            onChange={setOnly}
+            ariaLabel={t('notices.about')}
+            value={side}
+            onChange={setChosen}
             options={[
-              { value: 'all', label: t('notices.all') },
-              { value: 'unread', label: t('notices.unread') },
+              { value: 'mine', label: t('notices.mine'), count: mine || undefined },
+              { value: 'general', label: t('notices.general'), count: general || undefined },
             ]}
           />
-          {hasNew ? (
+          <Chip active={isNewOnly} onClick={() => setNewOnly(!isNewOnly)}>
+            {t('notices.unread')}
+          </Chip>
+          {count > 0 ? (
             <Button
               size="sm"
               variant="ghost"
@@ -89,7 +106,7 @@ export function NoticesPanel({ open, onClose }: NoticesPanelProps) {
           <EmptyState
             scene="settle"
             title={t('notices.none')}
-            description={t('notices.noneWhat')}
+            description={side === 'mine' ? t('notices.noneWhat') : t('notices.noneGeneral')}
           />
         }
       >

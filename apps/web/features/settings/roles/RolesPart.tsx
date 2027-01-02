@@ -2,7 +2,7 @@
 import type { Role } from '@raylinea/contracts';
 import { useRoles } from '@raylinea/data/react';
 import { useReader } from '@raylinea/i18n/react';
-import { Button, PageHead, ReadFrame, SettingRow, TextLink } from '@raylinea/ui';
+import { Button, PageHead, ReadFrame, SettingRow, Text, TextLink } from '@raylinea/ui';
 import { useState } from 'react';
 import { useGo, useRoleAbout, useRoleName } from '../../shared';
 import type { SettingsPartProps } from '../part-props';
@@ -38,11 +38,16 @@ function RoleList({ roles }: { roles: readonly Role[] }) {
           lead={t('roles.lead')}
           act={<Button onClick={() => setNew(true)}>{t('roles.new')}</Button>}
         />
+        <Asked roles={roles} />
+      </div>
+      <section aria-label={t('roles.all')}>
+        <Text as="h2" variant="heading">
+          {t('roles.all')}
+        </Text>
         {roles.map((role) => {
           const href = `/settings/roles/${role.id}`;
-          const about = role.isReady
-            ? aboutOf(role.preset)
-            : t('roles.madeFrom', { role: roleName({ ...role, name: null }) });
+          const made = t('roles.madeFrom', { role: roleName({ ...role, name: null }) });
+          const about = role.note ?? (role.isReady ? aboutOf(role.preset) : made);
           return (
             <SettingRow
               key={role.id}
@@ -59,8 +64,7 @@ function RoleList({ roles }: { roles: readonly Role[] }) {
             </SettingRow>
           );
         })}
-      </div>
-      <Asked roles={roles} />
+      </section>
       <NewRole open={isNew} roles={roles} onClose={() => setNew(false)} />
     </div>
   );

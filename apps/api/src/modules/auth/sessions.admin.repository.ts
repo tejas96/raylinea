@@ -18,6 +18,7 @@ export class SessionsAdminRepository {
     readonly companyId: string | null;
     readonly device: string;
     readonly address: string | null;
+    readonly region: string | null;
   }): Promise<void> {
     const now = new Date();
     const { companyId, ...rest } = values;
@@ -82,6 +83,7 @@ export class SessionsAdminRepository {
         lookingMembershipId: null,
         lookingRoleId: null,
         isLooking: false,
+        actingEndedAt: null,
       })
       .where(eq(session.id, sessionId));
   }
@@ -106,6 +108,7 @@ export class SessionsAdminRepository {
         lookingMembershipId: isLooking ? memberId : null,
         lookingRoleId: roleId,
         isLooking,
+        actingEndedAt: null,
       })
       .where(eq(session.id, sessionId));
   }

@@ -7,8 +7,9 @@ export const useToastManager = ToastPrimitive.useToastManager;
 export type ToastObject = ToastPrimitive.Root.ToastObject;
 
 /**
- * The corner they stand in: the page's end, or the whole foot of a narrow window. Where a panel or a page
- * has a foot with its buttons (`data-foot`), they stand above it.
+ * The corner they stand in: the page's end, or the whole foot of a narrow window. Where a page has a foot
+ * with its buttons (`data-foot`), they stand above it. Beside an open panel they stand on the page, and
+ * over a sheet at the top: a panel's foot holds its failure and its buttons, and is as tall as they need.
  */
 export function ToastViewport({ className, ...props }: Styled<ToastPrimitive.Viewport.Props>) {
   return (
@@ -17,6 +18,8 @@ export function ToastViewport({ className, ...props }: Styled<ToastPrimitive.Vie
         data-slot="toast-viewport"
         className={cn(
           'fixed inset-x-4 bottom-4 z-toast mb-[env(safe-area-inset-bottom)] outline-none md:start-auto md:end-6 md:bottom-6 md:w-96 [:root:has([data-foot])_&]:bottom-24',
+          'max-md:[:root:has([data-slot=drawer-content])_&]:top-4 max-md:[:root:has([data-slot=drawer-content])_&]:h-(--toast-frontmost-height) max-md:[:root:has([data-slot=drawer-content])_&]:bottom-auto',
+          'md:[:root:has([data-slot=drawer-content])_&]:start-6 md:[:root:has([data-slot=drawer-content])_&]:end-auto md:[:root:has([data-slot=drawer-content])_&]:bottom-6',
           className,
         )}
         {...props}

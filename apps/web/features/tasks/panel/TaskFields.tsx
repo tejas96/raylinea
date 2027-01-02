@@ -1,9 +1,10 @@
 'use client';
-import { useAccess, useKnownMe, useWillRemind } from '@raylinea/data/react';
+import { useAccess, useKnownMe } from '@raylinea/data/react';
 import { TASK_NOTE_MAX } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { DatePicker, Text, TextAct, Textarea, TimeField } from '@raylinea/ui';
 import { useState } from 'react';
+import { useReminderNote } from '../line/use-line-note';
 import { PersonPick } from '../person/PersonPick';
 import type { OpenTask } from './use-open-task';
 
@@ -12,11 +13,11 @@ const NOTE_ROWS = 3;
 /** The note, by whom and by when. What is to be done is the title of the panel. */
 export function TaskFields({ open: { form } }: { open: OpenTask }) {
   const t = useT();
-  const willRemind = useWillRemind();
+  const note = useReminderNote();
   const { can } = useAccess();
   const { value, set } = form;
   const { dueOn, dueTime } = value;
-  const isOver = form.isDirty && dueTime !== null && !willRemind({ dueOn, dueTime });
+  const over = form.isDirty ? note({ dueOn, dueTime }) : undefined;
   return (
     <div className="flex flex-col gap-(--sp-4)">
       <Note value={value.note} onChange={(note) => set({ note })} />
@@ -43,9 +44,9 @@ export function TaskFields({ open: { form } }: { open: OpenTask }) {
           value={dueTime}
           disabled={dueOn === null}
           onChange={(time) => set({ dueTime: time })}
-          helper={isOver ? t('task.timeOver') : undefined}
         />
       </div>
+      {over === undefined ? null : <Text color="secondary">{over}</Text>}
       {dueOn === null ? null : (
         <div className="text-sm">
           <TextAct onPress={() => set({ dueOn: null, dueTime: null })}>{t('task.noDay')}</TextAct>

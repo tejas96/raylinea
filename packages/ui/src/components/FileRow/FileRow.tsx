@@ -6,7 +6,7 @@ import { IconButton } from '../IconButton/IconButton';
 export interface FileRowProps {
   /** A fact — what the file is called. */
   readonly name: string;
-  /** Where its bytes are, which opens beside the app. Without one the name is no link yet. */
+  /** The page that shows it, which opens beside the app. Without one the name is no link yet. */
   readonly href?: string;
   /** The address of a small picture of it. */
   readonly picture?: string;

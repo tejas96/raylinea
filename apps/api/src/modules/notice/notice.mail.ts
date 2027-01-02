@@ -17,6 +17,7 @@ export interface NoticeMailWanted {
 /** The page of the web app that a notice is about. */
 function pageOf({ subjectKind, subjectId }: NoticeRow): string {
   if (subjectKind === 'task') return webLink('tasks', subjectId ?? undefined);
+  if (subjectKind === 'member') return webLink('settings/team', subjectId ?? undefined);
   return webLink(subjectKind === 'company' ? 'settings/data' : 'settings/team');
 }
 

@@ -1,6 +1,6 @@
 import { dayAfter } from './instant';
 import type { UiLanguage } from './languages';
-import { spokenDaysOf } from './spoken-days';
+import { type SpokenDays, spokenDaysOf } from './spoken-days';
 
 const YEAR_DAYS = 365;
 const COUNTED_DAYS = 30;
@@ -8,6 +8,7 @@ const WEEK_DAYS = 7;
 const THURSDAY = 4;
 const DAY_HOURS = 24;
 const MONTHS = 12;
+const MONTH_DAYS = 31;
 
 /** A day that a word names. */
 export interface NamedDay {
@@ -15,6 +16,8 @@ export interface NamedDay {
   readonly day: string | null;
   /** Said from today: "tomorrow". Left in a sentence, it is wrong the day after. */
   readonly isNear: boolean;
+  /** "15th" is also a floor: it is a day only where a small word leads to it or follows it. */
+  readonly isLoose?: true;
 }
 
 /** What is typed for days and hours, ready to look up. */
@@ -24,8 +27,9 @@ export interface DayWords {
   readonly longest: number;
   /** The parts of a day and the hours of each: "शाम", "abends". */
   readonly parts: ReadonlyMap<string, ReadonlySet<number>>;
-  readonly after: readonly string[];
   readonly between: readonly string[];
+  /** The small words round a day, a time and a name, in each of the languages. */
+  readonly small: Pick<SpokenDays, 'before' | 'after' | 'keep' | 'about' | 'who'>;
 }
 
 type Plain = (word: string) => string;
@@ -41,11 +45,12 @@ const weekdayOf = (day: string) =>
 export function dayWords(languages: readonly UiLanguage[], today: string, plain: Plain): DayWords {
   const names = new Map<string, NamedDay>();
   const keyOf = (name: string) => name.split(/\s+/u).map(plain).join(' ');
-  const add = (name: string, plus: number | null, isNear: boolean) => {
+  const put = (name: string, named: NamedDay) => {
     const key = keyOf(name);
-    if (names.has(key)) return;
-    names.set(key, { day: plus === null ? null : dayAfter(today, plus), isNear });
+    if (!names.has(key)) names.set(key, named);
   };
+  const add = (name: string, plus: number | null, isNear: boolean) =>
+    put(name, { day: plus === null ? null : dayAfter(today, plus), isNear });
   /** The next one, never today: who means today says so. */
   const untilWeekday = (wanted: number) =>
     ((wanted - weekdayOf(today) + WEEK_DAYS - 1) % WEEK_DAYS) + 1;
@@ -56,7 +61,10 @@ export function dayWords(languages: readonly UiLanguage[], today: string, plain:
     add(nextWeekIn(language), untilWeekday(1), true);
     const long = dayFormat(language, { weekday: 'long' });
     for (let plus = 1; plus <= WEEK_DAYS; plus += 1) add(long(dayAfter(today, plus)), plus, false);
-    for (const [name, plus] of datesOfYear(language, today)) add(name, plus, false);
+    for (const [name, plus] of datesOfYear(language, today, spoken)) add(name, plus, false);
+  }
+  for (const [name, day] of daysOfMonth(today, spoken)) {
+    put(name, { day, isNear: false, isLoose: true });
   }
   for (const [name, weekday] of Object.entries(spoken.weekdays)) {
     add(name, untilWeekday(weekday), false);
@@ -71,8 +79,8 @@ export function dayWords(languages: readonly UiLanguage[], today: string, plain:
     names,
     longest: Math.max(...[...names.keys()].map((name) => name.split(' ').length)),
     parts,
-    after: spoken.after,
     between: spoken.between,
+    small: spoken,
   };
 }
 
@@ -94,8 +102,12 @@ function* nearDays(language: string): Generator<readonly [string, number]> {
   }
 }
 
-/** "15 January", "Jan 15", with the month's whole name and its short one. */
-function* datesOfYear(language: string, today: string): Generator<readonly [string, number]> {
+/** "15 January", "Jan 15", "15th of January", with the month's whole name and its short one. */
+function* datesOfYear(
+  language: string,
+  today: string,
+  { ordinals }: SpokenDays,
+): Generator<readonly [string, number]> {
   const formats = (['long', 'short'] as const).map((month) => dayFormat(language, { month }));
   const monthNames = Array.from({ length: MONTHS }, (_, at) => {
     const day = `${today.slice(0, 4)}-${String(at + 1).padStart(2, '0')}-15`;
@@ -103,11 +115,22 @@ function* datesOfYear(language: string, today: string): Generator<readonly [stri
   });
   for (let plus = 0; plus <= YEAR_DAYS; plus += 1) {
     const day = dayAfter(today, plus);
-    const number = String(Number(day.slice(-2)));
+    const number = Number(day.slice(-2));
+    const patterns = [`${number} *`, `* ${number}`, ...ordinals.withMonth(number)];
     for (const month of monthNames[Number(day.slice(5, 7)) - 1] ?? []) {
-      yield [`${number} ${month}`, plus];
-      yield [`${month} ${number}`, plus];
+      for (const pattern of patterns) yield [pattern.replace('*', month), plus];
     }
+  }
+}
+
+/** "the 15th", "15 तारीख": the next day with this number. */
+function* daysOfMonth(
+  today: string,
+  { ordinals }: SpokenDays,
+): Generator<readonly [string, string]> {
+  for (let plus = 0; plus < 2 * MONTH_DAYS; plus += 1) {
+    const day = dayAfter(today, plus);
+    for (const name of ordinals.alone(Number(day.slice(-2)))) yield [name, day];
   }
 }
 

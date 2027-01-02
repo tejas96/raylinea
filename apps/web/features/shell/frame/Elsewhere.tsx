@@ -1,6 +1,6 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
-import { useElsewhere, useIsSeen } from '@raylinea/data/react';
+import { useElsewhere, useIsSeen, useStopActing } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { useToast } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
@@ -23,6 +23,7 @@ export function Elsewhere({ shown }: { shown: Me }) {
   const isSeen = useIsSeen();
   const wordsOf = useElsewhereWords(shown);
   const elsewhere = useElsewhere();
+  const stop = useStopActing();
   const [isSigningIn, setSigningIn] = useState(false);
   const mustAsk = isTyped || elsewhere?.isRefused === true;
 
@@ -36,10 +37,16 @@ export function Elsewhere({ shown }: { shown: Me }) {
     // What is open here belongs to the other company.
     if (me !== null && me.company?.id !== shown.company?.id) replace('/');
   };
+  /** The press says what the banner over the page would ask for once more. */
+  const goOn = async (): Promise<void> => {
+    const hasEnded = elsewhere?.me?.actingEnded != null;
+    await follow();
+    if (hasEnded) await stop.run(undefined);
+  };
   const ask = () => {
     if (elsewhere === null || isSigningIn) return;
     const { title, act } = wordsOf(elsewhere.me, elsewhere.hasLeft);
-    const goAlong = () => (elsewhere.me === null ? setSigningIn(true) : leave(() => void follow()));
+    const goAlong = () => (elsewhere.me === null ? setSigningIn(true) : leave(() => void goOn()));
     say({
       id: MESSAGE,
       tone: 'warning',

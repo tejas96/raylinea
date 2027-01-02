@@ -153,7 +153,10 @@ function AccountRow({ account, isOnly, rules, onChange }: AccountRowProps) {
           >
             {t('me.change')}
           </Button>
-          <Menu label={t('settings.accountMore')} items={items} />
+          <Menu
+            label={t('settings.accountMore', { name: numbers[0] ?? holder ?? '' })}
+            items={items}
+          />
         </>
       )}
     </SettingRow>

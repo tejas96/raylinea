@@ -1,3 +1,7 @@
+import type { UiLanguage } from '../format/languages';
+import type { FormatPack } from '../format/pack';
+import { spokenDaysOf } from '../format/spoken-days';
+
 /** Somebody who can be meant by a name in a line. */
 export interface LinePerson {
   readonly id: string;
@@ -112,4 +116,9 @@ export function takePerson(
     if (taken !== null) return taken;
   }
   return { line, person: null };
+}
+
+/** How the reader and the market's languages say for whom a job is: "for *", "* के लिए". */
+export function whoWords(pack: FormatPack, language: UiLanguage): readonly string[] {
+  return [...new Set(spokenDaysOf([language, ...pack.languages]).who)];
 }

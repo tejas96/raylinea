@@ -3,7 +3,14 @@ import type { Member } from '@raylinea/contracts';
 import { type TeamListState, useAccess, useTeam } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { Avatar, Button, FirstPage, PageHead, useFormat } from '@raylinea/ui';
-import { RecordList, useFaces, useMoment, useRecords, useRoleName } from '../../shared';
+import {
+  RecordList,
+  useFaces,
+  useMoment,
+  useRecords,
+  useRoleName,
+  useRolesNamed,
+} from '../../shared';
 import { Invitations } from './Invitations';
 
 const FACE = 28;
@@ -16,7 +23,12 @@ export function TeamList({ onInvite }: { onInvite: () => void }) {
   const roleName = useRoleName();
   const { can } = useAccess();
   const list = useRecords<TeamListState>({ state: 'on' });
-  const team = useTeam(list.state);
+  // "Accounts" finds the people with that role too.
+  const roleIds = useRolesNamed(list.state.search ?? '');
+  const team = useTeam({
+    ...list.state,
+    ...(roleIds.length === 0 ? {} : { roleIds: roleIds.join(',') }),
+  });
   const faceOf = useFaces(team.kind === 'ready' ? team.value.items : []);
   const isOff = list.state.state === 'off';
   const loginOf = ({ email, phoneE164 }: Member) =>
@@ -59,7 +71,10 @@ export function TeamList({ onInvite }: { onInvite: () => void }) {
               key: 'role',
               head: t('field.role'),
               width: 'middle',
-              cell: ({ role }) => roleName(role),
+              cell: ({ role, waitsSince }) =>
+                waitsSince === null
+                  ? roleName(role)
+                  : t('team.roleWaits', { role: roleName(role) }),
             },
             { key: 'login', head: t('team.login'), width: 'wide', cell: loginOf },
             ...(can('team.manage')

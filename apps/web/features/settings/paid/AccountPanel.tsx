@@ -1,6 +1,7 @@
 'use client';
 import type { CompanyAccount } from '@raylinea/contracts';
 import { type MarketRules, useSaveAccount } from '@raylinea/data/react';
+import type { AccountProblem } from '@raylinea/domain';
 import { useReader } from '@raylinea/i18n/react';
 import { Input, Text } from '@raylinea/ui';
 import { useState } from 'react';
@@ -17,13 +18,23 @@ const VALUE_MAX = 260;
 
 /** An account as the country writes one. Its numbers are checked as they are sent, and again by the server. */
 export function AccountPanel({ saved, open, onClose, rules }: AccountPanelProps) {
-  const { t, marketWords } = useReader();
+  const { t, marketWords, language } = useReader();
   const { market, payments } = rules.pack;
   const save = useSaveAccount();
   const check = useCheck<string>();
   const start: Readonly<Record<string, string>> = saved?.whole ?? {};
   const [typed, setTyped] = useState(start);
   const specs = payments.accountFields;
+  const countryOf = (code: string) =>
+    new Intl.DisplayNames(language, { type: 'region' }).of(code) ?? code;
+  const wordsOf = (problem: AccountProblem, said: string) => {
+    if (problem.reason === 'missing') return t('settings.accountMissing', { name: said });
+    if (problem.reason === 'unknownCountry')
+      return t('settings.ibanCountry', { country: problem.country });
+    if (problem.reason !== 'wrongLength') return t('settings.accountWrong');
+    const { typedSigns: count, signs, country } = problem;
+    return t('settings.ibanLength', { count, right: String(signs), country: countryOf(country) });
+  };
   const isDirty = specs.some(({ name }) => (typed[name] ?? '') !== (start[name] ?? ''));
   const send = async (): Promise<void> => {
     const { problems } = rules.checkAccount(typed);
@@ -31,12 +42,9 @@ export function AccountPanel({ saved, open, onClose, rules }: AccountPanelProps)
       specs.map(({ name, label, format }) => {
         const problem = problems.find(({ field }) => field === name);
         if (problem === undefined) return [name, null] as const;
-        const said = marketWords(label, `market.${market}.account.${name}`);
-        if (problem.reason === 'missing')
-          return [name, t('settings.accountMissing', { name: said })];
-        return format === null || problem.reason === 'wrongCheck'
-          ? [name, t('settings.accountWrong')]
-          : [name, marketWords(format, `market.${market}.account.${name}.format`)];
+        if (problem.reason === 'malformed' && format !== null)
+          return [name, marketWords(format, `market.${market}.account.${name}.format`)];
+        return [name, wordsOf(problem, marketWords(label, `market.${market}.account.${name}`))];
       }),
     );
     if (!passes) return;

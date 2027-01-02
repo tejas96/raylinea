@@ -1,8 +1,10 @@
 'use client';
 import { onlineManager, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSyncExternalStore } from 'react';
+import { pageReads } from '../cache/keys';
 import { DataError } from '../errors/errors';
 import { readRelease } from '../transport/read-release';
+import { keptUnder } from './read';
 
 const RELEASE_EVERY_MS = 300_000;
 
@@ -19,8 +21,7 @@ export function useIsOutdated({
   readonly address: string;
 }): boolean {
   const { data } = useQuery({
-    queryKey: ['release', address],
-    queryFn: ({ signal }) => readRelease(address, signal),
+    ...keptUnder(pageReads.release(address), (signal) => readRelease(address, signal)),
     refetchInterval: RELEASE_EVERY_MS,
     refetchOnWindowFocus: 'always',
     initialData: own,

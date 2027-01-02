@@ -8,37 +8,36 @@ import type {
   TimelineEvent,
 } from '@raylinea/contracts';
 import {
+  csvOf,
   dayAt,
-  deviceNameOf,
-  type EventType,
-  formatClockAt,
+  type EventFacts,
   instantOf,
-  isEventType,
   LOG_FILE_LINES_MAX,
-  type PlainValue,
   packOnTenantTime,
   provenFrom,
   type Right,
+  withoutIdentity,
   withoutMoney,
 } from '@raylinea/domain';
-import { createTranslator } from '@raylinea/i18n';
 import type { Actor } from '../../common/auth/actor';
 import { ClockJobs } from '../../common/clock/clock-jobs';
-import { CompanyDb } from '../../common/db/company-db';
+import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
+import { memberNames } from '../../common/db/versions';
 import { recordEvent } from '../../common/events/event.repository';
-import { csvOf } from '../../common/files/csv';
 import { Subjects } from '../../common/subjects/subjects';
+import { readProfile } from '../auth/auth.public';
 import { MarketPackService } from '../market/market.public';
 import { EventAdminRepository } from './event.admin.repository';
 import { type EventRow, readLog, readLogPortion, readTimeline } from './event.repository';
+import { logFileFor } from './log-file';
 
 /** Their history says who signed in from where, so it is the log's and not everybody's. */
 const LOG_ONLY: readonly string[] = ['company', 'member', 'role', 'invitation', 'session'];
 
 const PORTION = 1_000;
 
-function timelineWire(row: EventRow, reader: ReadonlySet<Right>): TimelineEvent {
-  const changes = withoutMoney(row.changes, reader);
+function timelineWire(stored: EventRow, reader: ReadonlySet<Right>): TimelineEvent {
+  const row = seen(stored, reader);
   return {
     id: row.id,
     at: row.at.toISOString(),
@@ -51,8 +50,8 @@ function timelineWire(row: EventRow, reader: ReadonlySet<Right>): TimelineEvent 
       role: row.actorRole,
     },
     actingName: row.actingName,
-    changes: Object.entries(changes).map(([field, { from, to }]) => ({ field, from, to })),
-    facts: withoutMoney(row.facts, reader),
+    changes: Object.entries(row.changes).map(([field, { from, to }]) => ({ field, from, to })),
+    facts: row.facts,
   };
 }
 
@@ -65,22 +64,12 @@ function logWire(row: EventRow, reader: ReadonlySet<Right>): LogEntry {
   };
 }
 
-/** The fields that hold names of ours, and the words of those names. */
-const WORDS_OF: Readonly<Record<string, string | undefined>> = {
-  role: 'role',
-  rights: 'right',
-  hiddenPages: 'page',
-};
-
-/** A list or an address is its words in a row: a table has no room for more. */
-const plain = (value: PlainValue): string => {
-  if (value === null) return '';
-  return typeof value === 'object'
-    ? Object.values(value)
-        .map((each) => plain(each))
-        .join(', ')
-    : String(value);
-};
+/** What the reader of the log may see of a line: no amount without the right, no number of a person. */
+const seen = (row: EventRow, reader: ReadonlySet<Right>): EventRow => ({
+  ...row,
+  changes: withoutIdentity(withoutMoney(row.changes, reader)),
+  facts: withoutMoney(row.facts, reader),
+});
 
 /** What happened: one record's history, and the whole log for who may see it. */
 @Injectable()
@@ -141,84 +130,51 @@ export class EventService implements OnModuleInit {
   /** The same lines in the reader's own words, as a spreadsheet opens them. That it was done is logged. */
   async exportLog(actor: Actor, filter: LogFilter): Promise<{ name: string; csv: string }> {
     const { companyId } = actor;
-    const write = await this.writerFor(actor);
+    const market = await this.markets.packOf(actor.marketCode);
+    if (market === null) throw new Error(`no pack is published for ${actor.marketCode}`);
+    const formats = packOnTenantTime(market.pack.formats, actor.timeZone);
+    const file = await logFileFor(actor, { ...market.pack, formats });
     const lines: string[][] = [];
+    let record: string | null = null;
     await this.db.write(companyId, async (tx) => {
+      const { brandName: company } = await readProfile(tx, companyId);
       let last: EventRow | null = null;
       while (lines.length < LOG_FILE_LINES_MAX) {
         const portion: EventRow[] = await readLogPortion(tx, actor, filter, last, PORTION);
-        for (const row of portion) lines.push(write.line(row));
+        for (const row of portion) lines.push(file.line(seen(row, actor.rights)));
+        record ??= portion[0]?.subjectLabel ?? null;
         last = portion.at(-1) ?? null;
         if (portion.length < PORTION) break;
       }
       const count = lines.length;
-      if (count >= LOG_FILE_LINES_MAX) lines.push([write.end]);
+      if (count >= LOG_FILE_LINES_MAX) lines.push([file.end]);
       await recordEvent(tx, actor, {
         type: 'log.exported',
-        subject: { id: companyId, label: null },
-        facts: { count },
+        subject: { id: companyId, label: company },
+        facts: { count, ...(await this.filterFacts(tx, actor, filter, record)) },
       });
     });
-    return { name: write.name, csv: csvOf([write.head, ...lines]) };
+    return { name: file.name, csv: csvOf([file.head, ...lines]) };
   }
 
-  private async writerFor(actor: Actor) {
-    const market = await this.markets.packOf(actor.marketCode);
-    if (market === null) throw new Error(`no pack is published for ${actor.marketCode}`);
-    const pack = packOnTenantTime(market.pack.formats, actor.timeZone);
-    const { t } = await createTranslator(actor.language, pack);
-    // A newer release's event or field has no word here yet: its own name stands in.
-    const word = (name: string, fallback: string) => {
-      const said = t(name as `event.${EventType}`);
-      return said === name ? fallback : said;
+  /** Which lines somebody took along, by the names that the log has for them. */
+  private async filterFacts(
+    tx: CompanyTx,
+    actor: Actor,
+    filter: LogFilter,
+    record: string | null,
+  ): Promise<EventFacts> {
+    const { memberId, subjectId, area, action, from, to, search } = filter;
+    const names = await memberNames(tx, actor.companyId, [memberId ?? null]);
+    const facts = {
+      person: memberId === undefined ? undefined : (names.get(memberId) ?? null),
+      record: subjectId === undefined ? undefined : record,
+      ...{ area, action, from, to, search },
     };
-    const said = (field: string, value: PlainValue) => {
-      const area = WORDS_OF[field];
-      if (area === undefined) return plain(value);
-      const names = Array.isArray(value) ? value : [value];
-      return names.map((name) => word(`${area}.${plain(name)}`, plain(name))).join(', ');
-    };
-    const deviceWords = (userAgent: string) => {
-      const { browser, system } = deviceNameOf(userAgent);
-      if (browser !== null && system !== null) return t('me.deviceOn', { browser, system });
-      return browser ?? system ?? t('me.deviceUnknown');
-    };
-    return {
-      name: `${t('log.file', { day: dayAt(pack, Date.now()) })}.csv`,
-      end: t('log.fileEnds', { count: LOG_FILE_LINES_MAX }),
-      head: [
-        t('log.when'),
-        t('log.who'),
-        t('log.role'),
-        t('log.as'),
-        t('log.what'),
-        t('log.record'),
-        t('log.changes'),
-        t('log.address'),
-        t('log.device'),
-      ],
-      line: (row: EventRow) => {
-        const { changes } = timelineWire(row, actor.rights);
-        return [
-          `${dayAt(pack, row.at)} ${formatClockAt(pack, row.at.toISOString())}`,
-          row.actingName ?? row.actorName ?? (row.actorKind === 'system' ? t('log.system') : ''),
-          row.actorRole === null ? '' : word(`role.${row.actorRole}`, row.actorRole),
-          row.actingName === null ? '' : (row.actorName ?? ''),
-          isEventType(row.type) ? word(`event.${row.type}`, row.type) : row.type,
-          said(row.subjectKind, row.subjectLabel),
-          changes
-            .map(({ field, from, to }) =>
-              t('log.change', {
-                field: word(`field.${field}`, field),
-                from: said(field, from),
-                to: said(field, to),
-              }),
-            )
-            .join('; '),
-          row.address ?? '',
-          row.device === null ? '' : deviceWords(row.device),
-        ];
-      },
-    };
+    return Object.fromEntries(
+      Object.entries(facts).flatMap(([name, value]) =>
+        value === undefined || value === '' ? [] : [[name, value]],
+      ),
+    );
   }
 }

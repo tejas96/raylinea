@@ -1,7 +1,7 @@
 'use client';
 import type { MarketRules } from '@raylinea/data/react';
 import { COMPANY_NAME_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
+import { useReader, useT } from '@raylinea/i18n/react';
 import { Input, PhoneField, Text, TextAct } from '@raylinea/ui';
 import { useRegions } from '../../shared';
 import { AddressFields } from './AddressFields';
@@ -56,8 +56,34 @@ export function CompanyAddress({ value, set, rules, isResting }: CompanyAddressP
         rules={rules}
         isResting={isResting}
       />
+      {isResting ? <StillMissing address={value.address} rules={rules} /> : null}
       <ZoneOffer value={value} set={set} rules={rules} />
     </FormSection>
+  );
+}
+
+/** An address that was begun and is not whole: it is saved, and the page says what a paper still needs. */
+function StillMissing({
+  address,
+  rules,
+}: {
+  readonly address: CompanyForm['address'];
+  readonly rules: MarketRules;
+}) {
+  const { t, language, marketWords } = useReader();
+  const missing = rules.missingAddressParts(address);
+  const isBegun = Object.values(address).some((part) => part.trim() !== '');
+  if (!isBegun || missing.length === 0) return null;
+  const { market } = rules.pack;
+  const names = missing.map(({ name, label }) =>
+    marketWords(label, `market.${market}.address.${name}`),
+  );
+  return (
+    <span className="text-sm text-warning">
+      {t('settings.addressNeeds', {
+        names: new Intl.ListFormat(language, { type: 'conjunction' }).format(names),
+      })}
+    </span>
   );
 }
 

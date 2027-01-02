@@ -15,6 +15,8 @@ interface PageProps {
   readonly page?: PageName;
   /** Any one of them opens it. */
   readonly right?: Right | readonly Right[];
+  /** The page saves what is typed on it: the button of the to-dos does not float over it. */
+  readonly isForm?: boolean;
   readonly children: ReactNode;
 }
 
@@ -22,11 +24,11 @@ interface PageProps {
  * **Every page of a signed-in person stands in this.** It names the page on the tab and in the bar, and
  * it keeps out who may not see it, as the server does too.
  */
-export function Page({ title, above, page, right, children }: PageProps) {
+export function Page({ title, above, page, right, isForm, children }: PageProps) {
   const { can, sees } = useAccess();
   const rights = typeof right === 'string' ? [right] : right;
   const isOpen = (page === undefined || sees(page)) && (rights === undefined || rights.some(can));
-  usePlace(title, above);
+  usePlace(title, above, isForm);
   if (!isOpen) return <NoRight />;
   return (
     <>

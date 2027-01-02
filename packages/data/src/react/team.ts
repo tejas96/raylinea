@@ -3,24 +3,25 @@ import type { Invitation, Member, Paginated } from '@raylinea/contracts';
 import { MAX_PAGE_LIMIT } from '@raylinea/contracts';
 import { mapRead, type Read, type WorkKindName } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
-import type { TeamListState, TeamRepository } from '../team/repository';
+import { companyReads, pageReads } from '../cache/keys';
+import type { OpenInvitation, TeamListState } from '../team/repository';
 import { type NamedDevice, named } from './auth';
 import { useCompanyList, useCompanyRead } from './company-read';
 import { useRepositories } from './context';
 import { isLinkOver } from './link';
-import { readOf } from './read';
+import { keptUnder, readOf } from './read';
 import { useEntry, useMeWrite, useWrite } from './write';
 
-export type { TeamListState };
+export type { OpenInvitation, TeamListState };
 
 export function useTeam(state: TeamListState): Read<Paginated<Member>> {
   const { team } = useRepositories();
-  return useCompanyList(['member'], state, team.list);
+  return useCompanyList(companyReads.members(), state, team.list);
 }
 
 export function useMember(id: string): Read<Member> {
   const { team } = useRepositories();
-  return useCompanyRead(['member', id], (signal) => team.read(id, signal));
+  return useCompanyRead(companyReads.member(id), (signal) => team.read(id, signal));
 }
 
 const PICKED = { page: 1, limit: MAX_PAGE_LIMIT, filters: [], state: 'on' } as const;
@@ -36,21 +37,49 @@ export function useColleagues(
 ): Read<readonly Member[]> {
   const { team } = useRepositories();
   const picked = { ...PICKED, search, takes };
-  const people = useCompanyList(['member', 'pick'], picked, team.list, options);
+  const people = useCompanyList(companyReads.colleagues(), picked, team.list, options);
   return mapRead(people, ({ items }) => items);
+}
+
+/** Whom the person may work as, by name and by role. Empty only while nobody at all can be. */
+export function useActable(search: string, roleIds: readonly string[]) {
+  const { team } = useRepositories();
+  const state = {
+    ...{ ...PICKED, may: 'actAs' as const, search },
+    ...(roleIds.length === 0 ? {} : { roleIds: roleIds.join(',') }),
+  };
+  return useCompanyList(companyReads.actable(), state, team.list);
+}
+
+/** The names of everybody who has a role, also of those who have no access now. */
+export function usePeopleOfRole(
+  roleId: string,
+  options?: { readonly enabled?: boolean },
+): Read<readonly string[]> {
+  const { team } = useRepositories();
+  const state: TeamListState = {
+    ...{ page: 1, limit: MAX_PAGE_LIMIT, state: 'all' },
+    filters: [{ field: 'roleId', is: 'anyOf', values: [roleId] }],
+  };
+  const people = useCompanyList(companyReads.members(), state, team.list, options);
+  return mapRead(people, ({ items }) => items.map(({ name }) => name));
 }
 
 /** The open work of a person, for the question who takes it over. */
 export function useOpenWork(id: string) {
   const { team } = useRepositories();
-  return useCompanyRead(['member', id, 'work'], (signal) => team.work(id, signal));
+  return useCompanyRead(companyReads.memberWork(id), (signal) => team.work(id, signal));
 }
 
 export function useMemberDevices(id: string): Read<readonly NamedDevice[]> {
   const { team } = useRepositories();
-  const devices = useCompanyRead(['member', id, 'device'], (signal) => team.devices(id, signal), {
-    isEmpty: (all) => all.length === 0,
-  });
+  const devices = useCompanyRead(
+    companyReads.memberDevices(id),
+    (signal) => team.devices(id, signal),
+    {
+      isEmpty: (all) => all.length === 0,
+    },
+  );
   return mapRead(devices, (all) => all.map(named));
 }
 
@@ -61,6 +90,7 @@ export function useMemberActs() {
     giveRole: useWrite(team.giveRole),
     switchOff: useWrite(team.switchOff),
     switchOn: useWrite(team.switchOn),
+    letIn: useWrite(team.letIn),
     makeResetLink: useWrite(team.makeResetLink),
     setPassword: useWrite(team.setPassword),
     signOut: useWrite(team.signOut),
@@ -75,9 +105,17 @@ export function useHandOverOwnership() {
 
 export function useInvitations(): Read<readonly Invitation[]> {
   const { team } = useRepositories();
-  return useCompanyRead(['invitation'], team.invitations, {
-    isEmpty: (invitations) => invitations.length === 0,
+  const read = useCompanyRead(companyReads.invitations(), team.invitations, {
+    isEmpty: ({ items }) => items.length === 0,
   });
+  return mapRead(read, ({ items }) => items);
+}
+
+/** The role that the person gave last, for the next one they ask to join: `null` for the first. */
+export function useLastRole(): Read<string | null> {
+  const { team } = useRepositories();
+  const read = useCompanyRead(companyReads.invitations(), team.invitations);
+  return mapRead(read, ({ lastRoleId }) => lastRoleId);
 }
 
 export function useInvitationActs() {
@@ -85,13 +123,11 @@ export function useInvitationActs() {
   const key = (id: string) => id;
   return {
     invite: useWrite(team.invite),
+    add: useWrite(team.add),
     renew: useWrite(team.renewInvitation, { key }),
     revoke: useWrite(team.revokeInvitation, { key }),
   };
 }
-
-/** What an invite link shows to whom. */
-export type OpenInvitation = Awaited<ReturnType<TeamRepository['readInvitation']>>;
 
 /** The page behind an invite link; `null` when the link ran out. Asked anew for a person who just signed in. */
 export function useInvitationLink(
@@ -99,17 +135,16 @@ export function useInvitationLink(
   personId: string | null,
 ): Read<OpenInvitation | null> {
   const { team } = useRepositories();
-  const query = useQuery({
-    queryKey: ['link', 'invite', token, personId],
-    queryFn: async ({ signal }): Promise<OpenInvitation | null> => {
+  const query = useQuery(
+    keptUnder(pageReads.inviteLink(token, personId), async (signal) => {
       try {
         return await team.readInvitation(token, signal);
       } catch (error) {
         if (isLinkOver(error)) return null;
         throw error;
       }
-    },
-  });
+    }),
+  );
   return readOf(query);
 }
 

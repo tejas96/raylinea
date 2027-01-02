@@ -12,6 +12,10 @@ export interface TeamListState extends ListState {
   readonly state: 'on' | 'off' | 'all';
   /** Only those who can be given this kind of work. */
   readonly takes?: WorkKindName;
+  /** Only those whom the person may work as. */
+  readonly may?: 'actAs';
+  /** Only those with one of these roles, their ids joined by a comma. */
+  readonly roleIds?: string;
 }
 
 /** The people of the company and their invites. */
@@ -27,6 +31,8 @@ export function createTeamRepository({ team }: ApiClient) {
       (await answerOf(team.work({ params: { id }, fetchOptions: { signal } }), 200)).items,
     switchOff: ({ id, ...body }: { id: string } & Sent['switchOff']['body']) =>
       answerOf(team.switchOff({ params: { id }, body }), 200),
+    /** Opens the place of somebody who got a new password with the help of another company. */
+    letIn: (id: string) => answerOf(team.letIn({ params: { id } }), 200),
     switchOn: (id: string) => answerOf(team.switchOn({ params: { id } }), 200),
     makeResetLink: (id: string) => answerOf(team.makeResetLink({ params: { id } }), 200),
     setPassword: ({ id, ...body }: { id: string } & Sent['setPassword']['body']) =>
@@ -38,8 +44,11 @@ export function createTeamRepository({ team }: ApiClient) {
       answerOf(team.signOutDevice({ params: { id, deviceId } }), 204),
     handOverOwnership: (body: Sent['handOverOwnership']['body']) =>
       answerOf(team.handOverOwnership({ body }), 200),
-    invitations: async (signal?: AbortSignal) =>
-      (await answerOf(team.invitations({ fetchOptions: { signal } }), 200)).items,
+    /** The open ones, and the role that the person gave last, for the next one. */
+    invitations: (signal?: AbortSignal) =>
+      answerOf(team.invitations({ fetchOptions: { signal } }), 200),
+    /** Somebody who starts today with a password from hand to hand. */
+    add: (body: Sent['add']['body']) => answerOf(team.add({ body }), 201),
     invite: (body: InviteRequest) => answerOf(team.invite({ body }), 200),
     renewInvitation: (id: string) => answerOf(team.renewInvitation({ params: { id } }), 200),
     revokeInvitation: (id: string) => answerOf(team.revokeInvitation({ params: { id } }), 204),
@@ -50,3 +59,6 @@ export function createTeamRepository({ team }: ApiClient) {
   };
 }
 export type TeamRepository = ReturnType<typeof createTeamRepository>;
+
+/** What an invite link shows to whom. */
+export type OpenInvitation = Awaited<ReturnType<TeamRepository['readInvitation']>>;

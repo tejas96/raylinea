@@ -1,7 +1,5 @@
-import type { TranslatedText } from '@raylinea/contracts';
-import type { Right } from '@raylinea/domain';
-import type { Translate } from '@raylinea/i18n';
 import type { ComponentType } from 'react';
+import { type SettingsPlace, settingsPlaces } from '../shared';
 import { CompanyPart } from './company/CompanyPart';
 import { DataPart } from './data/DataPart';
 import { LogPart } from './log/LogPart';
@@ -12,81 +10,29 @@ import type { SettingsPartProps } from './part-props';
 import { RolesPart } from './roles/RolesPart';
 import { TeamPart } from './team/TeamPart';
 
-export interface SettingsPart {
-  /** Its name in the address: `/settings/company`. */
-  readonly key: string;
-  readonly group: 'company' | 'people' | 'safety';
-  readonly label: (t: Translate) => TranslatedText;
-  /** Any one of them opens it; without one everybody does. */
-  readonly rights?: readonly Right[];
+interface PartBody {
   readonly Body: ComponentType<SettingsPartProps>;
   /** What the part shows beside its form (`Beside`), or a list over the whole width. */
   readonly shape?: 'beside' | 'wide';
+  /** It saves what is typed on it. */
+  readonly isForm?: boolean;
 }
 
-/**
- * **Every page of the settings**, in the order of its short menu. A later part of the product adds its
- * line here, and it is in the menu, in the search and behind its right at once.
- */
-export const settingsParts: readonly SettingsPart[] = [
-  {
-    key: 'company',
-    group: 'company',
-    label: (t) => t('settings.company'),
-    rights: ['company.edit', 'company.numbers'],
-    Body: CompanyPart,
-    shape: 'beside',
-  },
-  {
-    key: 'look',
-    group: 'company',
-    label: (t) => t('settings.look'),
-    rights: ['company.edit'],
-    Body: LookPart,
-    shape: 'beside',
-  },
-  {
-    key: 'numbers',
-    group: 'company',
-    label: (t) => t('settings.numbers'),
-    rights: ['company.numbers'],
-    Body: NumbersPart,
-  },
-  {
-    key: 'paid',
-    group: 'company',
-    label: (t) => t('settings.paid'),
-    rights: ['books.see'],
-    Body: PaidPart,
-  },
-  {
-    key: 'team',
-    group: 'people',
-    label: (t) => t('menu.team'),
-    Body: TeamPart,
-    shape: 'wide',
-  },
-  {
-    key: 'roles',
-    group: 'people',
-    label: (t) => t('settings.roles'),
-    rights: ['role.manage'],
-    Body: RolesPart,
-    shape: 'wide',
-  },
-  {
-    key: 'log',
-    group: 'safety',
-    label: (t) => t('settings.log'),
-    rights: ['log.see'],
-    Body: LogPart,
-    shape: 'wide',
-  },
-  {
-    key: 'data',
-    group: 'safety',
-    label: (t) => t('settings.data'),
-    rights: ['company.edit'],
-    Body: DataPart,
-  },
-];
+export type SettingsPart = SettingsPlace & PartBody;
+
+/** What each page of the settings draws. Its name, its group and its right are in `settingsPlaces`. */
+const BODIES: Readonly<Record<(typeof settingsPlaces)[number]['key'], PartBody>> = {
+  company: { Body: CompanyPart, shape: 'beside', isForm: true },
+  look: { Body: LookPart, shape: 'beside', isForm: true },
+  numbers: { Body: NumbersPart, isForm: true },
+  paid: { Body: PaidPart, isForm: true },
+  team: { Body: TeamPart, shape: 'wide' },
+  roles: { Body: RolesPart, shape: 'wide' },
+  log: { Body: LogPart, shape: 'wide' },
+  data: { Body: DataPart, isForm: true },
+};
+
+export const settingsParts: readonly SettingsPart[] = settingsPlaces.map((place) => ({
+  ...place,
+  ...BODIES[place.key],
+}));

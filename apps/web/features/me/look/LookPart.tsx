@@ -4,7 +4,7 @@ import { useChangeProfile, usePutAway } from '@raylinea/data/react';
 import { LANGUAGES, LIVE_LANGUAGES, MEASUREMENT_SYSTEMS } from '@raylinea/domain';
 import { useReader, useT } from '@raylinea/i18n/react';
 import { PageHead, SegmentedControl, Select, SettingRow, Switch, useFormat } from '@raylinea/ui';
-import { useLook, useSayFailure } from '../../shared';
+import { useLook, useMenuLook, useSayFailure } from '../../shared';
 import { ColourRow } from './ColourRow';
 
 /** A roof as people know one, for the line that shows the units. */
@@ -19,6 +19,7 @@ type Change = Parameters<ReturnType<typeof useChangeProfile>['run']>[0];
 export function LookPart({ me }: { me: Me }) {
   const { t, language, setLanguage } = useReader();
   const { look, choose } = useLook();
+  const menu = useMenuLook();
   const format = useFormat();
   const sayFailure = useSayFailure();
   const profile = useChangeProfile();
@@ -52,11 +53,11 @@ export function LookPart({ me }: { me: Me }) {
         />
       </SettingRow>
       <ColourRow />
-      <SettingRow name={t('me.menu')}>
+      <SettingRow name={t('me.menu')} about={t('me.menuWhat')}>
         <SegmentedControl
           ariaLabel={t('me.menu')}
-          value={me.person.menuLook === 'dark' ? 'dark' : 'page'}
-          onChange={(menuLook) => change({ menuLook })}
+          value={menu.look}
+          onChange={menu.choose}
           options={[
             { value: 'page', label: t('me.menuPage') },
             { value: 'dark', label: t('me.menuDark') },

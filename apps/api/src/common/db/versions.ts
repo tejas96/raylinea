@@ -52,6 +52,21 @@ export async function isActiveMember(
   return (await tx.$count(membership, active)) > 0;
 }
 
+/** Whether a member has one of these roles now. */
+export async function hasRoleOf(
+  tx: CompanyTx,
+  companyId: string,
+  id: string,
+  roleIds: readonly string[],
+): Promise<boolean> {
+  const one = and(
+    eq(membership.tenantId, companyId),
+    eq(membership.id, id),
+    inArray(membership.roleId, [...roleIds]),
+  );
+  return (await tx.$count(membership, one)) > 0;
+}
+
 /**
  * Refuses a change of a row that somebody changed since it was read, and says who and when. Read the
  * row `for update` first, so that two changes at once do not both pass.

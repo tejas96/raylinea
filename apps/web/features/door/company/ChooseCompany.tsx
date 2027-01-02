@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { AppLink, Failure, useRoleName } from '../../shared';
 import { ForPerson } from '../DoorGate';
 import { DoorPage } from '../DoorPage';
+import { ClosedPlaces } from './ClosedPlaces';
 
 export function ChooseCompany() {
   return <ForPerson at="/choose-company">{(me) => <Companies me={me} />}</ForPerson>;
@@ -39,6 +40,7 @@ function Companies({ me }: { me: Me }) {
         ))}
       </div>
       <Failure of={enter.failure} />
+      <ClosedPlaces me={me} />
     </DoorPage>
   );
 }

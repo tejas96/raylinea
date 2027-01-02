@@ -20,14 +20,14 @@ export class NoticeController {
   handler(@CurrentActor() actor: Actor) {
     return tsRestHandler(noticeContract, {
       list: async ({ query }) => ({ status: 200, body: await this.notices.list(actor, query) }),
-      unread: async () => ({ status: 200, body: { count: await this.notices.unread(actor) } }),
+      unread: async () => ({ status: 200, body: await this.notices.unread(actor) }),
       markRead: async ({ params }) => ({
         status: 200,
-        body: { count: await this.notices.markRead(actor, params.id) },
+        body: await this.notices.markRead(actor, params.id),
       }),
       markAllRead: async () => {
         await this.notices.markAllRead(actor);
-        return { status: 200, body: { count: 0 } };
+        return { status: 200, body: { count: 0, general: 0 } };
       },
     });
   }

@@ -128,7 +128,7 @@ export const companyRoutes = c.router({
     responses: {
       200: companyProfileSchema,
       ...changeRefusals,
-      422: refusal('FILE_UNUSABLE', 'NUMBERS_DIFFER'),
+      422: refusal('FILE_UNUSABLE', 'NUMBERS_DIFFER', 'OWNER_ONLY'),
     },
   },
   changeMarket: {

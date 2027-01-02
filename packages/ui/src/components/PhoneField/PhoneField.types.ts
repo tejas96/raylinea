@@ -17,7 +17,7 @@ export type PhoneFieldDensity = 'expressive' | 'functional';
 export interface PhoneFieldProps {
   /** Required — a field nobody can name is not a field. Already translated by the caller. */
   label: TranslatedText;
-  /** E.164, or empty. The dial code renders as a fixed prefix beside the digits, never inside them. */
+  /** E.164, or empty. Its own dial code, or the market's, stands beside the digits, never inside them. */
   value?: string;
   /** Hands back E.164, so a caller stores what it is given. */
   onChange?: (e164: string) => void;

@@ -38,7 +38,6 @@ const WORDS: Readonly<Record<string, Say>> = {
   BEYOND_OWN_RIGHTS: (t) => t('refusal.beyondOwnRights'),
   CANNOT_TAKE: (t) => t('refusal.cannotTake'),
   CANNOT_ACT_AS: (t) => t('refusal.cannotActAs'),
-  IN_OTHER_COMPANIES: (t) => t('refusal.inOtherCompanies'),
   TOO_LATE: (t) => t('refusal.tooLate'),
   NUMBER_GIVEN: (t) => t('refusal.numberGiven'),
   NAME_TAKEN: (t) => t('refusal.nameTaken'),
@@ -49,8 +48,11 @@ const WORDS: Readonly<Record<string, Say>> = {
   ROLE_IN_USE: (t) => t('refusal.roleInUse'),
   ROLE_CLOSED: (t) => t('refusal.roleClosed'),
   ROLE_READY: (t) => t('refusal.roleReady'),
+  RIGHT_LOCKED: (t) => t('refusal.rightLocked'),
+  OWNER_ONLY: (t) => t('refusal.ownerOnly'),
   NEEDS_RIGHT: (t) => t('refusal.needsRight'),
-  MAY_NOT_GIVE: (t) => t('refusal.mayNotGive'),
+  MAY_NOT_GIVE: (t, { to }) =>
+    to === 'some' ? t('refusal.mayNotGiveTo') : t('refusal.mayNotGive'),
   TIME_WITHOUT_DAY: (t) => t('refusal.timeWithoutDay'),
   WHEN_REQUIRED: (t) => t('refusal.whenRequired'),
   SUBJECT_UNKNOWN: (t) => t('refusal.subjectUnknown'),
@@ -67,8 +69,12 @@ const WORDS: Readonly<Record<string, Say>> = {
   CONFLICT: changedOf,
   SEAT_MOVED: (t) => t('refusal.seatMoved'),
   NOT_FOUND: (t) => t('refusal.gone'),
-  FORBIDDEN: (t, { right }) =>
-    right === 'looking' ? t('refusal.onlyLooking') : t('refusal.notAllowed'),
+  FORBIDDEN: (t, { right, name = '' }) => {
+    if (right === 'looking') return t('refusal.onlyLooking');
+    return right === 'actingEnded'
+      ? t('refusal.actingEnded', { name: String(name) })
+      : t('refusal.notAllowed');
+  },
   UNAUTHENTICATED: (t) => t('refusal.signedOut'),
   VALIDATION_FAILED: (t) => t('refusal.unread'),
 };

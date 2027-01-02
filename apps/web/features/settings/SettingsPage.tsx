@@ -39,7 +39,7 @@ export function SettingsPage({ path }: { path: readonly string[] }) {
   }
   const part = settingsParts.find(({ key }) => key === name);
   if (part === undefined) notFound();
-  const { Body, label, rights, shape } = part;
+  const { Body, label, rights, shape, isForm = false } = part;
   return (
     <Page
       title={opened ?? label(t)}
@@ -48,6 +48,8 @@ export function SettingsPage({ path }: { path: readonly string[] }) {
         ...(opened === null ? [] : [{ label: label(t), href: `/settings/${part.key}` }]),
       ]}
       right={rights}
+      // A role that is open is a page of switches, and the list of them is none.
+      isForm={isForm || (part.key === 'roles' && rest.length > 0)}
     >
       <PartsPage
         label={t('settings.parts')}

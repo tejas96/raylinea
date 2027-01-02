@@ -4,6 +4,12 @@ export interface ShownSeat {
   readonly memberId: () => string | null;
   /** The server refused a call, because the session went on to another member. `isWrite`: an act of the person. */
   readonly onMoved: (isWrite: boolean) => void;
+  /** The mark of what the member may do now, as each answer carries it. */
+  readonly onRights: (mark: string) => void;
 }
 
-export const NOBODY_SHOWN: ShownSeat = { memberId: () => null, onMoved: () => undefined };
+export const NOBODY_SHOWN: ShownSeat = {
+  memberId: () => null,
+  onMoved: () => undefined,
+  onRights: () => undefined,
+};

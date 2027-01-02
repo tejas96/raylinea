@@ -1,7 +1,7 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
 import { useMe } from '@raylinea/data/react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { GoTo, useDoorFor } from '../shared';
 import { DoorRead } from './DoorRead';
 import { useAsked } from './door-params';
@@ -11,8 +11,18 @@ export function ForVisitor({ children }: { children: ReactNode }) {
   const me = useMe();
   const { next } = useAsked();
   const doorFor = useDoorFor(next ?? '/');
+  const isVisitor = me.kind === 'ready' && me.value === null;
+  /** Who signed in on this page just now, and not somebody who comes by with a session. */
+  const wasVisitor = useRef(false);
+  useEffect(() => {
+    if (isVisitor) wasVisitor.current = true;
+  }, [isVisitor]);
   if (me.kind !== 'ready' || me.value === null) return children;
   if (next === null) return null;
+  // With more than one company the day begins with the question which one; an asked page knows its own.
+  if (wasVisitor.current && next === '/' && me.value.companies.length > 1) {
+    return <GoTo href={me.value.mustChoosePassword ? '/new-password' : '/choose-company'} />;
+  }
   const door = doorFor(me.value);
   // Somebody in no company is invited into one: they need not open their own first.
   const isInvited = next.startsWith('/invite#') && door !== '/new-password';

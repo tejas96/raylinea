@@ -113,6 +113,7 @@ export async function countTasks(
       late: of('late'),
       today: of('today'),
       tomorrow: of('tomorrow'),
+      soon: of('soon'),
       later: of('later'),
       noDate: of('noDate'),
       done: of('done'),

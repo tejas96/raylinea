@@ -9,6 +9,7 @@ import { useMoment } from '../../shared';
 const GLYPHS: Readonly<Record<NoticeKind, ShellGlyphName>> = {
   'task.given': 'check',
   'task.due': 'clock',
+  'task.givenDue': 'clock',
   'task.teamDue': 'clock',
   'task.done': 'circle-check',
   'task.commented': 'comment',
@@ -20,6 +21,7 @@ const GLYPHS: Readonly<Record<NoticeKind, ShellGlyphName>> = {
   'team.inviteExpired': 'send',
   'team.roleGiven': 'shield',
   'team.workHandedOver': 'check',
+  'team.placeClosed': 'lock',
   'auth.passwordForgotten': 'lock',
   'company.accountChanged': 'wallet',
   'company.registrationEnding': 'clock',

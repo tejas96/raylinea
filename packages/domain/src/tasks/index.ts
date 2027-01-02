@@ -5,6 +5,8 @@ export {
   mayGiveTaskTo,
   mayReturnTask,
   maySeeTask,
+  missedReminder,
+  soonDays,
   TASK_COMMENT_MAX,
   TASK_NOTE_MAX,
   TASK_SECTIONS,
@@ -18,9 +20,6 @@ export {
   taskSection,
   taskSectionDays,
 } from './rules';
-export {
-  createLineReader,
-  type LineWords,
-  type TypedTask,
-} from './typed-line';
-export { type LinePerson, personAsked, takePerson } from './typed-person';
+export { createLineReader, type TypedTask } from './typed-line';
+export type { UnreadDay } from './typed-line-day';
+export { type LinePerson, personAsked, takePerson, whoWords } from './typed-person';

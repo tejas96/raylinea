@@ -14,24 +14,13 @@ interface Chosen {
 
 /** What a typed line will become: its words, and over them what the person pressed. */
 export function useTypedTask(line: string) {
-  const { t, language } = useReader();
+  const { language } = useReader();
   const { can } = useAccess();
   const me = useKnownMe()?.member?.id;
   const [chosen, setChosen] = useState<Chosen>({});
   const mayGive = can('task.give');
   // Who was pressed away stays a word of the sentence.
-  const read: ReadLine = useTaskLine(
-    line,
-    {
-      language,
-      before: t('task.line.before'),
-      after: t('task.line.after'),
-      keep: t('task.line.keep'),
-      about: t('task.line.about'),
-      who: t('task.line.who'),
-    },
-    mayGive && chosen.person === undefined,
-  );
+  const read: ReadLine = useTaskLine(line, language, mayGive && chosen.person === undefined);
   const named =
     read.person === null || read.person.id === me
       ? null

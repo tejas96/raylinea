@@ -3,6 +3,7 @@ import { dayAt, type EventFacts, taskRemindAt } from '@raylinea/domain';
 import { type EventActor, systemActor } from '../../common/auth/actor';
 import { ClockJobs } from '../../common/clock/clock-jobs';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
+import { rightHolders } from '../../common/db/right-holders';
 import type { StoredEvent } from '../../common/db/stored-event';
 import { memberNames, nextVersion } from '../../common/db/versions';
 import { recordEvent } from '../../common/events/event.repository';
@@ -106,10 +107,17 @@ export class TaskLinks implements OnModuleInit {
       to: async ({ facts }) => [idOf(facts.assigneeId)],
     });
     this.notices.register({
+      name: 'task.givenDue',
+      kind: 'task.givenDue',
+      types: ['task.due'],
+      to: async ({ facts }) => [idOf(facts.giverId)],
+    });
+    // Whoever sees the work of the team, and is not told of it as the one who does it or gave it.
+    this.notices.register({
       name: 'task.teamDue',
       kind: 'task.teamDue',
       types: ['task.due'],
-      to: async ({ facts }) => [idOf(facts.giverId)],
+      to: ({ tenantId }, tx) => rightHolders(tx, tenantId, 'task.seeTeam'),
     });
     this.notices.register({
       name: 'task.done',

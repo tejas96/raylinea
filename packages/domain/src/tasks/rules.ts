@@ -7,7 +7,15 @@ export const TASK_NOTE_MAX = 4_000;
 export const TASK_COMMENT_MAX = 2_000;
 
 /** Where a to-do stands on the list, in the order the list shows. */
-export const TASK_SECTIONS = ['late', 'today', 'tomorrow', 'later', 'noDate', 'done'] as const;
+export const TASK_SECTIONS = [
+  'late',
+  'today',
+  'tomorrow',
+  'soon',
+  'later',
+  'noDate',
+  'done',
+] as const;
 export type TaskSection = (typeof TASK_SECTIONS)[number];
 
 /** Whose to-dos a list shows. */
@@ -21,6 +29,8 @@ export interface TaskDue {
   readonly dueTime: string | null;
 }
 
+/** What comes up: the days up to a week from today. */
+const SOON_DAYS = 7;
 const MORNING = '09:00';
 const HOUR_MINUTES = 60;
 
@@ -40,6 +50,12 @@ export function taskRemindAt(due: TaskDue, zoned: Zoned, now: number): number | 
   return at === null || at <= now ? null : at;
 }
 
+/** The time that is over already, so that no reminder comes: its own or the morning. `null` while one comes. */
+export function missedReminder(due: TaskDue, zoned: Zoned, now: number): string | null {
+  if (due.dueOn === null || taskRemindAt(due, zoned, now) !== null) return null;
+  return due.dueTime ?? MORNING;
+}
+
 /** `today` is the company's day. */
 export function taskSection(
   task: { readonly dueOn: string | null; readonly isDone: boolean },
@@ -49,8 +65,13 @@ export function taskSection(
   if (task.dueOn === null) return 'noDate';
   if (task.dueOn < today) return 'late';
   if (task.dueOn === today) return 'today';
-  return task.dueOn === dayAfter(today, 1) ? 'tomorrow' : 'later';
+  if (task.dueOn === dayAfter(today, 1)) return 'tomorrow';
+  return task.dueOn <= dayAfter(today, SOON_DAYS) ? 'soon' : 'later';
 }
+
+/** The days of the section `soon`, one by one. */
+export const soonDays = (today: string): string[] =>
+  Array.from({ length: SOON_DAYS - 1 }, (_, at) => dayAfter(today, at + 2));
 
 /** The days a section holds, both ends included, for a list that is read by section. */
 export function taskSectionDays(
@@ -65,8 +86,10 @@ export function taskSectionDays(
       return { from: today, to: today };
     case 'tomorrow':
       return { from: tomorrow, to: tomorrow };
+    case 'soon':
+      return { from: dayAfter(today, 2), to: dayAfter(today, SOON_DAYS) };
     case 'later':
-      return { from: dayAfter(today, 2), to: null };
+      return { from: dayAfter(today, SOON_DAYS + 1), to: null };
     case 'noDate':
     case 'done':
       return { from: null, to: null };

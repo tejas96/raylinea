@@ -1,6 +1,6 @@
 // biome-ignore-all lint/a11y/noAutofocus: `autoFocus` is the caller's contract (`.types.ts`): a screen where the number is the one task.
 
-import { phoneFieldE164Of } from '@raylinea/domain';
+import { phoneBoxCode, phoneFieldE164Of } from '@raylinea/domain';
 import type { CSSProperties } from 'react';
 import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import { cn } from '../../shadcn/cn';
@@ -16,7 +16,8 @@ interface WebPhoneFieldProps extends PhoneFieldProps {
 /**
  * A phone number, entered. The dial code is a FIXED PREFIX beside the digits rather than characters
  * inside them: a person typing their own number does not type their country's code, and a code that
- * can be edited is a code that can be deleted.
+ * can be edited is a code that can be deleted. A number from abroad is typed with its `+`, and then
+ * its own code stands there instead.
  *
  * `value` and `onChange` are E.164 both ways, so a caller stores exactly what it is given.
  */
@@ -40,7 +41,7 @@ export function PhoneField({
   const autoId = useId();
   const fieldId = id ?? autoId;
   const noteId = `${fieldId}-note`;
-  const { dialCode } = mkt.pack.phone;
+  const dialCode = phoneBoxCode(mkt.pack, value);
   const [focused, setFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => ({ focus: () => inputRef.current?.focus() }), []);
@@ -68,7 +69,7 @@ export function PhoneField({
         density={density}
       >
         {/* Not said here: the whole number, code first, is said once under the field. */}
-        <InputAddon aria-hidden="true">{dialCode}</InputAddon>
+        {dialCode === null ? null : <InputAddon aria-hidden="true">{dialCode}</InputAddon>}
         <InputControl
           ref={inputRef}
           id={fieldId}
@@ -81,7 +82,7 @@ export function PhoneField({
           autoFocus={autoFocus}
           aria-invalid={error === undefined ? undefined : true}
           aria-describedby={(error ?? helper) === undefined ? undefined : noteId}
-          onChange={(event) => onChange?.(phoneFieldE164Of(mkt.pack, event.target.value))}
+          onChange={(event) => onChange?.(phoneFieldE164Of(mkt.pack, event.target.value, value))}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
         />

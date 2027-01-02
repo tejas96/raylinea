@@ -14,6 +14,7 @@ import {
   markAllRead,
   markRead,
   type NoticeRow,
+  type NoticeScope,
   readMarketCode,
   readReaders,
 } from './notice.repository';
@@ -38,21 +39,18 @@ export class NoticeService implements OnApplicationBootstrap {
     });
   }
 
-  list(
-    actor: Actor,
-    query: PaginationQuery & { readonly only: 'all' | 'unread' },
-  ): Promise<Paginated<Notice>> {
+  list(actor: Actor, query: PaginationQuery & NoticeScope): Promise<Paginated<Notice>> {
     return this.db.read(actor.companyId, async (tx) => {
       const { rows, totalCount } = await listNotices(tx, actor, query);
       return { items: rows.map((row) => wireOf(row, actor.rights)), totalCount };
     });
   }
 
-  unread(actor: Actor): Promise<number> {
+  unread(actor: Actor): ReturnType<typeof countUnread> {
     return this.db.read(actor.companyId, (tx) => countUnread(tx, actor));
   }
 
-  markRead(actor: Actor, id: string): Promise<number> {
+  markRead(actor: Actor, id: string): ReturnType<typeof countUnread> {
     return this.db.write(actor.companyId, async (tx) => {
       await markRead(tx, actor, id);
       return countUnread(tx, actor);

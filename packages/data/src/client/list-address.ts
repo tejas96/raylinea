@@ -1,4 +1,9 @@
-import { type ColumnFilter, columnFiltersSchema, DEFAULT_PAGE_LIMIT } from '@raylinea/contracts';
+import {
+  type ColumnFilter,
+  columnFiltersSchema,
+  DEFAULT_PAGE_LIMIT,
+  MAX_PAGE_LIMIT,
+} from '@raylinea/contracts';
 import type { ListState } from './filters';
 
 /** What of a list's state has a name of its own in every list. The rest is the list's: a tab, a day. */
@@ -21,6 +26,7 @@ function filtersIn(text: string | null): readonly ColumnFilter[] | null {
 export function listStateFrom<S extends ListState>(address: string, start: S): S {
   const asked = new URLSearchParams(address);
   const page = Number(asked.get('page'));
+  const limit = Number(asked.get('limit'));
   const direction = asked.get('direction');
   const own = Object.keys(start).filter((name) => !SHARED.has(name) && asked.has(name));
   return {
@@ -31,13 +37,13 @@ export function listStateFrom<S extends ListState>(address: string, start: S): S
     direction: direction === 'asc' || direction === 'desc' ? direction : start.direction,
     filters: filtersIn(asked.get('filters')) ?? start.filters,
     page: Number.isInteger(page) && page > 0 ? page : 1,
+    limit: Number.isInteger(limit) && limit > 0 ? Math.min(limit, MAX_PAGE_LIMIT) : start.limit,
   };
 }
 
 /** The same the other way: only what differs from the start, so that a fresh list has a short address. */
 export function listStateText<S extends ListState>(state: S, start: S): string {
   const written = Object.entries(state).flatMap(([name, value]) => {
-    if (name === 'limit') return [];
     const text = name === 'filters' ? JSON.stringify(value) : String(value ?? '');
     const usual = Reflect.get(start, name);
     const usualText = name === 'filters' ? JSON.stringify(usual) : String(usual ?? '');

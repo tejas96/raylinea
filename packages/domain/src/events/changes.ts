@@ -1,4 +1,5 @@
 import { canonicalJson } from '../format/same-content';
+import { hiddenNumber } from '../identity/number-check';
 import type { Right } from '../rights';
 
 /** What a log line can hold of a value. */
@@ -55,6 +56,34 @@ export function withoutMoney<Kept extends EventChanges | EventFacts>(
   reader: ReadonlySet<Right>,
 ): Kept {
   return reader.has('money.see') ? kept : (moneyless(kept) as Kept);
+}
+
+/** The numbers of a company with an office. Some hold the number of a person, as a GSTIN holds a PAN. */
+const IDENTITY = ['companyNumbers', 'taxRegistrations'];
+
+const DIGIT = /\d/;
+const HIDDEN = '•';
+
+const masked = (value: PlainValue): PlainValue => {
+  if (typeof value !== 'string' || !DIGIT.test(value) || value.startsWith(HIDDEN)) return value;
+  return hiddenNumber(value);
+};
+
+function maskedNumbers(value: PlainValue): PlainValue {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return masked(value);
+  return Object.fromEntries(Object.entries(value).map(([type, each]) => [type, masked(each)]));
+}
+
+/** The changes without the numbers that identify somebody: their last signs tell old from new. */
+export function withoutIdentity(changes: EventChanges): EventChanges {
+  return Object.fromEntries(
+    Object.entries(changes).map(([field, change]) => [
+      field,
+      IDENTITY.includes(field)
+        ? { from: maskedNumbers(change.from), to: maskedNumbers(change.to) }
+        : change,
+    ]),
+  );
 }
 
 const SECRET = /password|secret|token/i;

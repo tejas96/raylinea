@@ -1,9 +1,10 @@
 import type { ListQuery } from '@raylinea/contracts';
 import { membership, role } from '@raylinea/db';
-import { isFromOutside, WORK_NEEDS, type WorkKindName } from '@raylinea/domain';
+import { isFromOutside, PAY_RIGHTS, WORK_NEEDS, type WorkKindName } from '@raylinea/domain';
 import {
   and,
   arrayContains,
+  arrayOverlaps,
   count,
   eq,
   inArray,
@@ -12,8 +13,9 @@ import {
   not,
   or,
   type SQL,
+  sql,
 } from 'drizzle-orm';
-import type { Actor } from '../../common/auth/actor';
+import { type Actor, ownIdOf } from '../../common/auth/actor';
 import type { CompanyTx } from '../../common/db/company-db';
 import { foundOne } from '../../common/db/found-one';
 import { holdsText, listClauses } from '../../common/db/list-clauses';
@@ -42,10 +44,37 @@ function canTake(kind: WorkKindName): SQL | undefined {
   );
 }
 
+/** What a list of people is narrowed by, beside the filters that every list takes. */
+export interface MemberScope {
+  readonly state: 'on' | 'off' | 'all';
+  readonly takes?: WorkKindName;
+  readonly may?: 'actAs';
+  /** Ids with a comma between: roles whose names hold what is searched for. */
+  readonly roleIds?: string;
+}
+
+/** To whom the reader's role may give a to-do; themselves always. */
+function givableBy({ givesTo, memberId }: Actor): SQL | undefined {
+  if (givesTo === null) return undefined;
+  return or(eq(membership.id, memberId), inArray(membership.roleId, [...givesTo]));
+}
+
+/** The same rule as `mayActAs`. */
+function actableBy(actor: Actor): SQL | undefined {
+  if (!actor.rights.has('person.actAs')) return sql`false`;
+  const lacked = PAY_RIGHTS.filter((right) => !actor.rights.has(right));
+  return and(
+    eq(membership.isOwner, false),
+    sql`${membership.id} <> ${ownIdOf(actor)}`,
+    sql`${membership.id} <> ${actor.memberId}`,
+    lacked.length === 0 ? undefined : not(arrayOverlaps(role.rights, [...lacked])),
+  );
+}
+
 export async function listMembers(
   tx: CompanyTx,
   actor: Actor,
-  query: ListQuery & { readonly state: 'on' | 'off' | 'all'; readonly takes?: WorkKindName },
+  query: ListQuery & MemberScope,
 ): Promise<{ rows: Seat[]; totalCount: number }> {
   const clauses = listClauses(query, {
     id: membership.id,
@@ -56,6 +85,10 @@ export async function listMembers(
     },
     start: { sort: 'name', direction: 'asc' },
     search: [membership.name, membership.email, membership.phoneE164],
+    alsoFound:
+      query.roleIds === undefined
+        ? undefined
+        : inArray(membership.roleId, query.roleIds.split(',')),
     filter: {
       name: { value: membership.name },
       email: { value: membership.email },
@@ -75,6 +108,8 @@ export async function listMembers(
     seenBy(actor),
     inState[query.state],
     query.takes === undefined ? undefined : canTake(query.takes),
+    query.takes === 'task' ? givableBy(actor) : undefined,
+    query.may === 'actAs' ? actableBy(actor) : undefined,
     clauses.where,
   );
   const [rows, [counted]] = await Promise.all([

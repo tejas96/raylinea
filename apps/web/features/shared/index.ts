@@ -1,5 +1,15 @@
 export { AppLink } from './AppLink';
-export { type Corner, CornerContext, TourContext, useCorner, useTour } from './corner-context';
+export {
+  type Corner,
+  CornerContext,
+  InviteContext,
+  MenuLookContext,
+  TourContext,
+  useCorner,
+  useInvite,
+  useMenuLook,
+  useTour,
+} from './corner-context';
 export { DeviceRow } from './DeviceRow';
 export { useDeviceName } from './device-name';
 export { ownAddress, useDoorFor } from './door-for';
@@ -13,29 +23,32 @@ export { FormPanel } from './FormPanel';
 export { FileSend } from './files/FileSend';
 export { useNewPicture } from './files/use-new-picture';
 export { GoTo } from './GoTo';
-export { type SaidChange, useChangeWords, useFieldsNamed } from './history/change-words';
-export { useEventWords } from './history/event-words';
+export { useLogWords } from './history/log-words';
 export { RecordHistory } from './history/RecordHistory';
 export { LeaveProvider } from './leave/LeaveProvider';
 export { useHold, useLeave } from './leave/leave-context';
 export { useGo } from './leave/use-go';
 export { PageMessage } from './PageMessage';
 export { PageTitle } from './PageTitle';
-export { addressOf, recordPlaces } from './records/places';
+export { addressOf, recordAt, recordPlaces } from './records/places';
 export { RecordList } from './records/RecordList';
 export { useRecords } from './records/use-records';
 export { isCode, useRefusal } from './refusal';
-export { useRecordName, useRoleName } from './role-name';
+export { useRoleName } from './role-name';
 export { useRoleAbout, useRoleSentences } from './role-words';
+export { type SettingsPlace, settingsPlaces } from './settings-places';
 export { useChat } from './use-chat';
 export { useCheck } from './use-check';
-export { useCopy } from './use-copy';
+export { copyWhenIn, useCopy } from './use-copy';
 export { useDue } from './use-due';
 export { useFaces } from './use-faces';
 export { type LookChoice, useLook } from './use-look';
 export { useMarketName } from './use-market-name';
 export { useMoment } from './use-moment';
 export { usePersonFilter } from './use-person-filter';
+export { usePlaceName } from './use-place-name';
 export { useRegions } from './use-regions';
+export { useRolesNamed } from './use-roles-named';
 export { useSayFailure } from './use-say-failure';
+export { useSeeAs } from './use-see-as';
 export { useSignOut } from './use-sign-out';

@@ -85,7 +85,8 @@ export function permissionsShared(own: Permissions, teammate: Permissions): Perm
   };
 }
 
-const PAY_RIGHTS: readonly Right[] = ['salary.see', 'payroll.run', 'payroll.approve'];
+/** What somebody earns is for those alone who may see it. */
+export const PAY_RIGHTS: readonly Right[] = ['salary.see', 'payroll.run', 'payroll.approve'];
 
 /** To look at the app as somebody else sees it changes nothing, and who writes the roles has to check them. */
 export function mayLookAs(

@@ -12,7 +12,7 @@ import {
   type NumberBook,
   numberDoubts,
   type OfficialNumber,
-  type PlainValue,
+  withoutIdentity,
 } from '@raylinea/domain';
 import { ContractException } from '../../common/errors/contract-exception';
 import { refuse } from '../../common/errors/refuse';
@@ -123,7 +123,7 @@ export function answersFor(
   return doubts.map(({ key }) => key);
 }
 
-/** A company's numbers for who may not edit them, and for the log: a person's own shows its last signs. */
+/** A company's numbers for who may not edit them: a person's own shows its last signs. */
 export function shownNumbers(pack: MarketPack, numbers: Values): Record<string, string> {
   const specs = pack.identity.companyNumbers;
   return Object.fromEntries(
@@ -135,17 +135,9 @@ export function shownNumbers(pack: MarketPack, numbers: Values): Record<string, 
   );
 }
 
-const isValues = (value: PlainValue): value is Values =>
-  value !== null && typeof value === 'object' && !Array.isArray(value);
-
 /** The changes as the log may keep them. */
-export function loggedChanges(pack: MarketPack, changes: EventChanges): EventChanges {
+export function loggedChanges(changes: EventChanges): EventChanges {
   // An answer repeats the numbers themselves, and the change of the numbers says enough.
-  const { companyNumbers, answeredDoubts: _, ...others } = changes;
-  if (companyNumbers === undefined) return others;
-  const shown = (value: PlainValue) => (isValues(value) ? shownNumbers(pack, value) : value);
-  return {
-    ...others,
-    companyNumbers: { from: shown(companyNumbers.from), to: shown(companyNumbers.to) },
-  };
+  const { answeredDoubts: _, ...others } = changes;
+  return withoutIdentity(others);
 }

@@ -28,3 +28,4 @@ export function isFromOutside(preset: string): boolean {
 }
 
 export const ROLE_NAME_MAX = 60;
+export const ROLE_NOTE_MAX = 300;

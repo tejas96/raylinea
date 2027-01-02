@@ -1,16 +1,12 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import type { Role, RoleChange } from '@raylinea/contracts';
 import {
-  brokenNeed,
   changesBetween,
   type EventChanges,
   type EventType,
   isPage,
   isRight,
   isRoleOpen,
-  pagesShown,
-  type Right,
-  rightBeyond,
   type StoredRole,
   startHiddenPagesOf,
   startRightsOf,
@@ -19,7 +15,7 @@ import { type Actor, ownIdOf } from '../../common/auth/actor';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
 import { unlessTaken } from '../../common/db/duplicate';
 import { firstVersion, memberNames, nextVersion, refuseStale } from '../../common/db/versions';
-import { refuse, refuseConflict } from '../../common/errors/refuse';
+import { refuse } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
 import { Subjects } from '../../common/subjects/subjects';
 import { AccountsAdminRepository } from '../auth/auth.public';
@@ -35,26 +31,19 @@ import {
   type RoleRow,
   readRoles,
 } from './role.repository';
+import {
+  changedRights,
+  readyRoleCalled,
+  refuseBeyond,
+  refuseClosed,
+  refuseName,
+  refuseShown,
+  refuseUnknownRole,
+  roleLabel,
+} from './role.rules';
 
-/** The name a log line and a mail show: the company's own, or the preset of a ready role. */
-export const roleLabel = (row: Pick<RoleRow, 'name' | 'preset'>) => row.name ?? row.preset;
-
-/** Nobody hands out, and nobody touches, a role that can do more than they can. */
-export function refuseBeyond(actor: Actor, rights: readonly string[]): void {
-  const right = rightBeyond(actor.grants.rights, rights.filter(isRight));
-  if (right !== null)
-    refuse('BEYOND_OWN_RIGHTS', 'You do not have this right yourself.', { right });
-}
-
-/** Nor does anybody bring back a page that their own role hides, to themselves or to others. */
-function refuseShown(actor: Actor, before: StoredRole, after: StoredRole): void {
-  const page = pagesShown(before.hiddenPages, after.hiddenPages).find((each) =>
-    actor.grants.hiddenPages.has(each),
-  );
-  if (page !== undefined) {
-    refuse('BEYOND_OWN_RIGHTS', 'You do not see this page yourself.', { right: `page.${page}` });
-  }
-}
+/** What a change leaves the role as. */
+type NextRole = Pick<RoleRow, 'name' | 'note' | 'givesTo'> & StoredRole;
 
 @Injectable()
 export class RoleService implements OnModuleInit {
@@ -81,7 +70,11 @@ export class RoleService implements OnModuleInit {
     );
   }
 
-  copy(actor: Actor, fromId: string, name: string): Promise<Role> {
+  async copy(
+    actor: Actor,
+    { fromId, name, note = null }: { fromId: string; name: string; note?: string | null },
+  ): Promise<Role> {
+    if ((await readyRoleCalled(name)) !== null) return refuseName();
     return this.db.write(actor.companyId, async (tx) => {
       const from = await lockRole(tx, actor.companyId, fromId);
       if (!isRoleOpen(from.preset)) return refuseClosed();
@@ -91,6 +84,8 @@ export class RoleService implements OnModuleInit {
         preset: from.preset,
         isReady: false,
         name,
+        note: note || null,
+        givesTo: from.givesTo,
         rights: from.rights,
         hiddenPages: from.hiddenPages,
         ...firstVersion(actor),
@@ -105,24 +100,17 @@ export class RoleService implements OnModuleInit {
     });
   }
 
-  change(actor: Actor, id: string, change: RoleChange): Promise<Role> {
+  async change(actor: Actor, id: string, change: RoleChange): Promise<Role> {
+    const called = change.name == null ? null : await readyRoleCalled(change.name);
     const changed = this.write(actor, id, 'role.changed', change.version, async (tx, row) => {
-      const { name = row.name, rights: turned, pages } = change;
-      if ((turned !== undefined || pages !== undefined) && !isRoleOpen(row.preset)) {
-        return refuseClosed();
-      }
-      const rights = withTurned(row.rights, turned?.on, turned?.off);
+      const { name = row.name } = change;
       if (name === null && !row.isReady) {
         return refuse('NAME_MISSING', 'A role of your own needs a name.');
       }
+      // A ready role may be called by its own word, as it is without a name.
+      if (called !== null && !(row.isReady && called === row.preset)) return refuseName();
       if (name !== null && (await isNameTaken(tx, actor.companyId, name, id))) return refuseName();
-      if (turned !== undefined) refuseBroken(rights.filter(isRight));
-      refuseBeyond(actor, [...row.rights, ...rights]);
-      return {
-        name,
-        rights,
-        hiddenPages: withTurned(row.hiddenPages, pages?.hidden, pages?.shown),
-      };
+      return { name, ...changedRights(actor, row, change) };
     });
     return unlessTaken(changed, refuseName);
   }
@@ -132,7 +120,8 @@ export class RoleService implements OnModuleInit {
       if (!isRoleOpen(row.preset)) return refuseClosed();
       const rights = startRightsOf(row.preset);
       refuseBeyond(actor, [...row.rights, ...rights]);
-      return { name: row.name, rights, hiddenPages: startHiddenPagesOf(row.preset) };
+      const hiddenPages = startHiddenPagesOf(row.preset);
+      return { name: row.name, note: row.note, givesTo: null, rights, hiddenPages };
     });
   }
 
@@ -171,33 +160,37 @@ export class RoleService implements OnModuleInit {
     id: string,
     type: Extract<EventType, `role.${string}`>,
     version: number,
-    next: (
-      tx: CompanyTx,
-      row: RoleRow,
-    ) => Promise<{
-      name: string | null;
-      rights: readonly string[];
-      hiddenPages: readonly string[];
-    }>,
+    next: (tx: CompanyTx, row: RoleRow) => Promise<NextRole>,
   ): Promise<Role> {
     const { companyId } = actor;
     return this.db.write(companyId, async (tx) => {
       const row = await lockRole(tx, companyId, id);
       await refuseStale(tx, companyId, row, version);
-      const { name, rights, hiddenPages } = await next(tx, row);
+      const { name, note, givesTo, rights, hiddenPages } = await next(tx, row);
+      const roleNames = await this.namesOf(tx, actor, [row.givesTo, givesTo]);
       refuseShown(actor, row, { rights, hiddenPages });
       await this.endOpenings(actor, row, { rights, hiddenPages });
       const changes: EventChanges = changesBetween(
         {
           name: row.name,
+          note: row.note,
+          givesTo: roleNames(row.givesTo),
           rights: [...row.rights].sort(),
           hiddenPages: [...row.hiddenPages].sort(),
         },
-        { name, rights: [...rights].sort(), hiddenPages: [...hiddenPages].sort() },
+        {
+          name,
+          note,
+          givesTo: roleNames(givesTo),
+          rights: [...rights].sort(),
+          hiddenPages: [...hiddenPages].sort(),
+        },
       );
       if (Object.keys(changes).length === 0) return this.one(tx, actor, row);
       const changed = await changeRole(tx, companyId, id, {
         name,
+        note,
+        givesTo: givesTo === null ? null : [...new Set(givesTo)],
         rights: [...new Set(rights)],
         hiddenPages: [...new Set(hiddenPages)],
         ...nextVersion(row, actor),
@@ -205,6 +198,15 @@ export class RoleService implements OnModuleInit {
       await recordEvent(tx, actor, { type, subject: { id, label: roleLabel(changed) }, changes });
       return this.one(tx, actor, changed);
     });
+  }
+
+  /** The names of roles as the log says them; each has to be one of this company. */
+  private async namesOf(tx: CompanyTx, actor: Actor, lists: readonly (readonly string[] | null)[]) {
+    if (lists.every((ids) => ids === null)) return () => null;
+    const rows = await readRoles(tx, actor.companyId);
+    const names = new Map(rows.map((row) => [row.id, roleLabel(row)]));
+    return (ids: readonly string[] | null) =>
+      ids === null ? null : ids.map((id) => names.get(id) ?? refuseUnknownRole()).sort();
   }
 
   /** Whoever made a way into one of these logins was allowed to for what the role could do until now. */
@@ -236,32 +238,12 @@ export class RoleService implements OnModuleInit {
       isOpen: isRoleOpen(row.preset),
       rights: seesAll ? row.rights.filter(isRight) : [],
       hiddenPages: seesAll ? row.hiddenPages.filter(isPage) : [],
+      note: seesAll ? row.note : null,
+      givesTo: seesAll ? row.givesTo : null,
       peopleCount: seesAll ? (people.get(row.id) ?? 0) : 0,
       version: row.version,
       updatedAt: row.updatedAt.toISOString(),
       updatedByName: names.get(row.updatedBy ?? '') ?? null,
     }));
   }
-}
-
-/** The stored names with these on and those off. */
-const withTurned = (
-  stored: readonly string[],
-  on: readonly string[] = [],
-  off: readonly string[] = [],
-) => [...new Set([...stored.filter((each) => !off.includes(each)), ...on])];
-
-function refuseBroken(rights: readonly Right[]): void {
-  const broken = brokenNeed(rights);
-  if (broken !== null) {
-    refuse('NEEDS_RIGHT', 'This right does nothing without another one.', { ...broken });
-  }
-}
-
-function refuseClosed(): never {
-  return refuse('ROLE_CLOSED', 'The rights of this role cannot change.');
-}
-
-function refuseName(): never {
-  return refuseConflict('NAME_TAKEN', 'There is a role with this name already.');
 }

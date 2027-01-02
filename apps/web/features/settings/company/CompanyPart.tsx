@@ -4,11 +4,13 @@ import {
   type MarketRules,
   useAccess,
   useCompany,
+  useKnownMe,
   useMarketRules,
   useRegistrations,
 } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
-import { PageHead, ReadFrame } from '@raylinea/ui';
+import { PageHead, ReadFrame, Text } from '@raylinea/ui';
+import { RecordHistory } from '../../shared';
 import { Beside } from '../beside';
 import { SavedLine } from '../SavedLine';
 import { CompanyAddress, CompanyContact, CompanyNames } from './CompanyFields';
@@ -42,6 +44,21 @@ interface CompanyDetailsProps {
   readonly rules: MarketRules;
 }
 
+/** What changed in the company, with the old value and the new one, for who may see the log. */
+function CompanyHistory() {
+  const t = useT();
+  const id = useKnownMe()?.company?.id;
+  if (id === undefined) return null;
+  return (
+    <section className="flex flex-col gap-(--sp-4)">
+      <Text as="h2" variant="heading">
+        {t('history.title')}
+      </Text>
+      <RecordHistory kind="company" id={id} />
+    </section>
+  );
+}
+
 /** Who keeps the books sees the numbers alone, and who changes the company all of it. */
 function CompanyDetails({ company, rules }: CompanyDetailsProps) {
   const { can } = useAccess();
@@ -72,6 +89,7 @@ function CompanyDetails({ company, rules }: CompanyDetailsProps) {
         </>
       ) : null}
       <SavedLine of={form} isWrong={wrong.length > 0} last={company} step="company.address" />
+      {can('log.see') ? <CompanyHistory /> : null}
       <Beside>
         <CompanyPaper
           company={{ ...company, ...value, answeredDoubts: [] }}

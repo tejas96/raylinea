@@ -1,3 +1,4 @@
+import { callingCodeOf, inThrees } from './calling-codes';
 import { asciiDigits } from './digits';
 import type { FormatPack, PhoneFormats } from './pack';
 
@@ -48,12 +49,38 @@ function nationalNumber(pack: FormatPack, value: string): string {
   return carriesCode ? digits.slice(code.length) : digits;
 }
 
+/** The code of another country that a stored number begins with; `null` for a number of this market. */
+function foreignCodeOf(pack: FormatPack, value: string): string | null {
+  const digits = value.replace(NON_DIGIT, '');
+  const own = pack.phone.dialCode.replace(NON_DIGIT, '');
+  if (!value.trim().startsWith('+') || digits.startsWith(own)) return null;
+  return callingCodeOf(digits);
+}
+
 /**
- * What a phone box sends for what was typed beside its dial code: E.164, or `''` when nothing is
+ * What a phone box shows before its digits: the market's own code, the code of the country that the number
+ * is from, or nothing while that one is still being typed.
+ */
+export function phoneBoxCode(pack: FormatPack, value: string): string | null {
+  const foreign = foreignCodeOf(pack, value);
+  if (foreign !== null) return `+${foreign}`;
+  const digits = value.replace(NON_DIGIT, '');
+  const own = pack.phone.dialCode.replace(NON_DIGIT, '');
+  const isOpen = value.trim().startsWith('+') && !digits.startsWith(own);
+  return isOpen ? null : pack.phone.dialCode;
+}
+
+/**
+ * What a phone box sends for what was typed beside the code it shows: E.164, or `''` when nothing is
  * typed. A number written whole reads as the stored number does (`phoneE164Of`), so a bare `91…`
  * loses its code; a number not yet whole is sent as typed, so the field can say what is wrong.
  */
-export function phoneFieldE164Of(pack: FormatPack, typed: string): string {
+export function phoneFieldE164Of(pack: FormatPack, typed: string, before = ''): string {
+  const foreign = foreignCodeOf(pack, before);
+  if (foreign !== null && !typed.trim().startsWith('+')) {
+    const rest = asciiDigits(typed).replace(NON_DIGIT, '');
+    return rest === '' ? '' : `+${foreign}${rest}`;
+  }
   const whole = phoneE164Of(pack, typed);
   if (whole !== null) return whole;
   const digits = asciiDigits(typed).replace(NON_DIGIT, '');
@@ -77,16 +104,21 @@ export interface PhoneOptions {
 /**
  * `+919845027746` → `+91 98450 27746`.
  *
- * **A number from another market is returned as it arrived.** This pack knows India's grouping
- * and nothing else, so applying 5+5 to a US number renders `14155 551234` — unreadable, and it
- * looks like an Indian number that lost a digit. Relabelling it `+91` would be worse.
+ * **A number from another country keeps its own code, and its digits stand in threes.** This pack knows
+ * India's grouping and nothing else, so applying 5+5 to a US number renders `14155 551234` — unreadable,
+ * and it looks like an Indian number that lost a digit. Relabelling it `+91` would be worse.
  */
 export function formatPhone(pack: FormatPack, value: string, options?: PhoneOptions): string {
   const raw = value.trim();
   const digits = raw.replace(NON_DIGIT, '');
   const national = nationalNumber(pack, raw);
   const carriesCode = national.length !== digits.length;
-  if (raw.startsWith('+') && !carriesCode) return raw;
+  if (raw.startsWith('+') && !carriesCode) {
+    const foreign = foreignCodeOf(pack, raw);
+    if (foreign === null) return raw;
+    const rest = inThrees(digits.slice(foreign.length));
+    return options?.nationalOnly === true ? rest : `+${foreign} ${rest}`.trimEnd();
+  }
   if (options?.nationalOnly === true) return groupNationalNumber(national, pack.phone);
   if (carriesCode) {
     return `${pack.phone.dialCode} ${groupNationalNumber(national, pack.phone)}`;

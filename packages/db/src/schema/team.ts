@@ -75,6 +75,10 @@ export const role = pgTable(
     name: text('name'),
     rights: text('rights').array().notNull(),
     hiddenPages: text('hidden_pages').array().notNull(),
+    /** What the role is for, in the company's own words. */
+    note: text('note'),
+    /** The roles whose people it may give work to; none named means everybody. */
+    givesTo: uuid('gives_to').array(),
     version: integer('version').notNull(),
     createdAt: at('created_at').notNull(),
     updatedAt: at('updated_at').notNull(),
@@ -113,6 +117,11 @@ export const membership = pgTable(
     joinedAt: at('joined_at').notNull(),
     lastSeenAt: at('last_seen_at'),
     offAt: at('off_at'),
+    /**
+     * Set while the place waits: another company helped with a new password, and somebody here has still
+     * to let the person in. They stay in the team, and their work stays with them.
+     */
+    closedAt: at('closed_at'),
     version: integer('version').notNull(),
     updatedAt: at('updated_at').notNull(),
     updatedBy: uuid('updated_by'),

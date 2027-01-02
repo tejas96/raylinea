@@ -3,6 +3,12 @@ import type { Pager } from './Pagination.types';
 export const lastPage = ({ totalCount, limit }: Pager): number =>
   Math.max(1, Math.ceil(totalCount / limit));
 
+/** Whether the list needs a foot: pages to turn, or another number of rows to choose. */
+export const hasFoot = (pager: Pager): boolean =>
+  lastPage(pager) > 1 ||
+  pager.page > 1 ||
+  pager.totalCount > Math.min(...(pager.sizes ?? [pager.limit]));
+
 /** The last page there is, when the one asked for is past it: its records went, and other pages have some. */
 export function pageBack(pager: Pager | undefined): number | null {
   if (pager === undefined || pager.totalCount === 0) return null;

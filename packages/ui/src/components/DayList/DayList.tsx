@@ -1,8 +1,11 @@
 import { useT } from '@raylinea/i18n/react';
 import { useId } from 'react';
+import { cn } from '../../shadcn/cn';
+import { Press } from '../../shadcn/press';
+import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { PagerFoot } from '../Pagination/PagerFoot';
 import { ReadFrame } from '../ReadFrame/ReadFrame';
-import type { DayListLine, DayListProps } from './DayList.types';
+import type { DayListLine, DayListPair, DayListProps } from './DayList.types';
 
 const WAITING = ['w-2/3', 'w-1/2', 'w-3/5', 'w-2/3', 'w-1/2', 'w-3/5'];
 
@@ -13,6 +16,8 @@ export function DayList<Row>({
   keyOf,
   lineOf,
   onOpen,
+  heads,
+  order,
   pager,
   empty,
 }: DayListProps<Row>) {
@@ -33,6 +38,7 @@ export function DayList<Row>({
             data-waiting={waiting && rows !== null}
             className="flex flex-col gap-6 transition-opacity data-[waiting=true]:opacity-60"
           >
+            <Heads heads={heads} order={order} />
             {rows === null ? (
               <Waiting />
             ) : (
@@ -45,6 +51,44 @@ export function DayList<Row>({
         </>
       )}
     </ReadFrame>
+  );
+}
+
+/** The same columns under every day, so that one fact is read straight down. */
+const COLUMNS =
+  'grid grid-cols-[--spacing(16)_minmax(0,1fr)] gap-x-4 gap-y-1 xl:grid-cols-[--spacing(16)_minmax(0,6fr)_minmax(0,3fr)_minmax(0,3fr)_minmax(0,2fr)]';
+
+function Heads({ heads, order }: Pick<DayListProps<unknown>, 'heads' | 'order'>) {
+  return (
+    <div className={cn(COLUMNS, 'items-center text-xs text-muted-foreground')}>
+      <Press
+        aria-label={order.turn}
+        className="-mx-2 inline-flex h-control-sm cursor-pointer items-center gap-1 justify-self-start rounded-sm px-2 text-foreground hover:bg-accent"
+        onClick={order.onTurn}
+      >
+        {heads.time}
+        <span
+          className={cn('inline-flex transition-[rotate]', order.isOldestFirst && 'rotate-180')}
+        >
+          <ShellGlyph name="arrow-down" size="dense" tone="current" still />
+        </span>
+      </Press>
+      <span className="max-xl:hidden">{heads.what}</span>
+      <span className="max-xl:hidden">{heads.who}</span>
+      <span className="max-xl:hidden">{heads.kind}</span>
+      <span className="max-xl:hidden">{heads.from}</span>
+    </div>
+  );
+}
+
+function Pair({ main, more, className }: DayListPair & { readonly className?: string }) {
+  return (
+    <span
+      className={cn('flex min-w-0 flex-col [overflow-wrap:anywhere] text-foreground', className)}
+    >
+      {main}
+      {more === null || more === '' ? null : <span className="text-muted-foreground">{more}</span>}
+    </span>
   );
 }
 
@@ -82,15 +126,17 @@ function Day<Row>({ day, lines, keyOf, onOpen }: DayProps<Row>) {
             <button
               type="button"
               onClick={() => onOpen(row)}
-              className="grid w-full cursor-pointer grid-cols-[--spacing(14)_minmax(0,1fr)] gap-x-3 rounded-sm border-0 bg-transparent px-3 py-2.5 text-start [font:inherit] hover:bg-accent lg:grid-cols-[--spacing(14)_minmax(0,4fr)_minmax(0,5fr)_minmax(0,3fr)]"
+              className={cn(
+                COLUMNS,
+                'w-full cursor-pointer rounded-sm border-0 bg-transparent px-3 py-2.5 text-start [font:inherit] hover:bg-accent',
+              )}
             >
               <span className="text-muted-foreground tabular-nums">{line.time}</span>
-              <span className="[overflow-wrap:anywhere] text-foreground">{line.what}</span>
-              <span className="[overflow-wrap:anywhere] text-foreground max-lg:col-start-2">
-                {line.record}
-              </span>
-              <span className="[overflow-wrap:anywhere] text-muted-foreground max-lg:col-start-2">
-                {line.who}
+              <Pair {...line.what} />
+              <Pair {...line.who} className="max-xl:col-start-2" />
+              <Pair {...line.kind} className="max-xl:hidden" />
+              <span className="[overflow-wrap:anywhere] text-muted-foreground tabular-nums max-xl:hidden">
+                {line.from}
               </span>
             </button>
           </li>

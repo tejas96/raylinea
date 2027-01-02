@@ -18,6 +18,8 @@ export interface CompanyJob extends JobName {
 /** The same for what belongs to no company: old sessions, logins. */
 export interface ProductJob extends JobName {
   sweep(now: Date): Promise<void>;
+  /** The same for what belongs to one company alone, for a night that is run by hand. */
+  sweepOne?(now: Date, companyId: string): Promise<void>;
 }
 
 export type ClockJob = CompanyJob | ProductJob;

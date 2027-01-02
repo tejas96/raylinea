@@ -5,6 +5,8 @@ import { useT } from '@raylinea/i18n/react';
 import { Button, Dialog, Input, SettingRow, Text, useFormat, useToast } from '@raylinea/ui';
 import { type FormEvent, useState } from 'react';
 import { Failure } from '../../shared';
+import { DownloadRow } from './DownloadRow';
+import { useLogTime } from './use-log-time';
 
 const DAY_MS = 86_400_000;
 const days = DELETION_WAIT_MS / DAY_MS;
@@ -15,6 +17,7 @@ export function DeleteCompany({ name }: { name: string }) {
   const format = useFormat();
   const toast = useToast();
   const remove = useDeleteCompany();
+  const time = useLogTime();
   const [isOpen, setOpen] = useState(false);
   const [typed, setTyped] = useState('');
   const open = (isOpening: boolean) => {
@@ -50,7 +53,9 @@ export function DeleteCompany({ name }: { name: string }) {
           className="flex flex-col gap-(--sp-4)"
           onSubmit={(event) => void send(event)}
         >
-          <Text color="secondary">{t('settings.deleteAll', { days })}</Text>
+          <Text>{t('settings.deleteAll', { days })}</Text>
+          <Text>{t('settings.deleteLaw', { time })}</Text>
+          <DownloadRow />
           <Input
             label={t('settings.deleteType', { name })}
             type="handle"

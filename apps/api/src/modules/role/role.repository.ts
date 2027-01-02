@@ -1,6 +1,6 @@
 import { invitation, membership, role } from '@raylinea/db';
 import type { RolePreset } from '@raylinea/domain';
-import { and, asc, count, desc, eq, isNotNull, isNull, or, sql } from 'drizzle-orm';
+import { and, arrayContains, asc, count, desc, eq, isNotNull, isNull, or, sql } from 'drizzle-orm';
 import type { CompanyTx } from '../../common/db/company-db';
 import { foundOne } from '../../common/db/found-one';
 
@@ -126,6 +126,11 @@ export async function moveToRole(
     .update(membership)
     .set({ roleId: toId, version: sql`${membership.version} + 1`, updatedAt: new Date() })
     .where(and(eq(membership.tenantId, companyId), eq(membership.roleId, fromId)));
+  // Who could give work to these people still can, under the role they have now.
+  await tx
+    .update(role)
+    .set({ givesTo: sql`array_replace(${role.givesTo}, ${fromId}::uuid, ${toId}::uuid)` })
+    .where(and(eq(role.tenantId, companyId), arrayContains(role.givesTo, [fromId])));
   await tx
     .update(invitation)
     .set({ roleId: toId })
@@ -143,5 +148,9 @@ export async function deleteRole(tx: CompanyTx, companyId: string, id: string): 
         or(isNotNull(invitation.acceptedAt), isNotNull(invitation.revokedAt)),
       ),
     );
+  await tx
+    .update(role)
+    .set({ givesTo: sql`array_remove(${role.givesTo}, ${id}::uuid)` })
+    .where(and(eq(role.tenantId, companyId), arrayContains(role.givesTo, [id])));
   await tx.delete(role).where(and(eq(role.tenantId, companyId), eq(role.id, id)));
 }

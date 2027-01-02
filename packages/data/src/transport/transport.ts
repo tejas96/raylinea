@@ -1,4 +1,4 @@
-import { MEMBER_HEADER, SEAT_MOVED } from '@raylinea/contracts';
+import { MEMBER_HEADER, RIGHTS_MARK_HEADER, SEAT_MOVED } from '@raylinea/contracts';
 import type { UiLanguage } from '@raylinea/domain';
 import { type ApiFetcher, tsRestFetchApi } from '@ts-rest/core';
 import { ZodError } from 'zod';
@@ -46,6 +46,8 @@ export function createTransport(config: TransportConfig): ApiFetcher {
         fetchOptions: { ...args.fetchOptions, credentials: 'include', signal: deadline.signal },
       });
       if (isSeatMoved(answer)) config.seat.onMoved(args.method !== 'GET');
+      const rights = answer.headers.get(RIGHTS_MARK_HEADER);
+      if (rights !== null) config.seat.onRights(rights);
       return answer;
     } catch (error) {
       // ts-rest runs client response validation INSIDE the fetcher, so a contract mismatch

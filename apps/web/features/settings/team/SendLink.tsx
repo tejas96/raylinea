@@ -13,6 +13,8 @@ interface SendLinkProps {
     readonly phoneE164: string | null;
   };
   readonly secret: SecretLink;
+  /** The press that made it put it on the clipboard too. */
+  readonly isCopied?: boolean;
 }
 
 interface Way {
@@ -23,7 +25,7 @@ interface Way {
 }
 
 /** A link for one person, and the ways to bring it to them from one's own phone or mail. It is shown once. */
-export function SendLink({ use, to, secret }: SendLinkProps) {
+export function SendLink({ use, to, secret, isCopied = false }: SendLinkProps) {
   const t = useT();
   const { momentOf } = useMoment();
   const copy = useCopy();
@@ -45,9 +47,16 @@ export function SendLink({ use, to, secret }: SendLinkProps) {
     },
     { key: 'mail', glyph: 'send', label: t('team.byMail'), act: () => location.assign(mail) },
   ];
+  const said = () => {
+    if (isMailed) return t('team.linkMailed', { name });
+    return isCopied ? t('team.linkCopied', { name }) : t('team.linkSend', { name });
+  };
+  // The link is on the clipboard already: then the next step is to send it, by the way that reaches them.
+  const sends = phoneE164 === null ? 'mail' : 'chat';
+  const next = isCopied ? sends : 'copy';
   return (
     <div className="flex flex-col gap-(--sp-4)">
-      <Text>{isMailed ? t('team.linkMailed', { name }) : t('team.linkSend', { name })}</Text>
+      <Text>{said()}</Text>
       <div className="rounded-md bg-muted px-(--sp-4) py-(--sp-3) text-sm select-all [overflow-wrap:anywhere]">
         {link}
       </div>
@@ -56,7 +65,7 @@ export function SendLink({ use, to, secret }: SendLinkProps) {
           <Button
             key={key}
             size="sm"
-            variant={key === 'copy' ? 'primary' : 'secondary'}
+            variant={key === next ? 'primary' : 'secondary'}
             icon={<ShellGlyph name={glyph} size="sm" tone="current" />}
             onClick={act}
           >
@@ -64,7 +73,10 @@ export function SendLink({ use, to, secret }: SendLinkProps) {
           </Button>
         ))}
       </div>
-      <Text color="secondary">{t('team.linkUntil', { when: momentOf(expiresAt, 'inText') })}</Text>
+      <Text color="secondary">
+        {t('team.linkUntil', { when: momentOf(expiresAt, 'inText') })}
+        {use === 'reset' ? ` ${t('team.otherCompanies', { name })}` : null}
+      </Text>
     </div>
   );
 }
