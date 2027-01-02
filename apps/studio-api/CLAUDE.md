@@ -1,12 +1,13 @@
 # @raylinea/studio-api — the separate studio's own server
 
 It mounts the server code that Raylinea's api mounts too (`packages/server`, `packages/studio-server`)
-and has five modules of its own in place of the CRM, the sign-in and the plans. How a route, a service
+and has six modules of its own in place of the CRM, the sign-in and the plans. How a route, a service
 and a repository are written is in `apps/api/CLAUDE.md` *Local conventions*; it holds here too.
 
 ```
 src/app.ts · main.ts      createApp() is the one boot path; main.ts listens
 src/modules/cards/        what a product sends: a company with its people, its proposal defaults, a deal, a person who asks for a token
+src/modules/reads/        what a product reads back: a deal, a design, a proposal, and their files; it writes nothing
 src/modules/session/      makes and reads that token; AccessGuard holds the two rights and the pause
 src/modules/deals/        the DealHost of a product's deals: the deal cards behind the studio's door
 src/modules/company/      who a person is, for the shared code that asks

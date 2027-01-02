@@ -42,3 +42,11 @@
   flex: 1;
   min-height: 0;
 }
+
+.tp-read {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: var(--sp-3);
+  overflow: auto;
+}

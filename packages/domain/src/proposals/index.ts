@@ -240,7 +240,7 @@ export {
   proposalStandingOf,
   type StandingEvidence,
 } from './tracked-standing';
-export { termsValidityDays } from './validity';
+export { lastValidDayOf, termsValidityDays } from './validity';
 export type { VersionChange, VersionDiff, VersionFactValue } from './version-diff';
 export { VERSION_FACTS, type VersionFact } from './version-facts';
 export {

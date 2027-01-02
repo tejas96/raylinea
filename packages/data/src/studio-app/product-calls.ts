@@ -3,10 +3,13 @@ import type {
   CompanyCardTaken,
   DealCard,
   DealCardTaken,
+  DealRead,
+  DesignRead,
   LentToken,
   OpenedDesign,
   ProposalDefaults,
   ProposalDefaultsTaken,
+  ProposalRead,
   SessionAsk,
 } from '@raylinea/contracts';
 import { createStudioClient, type StudioClient } from '../client/client';
@@ -21,6 +24,10 @@ export interface ProductCalls {
   /** What every new proposal of the company starts with, whole: a field left out is the standard again. */
   sendProposalDefaults(company: string, defaults: ProposalDefaults): Promise<ProposalDefaultsTaken>;
   sendDeal(company: string, deal: string, card: DealCard): Promise<DealCardTaken>;
+  /** A deal as it is now, with its designs and its proposals; each of the two is then read by its own id. */
+  readDeal(company: string, deal: string): Promise<DealRead>;
+  readDesign(company: string, deal: string, design: string): Promise<DesignRead>;
+  readProposal(company: string, deal: string, proposal: string): Promise<ProposalRead>;
   /** A token of 15 minutes for one person, for the page that shows the studio to them. */
   lend(who: SessionAsk): Promise<LentToken>;
   /** The deal's design, opened or made as that person; `dealId` is the studio's id of it. */
@@ -34,7 +41,7 @@ const clientWith = (baseUrl: string, bearer: string): StudioClient =>
   );
 
 export function createProductCalls(baseUrl: string, key: string): ProductCalls {
-  const { cards } = clientWith(baseUrl, key);
+  const { cards, reads } = clientWith(baseUrl, key);
   const lend = (body: SessionAsk) => bodyAt(() => cards.session({ body }), 200);
   return {
     sendCompany: (company, body) => bodyAt(() => cards.company({ params: { company }, body }), 200),
@@ -42,6 +49,11 @@ export function createProductCalls(baseUrl: string, key: string): ProductCalls {
       bodyAt(() => cards.proposalDefaults({ params: { company }, body }), 200),
     sendDeal: (company, deal, body) =>
       bodyAt(() => cards.deal({ params: { company, deal }, body }), 200),
+    readDeal: (company, deal) => bodyAt(() => reads.deal({ params: { company, deal } }), 200),
+    readDesign: (company, deal, design) =>
+      bodyAt(() => reads.design({ params: { company, deal, design }, query: {} }), 200),
+    readProposal: (company, deal, proposal) =>
+      bodyAt(() => reads.proposal({ params: { company, deal, proposal } }), 200),
     lend,
     async openDesign(who, dealId) {
       const { token } = await lend(who);

@@ -17,12 +17,13 @@ import { LoggerModule } from 'nestjs-pino';
 import { CardsModule } from './modules/cards/cards.public';
 import { StudioCompanyModule } from './modules/company/company.public';
 import { DealsModule } from './modules/deals/deals.public';
+import { ReadsModule } from './modules/reads/reads.public';
 import { AccessGuard, SessionModule } from './modules/session/session.public';
 import { UsageModule } from './modules/usage/usage.public';
 
 /**
- * The studio's own server: the modules that Raylinea's server mounts too, and five of its own in
- * place of the CRM, the sign-in and the plans. `cards` takes what a product sends, `session` lends a
+ * The studio's own server: the modules that Raylinea's server mounts too, and six of its own in
+ * place of the CRM, the sign-in and the plans. `cards` takes what a product sends, `reads` tells it what was made, `session` lends a
  * token and reads it, `deals` answers for the deals behind the studio's door, `company` says who a
  * person is, `usage` keeps the ledger of what was used. What is not here is a 404: leads, projects, bills, the team, notices.
  */
@@ -41,6 +42,7 @@ import { UsageModule } from './modules/usage/usage.public';
     StudioCompanyModule,
     DealsModule,
     CardsModule,
+    ReadsModule,
     ProposalsModule,
     StudioModule,
     SavedPartsModule,

@@ -63,8 +63,7 @@ export class CardsService {
     ref: string,
     card: DealCard,
   ): Promise<DealCardTaken> {
-    const found = await this.companies.find(productId, company);
-    if (found === null) throw new NotFoundException('No such company. Send its card first.');
+    const found = await this.held(productId, company);
     const pack = await this.packOf(found.marketCode);
     const { area } = card.site;
     if (area !== null && areaOf(pack.formats.areas, area.area) === null) {
@@ -94,6 +93,13 @@ export class CardsService {
       throw new NotFoundException("No such person. Send the person first, in the company's card.");
     }
     return this.tokens.mint({ sub: found.userId, tenantId: found.tenantId }, Date.now());
+  }
+
+  /** The company of this product with this id; another product's is not found. */
+  async held(productId: string, company: string): Promise<HeldCompany> {
+    const found = await this.companies.find(productId, company);
+    if (found === null) throw new NotFoundException('No such company. Send its card first.');
+    return found;
   }
 
   private async make(

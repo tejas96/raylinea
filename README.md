@@ -235,7 +235,7 @@ All run from the repo root unless noted. Per-package equivalents: `pnpm --filter
 | `pnpm check` | **While building**, after each change — what it runs is `CLAUDE.md` §5. Fast, and never the proof |
 | `pnpm check:all` | **CI's `quality` job** (locally only to reproduce a red `quality` job): build → lint → typecheck → `check:dupes` → `check:openapi` → `check:catalogs` → `test` (the invariants; the database ones skip loudly without `DATABASE_URL`). Build runs first — dependency-cruiser resolves workspace edges through `dist/`, so linting an unbuilt checkout is partially blind. |
 | `pnpm precommit` | What the git hook runs automatically: Biome on the staged files (zero warnings), gitleaks on the staged change (fails closed without gitleaks), and a typecheck of the packages the commit changes |
-| `pnpm check:openapi` | Re-emits `packages/contracts/openapi/openapi.json` and fails when it changed, then judges it with oasdiff (the version CI pins) against the branch's base on `origin/main` and fails on a breaking change — commit the fresh spec |
+| `pnpm check:openapi` | Re-emits the two specs in `packages/contracts/openapi/` and fails when one changed, then judges them with oasdiff (the version CI pins) against the branch's base on `origin/main` and fails on a breaking change — commit the fresh specs |
 | `pnpm check:catalogs` | Re-extracts the i18n catalogs and fails when they changed — commit the fresh catalogs |
 | `pnpm check:dupes` | `jscpd` — the duplicate-code ratchet (part of `pnpm check:all`) |
 
@@ -353,7 +353,7 @@ every test) — CI's `quality` job runs it. See
 
 | You changed... | Do this |
 |---|---|
-| `packages/contracts` (any endpoint, schema, or type) | Run `pnpm check:openapi` and commit the fresh `packages/contracts/openapi/openapi.json`; CI refuses a breaking change |
+| `packages/contracts` (any endpoint, schema, or type) | Run `pnpm check:openapi` and commit the fresh specs in `packages/contracts/openapi/`; CI refuses a breaking change |
 | `packages/db` (new table, new/changed column, pgEnum) | `pnpm db:migration:new`, review the draft, `pnpm db:migrate`; never edit an applied migration. The invariants check it against a real database |
 | A table of the studio (`packages/db/src/schema/studio.ts`) | The row above, and the same change in `packages/db/studio-migrations` (`packages/db/CLAUDE.md`) |
 | A `z.enum` that's also a Postgres `pgEnum` | Both of the above, same slice — `tests/invariants/src/enum-parity.ts` catches drift |
@@ -371,6 +371,7 @@ Claude then pushes and opens the PR; the owner merges. `main` is PR-only. A PR i
 | [`CLAUDE.md`](CLAUDE.md) | The constitution — rules governing every change in this repo |
 | each package's `CLAUDE.md` → `## Traps` | **Troubleshooting** — the live traps where they bite, each with its fix |
 | `packages/contracts/openapi/openapi.json` | The API surface as OpenAPI 3.0.2 — emitted from the contract and gate-checked; no Swagger UI is served |
+| `packages/contracts/openapi/studio-product.json` | What another product's server calls of the studio, as OpenAPI — emitted and checked the same way |
 
 ## Per-package gotchas index
 

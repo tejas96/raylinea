@@ -76,6 +76,18 @@ const pricedOf = (line: ShownLine, bought: BoughtLine, words: StudioBomWords): R
   per: bought.per === line.unit ? null : words.unit(bought.per, 1),
 });
 
+/** What the office reads of a line that is bought: the same on its paper and for a product that asks. */
+export function officeLineOf(line: ShownLine, words: StudioBomWords, say: BomFigures) {
+  return {
+    name: words.name(line, say),
+    spec: words.spec(line, say) || null,
+    make: line.make,
+    note: line.words.note ?? null,
+    order: line.order,
+    unit: words.unitOf(line, say),
+  };
+}
+
 function rowOf(
   line: ShownLine,
   bought: BoughtLine,
@@ -92,11 +104,10 @@ function rowOf(
       ...{ order: count, unit: words.unit(unit, count), priced: pricedOf(line, bought, words) },
     };
   }
+  const stands = officeLineOf(line, words, say);
   return {
-    name: words.name(line, say),
-    spec: words.spec(line, say) || null,
-    make: line.make,
-    note: office ? (line.words.note ?? null) : null,
+    ...stands,
+    note: office ? stands.note : null,
     labels: labelsOf(line, reader, said),
     qty: office ? line.qty : null,
     wastage: office ? line.wastage : null,
@@ -104,8 +115,6 @@ function rowOf(
       office && line.holds !== null && line.qty !== null
         ? words.unit(line.ownUnit, line.qty)
         : null,
-    order: line.order,
-    unit: words.unitOf(line, say),
     priced: pricedOf(line, bought, words),
   };
 }

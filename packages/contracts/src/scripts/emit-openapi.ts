@@ -7,11 +7,12 @@ import {
   CLIENT_UPGRADE_REQUIRED_STATUS,
   CLIENT_VERSION_HEADER,
   clientUpgradeRequiredSchema,
+  studioProductContract,
 } from '../index';
 
 /**
- * Emits openapi/openapi.json from the root contract — run in CI after build; the
- * artifact is the reviewable public surface (customer links, webhooks, future public API).
+ * Emits openapi/openapi.json from the root contract, and openapi/studio-product.json from what a product's
+ * own server calls of the studio — run in CI after build; the two are the reviewable public surface.
  *
  * LIMIT, and it is load-bearing for `pnpm check:openapi`: `@ts-rest/open-api` drops
  * `.refine()`, `.superRefine()` and `.transform()`. A contract change that materially narrows
@@ -62,7 +63,21 @@ for (const operations of Object.values(doc.paths)) {
   }
 }
 
+const productDoc = generateOpenApi(studioProductContract, {
+  info: {
+    title: 'Raylinea studio, for a product',
+    version: '1',
+    description:
+      "What a product's own server sends to the studio and reads from it. Each call carries the product's secret key as a bearer token. A list of words can grow: take an unknown one as plain text.",
+  },
+});
+
 const outDir = join(__dirname, '..', '..', 'openapi');
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'openapi.json'), `${JSON.stringify(doc, null, 2)}\n`);
-console.log(`openapi/openapi.json emitted (${Object.keys(doc.paths).length} paths)`);
+for (const [file, spec] of Object.entries({
+  'openapi.json': doc,
+  'studio-product.json': productDoc,
+})) {
+  writeFileSync(join(outDir, file), `${JSON.stringify(spec, null, 2)}\n`);
+  console.log(`openapi/${file} emitted (${Object.keys(spec.paths).length} paths)`);
+}

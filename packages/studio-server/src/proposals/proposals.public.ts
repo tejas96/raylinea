@@ -10,6 +10,7 @@ export {
   ProposalDesignsRegistry,
 } from './proposals.designs.registry';
 export { type FilledYield, ProposalsEnergyService } from './proposals.energy.service';
+export { ProposalsForProductService } from './proposals.for-product.service';
 export { type DesignSaid, ProposalsFromDesignService } from './proposals.from-design.service';
 export { housePicturedOf, newestHouses } from './proposals.house.repository';
 export {

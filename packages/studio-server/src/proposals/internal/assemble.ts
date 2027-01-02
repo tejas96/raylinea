@@ -115,6 +115,7 @@ function generationOf({ fields, design }: Stands): FrozenGeneration | null {
 export function assemble(input: AssemblyInput): LiveDocument {
   const { fields, design, deal, company, pack, freshness } = input;
   const printed: PrintedDesign | null = design && {
+    designId: design.designId,
     version: design.version,
     extras: input.extras,
     ...{ house: input.house, sun: input.sun, house3d: input.house3d },

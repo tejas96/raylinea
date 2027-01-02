@@ -1,9 +1,8 @@
-import { Controller, Inject, Req, UnauthorizedException } from '@nestjs/common';
+import { Controller, Inject, Req } from '@nestjs/common';
 import { studioCardsContract } from '@raylinea/contracts';
 import { RouteAccessMap } from '@raylinea/server/auth/access';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
-import { bearerOf } from '../session/session.public';
 import { ProposalDefaultsService } from './cards.defaults.service';
 import { ProductsService } from './cards.products.service';
 import { CardsService } from './cards.service';
@@ -31,28 +30,25 @@ export class CardsController {
     return tsRestHandler(studioCardsContract, {
       company: async ({ params, body }) => ({
         status: 200,
-        body: await this.cards.company(await this.productOf(req), params.company, body),
+        body: await this.cards.company(await this.products.productOf(req), params.company, body),
       }),
       proposalDefaults: async ({ params, body }) => ({
         status: 200,
-        body: await this.defaults.take(await this.productOf(req), params.company, body),
+        body: await this.defaults.take(await this.products.productOf(req), params.company, body),
       }),
       deal: async ({ params, body }) => ({
         status: 200,
-        body: await this.cards.deal(await this.productOf(req), params.company, params.deal, body),
+        body: await this.cards.deal(
+          await this.products.productOf(req),
+          params.company,
+          params.deal,
+          body,
+        ),
       }),
       session: async ({ body }) => ({
         status: 200,
-        body: await this.cards.session(await this.productOf(req), body),
+        body: await this.cards.session(await this.products.productOf(req), body),
       }),
     });
-  }
-
-  private async productOf(req: Request): Promise<string> {
-    const key = bearerOf(req);
-    const productId = key === null ? null : await this.products.productOf(key);
-    if (productId === null)
-      throw new UnauthorizedException('This needs the secret key of a product.');
-    return productId;
   }
 }

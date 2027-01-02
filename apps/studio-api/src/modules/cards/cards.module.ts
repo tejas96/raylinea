@@ -23,6 +23,6 @@ import { CardsService } from './cards.service';
     ProductsService,
     ProposalDefaultsService,
   ],
-  exports: [ProductsService],
+  exports: [CardsService, ProductsService],
 })
 export class CardsModule {}

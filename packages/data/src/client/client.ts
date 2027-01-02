@@ -31,10 +31,11 @@ interface ClientArgs extends InitClientArgs {
 
 export type ApiClient = InitClientReturn<typeof apiContract, ClientArgs>;
 
-/** What only the separate studio's own server has: its cards, its deals, and its people as it says them. */
+/** What only the separate studio's own server has: its cards, its deals, what a product reads back, and its people as it says them. */
 const studioOwn = {
   cards: studioAppContract.cards,
   deals: studioAppContract.deals,
+  reads: studioAppContract.reads,
   session: studioAppContract.session,
   user: studioAppContract.user,
 };
