@@ -3,7 +3,6 @@ import { BRANDING_PARTS } from '@raylinea/domain';
 import { theme } from '@raylinea/theme';
 import { useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { AtRest } from '../../primitives/AtRest/AtRest.native';
 import { colors } from '../../primitives/Color/colors';
 import { Text } from '../../primitives/Text/Text.native';
 import { ShellGlyph } from '../AppShell/ShellGlyph.native';
@@ -109,23 +108,19 @@ function Editor(props: BrandingSettingsProps) {
         }}
         style={styles.fullWidth}
       />
-      <AtRest resting={props.atRest === true}>
-        <BrandingPart {...props} />
-      </AtRest>
-      {onOpenProfile === null ? null : (
-        <View>
-          <View style={styles.hairline} />
-          <ListRow
-            icon={<ShellGlyph name="building" size="md" tone="secondary" />}
-            title={words.profileRow}
-            subtitle={words.profileRowFrom}
-            trailing={<ShellGlyph name="chevron-right" size="md" />}
-            onClick={onOpenProfile}
-            density="functional"
-            style={styles.flushRow}
-          />
-        </View>
-      )}
+      <BrandingPart {...props} />
+      <View>
+        <View style={styles.hairline} />
+        <ListRow
+          icon={<ShellGlyph name="building" size="md" tone="secondary" />}
+          title={words.profileRow}
+          subtitle={words.profileRowFrom}
+          trailing={<ShellGlyph name="chevron-right" size="md" />}
+          onClick={onOpenProfile}
+          density="functional"
+          style={styles.flushRow}
+        />
+      </View>
     </View>
   );
 }

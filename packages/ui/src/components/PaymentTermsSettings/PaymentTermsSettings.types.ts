@@ -129,8 +129,6 @@ export interface PaymentTermsListProps {
    * the board's pair, the list in its first column. A phone passes none; its editor is a sheet.
    */
   readonly aside?: ReactNode;
-  /** The person may look and not change: the cards open nothing, and nothing is added or restored. */
-  readonly atRest?: boolean;
   onOpen(id: string): void;
   onAdd(): void;
   onToggleArchived(): void;

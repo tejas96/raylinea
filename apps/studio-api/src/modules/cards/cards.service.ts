@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type {
   CompanyCard,
@@ -11,17 +10,18 @@ import type {
 import {
   areaOf,
   checkTaxRegistration,
+  compliantShades,
   isTimeZone,
   type MarketPack,
   type MinorUnits,
   minorUnitsOfDecimal,
 } from '@raylinea/domain';
-import { FileDocumentService } from '@raylinea/server/file';
 import { MarketPackService } from '@raylinea/server/market';
 import { documentDefaultsIn } from '@raylinea/studio-server/settings';
 import { StudioTokenService } from '../session/session.public';
 import { CompanyCardAdminRepository, type HeldCompany } from './cards.company.admin.repository';
 import { DealCardRepository } from './cards.deal.repository';
+import { CardPicturesService, pictureBytesOf } from './cards.pictures.service';
 import { cardRefused } from './cards.refusal';
 
 /** What a product tells the studio: each card is checked against the country's rules, then taken. */
@@ -31,7 +31,7 @@ export class CardsService {
     @Inject(CompanyCardAdminRepository) private readonly companies: CompanyCardAdminRepository,
     @Inject(DealCardRepository) private readonly deals: DealCardRepository,
     @Inject(MarketPackService) private readonly packs: MarketPackService,
-    @Inject(FileDocumentService) private readonly files: FileDocumentService,
+    @Inject(CardPicturesService) private readonly pictures: CardPicturesService,
     @Inject(StudioTokenService) private readonly tokens: StudioTokenService,
   ) {}
 
@@ -44,15 +44,17 @@ export class CardsService {
     const pack = await this.packOf(card.country);
     refuseUnknownZone(card.timeZone);
     refuseWrongTax(pack, card);
-    const logo = card.logo === null ? null : logoBytesOf(card.logo);
+    const logo = card.logo === null ? null : pictureBytesOf(card.logo, 'logo');
     const now = Date.now();
     const held = found ?? (await this.make(productId, ref, card, pack, now));
     // Two first cards at once: the other one may have made the company, in another country.
     refuseOtherCountry(held, card);
     const { tenantId } = held;
     const { people, logo: _logo, ...facts } = card;
-    const logoFileId = logo === null ? null : await this.keepLogo(tenantId, logo, now);
-    return this.companies.take(tenantId, { ...facts, logoFileId }, people, new Date(now));
+    const logoFileId = logo === null ? null : await this.pictures.keep(tenantId, logo, now);
+    const brandColour = card.brandColour === null ? null : compliantShades(card.brandColour).brand;
+    const kept = { ...facts, logoFileId, brandColour };
+    return this.companies.take(tenantId, kept, people, new Date(now));
   }
 
   async deal(
@@ -113,42 +115,12 @@ export class CardsService {
     }
     return pack;
   }
-
-  /** One file for each picture: the same logo on the next card is the same file. */
-  private keepLogo(tenantId: string, logo: LogoBytes, now: number): Promise<string> {
-    return this.files.keep({
-      ...{ tenantId, subjectKind: 'tenant', subjectRef: tenantId },
-      ...{ copy: createHash('sha256').update(logo.bytes).digest('hex'), now },
-      ...logo,
-    });
-  }
 }
-
-interface LogoBytes {
-  readonly contentType: 'image/png' | 'image/jpeg';
-  readonly bytes: Buffer;
-}
-
-/** What each kind of picture starts with. */
-const FIRST_BYTES = {
-  'image/png': Buffer.from('89504e47', 'hex'),
-  'image/jpeg': Buffer.from('ffd8ff', 'hex'),
-} as const;
 
 /** The country of a company is for good: its money and its tax stand on it. */
 function refuseOtherCountry({ marketCode }: HeldCompany, { country }: CompanyCard): void {
   if (marketCode === country) return;
   throw cardRefused('country', `This company is in ${marketCode}. That cannot change.`);
-}
-
-/** The picture itself, where it is what the card says it is. */
-function logoBytesOf({ contentType, base64 }: NonNullable<CompanyCard['logo']>): LogoBytes {
-  const bytes = Buffer.from(base64, 'base64');
-  const first = FIRST_BYTES[contentType];
-  if (!bytes.subarray(0, first.length).equals(first)) {
-    throw cardRefused('logo', `This is not an ${contentType} picture.`);
-  }
-  return { contentType, bytes };
 }
 
 function refuseUnknownZone(timeZone: string): void {

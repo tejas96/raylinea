@@ -12,8 +12,8 @@ features/<capability>/ <Name>Screen.tsx composes · components/ one per componen
                        hooks/use-<thing>.ts the platform adapter only (DOM, router, clipboard) ·
                        <screen>.css token var() only · constants.ts · types.ts ·
                        shared/ when two SCREENS here share · index.ts the barrel
-                       (the studio, the proposals, the customer's link, the catalog, branding and
-                       payment terms are `@raylinea/studio`'s; `features/studio/` only mounts its host)
+                       (the studio, the proposals, the customer's link, and the catalog are
+                       `@raylinea/studio`'s; `features/studio/` only mounts its host)
 lib/                   app infrastructure and the web-only platform pieces two features share
 public/<feature>/      static files a feature loads at run time (the studio's PDF decoders, and its roof
                        look maps, which the customer's 3D reads too), served from the site's root and

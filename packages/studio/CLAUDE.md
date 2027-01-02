@@ -3,8 +3,7 @@
 ## What lives here / what must never live here
 
 - `src/<area>/` — the screens of one capability: `studio` (its papers and print pages too),
-  `proposals`, `proposal-builder`, `proposal-template`, `customer-link`, `catalog-settings`,
-  `branding`, `payment-terms`. An area is laid out as a web feature is (`apps/web/CLAUDE.md` *Where
+  `proposals`, `proposal-builder`, `customer-link`, `catalog-settings`. An area is laid out as a web feature is (`apps/web/CLAUDE.md` *Where
   files go*) and reaches another only through its `index.ts`.
 - `src/host/` — what the app gives the studio (`studio-host.tsx`), and the web pieces that the studio
   and the app both use and that need `@raylinea/data` or `@raylinea/i18n`. No screen, so a sign-in

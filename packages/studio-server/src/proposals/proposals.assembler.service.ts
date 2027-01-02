@@ -9,6 +9,7 @@ import {
   type ProposalDesign,
   proposalBasisOf,
   type RichTextValue,
+  sameContent,
   stepStandings,
   UI_LANGUAGES,
   type UiLanguage,
@@ -195,7 +196,9 @@ export class ProposalsAssembler {
       ...(context.company.taxRegistrations.length === 0 ? (['tax_registration'] as const) : []),
       ...(identity.address === null ? (['address'] as const) : []),
     ];
-    const template = context.settings.inForce.proposalTemplate;
+    const { defaultTerms } = context.settings.inForce.proposalTemplate.value;
+    // The platform's terms read in the customer's language, also where a company set its other defaults.
+    const ownTerms = !context.platformTerms.some((words) => sameContent(words, defaultTerms));
     const ownLanguage = context.settings.inForce.locale.value.defaultLanguage;
     const project = facts.won?.project ?? null;
     return {
@@ -253,8 +256,7 @@ export class ProposalsAssembler {
         context.settings.coverPicture,
       ),
       paymentPlans: context.settings.paymentPlans.map(trancheTemplateWire),
-      termsPrintIn:
-        template.source === 'tenant' && ownLanguage !== context.language ? ownLanguage : null,
+      termsPrintIn: ownTerms && ownLanguage !== context.language ? ownLanguage : null,
       versions: versionSummaries(facts, wire.minorUnitDigits),
       tracking: trackingOf(facts),
       followUp: facts.followUp,

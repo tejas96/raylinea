@@ -7,14 +7,13 @@ import { DOOR_PATH, leadPath, leadWonPath, projectPath, settingsRowPath } from '
 
 /** Outside the component: its identity never changes, so no screen under it is drawn again for it. */
 const HOST: StudioHost = {
-  paths: studioPaths(settingsRowPath(SETTINGS_SEGMENT.branding)),
+  paths: studioPaths,
   product: {
     home: '/',
     leads: DOOR_PATH.leads,
     lead: leadPath,
     leadWon: leadWonPath,
     project: projectPath,
-    settings: DOOR_PATH.more,
     companyProfile: settingsRowPath(SETTINGS_SEGMENT.company_profile),
     billing: settingsRowPath(SETTINGS_SEGMENT.billing),
   },

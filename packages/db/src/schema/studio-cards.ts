@@ -95,6 +95,8 @@ export const companyCard = pgTable(
     externalRef: text('external_ref').notNull(),
     cardNumber: cardNumber(),
     lastCard: lastCard(),
+    /** The product's count of its other record, the proposal defaults; 0: none was taken yet. */
+    defaultsNumber: bigint('defaults_number', { mode: 'number' }).notNull().default(0),
     /** The company has not paid the product: it reads and downloads, and changes nothing. */
     paused: boolean('paused').notNull().default(false),
     receivedAt: instant('received_at').notNull(),
@@ -102,6 +104,7 @@ export const companyCard = pgTable(
   (table) => [
     uniqueIndex('company_card_product_ref_key').on(table.productId, table.externalRef),
     check('company_card_number_not_negative', sql`${table.cardNumber} >= 0`),
+    check('company_card_defaults_number_not_negative', sql`${table.defaultsNumber} >= 0`),
   ],
 );
 

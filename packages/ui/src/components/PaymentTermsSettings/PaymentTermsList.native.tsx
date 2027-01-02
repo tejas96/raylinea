@@ -83,7 +83,7 @@ function ListBody({ head, ...props }: PaymentTermsListProps & { head: RefObject<
             >
               {words.archivedShown(props.archivedCount)}
             </Button>
-            {props.archived || props.atRest === true ? null : (
+            {props.archived ? null : (
               <IconButton label={words.addTerms} size={36} variant="surface" onClick={props.onAdd}>
                 <ShellGlyph name="plus" size="sm" />
               </IconButton>
@@ -114,11 +114,10 @@ function TermsCard({
   card,
   words,
   archived,
-  atRest = false,
   onOpen,
   onRestore,
 }: PaymentTermsListProps & { card: PaymentTermsCardView }) {
-  const opens = !archived && !atRest;
+  const opens = !archived;
   return (
     <Card
       surface="raised"
@@ -135,8 +134,9 @@ function TermsCard({
                 {card.name}
               </Text>
             </View>
-            {opens ? <ShellGlyph name="chevron-right" size="md" tone="secondary" /> : null}
-            {archived && !atRest ? (
+            {opens ? (
+              <ShellGlyph name="chevron-right" size="md" tone="secondary" />
+            ) : (
               <Button
                 variant="secondary"
                 size="sm"
@@ -146,7 +146,7 @@ function TermsCard({
               >
                 {words.restore}
               </Button>
-            ) : null}
+            )}
           </View>
           {card.isDefault || card.platformStandard ? (
             <View style={styles.marks}>

@@ -3,7 +3,10 @@ import {
   companyCardSchema,
   type DealCard,
   dealCardSchema,
+  type ProposalDefaults,
+  proposalDefaultsSchema,
 } from '@raylinea/contracts';
+import { theme } from '@raylinea/theme';
 
 /** The one company, its people and its customers, by the ids of the product that this page plays. */
 export const TEST_COMPANY = 'test-company';
@@ -28,10 +31,12 @@ export type TestDeal = (typeof TEST_DEALS)[number]['ref'];
 export interface TestChoices {
   readonly paused: boolean;
   readonly moved: boolean;
+  /** The company's own colour, terms and payment plans; the standard ones without it. */
+  readonly ownDefaults: boolean;
 }
 
 /** `number` only ever grows, so the studio takes each card that this page sends. */
-export const companyCardOf = (number: number, { paused }: TestChoices): CompanyCard =>
+export const companyCardOf = (number: number, { paused, ownDefaults }: TestChoices): CompanyCard =>
   companyCardSchema.parse({
     number,
     name: 'Test Solar',
@@ -41,7 +46,42 @@ export const companyCardOf = (number: number, { paused }: TestChoices): CompanyC
     language: 'en',
     paused,
     people: TEST_PEOPLE,
+    brandColour: ownDefaults ? theme.brand.teal : null,
   });
+
+export const proposalDefaultsOf = (
+  number: number,
+  { ownDefaults }: TestChoices,
+): ProposalDefaults =>
+  proposalDefaultsSchema.parse(
+    ownDefaults
+      ? {
+          number,
+          about: 'Test Solar has put panels on roofs since 2012.',
+          installedKw: 4200,
+          happyCustomers: 640,
+          citiesServed: 9,
+          coverPicture: { kind: 'platform', key: 'factory' },
+          terms: {
+            version: 1,
+            blocks: [{ type: 'p', spans: [{ text: 'Our price holds for 15 days.' }] }],
+          },
+          timeline: [
+            { name: 'Survey', description: 'We measure the roof.' },
+            { name: 'Work', description: 'We put up the panels.' },
+          ],
+          paymentPlans: [
+            {
+              name: 'Half and half',
+              parts: [
+                { label: 'Advance', percent: '50.00', dueOnStage: 'won' },
+                { label: 'When it runs', percent: '50.00', dueOnStage: 'commissioned' },
+              ],
+            },
+          ],
+        }
+      : { number },
+  );
 
 export function dealCardOf(number: number, ref: TestDeal, { moved }: TestChoices): DealCard {
   const deal = TEST_DEALS.find((row) => row.ref === ref) ?? TEST_DEALS[0];

@@ -1,6 +1,5 @@
 import type { ProposalPage } from '@raylinea/domain';
 import type { ReactNode } from 'react';
-import { AtRest } from '../../primitives/AtRest/AtRest';
 import { FieldCommitsProvider } from '../../primitives/FieldCommits';
 import { Pressable } from '../../primitives/Pressable/Pressable';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
@@ -77,12 +76,7 @@ function Editor(props: ProposalTemplateSettingsProps) {
         />
       );
     case 'terms':
-      return (
-        <TermsStep
-          view={{ ...props.terms, step: 'terms', atRest: props.atRest === true }}
-          shared={shared}
-        />
-      );
+      return <TermsStep view={{ ...props.terms, step: 'terms' }} shared={shared} />;
     case 'bank':
       return <BankStep view={{ ...props.bank, step: 'bank' }} wide={props.wide} shared={shared} />;
   }
@@ -174,9 +168,7 @@ function Body(props: ProposalTemplateSettingsProps) {
   return (
     <div className="hg-pdf-part" key={props.part}>
       {props.wide ? null : <Peek props={props} sample={sample} />}
-      <AtRest resting={props.atRest === true}>
-        <Editor {...props} />
-      </AtRest>
+      <Editor {...props} />
       <HeldAct {...props} />
     </div>
   );

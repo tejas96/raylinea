@@ -22,8 +22,10 @@ The studio asks for rights (`may`, `mayFully`), never for a role. `studio-side-k
 
 1. `attachDealHost(…)` and `attachCompanyPeople(…)` (`@raylinea/server/db/company-people`) before it
    starts: with no host behind the door `DealModule` stops the boot.
-2. `CommonModule`, `TemporalModule`, `AuditModule`, `MarketModule` and `FileModule` of
-   `@raylinea/server`, and `SessionGuard` as its guard.
+2. `CommonModule`, `TemporalModule`, `MarketModule` and `FileModule` of
+   `@raylinea/server`, and `SessionGuard` as its guard. Where the company's own people change its colour,
+   terms and payment plans, `SettingsRoutesModule` too; a product that sends them goes through
+   `settings.defaults.admin.repository.ts`.
 3. Two global answers: `SESSION_RESOLVER` (who is asking) and `PLAN_LIMITS` (what the plan allows).
 
 ## Traps

@@ -83,6 +83,18 @@ const IN_THE_STUDIO: Readonly<Record<string, { readonly id: string }>> = {
     /*i18n*/ {
       id: 'A company cannot collect a tax it is not registered for. Add the number in the app your company uses.',
     },
+  'Left out, as the company has not added them: {facts}. {owner} can add them.': /*i18n*/ {
+    id: 'Left out, as the company has not added them: {facts}. Add them in the app your company uses.',
+  },
+  'So no {tax} prints. {owner} can add the number.': /*i18n*/ {
+    id: 'So no {tax} prints. Add the number in the app your company uses.',
+  },
+  'Only {owner} can add or change the bank account.': /*i18n*/ {
+    id: 'Add or change the bank account in the app your company uses.',
+  },
+  '{name} can add it. You can still send.': /*i18n*/ {
+    id: 'Add it in the app your company uses. You can still send.',
+  },
   'The company’s owner can add it. You can still send.': /*i18n*/ {
     id: 'Add it in the app your company uses. You can still send.',
   },
@@ -96,12 +108,6 @@ const IN_THE_STUDIO: Readonly<Record<string, { readonly id: string }>> = {
   },
   'In force on the project · kept exactly as sent': /*i18n*/ {
     id: 'In force · kept exactly as sent',
-  },
-  'From your Business profile': /*i18n*/ { id: 'From the app your company uses' },
-  'From Business profile': /*i18n*/ { id: 'From the app your company uses' },
-  '{bank} · from Business profile': /*i18n*/ { id: '{bank} · from the app your company uses' },
-  'not added yet · from Business profile': /*i18n*/ {
-    id: 'not added yet · from the app your company uses',
   },
   'This lead is marked lost': /*i18n*/ { id: 'This deal is closed' },
   'Another lead of this customer has proposal {number}.': /*i18n*/ {

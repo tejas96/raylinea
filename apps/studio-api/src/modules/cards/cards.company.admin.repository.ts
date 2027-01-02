@@ -10,9 +10,14 @@ import {
   tenant,
   tenantMembership,
 } from '@raylinea/db/studio';
-import type { TrancheTemplateDefault } from '@raylinea/domain';
+import type { TrancheTemplateDefault, UiLanguage } from '@raylinea/domain';
 import { ADMIN_DB } from '@raylinea/server/db/admin.token';
-import { seedTenantSettings } from '@raylinea/studio-server/settings';
+import {
+  type ProposalDefaultsToWrite,
+  seedTenantSettings,
+  writeBrandColour,
+  writeProposalDefaults,
+} from '@raylinea/studio-server/settings';
 import { and, eq, notInArray, sql } from 'drizzle-orm';
 import { changedColumns } from './cards.diff';
 import { takePeople } from './cards.people.admin.repository';
@@ -21,9 +26,11 @@ import { takePeople } from './cards.people.admin.repository';
 export type KeptCompanyCard = Omit<CompanyCard, 'logo' | 'people'> & {
   readonly logoFileId: string | null;
 };
+/* A newer server may have written the row: a field that this one does not know is left out. */
 const keptCardSchema = companyCardSchema
   .omit({ logo: true, people: true })
-  .extend({ logoFileId: uuidSchema.nullable() });
+  .extend({ logoFileId: uuidSchema.nullable() })
+  .strip();
 
 /** A company as its next card meets it. */
 export interface HeldCompany {
@@ -31,6 +38,9 @@ export interface HeldCompany {
   readonly marketCode: string;
   /** The number of the last card taken; `null` until the first one is. */
   readonly number: number | null;
+  /** The number of the last proposal defaults taken; 0 until the first are. */
+  readonly defaultsNumber: number;
+  readonly language: UiLanguage;
 }
 
 type TenantColumns = Partial<typeof tenant.$inferInsert>;
@@ -105,7 +115,10 @@ export class CompanyCardAdminRepository {
         ...{ tenantId, productId, externalRef: ref, cardNumber: 0, lastCard: {} },
         receivedAt: at,
       });
-      return { tenantId, marketCode: card.country, number: null };
+      return {
+        ...{ tenantId, marketCode: card.country, number: null },
+        ...{ defaultsNumber: 0, language: card.language },
+      };
     });
   }
 
@@ -139,6 +152,9 @@ export class CompanyCardAdminRepository {
           .where(eq(businessProfile.tenantId, tenantId));
       }
       await takeTaxRegistrations(tx, tenantId, card, before, now);
+      if (card.brandColour !== (before?.brandColour ?? null)) {
+        await writeBrandColour(tx, tenantId, card.brandColour, now);
+      }
       if (people !== undefined) await takePeople(tx, tenantId, people, card.language, now);
       await tx
         .update(companyCard)
@@ -147,6 +163,30 @@ export class CompanyCardAdminRepository {
         })
         .where(eq(companyCard.tenantId, tenantId));
       return { taken: true, number: card.number };
+    });
+  }
+
+  /** Takes the proposal defaults over whole, unless their number is not above the one held. */
+  async takeDefaults(
+    tenantId: string,
+    number: number,
+    defaults: ProposalDefaultsToWrite,
+    now: Date,
+  ): Promise<{ readonly taken: boolean; readonly number: number }> {
+    return this.db.transaction(async (tx) => {
+      const [held] = await tx
+        .select({ number: companyCard.defaultsNumber })
+        .from(companyCard)
+        .where(eq(companyCard.tenantId, tenantId))
+        .for('update');
+      if (held === undefined) throw new Error('a company card vanished before it was taken');
+      if (number <= held.number) return { taken: false, number: held.number };
+      await writeProposalDefaults(tx, tenantId, defaults, now);
+      await tx
+        .update(companyCard)
+        .set({ defaultsNumber: number })
+        .where(eq(companyCard.tenantId, tenantId));
+      return { taken: true, number };
     });
   }
 
@@ -190,6 +230,8 @@ async function heldBy(
       marketCode: tenant.marketCode,
       number: companyCard.cardNumber,
       lastCard: companyCard.lastCard,
+      defaultsNumber: companyCard.defaultsNumber,
+      language: tenant.defaultLanguage,
     })
     .from(companyCard)
     .innerJoin(tenant, eq(tenant.id, companyCard.tenantId))

@@ -107,7 +107,7 @@ function ListBody({
             >
               {words.archivedShown(props.archivedCount)}
             </Button>
-            {props.archived || props.atRest === true ? null : (
+            {props.archived ? null : (
               <IconButton label={words.addTerms} size={36} variant="surface" onClick={props.onAdd}>
                 <ShellGlyph name="plus" size="sm" />
               </IconButton>
@@ -138,11 +138,10 @@ function TermsCard({
   card,
   words,
   archived,
-  atRest = false,
   onOpen,
   onRestore,
 }: PaymentTermsListProps & { card: PaymentTermsCardView }) {
-  const opens = !archived && !atRest;
+  const opens = !archived;
   return (
     <Card
       surface="raised"
@@ -157,8 +156,9 @@ function TermsCard({
             <Text variant="body-sm" bold className="hg-pay-grow hg-pay-pretty">
               {card.name}
             </Text>
-            {opens ? <ShellGlyph name="chevron-right" size="md" tone="secondary" /> : null}
-            {archived && !atRest ? (
+            {opens ? (
+              <ShellGlyph name="chevron-right" size="md" tone="secondary" />
+            ) : (
               <Button
                 variant="secondary"
                 size="sm"
@@ -168,7 +168,7 @@ function TermsCard({
               >
                 {words.restore}
               </Button>
-            ) : null}
+            )}
           </div>
           {card.isDefault || card.platformStandard ? (
             <div className="hg-pay-marks">

@@ -30,7 +30,10 @@ export interface Rights {
 export const STUDIO_ACCESS = ['editor', 'viewer'] as const;
 export type StudioAccess = (typeof STUDIO_ACCESS)[number];
 
-/** All that there is to do in the studio, and an editor does it. */
+/**
+ * All that there is to do in the studio, and an editor does it. The company's own facts are not in it
+ * (`manage_tenant_settings`): its product sends them, so nobody changes one here.
+ */
 const EDITOR_ACTS: readonly Capability[] = [
   'studio.create_edit_designs',
   'studio.approve_designs',
@@ -40,17 +43,13 @@ const EDITOR_ACTS: readonly Capability[] = [
   'customer_link.revoke_customer_link',
   'onboarding.manage_catalog',
   'onboarding.add_own_catalog_items',
-  'onboarding.manage_tenant_settings',
 ];
 
 /**
- * What a viewer reads beside the designs and the proposals: the settings of the papers, and whether
- * the customer opened the link. Our own cost is behind `manage_catalog`, so a viewer never sees it.
+ * What a viewer reads beside the designs and the proposals: whether the customer opened the link. Our
+ * own cost is behind `manage_catalog`, so a viewer never sees it.
  */
-const VIEWER_READS: readonly Capability[] = [
-  'onboarding.manage_tenant_settings',
-  'customer_link.mint_customer_link',
-];
+const VIEWER_READS: readonly Capability[] = ['customer_link.mint_customer_link'];
 
 /** What an editor of a paused company still reads, our own cost with it. They change nothing. */
 const PAUSED_READS: readonly Capability[] = [...VIEWER_READS, 'onboarding.manage_catalog'];

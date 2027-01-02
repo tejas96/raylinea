@@ -6,8 +6,6 @@ import type { TermsStepWords } from './ProposalSteps.words.types';
 export interface TermsStepView {
   readonly step: 'terms';
   readonly words: TermsStepWords;
-  /** The terms are only read: the field takes no key. */
-  readonly atRest?: boolean;
   readonly terms: RichTextValue;
   readonly onChange: (terms: RichTextValue) => void;
   readonly onCommit: (terms: RichTextValue) => void;

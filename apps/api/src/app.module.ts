@@ -12,7 +12,7 @@ import { CatalogModule } from '@raylinea/studio-server/catalog';
 import { CustomerLinkModule } from '@raylinea/studio-server/customer-link';
 import { ProposalsModule } from '@raylinea/studio-server/proposals';
 import { SavedPartsModule } from '@raylinea/studio-server/saved-parts';
-import { SettingsModule } from '@raylinea/studio-server/settings';
+import { SettingsRoutesModule } from '@raylinea/studio-server/settings';
 import { StudioModule } from '@raylinea/studio-server/studio';
 import { TsRestModule } from '@ts-rest/nest';
 import { LoggerModule } from 'nestjs-pino';
@@ -61,7 +61,7 @@ import { UserModule } from './modules/user/user.public';
     TenantModule,
     UserModule,
     InvitationModule,
-    SettingsModule,
+    SettingsRoutesModule,
     CompanySettingsModule,
     NotificationModule,
     FileModule,

@@ -17,12 +17,9 @@
     "./proposals/track": "./src/proposals/track/index.ts",
     "./proposals/versions": "./src/proposals/versions/index.ts",
     "./proposal-builder": "./src/proposal-builder/index.ts",
-    "./proposal-template": "./src/proposal-template/index.ts",
     "./customer-link": "./src/customer-link/index.ts",
     "./customer-link/print": "./src/customer-link/print/index.ts",
-    "./catalog-settings": "./src/catalog-settings/index.ts",
-    "./branding": "./src/branding/index.ts",
-    "./payment-terms": "./src/payment-terms/index.ts"
+    "./catalog-settings": "./src/catalog-settings/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"

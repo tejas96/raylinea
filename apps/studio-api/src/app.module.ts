@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
-import { AuditModule } from '@raylinea/server/audit';
 import { SessionGuard } from '@raylinea/server/auth/session.guard';
 import { CommonModule } from '@raylinea/server/common.module';
 import { FileModule } from '@raylinea/server/file';
@@ -12,7 +11,6 @@ import { CatalogModule } from '@raylinea/studio-server/catalog';
 import { CustomerLinkModule } from '@raylinea/studio-server/customer-link';
 import { ProposalsModule } from '@raylinea/studio-server/proposals';
 import { SavedPartsModule } from '@raylinea/studio-server/saved-parts';
-import { SettingsModule } from '@raylinea/studio-server/settings';
 import { StudioModule } from '@raylinea/studio-server/studio';
 import { TsRestModule } from '@ts-rest/nest';
 import { LoggerModule } from 'nestjs-pino';
@@ -38,9 +36,7 @@ import { UsageModule } from './modules/usage/usage.public';
     MarketModule,
     SessionModule,
     UsageModule,
-    AuditModule,
     FileModule,
-    SettingsModule,
     CatalogModule,
     StudioCompanyModule,
     DealsModule,

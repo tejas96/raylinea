@@ -203,7 +203,6 @@ function LetterheadPart({ words, letterheadFields: fields }: PartProps) {
 
 /** The company's details print from the Business profile: a hairline, then the row that opens it. */
 export function BrandingProfile({ words, onOpenProfile }: BrandingSettingsProps) {
-  if (onOpenProfile === null) return null;
   return (
     <div className="hg-branding-profile">
       <div className="hg-branding-hairline" />

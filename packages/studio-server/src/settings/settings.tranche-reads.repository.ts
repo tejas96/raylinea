@@ -1,4 +1,5 @@
 import {
+  type DbTransaction,
   type TenantScopedDb,
   trancheTemplate,
   trancheTemplateLine,
@@ -19,7 +20,7 @@ import { type LastSave, lastSaveOf } from './internal/wire';
  * way in, so it reads back as the chain stage it was written as.
  */
 export async function trancheTemplatesOf(
-  tx: TenantScopedDb,
+  tx: DbTransaction,
   tenantId: string,
   onlyId?: string,
 ): Promise<readonly TrancheTemplate[]> {

@@ -6,7 +6,6 @@ import {
   type DbTransaction,
   tenant,
   trancheTemplate,
-  trancheTemplateLine,
 } from '@raylinea/db/studio';
 import {
   type BankDetails,
@@ -19,6 +18,7 @@ import type { Act } from '@raylinea/server/auth/session-context';
 import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { eq } from 'drizzle-orm';
 import { withKwp } from './settings.repository';
+import { writeLines } from './settings.tranches.repository';
 
 /**
  * What a company has before its owner has touched a setting: an empty profile, and the two standard
@@ -59,16 +59,7 @@ export async function seedTenantSettings(
       })
       .returning({ id: trancheTemplate.id });
     if (!template) throw new Error('tranche_template insert returned no row');
-    await tx.insert(trancheTemplateLine).values(
-      standard.lines.map((line, index) => ({
-        tenantId,
-        trancheTemplateId: template.id,
-        position: index,
-        label: line.label,
-        shareBasisPoints: line.share,
-        dueOnStage: line.dueOnStage,
-      })),
-    );
+    await writeLines(tx, tenantId, template.id, standard);
   }
 }
 

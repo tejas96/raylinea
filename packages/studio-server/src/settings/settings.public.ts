@@ -11,5 +11,11 @@ export {
   trancheTemplateWire,
 } from './internal/wire';
 export { seedTenantSettings } from './settings.admin.repository';
+export {
+  type ProposalDefaultsToWrite,
+  writeBrandColour,
+  writeProposalDefaults,
+} from './settings.defaults.admin.repository';
 export { SettingsModule } from './settings.module';
+export { SettingsRoutesModule } from './settings.routes.module';
 export { type ProposalSettings, SettingsService } from './settings.service';

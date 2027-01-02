@@ -5,7 +5,7 @@ import { GOOGLE_MAPS_KEY } from '../../lib/env';
 
 /** Outside the component: its identity never changes, so no screen under it is drawn again for it. */
 const HOST: StudioHost = {
-  paths: studioPaths('/settings/branding'),
+  paths: studioPaths,
   product: null,
   mapsKey: GOOGLE_MAPS_KEY,
 };

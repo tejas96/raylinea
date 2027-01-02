@@ -9,6 +9,7 @@ import {
 import {
   areaRefSchema,
   geoPointSchema,
+  hexColourSchema,
   nonNegativeAmountSchema,
   phoneE164Schema,
   uuidSchema,
@@ -20,6 +21,8 @@ import { marketCodeSchema } from '../market';
 import { connectionNumberSchema } from '../studio/connection-number';
 import { sanctionedLoadSchema } from '../studio/site-load';
 import { citySchema, companyNameSchema, personNameSchema } from '../tenant';
+import { cardTakenShape, pictureOnCardSchema, refSchema } from './card-parts';
+import { proposalDefaultsSchema, proposalDefaultsTakenSchema } from './proposal-defaults';
 
 const c = initContract();
 
@@ -30,23 +33,8 @@ const c = initContract();
  * one. An optional field that is left out reads as `null`: the product does not know it.
  */
 
-/** The product's own id of a company, a person, a deal: its words, and never ours. */
-const refSchema = z.string().trim().min(1).max(120);
 /** The product's own count of a record. A card with no higher number than the last one is ignored. */
 const numberSchema = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
-/** A picture goes in the card itself, so the studio opens no address that a product names. */
-const LOGO_BASE64_MAX = 1_400_000;
-const logoSchema = z
-  .object({
-    contentType: z.enum(['image/png', 'image/jpeg']),
-    base64: z
-      .string()
-      .min(1)
-      .max(LOGO_BASE64_MAX)
-      .regex(/^[A-Za-z0-9+/]+={0,2}$/),
-  })
-  .strict();
-
 export const personOnCardSchema = z
   .object({
     ref: refSchema,
@@ -79,7 +67,9 @@ export const companyCardSchema = z
     paused: z.boolean(),
     address: businessProfileSchema.shape.address.default(null),
     postalCode: businessProfileSchema.shape.postalCode.default(null),
-    logo: logoSchema.nullable().default(null),
+    logo: pictureOnCardSchema.nullable().default(null),
+    /** Of the papers and the customer's page. Kept as sent; where it is text, its nearest readable shade is drawn. */
+    brandColour: hexColourSchema.nullable().default(null),
     bankDetails: bankDetailsSchema.nullable().default(null),
     phone: phoneE164Schema.nullable().default(null),
     email: z.string().trim().email().max(254).nullable().default(null),
@@ -158,8 +148,6 @@ export const dealCardSchema = z
   .strict();
 export type DealCard = z.infer<typeof dealCardSchema>;
 
-/** What became of a card: taken, or ignored because the studio has `number` already. */
-const cardTakenShape = { taken: z.boolean(), number: numberSchema };
 export const companyCardTakenSchema = z.object(cardTakenShape);
 export type CompanyCardTaken = z.infer<typeof companyCardTakenSchema>;
 /** `dealId` is the studio's own id of the deal: what its page opens. */
@@ -183,6 +171,20 @@ export const studioCardsContract = c.router({
     body: companyCardSchema,
     summary: 'The company and its people as the product has them now; an unknown one is made',
     responses: { 200: companyCardTakenSchema, 401: unauthenticatedEnvelope, 422: refused },
+  },
+  proposalDefaults: {
+    method: 'PUT',
+    path: '/v1/companies/:company/proposal-defaults',
+    pathParams: z.object({ company: refSchema }),
+    body: proposalDefaultsSchema,
+    summary:
+      'What every new proposal of the company starts with: its words, pages and payment plans',
+    responses: {
+      200: proposalDefaultsTakenSchema,
+      401: unauthenticatedEnvelope,
+      404: notFound,
+      422: refused,
+    },
   },
   deal: {
     method: 'PUT',

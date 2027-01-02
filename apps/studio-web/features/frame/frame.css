@@ -19,19 +19,3 @@
     padding-inline: var(--screen-pad-desktop);
   }
 }
-
-/* A page that has the whole window and scrolls inside it gives the line its room. */
-.sw-looks[data-focus="true"] {
-  display: flex;
-  flex-direction: column;
-  height: 100dvh;
-}
-
-.sw-looks[data-focus="true"] > .hg-focus-ground {
-  flex: 1;
-  height: auto;
-}
-
-.sw-looks[data-focus="true"] > .sw-look-only {
-  max-width: none;
-}

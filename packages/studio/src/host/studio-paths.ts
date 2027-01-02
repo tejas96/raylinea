@@ -50,8 +50,8 @@ const designResultPath = (designId: string): string => `${designPath(designId)}?
 export const designSitePath = (designId: string, fromProposals = false): string =>
   `/designs/${designId}/site${fromQuery(fromProposals)}`;
 
-/** Those pages as `StudioHost` takes them, beside the app's own address of *Branding*. */
-export const studioPaths = (branding: string): StudioPaths => ({
+/** Those pages as `StudioHost` takes them. */
+export const studioPaths: StudioPaths = {
   design: designPath,
   designResult: designResultPath,
   designSite: designSitePath,
@@ -61,5 +61,4 @@ export const studioPaths = (branding: string): StudioPaths => ({
   proposalDocument: proposalDocumentPath,
   proposalVersions: proposalVersionsPath,
   proposalLinks: proposalLinksPath,
-  branding,
-});
+};

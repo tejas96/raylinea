@@ -1,11 +1,10 @@
 'use client';
 import {
   type ProposalTemplateScreen as ProposalDefaults,
-  useLookOnly,
   useProposalTemplateScreen,
 } from '@raylinea/data/react';
+import { SETTINGS_SEGMENT } from '@raylinea/domain';
 import {
-  destinationLabel,
   documentDefaults,
   proposalBuilderLabels,
   proposalDefaultsCovers,
@@ -22,6 +21,7 @@ import {
   toastHostWords,
 } from '@raylinea/i18n';
 import { useI18n } from '@raylinea/i18n/react';
+import { openImagePicker, useImageFile } from '@raylinea/studio/host';
 import { theme } from '@raylinea/theme';
 import {
   defaultsPartsOf,
@@ -38,11 +38,9 @@ import {
 import { useGuardedMove, useLeaveGuard } from '@raylinea/ui/web';
 import { notFound, useRouter } from 'next/navigation';
 import { useRef } from 'react';
-import { useStudioHost } from '../host/studio-host';
-import { openImagePicker, useImageFile } from '../host/use-image-file';
 import { PaymentPlanEditor } from '../payment-terms';
+import { DOOR_PATH, settingsRowPath } from '../shell';
 import { useDefaultsSample } from './hooks/use-defaults-sample';
-import '../lib/focus-ground.css';
 import './proposal-template.css';
 
 /**
@@ -70,9 +68,7 @@ function DefaultsPage({ screen }: { screen: ProposalDefaults }) {
   const { t } = useI18n();
   const { pack, date } = useFormat();
   const router = useRouter();
-  const { paths, product } = useStudioHost();
   const guarded = useGuardedMove();
-  const atRest = useLookOnly() !== null;
   const { page, overlays, held, plans, coverPhoto } = screen;
   /* A change held on the page, or in the plan editor opened over it: the ask that owns it answers. */
   const planChanged = plans.page.editor?.changed ?? false;
@@ -86,10 +82,8 @@ function DefaultsPage({ screen }: { screen: ProposalDefaults }) {
 
   const words = proposalDefaultsWords(t);
   const shell = proposalTemplateWords(t);
-  /* Without a settings page here the way back is the proposals, which these defaults are for. */
-  const back = product?.settings ?? paths.proposals;
-  const goBack = () => guarded(() => router.push(back));
-  const toBranding = () => guarded(() => router.push(paths.branding));
+  const toSettings = () => guarded(() => router.push(DOOR_PATH.more));
+  const toBranding = () => guarded(() => router.push(settingsRowPath(SETTINGS_SEGMENT.branding)));
   const refusal = templateFieldRefusals(t, page.refusals).termsError;
 
   return (
@@ -101,15 +95,9 @@ function DefaultsPage({ screen }: { screen: ProposalDefaults }) {
         read={page.read}
         part={screen.part}
         onPart={screen.choosePart}
-        atRest={atRest}
         trail={
           <PageTrail
-            trail={[
-              {
-                label: product === null ? destinationLabel(t, 'proposals') : words.settings,
-                onOpen: goBack,
-              },
-            ]}
+            trail={[{ label: words.settings, onOpen: toSettings }]}
             here={words.title}
             label={words.trail}
           />
@@ -153,7 +141,7 @@ function DefaultsPage({ screen }: { screen: ProposalDefaults }) {
         {...(held
           ? { act: { saving: page.saving, onSave: screen.save, onDiscard: page.discard } }
           : {})}
-        onDone={goBack}
+        onDone={toSettings}
         previewOpen={overlays.previewOpen}
         onPreview={overlays.setPreview}
         titleRef={title}
