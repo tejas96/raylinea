@@ -248,3 +248,11 @@ Take them at 1440 and 390, in light and dark, with real data, with no data and w
 8. Does each wait say who holds it, since when, and what is usual?
 9. Does it hold in German, in Hindi and with text twice as long, with nothing cut that decides?
 10. Did you take one thing away after the first picture?
+
+## New since 2 January (the lead's decisions; they stand above the older text)
+Four sets of drawings show the hand at its best, and a builder reads the one of their step first: `design/offer/` (offer and customer page), `design/work/` (papers, template builder, stages, job card), `design/run/` (money, service, plants, team), and the first fourteen pictures. Each has its guide (`offer.md`, `work.md`, `run.md`) with sizes, states, words and movements. What they decided:
+- One sentence on top says what to do next and why, with one black button. Nothing floats over a page.
+- The line may be the ground of a picture (people under roofs, plants in streets, money on the ground, a hole where it is missing). It is never decoration: it always carries a fact.
+- Filled = real, hollow = planned, to come or missing. Shape says it first, colour second.
+- Red ground only for a flag on a paper, the hole in the money, and a measured value over its limit.
+

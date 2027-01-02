@@ -96,3 +96,5 @@ Never print the values of `.env.local` (no `cat`, no `grep` without `-o` of the 
 5. **To see a nightly job:** `pnpm --filter @raylinea/worker nightly --company <id> --day <YYYY-MM-DD>` with `.env.local` loaded, or it runs on the test database.
 6. **Container classes (`@3xl:`) do nothing:** the theme takes their sizes away. Use `xl:`.
 7. **A toast and a panel:** beside an open side panel the toast stands at the other side. Do not place one by hand.
+
+- **Token of the job server**: lives 12 hours. `pnpm -s infra:token` makes a new one (last: 2 January, 06:34 UTC). "Unauthorized" in the worker or api log = run it, then start api and worker again.
