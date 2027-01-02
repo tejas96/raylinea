@@ -6,6 +6,9 @@ export { keptChange, keptInTab } from './kept-for';
 export { OneToast, type ToastLine } from './one-toast';
 export { pickFile } from './pick-file';
 export { tokenFromAround } from './product-host';
+export { answerLeaveAsks } from './product-leave';
+export { sayToProduct } from './product-line';
+export { followProductSetup, productSetup, productTold } from './product-setup';
 export { ReaderMount } from './reader-mount';
 export {
   type ProductPaths,

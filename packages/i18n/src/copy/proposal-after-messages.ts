@@ -47,6 +47,8 @@ const MESSAGE = {
   sharedPlain: /*i18n*/ { id: 'Marked as shared' },
   copiedPlain: /*i18n*/ { id: 'Link copied · marked as shared' },
   messageCopied: /*i18n*/ { id: 'Message copied' },
+  chatHeld: /*i18n*/ { id: 'Your browser did not open WhatsApp' },
+  openChat: /*i18n*/ { id: 'Open WhatsApp' },
 } as const;
 
 /** Which sheet the words are for. */
@@ -111,5 +113,7 @@ export function shareToastWords(t: T, followUpOn: string | null) {
     shared: followUpOn === null ? t(MESSAGE.sharedPlain) : t(MESSAGE.shared, { date: followUpOn }),
     copied: followUpOn === null ? t(MESSAGE.copiedPlain) : t(MESSAGE.copied, { date: followUpOn }),
     messageCopied: t(MESSAGE.messageCopied),
+    chatHeld: t(MESSAGE.chatHeld),
+    openChat: t(MESSAGE.openChat),
   };
 }

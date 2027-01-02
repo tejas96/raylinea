@@ -46,7 +46,7 @@ export function ProposalBuilderScreen({ proposalId }: { proposalId: string }) {
   const said = proposalBuilderViewSaid(t, screen, builderSaidFormatOf(format));
   const { read, leave } = screen;
   /* Close and closing the tab ask first while a value is not stored. */
-  useLeaveGuard(leave.held, leave.ask);
+  useLeaveGuard(leave.held, leave.ask, leave.saving);
   const leaveWords = proposalBuilderLeaveWords(t);
   return (
     <div ref={room} className="hg-focus-ground">

@@ -21,7 +21,7 @@
 2. `StudioHostProvider` round every signed-in page, as `apps/web/features/studio/StudioHostMount.tsx`
    does, and `LeaveGuardProvider` (`@raylinea/ui/web`): without it an unsaved change is not asked about.
    Its `product` holds the pages that the studio leads to and does not draw; `null` in the separate
-   studio, where no screen offers a way to one.
+   studio, where no screen offers a way to one. A way out asks `useWayOut`, never `product` itself.
 3. As props, where a page has no host or needs a screen of the app: the map key (`studio/site-map`),
    the api's address (`customer-link`), the form for a new customer (`proposals/list`; left out, no
    new customer is offered).

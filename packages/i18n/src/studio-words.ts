@@ -6,9 +6,10 @@ import type { Messages } from '@lingui/core';
  * screens stay one and the same; only the catalog of that app differs.
  */
 const IN_THE_STUDIO: Readonly<Record<string, { readonly id: string }>> = {
-  'Back to leads': /*i18n*/ { id: 'Back to proposals' },
-  'Back to the lead': /*i18n*/ { id: 'Back to proposals' },
-  'Back to {name}’s lead': /*i18n*/ { id: 'Back to proposals' },
+  // Where it leads, the product around the page says: to its own page, or to the proposals here.
+  'Back to leads': /*i18n*/ { id: 'Back' },
+  'Back to the lead': /*i18n*/ { id: 'Back' },
+  'Back to {name}’s lead': /*i18n*/ { id: 'Back' },
   'This lead is closed. Reopen it to change its designs.': /*i18n*/ {
     id: 'This deal is closed. Its designs cannot change.',
   },

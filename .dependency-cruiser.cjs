@@ -135,6 +135,15 @@ module.exports = {
       to: { path: '^apps/|^@raylinea/(env|db)($|/)|^packages/(env|db)/' },
     },
     {
+      name: 'studio-connect-stands-alone',
+      severity: 'error',
+      comment:
+        'packages/studio-connect runs in the page of any product, so it brings nothing with it. ' +
+        'Only the types of the frame messages come from packages/contracts, and a type leaves no code.',
+      from: { path: '^packages/studio-connect/' },
+      to: { pathNot: '^packages/studio-connect/', dependencyTypesNot: ['type-only'] },
+    },
+    {
       name: 'studio-area-no-cross-internals',
       severity: 'error',
       comment:

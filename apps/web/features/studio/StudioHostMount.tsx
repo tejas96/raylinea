@@ -17,6 +17,7 @@ const HOST: StudioHost = {
     companyProfile: settingsRowPath(SETTINGS_SEGMENT.company_profile),
     billing: settingsRowPath(SETTINGS_SEGMENT.billing),
   },
+  leave: null,
   mapsKey: GOOGLE_MAPS_KEY,
 };
 

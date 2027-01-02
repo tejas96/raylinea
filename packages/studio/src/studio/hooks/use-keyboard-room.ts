@@ -1,5 +1,6 @@
 'use client';
 import { type RefObject, useEffect } from 'react';
+import { followProductSetup, productSetup } from '../../host/product-setup';
 
 /** Less than this between the window and what is seen is the browser's own bars, not a keyboard. */
 const KEYBOARD_MIN_PX = 120;
@@ -32,6 +33,8 @@ function markTyped(was: Element | null, next: Element | null): Element | null {
  * that field's row alone meanwhile, and a press on its foot, which leaves the field first, still finds the
  * foot under the finger. As the other rows come back that row is brought into view, with why its number
  * was refused.
+ *
+ * In the frame of a product this page's own window never shrinks, so the product tells what is seen.
  */
 export function useKeyboardRoom(frame: RefObject<HTMLDivElement | null>): void {
   useEffect(() => {
@@ -40,25 +43,28 @@ export function useKeyboardRoom(frame: RefObject<HTMLDivElement | null>): void {
     if (seen === null || node === null) return;
     let typedIn: Element | null = null;
     const follow = () => {
+      const { top, height } = productSetup().seen ?? { top: seen.offsetTop, height: seen.height };
       // The layout's height, not the window's: on an iPhone the window's shrinks with the keyboard.
       // Only while a field takes typing: a pinch that zooms the page shrinks what is seen too. A
       // keyboard going down after the typing ends still covers the foot: the studio keeps to the part
       // above it until the page is whole, so its room never changes twice on the way down.
       const at = document.activeElement;
       const typing = at?.matches(FIELD) ?? false;
-      const covered = document.documentElement.clientHeight - seen.height > KEYBOARD_MIN_PX;
+      const covered = document.documentElement.clientHeight - height > KEYBOARD_MIN_PX;
       const up = covered && (typing || node.dataset.keyboard === 'true');
       node.dataset.keyboard = String(up);
-      node.style.setProperty('--hg-seen-top', `${seen.offsetTop}px`);
-      node.style.setProperty('--hg-seen-height', `${seen.height}px`);
+      node.style.setProperty('--hg-seen-top', `${top}px`);
+      node.style.setProperty('--hg-seen-height', `${height}px`);
       if (typing || !up) typedIn = markTyped(typedIn, up ? at : null);
     };
     seen.addEventListener('resize', follow);
     seen.addEventListener('scroll', follow);
     document.addEventListener('focusin', follow);
     document.addEventListener('focusout', follow);
+    const unfollow = followProductSetup(follow);
     follow();
     return () => {
+      unfollow();
       seen.removeEventListener('resize', follow);
       seen.removeEventListener('scroll', follow);
       document.removeEventListener('focusin', follow);

@@ -84,8 +84,11 @@ export interface ProposalBuilderScreen {
   /** The Quick switch: loss-free either way. */
   toggleQuick(): void;
   close(): void;
-  /** `held` while the screen shows what the server does not (`builderHoldsChange`): a way out asks. */
-  readonly leave: LeaveAsk & { readonly held: boolean };
+  /**
+   * `held` while the screen shows what the server does not (`builderHoldsChange`): a way out asks.
+   * `saving`: a value is on its way there, which a closed app would cut off.
+   */
+  readonly leave: LeaveAsk & { readonly held: boolean; readonly saving: boolean };
   openCheck(): void;
   readonly check: BuilderCheck;
   /** The plan's count, read only while the check stands at the plan's limit. */
@@ -252,7 +255,7 @@ export function useProposalBuilderScreen(
     },
     toggleQuick: () => draft.commit('quick', { quickMode: flips.flipped('quick', quick) }),
     close: toLead,
-    leave: { ...leave, held: builderHoldsChange(frame, draft.refused) },
+    leave: { ...leave, held: builderHoldsChange(frame, draft.refused), saving: draft.saving },
     openCheck: () => {
       setStepsOpen(false);
       checked.openCheck();

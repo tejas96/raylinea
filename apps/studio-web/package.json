@@ -19,6 +19,7 @@
     "@raylinea/forms": "workspace:*",
     "@raylinea/i18n": "workspace:*",
     "@raylinea/studio": "workspace:*",
+    "@raylinea/studio-connect": "workspace:*",
     "@raylinea/theme": "workspace:*",
     "@raylinea/ui": "workspace:*",
     "next": "15.5.31",

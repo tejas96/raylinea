@@ -10,9 +10,7 @@ import {
   messageSheetWords,
   proposalActFailureWords,
   proposalPageHeadWords,
-  proposalScreenSaid,
   proposalTrackWords,
-  shareToastWords,
   taxNumberNoticeWords,
 } from '@raylinea/i18n';
 import {
@@ -24,7 +22,6 @@ import {
   useOwnWidth,
 } from '@raylinea/ui';
 import { useEffect, useInsertionEffect, useRef } from 'react';
-import { OneToast } from '../../host/one-toast';
 import { useStudioHost } from '../../host/studio-host';
 import { PROPOSAL_WIDE_FROM } from '../shared/constants';
 import { ProposalPageHead } from '../shared/ProposalPageHead';
@@ -32,6 +29,8 @@ import { useProposalFormats } from '../shared/use-proposal-formats';
 import { type ProposalMoves, useProposalMoves } from '../shared/use-proposal-moves';
 import { useProposalPages } from '../shared/use-proposal-pages';
 import { TrackMenu } from './TrackMenu';
+import { TrackToast } from './TrackToast';
+import { useChat } from './use-chat';
 
 import '../shared/proposals.css';
 
@@ -50,11 +49,14 @@ export function ProposalTrackScreen({
   /** The address asked for the share sheet — the document's and the versions' *Share*. */
   share: boolean;
 }) {
-  const { t, locale, format, formats } = useProposalFormats();
-  const said = proposalScreenSaid(t);
+  const { t, locale, formats } = useProposalFormats();
   const moves = useProposalMoves();
   const { product } = useStudioHost();
-  const screen = useProposalTrackScreen(proposalId, trackMovesOf(moves));
+  const chat = useChat();
+  const screen = useProposalTrackScreen(proposalId, {
+    ...trackMovesOf(moves),
+    openChat: chat.openChat,
+  });
   useShareOnArrival(share, proposalId, screen, moves);
   const [room, width] = useOwnWidth<HTMLDivElement>();
   const wide = width !== null && width >= PROPOSAL_WIDE_FROM;
@@ -154,26 +156,7 @@ export function ProposalTrackScreen({
           {...(kind === 'share' ? { onPdf: screen.getPdf } : {})}
         />
       ))}
-      <OneToast
-        fact={screen.said ?? pdfSaid(screen) ?? (screen.withdraw.done ? WITHDRAWN : null)}
-        line={(fact) => {
-          if (fact.kind === 'withdrawn') return { tone: 'success', title: said.withdrawn };
-          if (fact.kind === 'pdf') {
-            return { tone: 'warning', title: fact.late ? said.pdfLate : said.pdfFailed };
-          }
-          if (fact.kind === 'message_copied') {
-            return { tone: 'success', title: shareToastWords(t, '').messageCopied };
-          }
-          if (fact.kind === 'not_copied') return { tone: 'warning', title: said.notCopied };
-          const toast = shareToastWords(
-            t,
-            fact.followUpOn === null ? null : format.date(fact.followUpOn),
-          );
-          return { tone: 'success', title: fact.kind === 'shared' ? toast.shared : toast.copied };
-        }}
-        onDismiss={screen.dismissSaid}
-        focusAfter={room}
-      />
+      <TrackToast screen={screen} chat={chat} focusAfter={room} />
     </div>
   );
 }
@@ -226,16 +209,6 @@ function taxNumberNoticeOf(
   };
 }
 
-const WITHDRAWN = { kind: 'withdrawn' } as const;
-
-/** A PDF that is late or did not come says so once, where the toast is. */
-function pdfSaid(screen: TrackView): { readonly kind: 'pdf'; readonly late: boolean } | null {
-  const { kind } = screen.pdf.file;
-  if (kind === 'late') return { kind: 'pdf', late: true };
-  if (kind === 'unread') return { kind: 'pdf', late: false };
-  return null;
-}
-
 /** The view model's moves, performed by the web. */
 function trackMovesOf(moves: ProposalMoves) {
   return {
@@ -247,7 +220,6 @@ function trackMovesOf(moves: ProposalMoves) {
     toProject: moves.toProject,
     callLead: moves.callLead,
     dial: moves.dial,
-    openChat: moves.openChat,
     copy: moves.copy,
     openFile: moves.openFile,
     toTaxNumber: moves.toTaxNumber,

@@ -1,12 +1,11 @@
 'use client';
-import { copyText, openExternal, saveFile } from '@raylinea/ui/web';
+import { copyText, saveFile } from '@raylinea/ui/web';
 import { useRouter } from 'next/navigation';
 import { useStudioHost } from '../../host/studio-host';
 
 /**
  * The web's own moves off a proposal page — the platform adapter every proposal view model is
- * handed: the router, the customer's chat opened in a new tab, the clipboard and a stored file
- * saved. The person sends a message themself; nothing here claims a delivery.
+ * handed: the router, the clipboard and a stored file saved.
  */
 export function useProposalMoves() {
   const router = useRouter();
@@ -34,13 +33,6 @@ export function useProposalMoves() {
     toProject: (projectId: string) => toProduct(product?.project(projectId)),
     toDesign: (designId: string) => router.push(paths.designResult(designId)),
     toTaxNumber: () => toProduct(product?.companyProfile),
-    /**
-     * The chat opens with the words typed. The view model hands over only a message with a chat
-     * address: where the market names none, it copies the words itself (`chatOrCopy`).
-     */
-    openChat: (message: { chatUri: string | null }) => {
-      if (message.chatUri !== null) openExternal(message.chatUri);
-    },
     copy,
     openFile: saveFile,
     /** The share sheet opened once on arrival: the address then drops its mark. */

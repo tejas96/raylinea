@@ -1,9 +1,10 @@
 'use client';
+import type { StudioTheme } from '@raylinea/studio-connect';
 import { Pressable } from '@raylinea/ui';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { openDeal, sendCompany } from './actions';
 import { TEST_DEALS, TEST_PEOPLE, type TestDeal, type TestPerson } from './cards';
-import { LEND_ANSWERS, type LendAnswer, useLending } from './hooks/use-lending';
+import { LEND_ANSWERS, type LendAnswer, useStudio } from './hooks/use-studio';
 import './test-product.css';
 
 /** The pages a product opens by address. */
@@ -48,19 +49,23 @@ const YES_NO = [
 ] as const;
 type YesNo = (typeof YES_NO)[number]['value'];
 
+const THEMES: readonly StudioTheme[] = ['device', 'light', 'dark'];
+
 /**
- * A bare product, for a developer: it sends its cards, lends a token and shows the studio in a frame.
+ * A bare product, for a developer: it sends its cards, lends a token and shows the studio through the plug.
  * It is opened at `127.0.0.1`, and the frame at `localhost`: two websites, as with a real product.
  */
 export function TestProductScreen() {
-  const frame = useRef<HTMLIFrameElement>(null);
-  const [studio, setStudio] = useState<string | null>(null);
+  const place = useRef<HTMLDivElement>(null);
+  const [studio, setStudio] = useState('');
   const [person, setPerson] = useState<TestPerson>('editor');
   const [deal, setDeal] = useState<TestDeal>('deal-1');
   const [answer, setAnswer] = useState<LendAnswer>('token');
   const [paused, setPaused] = useState<YesNo>('no');
   const [moved, setMoved] = useState<YesNo>('no');
   const [ownDefaults, setOwnDefaults] = useState<YesNo>('no');
+  const [theme, setTheme] = useState<StudioTheme>('device');
+  const [takesExits, setTakesExits] = useState<YesNo>('yes');
   const choices = {
     paused: paused === 'yes',
     moved: moved === 'yes',
@@ -74,7 +79,10 @@ export function TestProductScreen() {
     const { protocol, port } = window.location;
     setStudio(`${protocol}//localhost:${port}`);
   }, []);
-  useLending(frame, studio ?? '', person, answer);
+  const { said, close } = useStudio(place, {
+    ...{ studio, shown, person, answer, theme, takesExits: takesExits === 'yes' },
+    onLeft: () => setShown(null),
+  });
 
   const show = (pathOf: () => Promise<string>) =>
     start(async () => {
@@ -121,27 +129,31 @@ export function TestProductScreen() {
           options={YES_NO}
           onChange={setOwnDefaults}
         />
+        <Pick
+          label="Theme"
+          value={theme}
+          options={THEMES.map((value) => ({ value, name: value }))}
+          onChange={setTheme}
+        />
+        <Pick
+          label="Own page after ×"
+          value={takesExits}
+          options={YES_NO}
+          onChange={setTakesExits}
+        />
         <div className="tp-row">
           Open
           <Act name="The design" onPress={() => show(() => openDeal(deal, choices))} />
           {PAGES.map((path) => (
             <Act key={path} name={path} onPress={() => openPage(path)} />
           ))}
+          {shown === null ? null : <Act name="Close it" onPress={close} />}
           {busy ? 'Sending…' : null}
         </div>
         {failure === null ? null : <p role="alert">{failure}</p>}
+        {said.length === 0 ? null : <p className="tp-said">{said.join(' · ')}</p>}
       </div>
-      {studio === null || shown === null ? null : (
-        <iframe
-          key={shown.visit}
-          ref={frame}
-          title="Studio"
-          src={`${studio}${shown.path}`}
-          referrerPolicy="origin"
-          allow="clipboard-write; fullscreen; geolocation; web-share"
-          className="tp-frame"
-        />
-      )}
+      <div ref={place} className="tp-frame" hidden={shown === null} />
     </main>
   );
 }
