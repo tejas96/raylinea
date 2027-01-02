@@ -40,14 +40,14 @@ function Handler({ lead, onGive }: { readonly lead: Lead; readonly onGive: () =>
 function OtherSale({ lead }: { readonly lead: Lead }) {
   const t = useT();
   const names = useDealNames();
-  const { dayOf } = useMoment();
+  const { dateOf } = useMoment();
   return (
     <>
       {' '}
       <AppLink href={`/customers/${lead.customer.id}?lead=${lead.id}`}>
         {t('customer.otherSale', {
           stage: names.stageName(lead.stageId),
-          day: dayOf(lead.arrivedAt, 'inText'),
+          day: dateOf(lead.arrivedAt),
         })}
       </AppLink>
     </>

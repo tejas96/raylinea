@@ -60,7 +60,9 @@ function Whole({ home, onAll }: { home: Home; onAll: () => void }) {
     return hasWork ? null : <NoWork />;
   };
   const above = first();
-  const tiles = homeTiles.filter(({ right }) => can(right));
+  const tiles = homeTiles.filter(
+    ({ right, page }) => can(right) && (page === undefined || sees(page)),
+  );
   return (
     <PageColumns
       head={

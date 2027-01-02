@@ -38,6 +38,7 @@ export type HomeLine = z.infer<typeof homeLineSchema>;
 const homeCountsSchema = z.object({
   late: z.number().int(),
   today: z.number().int(),
+  next: z.number().int(),
   others: z.number().int(),
   /** One's own that the day does not show: for tomorrow, and with no day at all. */
   tomorrow: z.number().int(),

@@ -9,16 +9,27 @@ interface MoveThenProps {
   readonly name: string;
   readonly count: number;
   readonly to: SelectOption[];
+  /** Where most would put them: what stands next to it. */
+  readonly start?: string;
   readonly isOut: boolean;
   readonly onMove: (to: string) => void;
   readonly onClose: () => void;
 }
 
 /** A stage or a board with leads goes only when its leads have another place. */
-export function MoveThen({ open, name, count, to, isOut, onMove, onClose }: MoveThenProps) {
+export function MoveThen({
+  open,
+  name,
+  count,
+  to,
+  start = to[0]?.value,
+  isOut,
+  onMove,
+  onClose,
+}: MoveThenProps) {
   const t = useT();
   const [chosen, setChosen] = useState<string | null>(null);
-  const target = chosen ?? to[0]?.value;
+  const target = to.some(({ value }) => value === chosen) ? (chosen ?? start) : start;
   return (
     <Dialog open={open} onClose={onClose} title={t('leadSet.deleteAsk', { name })}>
       <form

@@ -6,6 +6,7 @@ import {
   firstTalkStep,
   nextTalkStep,
   ownerStep,
+  silentStep,
   tryAgainStep,
   useStep,
   visitNowStep,
@@ -20,6 +21,7 @@ import { type NextStep, type StepRule, stepOf } from './step';
 const RULES: readonly StepRule[] = [
   closedStep,
   ownerStep,
+  silentStep,
   dueTalkStep,
   visitNowStep,
   firstTalkStep,

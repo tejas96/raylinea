@@ -3,7 +3,7 @@ import { useAccess, useDataRequestActs, useDataRequests } from '@raylinea/data/r
 import { CONSENT_WAYS, type ConsentWay, DATA_REQUESTS, type DataRequest } from '@raylinea/domain';
 import { Button, Select, SidePanel, Text, useToast } from '@raylinea/ui';
 import { useState } from 'react';
-import { DataCase, Failure } from '../../shared';
+import { DataCase, Failure, useCheck } from '../../shared';
 import { useCustomerPage } from '../page-state';
 import { useT } from '../words';
 import { KeptOfPerson } from './KeptOfPerson';
@@ -48,12 +48,15 @@ function WriteDown() {
   const { customer } = useCustomerPage();
   const { ask } = useDataRequestActs();
   const [kind, setKind] = useState<DataRequest | null>(null);
-  const [way, setWay] = useState<ConsentWay>('mail');
+  const [way, setWay] = useState<ConsentWay | null>(null);
+  const check = useCheck<'way'>();
   const write = async () => {
-    if (kind === null) return;
+    if (!check.passes([['way', way === null ? t('customer.wayMissing') : null]])) return;
+    if (kind === null || way === null) return;
     const answer = await ask.run({ id: customer.id, kind, way });
     if (answer.kind !== 'done') return;
     setKind(null);
+    setWay(null);
     toast.say({ tone: 'success', title: t('customer.isAsked') });
   };
   return (
@@ -69,8 +72,12 @@ function WriteDown() {
         <>
           <Select
             label={t('customer.howAsked')}
-            value={way}
-            onChange={(next) => setWay(CONSENT_WAYS.find((each) => each === next) ?? 'mail')}
+            value={way ?? undefined}
+            error={check.errorOf('way')}
+            onChange={(next) => {
+              check.forget('way');
+              setWay(CONSENT_WAYS.find((each) => each === next) ?? null);
+            }}
             options={CONSENT_WAYS.map((each) => ({ value: each, label: t(`consentWay.${each}`) }))}
           />
           <Failure of={ask.failure} />

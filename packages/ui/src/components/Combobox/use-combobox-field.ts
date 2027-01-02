@@ -8,13 +8,14 @@ export function useComboboxField({
   options,
   add,
   disabled = false,
+  startsOpen = false,
   helper,
   error,
 }: Omit<ComboboxShared, 'label' | 'placeholder'>) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [focus, setFocus] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(startsOpen);
   const { query, found, none, rows, onInputValueChange } = useOptions(options, add);
 
   const onKeyDown = (event: BaseUIEvent<KeyboardEvent<HTMLInputElement>>) => {

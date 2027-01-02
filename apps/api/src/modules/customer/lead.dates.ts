@@ -3,14 +3,14 @@ import type { Lead, LeadMoment } from '@raylinea/contracts';
 import { type DayTime, type PutOff, putOffTo, type TaskKind, taskRemindAt } from '@raylinea/domain';
 import type { Actor, EventActor } from '../../common/auth/actor';
 import type { CompanyTx } from '../../common/db/company-db';
-import { memberNames } from '../../common/db/versions';
+import { memberNames, nextVersion } from '../../common/db/versions';
 import { refuse } from '../../common/errors/refuse';
 import { refuseNoTaker } from '../../common/work/work-taker';
 import { endLeadTask, type LeadTaskRow, putLeadTask } from '../task/task.public';
 import { LeadCompanies, type LeadCompany } from './lead.company';
 import { moveBy } from './lead.moves';
 import { noteLead } from './lead.notes';
-import type { LeadRow } from './lead.repository';
+import { changeLead, type LeadRow } from './lead.repository';
 import { LeadService } from './lead.service';
 
 const TIME = 'HH:mm'.length;
@@ -53,7 +53,16 @@ export class LeadDates {
   planVisit(actor: Actor, id: string, moment: LeadMoment): Promise<Lead> {
     return this.leads.act(actor, id, async (tx, row) => {
       await this.put(tx, actor, row, 'visit', moment);
-      await moveBy(tx, actor, row, 'surveyPlanned');
+      // Who agreed to a visit was spoken to, also when nobody wrote the call down.
+      const at = row.triedAt ?? new Date();
+      const spoken =
+        row.reachedAt === null
+          ? await changeLead(tx, actor.companyId, id, {
+              ...{ triedAt: at, reachedAt: at },
+              ...nextVersion(row, actor),
+            })
+          : row;
+      await moveBy(tx, actor, spoken, 'surveyPlanned');
     });
   }
 

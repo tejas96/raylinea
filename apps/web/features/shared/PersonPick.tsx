@@ -16,6 +16,8 @@ interface PersonPickProps {
   readonly isPartner?: boolean;
   /** Nobody is an answer too. */
   readonly canClear?: boolean;
+  /** Somebody has just asked who. */
+  readonly startsOpen?: boolean;
 }
 
 /** One colleague, found by typing: also the hundred-and-first. */
@@ -26,6 +28,7 @@ export function PersonPick({
   isPartner = false,
   onChange,
   canClear,
+  startsOpen,
 }: PersonPickProps) {
   const t = useT();
   const [query, setQuery] = useState('');
@@ -38,6 +41,7 @@ export function PersonPick({
       placeholder={t('task.whoPlaceholder')}
       value={value}
       canClear={canClear}
+      startsOpen={startsOpen}
       onChange={onChange}
       options={{
         onQuery: setQuery,

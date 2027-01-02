@@ -16,12 +16,12 @@ export interface HomeStepSource {
 /** What one part of the product has for a person to do today. */
 export interface HomeLineSource {
   readonly name: string;
-  /** The first `limit` lines of each group, the longest late first, and how many there are in all. */
+  /** The first `limit` lines of each group, the longest late first, and how many there are in all; a group that it has nothing for is left out. */
   read(
     tx: CompanyTx,
     actor: Actor,
     limit: number,
-  ): Promise<{ readonly lines: readonly HomeLine[]; readonly counts: HomeCounts }>;
+  ): Promise<{ readonly lines: readonly HomeLine[]; readonly counts: Partial<HomeCounts> }>;
 }
 
 /** How much waits behind a page's line in the menu. */

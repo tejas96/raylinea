@@ -19,7 +19,13 @@ export function useLeadLines(
     const open = openOf(line.subject);
     const note = line.detail ?? undefined;
     return {
-      row: { key: line.id, title, open, about: note, when: when?.rest ?? when },
+      row: {
+        key: line.id,
+        title,
+        open,
+        about: note,
+        when: line.group === 'next' ? when : (when?.rest ?? when),
+      },
       step: {
         sentence: sentence as DayLine['step']['sentence'],
         open,

@@ -36,6 +36,8 @@ export interface ComboboxShared {
   /** What to type: *Name, phone or city*. */
   readonly placeholder: TranslatedText;
   readonly add?: ComboboxAdd;
+  /** The list is open at once: somebody has just asked for it. */
+  readonly startsOpen?: boolean;
   readonly disabled?: boolean;
   readonly helper?: TranslatedText;
   /** State the problem and the fix. */

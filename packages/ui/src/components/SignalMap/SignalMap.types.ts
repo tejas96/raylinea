@@ -33,6 +33,8 @@ export interface SignalMapProps extends MapBase {
   readonly onOpen: (key: string) => void;
   /** The keys of those in view, each time the map has come to rest. */
   readonly onView?: (keys: readonly string[]) => void;
+  /** The map cannot be drawn, and `instead` stands there. */
+  readonly onAway?: () => void;
 }
 
 export interface PinMapProps extends MapBase {

@@ -22,7 +22,7 @@ export function NextPlace({ lead }: { readonly lead: Lead }) {
   const due = lead.next.step.startsWith('visit') ? lead.visit : lead.followUp;
   const { sentence, why } = wordsOf(lead.next, {
     name: lead.customer.name,
-    hasPhone: lead.customer.phone !== null,
+    hasPhone: lead.channels.includes('call'),
     note: lead.next.step === 'lost' ? lostWhy(lead, names.lostReason) : due?.note,
     who: due?.assignee.name,
   });
@@ -38,9 +38,12 @@ export function NextPlace({ lead }: { readonly lead: Lead }) {
             if (me !== undefined) void give.run({ ids: [lead.id], ownerId: me }).then(sayFailure);
           },
           revive: () => {
-            const first = names
-              .boardById(lead.boardId)
-              ?.stages.find((stage) => stage.phase !== 'closed');
+            const stages = names.boardById(lead.boardId)?.stages ?? [];
+            // Where they stood by what was done, not where the company's first column happens to be.
+            const meaning = lead.reachedAt === null ? 'new' : 'contacted';
+            const first =
+              stages.find((stage) => stage.meaning === meaning) ??
+              stages.find((stage) => stage.phase !== 'closed');
             if (first !== undefined)
               void move.run({ id: lead.id, stageId: first.id }).then(sayFailure);
           },

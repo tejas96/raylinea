@@ -17,6 +17,12 @@ export const closedStep: StepRule = ({ lead }) => {
 export const ownerStep: StepRule = ({ lead }, { today }) =>
   lead.hasOwner ? null : stepOf('owner', 'now', { days: daysBetween(lead.arrivedOn, today) });
 
+/** They want no word from the company. A visit that they agreed to still takes place. */
+export const silentStep: StepRule = ({ lead: { wantsSilence, visit } }) => {
+  const isExpected = visit !== null && !visit.isDone;
+  return wantsSilence && !isExpected ? stepOf('silent', 'later') : null;
+};
+
 /** What somebody promised for today comes before all that is missing. */
 export const dueTalkStep: StepRule = ({ lead }, at) => {
   if (lead.followUp === null) return null;
@@ -38,7 +44,8 @@ export const visitNowStep: StepRule = ({ lead: { visit } }, at) => {
 };
 
 export const firstTalkStep: StepRule = ({ lead }, at) => {
-  if (lead.triedOn !== null || lead.followUp !== null) return null;
+  const isSpokenTo = lead.triedOn !== null || lead.followUp !== null || lead.visit !== null;
+  if (isSpokenTo) return null;
   const days = daysBetween(lead.arrivedOn, at.today);
   return stepOf('firstTalk', days > FIRST_DAYS ? 'late' : 'now', { days });
 };

@@ -84,6 +84,7 @@ const KNOWN_FIELDS = [
   'validUntil',
   'valueAmount',
   'website',
+  'yearlyUse',
 ] as const;
 
 /** The name of a customer as one of the papers writes it: `nameOnPanCard`. */

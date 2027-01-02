@@ -1,9 +1,9 @@
 'use client';
 import type { LeadRules } from '@raylinea/contracts';
 import { useLeadRules } from '@raylinea/data/react';
-import { ANSWER_TIMES, FOLLOW_UP_TIMES } from '@raylinea/domain';
+import { ANSWER_TIMES, FOLLOW_UP_TIMES, MORNING } from '@raylinea/domain';
 import { useReader } from '@raylinea/i18n/react';
-import { PageHead, ReadFrame, Select, SettingRow } from '@raylinea/ui';
+import { PageHead, ReadFrame, Select, SettingRow, useFormat } from '@raylinea/ui';
 import { useLanguageName } from '../../shared';
 import { GivesOut } from './GivesOut';
 import { Hours } from './Hours';
@@ -44,6 +44,7 @@ function Times({ rules }: { readonly rules: LeadRules }) {
   const save = useRule(rules);
   const { languages } = useReader();
   const nameOf = useLanguageName();
+  const format = useFormat();
   const { answerMinutes, followUpDays, language } = rules;
   const timeOf = (minutes: number) =>
     minutes % HOUR === 0
@@ -63,7 +64,10 @@ function Times({ rules }: { readonly rules: LeadRules }) {
           }))}
         />
       </SettingRow>
-      <SettingRow name={t('leadSet.followUp')} about={t('leadSet.followUpWhat')}>
+      <SettingRow
+        name={t('leadSet.followUp')}
+        about={t('leadSet.followUpWhat', { time: format.time(MORNING) })}
+      >
         <Select
           ariaLabel={t('leadSet.followUp')}
           density="functional"

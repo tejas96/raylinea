@@ -1,6 +1,6 @@
 'use client';
 import type { Lead } from '@raylinea/contracts';
-import { useLeadActs } from '@raylinea/data/react';
+import { useKnownMe, useLeadActs } from '@raylinea/data/react';
 import { type MenuItem, ShellGlyph, type ShellGlyphName, useToast } from '@raylinea/ui';
 import { type LeadPanelName, useReachOf } from '../../customer/panels';
 import { useDealNames, useSayFailure } from '../../shared';
@@ -20,7 +20,10 @@ export function useLeadMenu(open: (lead: Lead, panel: LeadPanelName) => void) {
   const toast = useToast();
   const sayFailure = useSayFailure();
   const reachOf = useReachOf();
-  const { remove, restore } = useLeadActs();
+  const { remove, restore, give } = useLeadActs();
+  const me = useKnownMe()?.member?.id;
+  const take = async ({ id }: Lead, ownerId: string) =>
+    void sayFailure(await give.run({ ids: [id], ownerId }));
   const bring = async (id: string) => void sayFailure(await restore.run(id));
   const drop = async ({ id, customer }: Lead) => {
     if (!sayFailure(await remove.run(id))) return;
@@ -54,7 +57,8 @@ export function useLeadMenu(open: (lead: Lead, panel: LeadPanelName) => void) {
       })),
     ];
   };
-  return (lead: Lead): MenuItem[] => {
+  /** A board has "Move to" for every stage, the lost one too. */
+  return (lead: Lead, { onBoard = false }: { readonly onBoard?: boolean } = {}): MenuItem[] => {
     if (lead.isDeleted) {
       return [
         {
@@ -79,6 +83,16 @@ export function useLeadMenu(open: (lead: Lead, panel: LeadPanelName) => void) {
             },
           ]
         : []),
+      ...(lead.mayTake && me !== undefined
+        ? [
+            {
+              key: 'take',
+              label: t('leads.takeIt'),
+              icon: glyph('check'),
+              onSelect: () => void take(lead, me),
+            },
+          ]
+        : []),
       ...(lead.mayGive
         ? [
             {
@@ -89,7 +103,7 @@ export function useLeadMenu(open: (lead: Lead, panel: LeadPanelName) => void) {
             },
           ]
         : []),
-      ...(isOpen
+      ...(isOpen && !onBoard
         ? [
             {
               key: 'lost',

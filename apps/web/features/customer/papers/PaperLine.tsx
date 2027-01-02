@@ -76,6 +76,7 @@ export function PaperLine({ paper }: { readonly paper: Paper }) {
           <Unfold>
             <FileSend
               kind="attachment"
+              startsOpen
               label={title}
               kinds={t('customer.fileKinds')}
               most={FILES_AT_ONCE_MAX}

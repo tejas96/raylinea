@@ -139,6 +139,7 @@ function useBillWords(
       field: (done) => (
         <Combobox
           label={t('field.gridCompany')}
+          startsOpen={companies.length > 0}
           placeholder={t('customer.gridPlaceholder')}
           value={
             value.gridCompany === null

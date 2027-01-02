@@ -117,6 +117,9 @@ export const leadSchema = z.object({
   way: waySchema,
   /** The ways by which the customer can be reached about this, the usual one first. */
   channels: z.array(extensibleEnum(CONTACT_CHANNELS)),
+  /** Nobody has it, and the reader may take it. */
+  mayTake: z.boolean(),
+  /** To somebody else. */
   mayGive: z.boolean(),
   mayDelete: z.boolean(),
   isDeleted: z.boolean(),

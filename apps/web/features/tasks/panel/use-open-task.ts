@@ -5,6 +5,7 @@ import { TASK_TITLE_MAX } from '@raylinea/domain';
 import type { ComboboxOption } from '@raylinea/ui';
 import { useState } from 'react';
 import { useCheck, useSavedForm } from '../../shared';
+import { useNamedTask } from '../use-named-task';
 import { useT } from '../words';
 
 /** A to-do as its form holds it. */
@@ -32,7 +33,8 @@ export function useOpenTask(id: string) {
   const read = useTask(id);
   const { change } = useTaskActs();
   const check = useCheck<'title'>();
-  const task = read.kind === 'ready' ? read.value : null;
+  const named = useNamedTask();
+  const task = read.kind === 'ready' ? named(read.value) : null;
   /** The change that this person saved last, for the one quiet word about it. */
   const [savedAs, setSavedAs] = useState<number | null>(null);
   const form = useSavedForm<TaskForm>({

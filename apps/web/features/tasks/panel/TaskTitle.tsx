@@ -3,6 +3,7 @@ import { TASK_TITLE_MAX } from '@raylinea/domain';
 import { Text, TitleField } from '@raylinea/ui';
 import type { ReactNode } from 'react';
 import { useDue, useMoment } from '../../shared';
+import { isOfLead } from '../use-named-task';
 import { useT } from '../words';
 import type { OpenTask } from './use-open-task';
 
@@ -22,7 +23,7 @@ export function TaskTitle({ open, task }: TaskTitleProps) {
     : titleField.error;
   return (
     <div className="flex flex-col gap-(--sp-1)">
-      {task.mayChange ? (
+      {task.mayChange && !isOfLead(task) ? (
         <TitleField label={t('field.title')} value={title} {...titleField} error={error} />
       ) : (
         <Text as="h3" variant="heading">

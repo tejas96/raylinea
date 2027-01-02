@@ -1,7 +1,9 @@
 'use client';
 import type { OpenedPaperLink } from '@raylinea/contracts';
 import { useMarketOf, usePaperLink } from '@raylinea/data/react';
+import type { MarketPack } from '@raylinea/domain';
 import { paperText } from '@raylinea/i18n';
+import { MarketSample } from '@raylinea/ui';
 import { useEffect, useRef } from 'react';
 import { hasKeptLanguage } from '../../../lib/keep';
 import { DoorPage } from '../DoorPage';
@@ -23,10 +25,27 @@ export function Papers() {
   );
 }
 
-function Opened({ secret, link }: { readonly secret: string; readonly link: OpenedPaperLink }) {
+interface OpenedProps {
+  readonly secret: string;
+  readonly link: OpenedPaperLink;
+}
+
+/** Papers have the names that they have in the country of the company. */
+function Opened({ secret, link }: OpenedProps) {
+  const market = useMarketOf(link.marketCode);
+  return (
+    <DoorRead read={market}>
+      {(pack) => (
+        <MarketSample market={pack.formats}>
+          <Asked secret={secret} link={link} pack={pack} />
+        </MarketSample>
+      )}
+    </DoorRead>
+  );
+}
+
+function Asked({ secret, link, pack }: OpenedProps & { readonly pack: MarketPack }) {
   const { t, marketWords } = useReader();
-  const read = useMarketOf(link.marketCode);
-  const pack = read.kind === 'ready' ? read.value : null;
   useTheirLanguage(link.language);
   const { companyName: company, companyLogoUrl, customerName, papers } = link;
   const left = papers.filter(({ fileNames }) => fileNames.length === 0).length;

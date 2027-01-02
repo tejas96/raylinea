@@ -2,7 +2,8 @@
 import type { Task } from '@raylinea/contracts';
 import { useKnownMe } from '@raylinea/data/react';
 import type { MenuItem, WorkLine } from '@raylinea/ui';
-import { useDue, useFaces, useMoment } from '../../shared';
+import { useDue, useFaces, useGo, useMoment } from '../../shared';
+import { addressOfTask, isOfLead, useNamedTask } from '../use-named-task';
 import { useT } from '../words';
 import { type TaskInHand, useTaskDo } from './use-task-do';
 import { useTaskMoves } from './use-task-moves';
@@ -32,6 +33,8 @@ export function useTaskRow({
   const faceOf = useFaces(tasks.map(({ assignee }) => assignee));
   const { tick, moveTo, isDone: isDoneNow } = useTaskDo();
   const movesOf = useTaskMoves({ moveTo, onDay });
+  const named = useNamedTask();
+  const go = useGo();
 
   const aboutOf = ({ giver, assignee, doneAt, doneByName }: Task) => {
     if (doneAt !== null) {
@@ -68,13 +71,17 @@ export function useTaskRow({
     return items.length === 0 ? undefined : { label: t('list.acts', { name: task.title }), items };
   };
 
-  return (task) => {
+  return (read) => {
+    const task = named(read);
     const { id, title, doneAt, mayChange, assignee, commentCount } = task;
     const isDone = isDoneNow(id, doneAt !== null);
     return {
       key: id,
       title,
-      open: { href: `/tasks/${id}`, onOpen: () => onOpen(id) },
+      open: {
+        href: addressOfTask(task),
+        onOpen: () => (isOfLead(task) ? go(addressOfTask(task)) : onOpen(id)),
+      },
       about: aboutOf(task),
       comments:
         commentCount === 0

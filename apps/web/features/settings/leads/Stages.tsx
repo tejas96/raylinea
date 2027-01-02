@@ -22,6 +22,7 @@ export function Stages({ board }: { readonly board: LeadBoard }) {
   const [adds, setAdds] = useState<StagePhase | null>(null);
   const [asks, setAsks] = useState<LeadStage | null>(null);
   const change = board.stages.find(({ id }) => id === opened) ?? null;
+  const before = board.stages[board.stages.findIndex(({ id }) => id === asks?.id) - 1];
   const remove = async (id: string, moveToId?: string) => {
     sayFailure(await removeStage.run({ id, moveToId }));
     setAsks(null);
@@ -92,6 +93,7 @@ export function Stages({ board }: { readonly board: LeadBoard }) {
         to={board.stages
           .filter(({ id, phase }) => id !== asks?.id && phase !== 'closed')
           .map((each) => ({ value: each.id, label: names.stage(each) }))}
+        start={before?.id}
         isOut={removeStage.pending}
         onMove={(to) => {
           if (asks !== null) void remove(asks.id, to);

@@ -27,6 +27,8 @@ export interface NextWords {
   readonly isLate: boolean;
 }
 
+const DAY_MS = 86_400_000;
+
 const isKnown = (step: string): step is NextStepName => NEXT_STEPS.some((each) => each === step);
 
 /**
@@ -36,19 +38,26 @@ const isKnown = (step: string): step is NextStepName => NEXT_STEPS.some((each) =
 export function useNextWords(): (next: NextStepRead, about: NextAbout) => NextWords {
   const t = useT();
   const due = useDue();
-  const { dayOf } = useMoment();
+  const { dayOf, dateOf } = useMoment();
   const format = useFormat();
   return useMemo(() => {
+    const tomorrow = dayOf(format.dayAt(Date.now() + DAY_MS));
     const momentOf = ({ dueOn, dueTime }: NextStepRead) => {
-      if (dueOn === null) return { day: '', at: '', when: '' };
-      const day = dayOf(dueOn, 'inText');
-      const at = dueTime === null ? day : t('next.at', { day, time: format.time(dueTime) });
-      return { day, at, when: due(dueOn, dueTime).said };
+      if (dueOn === null) return { at: '', when: '' };
+      const said = dayOf(dueOn, 'inText');
+      const near = said === dateOf(dueOn) ? 'no' : 'yes';
+      const day = dayOf(dueOn) === tomorrow ? t('next.tomorrow') : said;
+      const at =
+        dueTime === null
+          ? t('next.onDay', { day, near })
+          : t('next.onDayAt', { day, near, time: format.time(dueTime) });
+      return { at, when: due(dueOn, dueTime).said };
     };
+    const onDay = (day: string | null) => (day === null ? '' : dateOf(day));
     return (next, { name, hasPhone, note, who }) => {
       const days = next.days ?? 0;
       const by = hasPhone ? 'call' : 'write';
-      const { day, at, when } = momentOf(next);
+      const { at, when } = momentOf(next);
       const isLate = next.urgency === 'late';
       const ownWords = note == null || note === '' ? undefined : t('next.noted', { note });
       const words: Readonly<Record<NextStepName, () => Omit<NextWords, 'isLate'>>> = {
@@ -56,6 +65,11 @@ export function useNextWords(): (next: NextStepRead, about: NextAbout) => NextWo
           sentence: t('next.owner', { name }),
           why: t('next.ownerWhy', { days }),
           short: t('next.ownerShort'),
+        }),
+        silent: () => ({
+          sentence: t('next.silent', { name }),
+          why: t('next.silentWhy'),
+          short: t('next.silentShort'),
         }),
         followUp: () => ({
           ...(isLate
@@ -114,14 +128,14 @@ export function useNextWords(): (next: NextStepRead, about: NextAbout) => NextWo
           short: t('next.dateShort'),
         }),
         won: () => ({
-          sentence: t('next.won', { name, day }),
+          sentence: t('next.won', { name, day: onDay(next.dueOn) }),
           why: undefined,
-          short: t('next.wonShort', { day }),
+          short: t('next.wonShort', { day: onDay(next.dueOn) }),
         }),
         lost: () => ({
-          sentence: t('next.lost', { name, day }),
+          sentence: t('next.lost', { name, day: onDay(next.dueOn) }),
           why: ownWords,
-          short: t('next.lostShort', { day }),
+          short: t('next.lostShort', { day: onDay(next.dueOn) }),
         }),
       };
       // A step of a later release: what is known of it is its day.
@@ -130,5 +144,5 @@ export function useNextWords(): (next: NextStepRead, about: NextAbout) => NextWo
         : { sentence: t('next.date', { name }), why: undefined, short: t('next.dateShort') };
       return { ...said, isLate };
     };
-  }, [t, due, dayOf, format]);
+  }, [t, due, dayOf, dateOf, format]);
 }

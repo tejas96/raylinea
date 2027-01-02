@@ -115,13 +115,13 @@ function Purpose({ purpose, views, asked, onAsk }: PurposeProps) {
 /** Why the company may write, or may not, with the day it stands on. */
 function useSaid() {
   const t = useT();
-  const { dayOf } = useMoment();
+  const { dateOf } = useMoment();
   return ({ why, on, until, writtenByName }: View) => {
-    const day = on === null ? '' : dayOf(on);
+    const day = on === null ? '' : dateOf(on);
     const said = {
       given: () => t('customer.whyGiven', { day, who: writtenByName ?? '' }),
       stopped: () => t('customer.whyStopped', { day }),
-      enquiry: () => t('customer.whyEnquiry', { day: until === null ? '' : dayOf(until) }),
+      enquiry: () => t('customer.whyEnquiry', { day: until === null ? '' : dateOf(until) }),
       needsYes: () => t('customer.whyNeedsYes'),
       needsSignedYes: () => t('customer.whyNeedsSignedYes'),
       never: () => t('customer.whyNever'),
@@ -137,16 +137,19 @@ function HowSaid({ asked, onDone }: { readonly asked: Asked; readonly onDone: ()
   const names = useDealNames();
   const { customer } = useCustomerPage();
   const { consent } = useCustomerActs();
-  const [way, setWay] = useState<ConsentWay>('call');
+  const [way, setWay] = useState<ConsentWay | null>(null);
   const [words, setWords] = useState('');
-  const check = useCheck<'words'>();
+  const check = useCheck<'way' | 'words'>();
   const { view, state } = asked;
   const channel = CONTACT_CHANNELS.find((each) => each === view.channel);
   const purpose = CONSENT_PURPOSES.find((each) => each === view.purpose);
   const send = async (isForAll: boolean) => {
     const isMissing = state === 'given' && words.trim() === '';
-    if (!check.passes([['words', isMissing ? t('customer.wordsMissing') : null]])) return;
-    if (purpose === undefined) return;
+    const isWhole = check.passes([
+      ['way', way === null ? t('customer.wayMissing') : null],
+      ['words', isMissing ? t('customer.wordsMissing') : null],
+    ]);
+    if (!isWhole || way === null || purpose === undefined) return;
     const answer = await consent.run({
       id: customer.id,
       purpose,
@@ -161,8 +164,12 @@ function HowSaid({ asked, onDone }: { readonly asked: Asked; readonly onDone: ()
     <div className="flex flex-col gap-(--sp-3)">
       <Select
         label={t('customer.howSaid')}
-        value={way}
-        onChange={(next) => setWay(CONSENT_WAYS.find((each) => each === next) ?? 'call')}
+        value={way ?? undefined}
+        error={check.errorOf('way')}
+        onChange={(next) => {
+          check.forget('way');
+          setWay(CONSENT_WAYS.find((each) => each === next) ?? null);
+        }}
         options={CONSENT_WAYS.map((each) => ({ value: each, label: t(`consentWay.${each}`) }))}
       />
       <Input label={t('customer.theirWords')} value={words} {...check.field('words', setWords)} />

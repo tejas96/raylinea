@@ -8,6 +8,7 @@ import {
   spotOf,
   usePlaceAt,
   usePlaces,
+  useWorkSpot,
 } from '@raylinea/data/react';
 import { Combobox, PinMap, Text, TextAct, useFormat, useToast } from '@raylinea/ui';
 import { useState } from 'react';
@@ -51,9 +52,10 @@ export function PlaceFields({ value, onChange, rules, isResting }: PlaceFieldsPr
   const tiles = useMapTiles();
   const { address, pin } = value;
   const spot = pin === null ? null : { latitude: pin.latitude, longitude: pin.longitude };
+  const around = useWorkSpot();
   return (
     <div className="flex flex-col gap-(--sp-4)">
-      <PlaceSearch near={spot} value={value} onChange={onChange} />
+      <PlaceSearch near={spot ?? around} value={value} onChange={onChange} />
       <AddressFields
         value={address}
         onChange={(typed) => onChange({ ...value, address: typed })}
@@ -66,7 +68,7 @@ export function PlaceFields({ value, onChange, rules, isResting }: PlaceFieldsPr
             label={t('address.map')}
             tiles={tiles}
             at={spot}
-            near={null}
+            near={around}
             onPut={(point) => onChange({ ...value, pin: exactly(point) })}
             instead={<Text color="secondary">{t('address.mapAway')}</Text>}
           />

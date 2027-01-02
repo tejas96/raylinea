@@ -1,13 +1,6 @@
 'use client';
 import { useAccess, useLeadActs } from '@raylinea/data/react';
-import {
-  ConfirmDialog,
-  type MenuItem,
-  ShellGlyph,
-  type ShellGlyphName,
-  useToast,
-} from '@raylinea/ui';
-import { type ReactNode, useState } from 'react';
+import { type MenuItem, ShellGlyph, type ShellGlyphName, useToast } from '@raylinea/ui';
 import { useGo, useOverPage, useSayFailure } from '../../shared';
 import { useCustomerPage } from '../page-state';
 import { useT } from '../words';
@@ -15,7 +8,7 @@ import { useT } from '../words';
 const glyph = (name: ShellGlyphName) => <ShellGlyph name={name} size="sm" />;
 
 /** What can be done with a sale and is not the next step. */
-export function useSaleMenu(): { readonly items: MenuItem[]; readonly asks: ReactNode } {
+export function useSaleMenu(): MenuItem[] {
   const t = useT();
   const go = useGo();
   const newLead = useOverPage('lead');
@@ -24,13 +17,11 @@ export function useSaleMenu(): { readonly items: MenuItem[]; readonly asks: Reac
   const { can } = useAccess();
   const { customer, lead, open } = useCustomerPage();
   const { remove, restore } = useLeadActs();
-  const [isAsked, setAsked] = useState(false);
   const bring = async (id: string) => {
     if (sayFailure(await restore.run(id)))
       toast.say({ tone: 'success', title: t('customer.isBack') });
   };
   const drop = async (id: string) => {
-    setAsked(false);
     if (!sayFailure(await remove.run(id))) return;
     toast.say({
       tone: 'success',
@@ -116,23 +107,8 @@ export function useSaleMenu(): { readonly items: MenuItem[]; readonly asks: Reac
                 label: t('customer.delete'),
                 icon: glyph('trash'),
                 destructive: true,
-                onSelect: () => setAsked(true),
+                onSelect: () => void drop(lead.id),
               },
         ];
-  return {
-    items: [...ofSale, { separator: true }, ...ofPerson, ...last],
-    asks: (
-      <ConfirmDialog
-        open={isAsked}
-        title={t('customer.deleteAsk')}
-        body={t('customer.deleteWhat', { name: customer.name })}
-        confirm={t('customer.delete')}
-        cancel={t('customer.keep')}
-        onCancel={() => setAsked(false)}
-        onConfirm={() => {
-          if (lead !== null) void drop(lead.id);
-        }}
-      />
-    ),
-  };
+  return [...ofSale, { separator: true }, ...ofPerson, ...last];
 }

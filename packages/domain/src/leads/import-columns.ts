@@ -96,6 +96,13 @@ const NO_SIGN = /[^\p{L}\p{N}]+/gu;
 export const plainName = (text: string): string =>
   text.normalize('NFKC').toLocaleLowerCase('en').replaceAll(NO_SIGN, ' ').trim();
 
+const LEAST = 4;
+/** "Phone (office)" is a phone, and "Colour of the roof" is no kind of roof: a name leads, or is most of it. */
+const isMostOf = (words: string, name: string) =>
+  name.length >= LEAST &&
+  ` ${words} `.includes(` ${name} `) &&
+  (words.startsWith(name) || name.length * 2 >= words.length);
+
 /**
  * The field that each heading means, each field once. `known` holds every name that people write for a
  * field, in all our languages, already plain. What nobody knows goes into the notes, so nothing is lost.
@@ -116,9 +123,7 @@ export function guessColumns(
     }
     const words = plainName(heading);
     if (words === '') return TO_NOWHERE;
-    const near = [...known].find(
-      ([name, key]) => name.length > 3 && !taken.has(key) && ` ${words} `.includes(` ${name} `),
-    );
+    const near = [...known].find(([name, key]) => !taken.has(key) && isMostOf(words, name));
     if (near === undefined) return TO_NOTES;
     taken.add(near[1]);
     return near[1];

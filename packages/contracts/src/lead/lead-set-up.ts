@@ -81,6 +81,8 @@ export const leadSetUpSchema = z.object({
   boards: z.array(boardSchema),
   choices: z.array(choiceSchema),
   ownFields: z.array(ownFieldSchema),
+  /** When the company works, 0 is Sunday: no day is proposed on which nobody comes. */
+  workDays: z.array(z.number().int()),
 });
 export type LeadSetUp = z.infer<typeof leadSetUpSchema>;
 

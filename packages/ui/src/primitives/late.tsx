@@ -90,13 +90,14 @@ export function late<Props extends object>(
         element?.removeEventListener('focusout', onLeft);
       };
     }, []);
+    const isWanted = isStarted || opensAtOnce(props);
     const read = () => {
-      const isHeld = !isStarted && held.current?.contains(document.activeElement) === true;
+      const isHeld = !isWanted && held.current?.contains(document.activeElement) === true;
       return isHeld ? null : code.read();
     };
     const Part = useSyncExternalStore(subscribe, read, onServer);
-    useEffect(() => whenQuiet(code.bring), []);
-    if (Part !== null) return <Part {...props} startsOpen={isStarted || opensAtOnce(props)} />;
+    useEffect(() => (isWanted ? code.bring() : whenQuiet(code.bring)), [isWanted]);
+    if (Part !== null) return <Part {...props} startsOpen={isWanted} />;
     const start = () => {
       setStarted(true);
       code.bring();

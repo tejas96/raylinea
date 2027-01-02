@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Lead, MemberFace } from '@raylinea/contracts';
-import { isMobile, mayGiveLead, openChannels, placeOf, yearlyUseOf } from '@raylinea/domain';
+import { mayGiveLead, openChannels, placeOf, yearlyUseOf } from '@raylinea/domain';
 import type { Actor } from '../../common/auth/actor';
 import type { CompanyTx } from '../../common/db/company-db';
 import { memberFaces } from '../../common/db/versions';
@@ -81,11 +81,6 @@ export class LeadWriter {
       const visit = taskOf(lead.id, 'visit');
       const meter = meters.get(lead.siteId);
       const { phone, email } = customer;
-      const person = {
-        phone,
-        email,
-        isMobile: phone === null ? null : isMobile(pack.formats, phone),
-      };
       return {
         id: lead.id,
         customer: {
@@ -124,8 +119,9 @@ export class LeadWriter {
         followUp: followUp === null || followUp.doneAt !== null ? null : dueWire(followUp, face),
         visit: visit === null ? null : { ...dueWire(visit, face), isDone: visit.doneAt !== null },
         ...dealOf(deals, lead.id),
-        channels: [...openChannels(pack.channels, person, words.get(customer.id) ?? [])],
-        mayGive: mayGiveLead(actor, lead, actor.memberId),
+        channels: [...openChannels(pack, customer, words.get(customer.id) ?? [])],
+        mayTake: lead.ownerId === null && mayGiveLead(actor, lead, actor.memberId),
+        mayGive: mayGiveLead(actor, lead, null),
         mayDelete: rights.has('lead.delete'),
         isDeleted: lead.archivedAt !== null,
         version: lead.version,

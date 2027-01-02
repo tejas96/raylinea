@@ -57,10 +57,13 @@ function openFact(page: CustomerPageState, key: string) {
  */
 export const stepActs: Readonly<Record<NextStepName, (hands: StepHands) => StepButtons>> = {
   owner: ({ t, lead, page, takeIt, isOut }) => ({
-    act: { label: t('customer.takeIt'), onPress: takeIt, isOut },
+    act: lead.mayTake ? { label: t('customer.takeIt'), onPress: takeIt, isOut } : undefined,
     other: lead.mayGive
       ? { label: t('customer.give'), onPress: () => page.open('give') }
       : undefined,
+  }),
+  silent: ({ t, page }) => ({
+    other: { label: t('customer.toLost'), onPress: () => page.open('lost') },
   }),
   followUp: (hands) => ({ act: reachThem(hands), other: anotherDay(hands, 'followUp') }),
   visitNow: (hands) => ({

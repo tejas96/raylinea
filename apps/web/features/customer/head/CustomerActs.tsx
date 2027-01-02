@@ -18,7 +18,7 @@ export function CustomerActs() {
   const names = useDealNames();
   const { customer } = useCustomerPage();
   const { canCall, call, written, write } = useReach();
-  const { items, asks } = useSaleMenu();
+  const items = useSaleMenu();
   return (
     <>
       {canCall ? (
@@ -36,7 +36,6 @@ export function CustomerActs() {
         </IconButton>
       ))}
       <Menu label={t('customer.more', { name: customer.name })} items={items} />
-      {asks}
     </>
   );
 }

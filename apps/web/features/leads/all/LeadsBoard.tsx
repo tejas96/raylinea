@@ -100,7 +100,7 @@ export function LeadsBoard({ list, menuOf, onPanel }: LeadsBoardProps) {
         }}
         movesOf={({ stageId }) => stages.flatMap(({ id }) => (id === stageId ? [] : [id]))}
         onMove={(lead, stageId) => void put(lead, stageId)}
-        acts={menuOf}
+        acts={(lead) => menuOf(lead, { onBoard: true })}
         empty={
           <EmptyState title={t('records.noneFound')} description={t('records.noneFoundWhat')} />
         }

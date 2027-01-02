@@ -11,8 +11,10 @@ import type {
   SourceReport,
 } from '@raylinea/contracts';
 import { dayAt, emailKeyOf, type Read } from '@raylinea/domain';
+import { useMemo } from 'react';
 import { companyReads } from '../cache/keys';
 import type { DoubleAsk, LeadListState, Period } from '../lead/repository';
+import type { Spot } from '../place/repository';
 import { useAction } from './action';
 import { useCompanyList, useCompanyRead } from './company-read';
 import { useRepositories } from './context';
@@ -21,6 +23,8 @@ import { useSettled } from './settled';
 import { useWrite } from './write';
 
 export type { DoubleAsk, LeadListState, Period };
+
+const NO_PINS: LeadMap['pins'] = [];
 
 export function useLeads(
   state: LeadListState,
@@ -54,6 +58,26 @@ export function useLeadMap(state: LeadListState): Read<LeadMap> {
   const { lead } = useRepositories();
   const asked = useNarrowed(state);
   return useCompanyRead(companyReads.leadMap(asked), (signal) => lead.map(asked, signal));
+}
+
+const middleOf = (values: readonly number[]): number | undefined =>
+  [...values].sort((one, other) => one - other)[Math.floor(values.length / 2)];
+const ALL_OPEN: LeadListState = { page: 1, limit: 1, filters: [] };
+
+/** Where the company works: the house nearest to the middle of all. A map without an address starts there. */
+export function useWorkSpot(): Spot | null {
+  const map = useLeadMap(ALL_OPEN);
+  const pins = map.kind === 'ready' ? map.value.pins : NO_PINS;
+  return useMemo(() => {
+    const latitude = middleOf(pins.map((pin) => pin.latitude));
+    const longitude = middleOf(pins.map((pin) => pin.longitude));
+    if (latitude === undefined || longitude === undefined) return null;
+    const offOf = (pin: Spot) => Math.hypot(pin.latitude - latitude, pin.longitude - longitude);
+    return pins.reduce<Spot | null>(
+      (nearest, pin) => (nearest !== null && offOf(nearest) <= offOf(pin) ? nearest : pin),
+      null,
+    );
+  }, [pins]);
 }
 
 /** How many stand in each view, with the same filters. */

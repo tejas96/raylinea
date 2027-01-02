@@ -37,15 +37,20 @@ export async function countWaiting(
   tx: CompanyTx,
   sight: Sight,
   now: Date,
-): Promise<{ readonly all: number; readonly late: number }> {
+  /** When today is over. */
+  midnight: Date,
+): Promise<{ readonly all: number; readonly late: number; readonly next: number }> {
   const [row] = await tx
     .select({
       all: sql<number>`count(*)`.mapWith(Number),
       late: sql<number>`count(*) filter (where ${lead.answerDueAt} <= ${now.toISOString()}::timestamptz)`.mapWith(
         Number,
       ),
+      next: sql<number>`count(*) filter (where ${lead.answerDueAt} >= ${midnight.toISOString()}::timestamptz)`.mapWith(
+        Number,
+      ),
     })
     .from(lead)
     .where(waiting(tx, sight));
-  return { all: row?.all ?? 0, late: row?.late ?? 0 };
+  return { all: row?.all ?? 0, late: row?.late ?? 0, next: row?.next ?? 0 };
 }

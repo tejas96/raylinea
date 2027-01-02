@@ -2,7 +2,8 @@
 import type { Task } from '@raylinea/contracts';
 import { readAs, type TaskDay, useKnownMe, useTaskDayColumns } from '@raylinea/data/react';
 import { Avatar, Board, type BoardColumn, useFormat } from '@raylinea/ui';
-import { useDue, useFaces } from '../../shared';
+import { useDue, useFaces, useGo } from '../../shared';
+import { addressOfTask, isOfLead, useNamedTask } from '../use-named-task';
 import { useT } from '../words';
 import type { TaskListScope } from './TaskSections';
 import { useTaskAsks } from './use-task-asks';
@@ -23,7 +24,11 @@ export function TaskDays({ scope, onOpen }: TaskDaysProps) {
   const me = useKnownMe()?.member?.id;
   const { tick, moveTo } = useTaskDo();
   const { askDay, askDelete, asks } = useTaskAsks();
-  const days = useTaskDayColumns(scope);
+  const named = useNamedTask();
+  const go = useGo();
+  const days = readAs(useTaskDayColumns(scope), (columns) =>
+    columns.map((column) => ({ ...column, tasks: column.tasks.map(named) })),
+  );
   const all = days.kind === 'ready' ? days.value : [];
   const faceOf = useFaces(all.flatMap(({ tasks }) => tasks.map(({ assignee }) => assignee)));
 
@@ -78,9 +83,9 @@ export function TaskDays({ scope, onOpen }: TaskDaysProps) {
         )}
         keyOf={({ id }) => id}
         nameOf={({ title }) => title}
-        hrefOf={({ id }) => `/tasks/${id}`}
+        hrefOf={addressOfTask}
         body={bodyOf}
-        onOpen={({ id }) => onOpen(id)}
+        onOpen={(task) => (isOfLead(task) ? go(addressOfTask(task)) : onOpen(task.id))}
         movesOf={movesOf}
         onMove={move}
         acts={(task) => [

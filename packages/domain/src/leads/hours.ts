@@ -14,17 +14,17 @@ export interface WorkHours {
 
 const START = { from: '09:00', to: '18:00' } as const;
 /** When nobody named a time: people are at their desk, and the first calls of the day are done. */
-const MORNING = '10:00';
+export const MORNING = '10:00';
 const WEEK_DAYS = 7;
 const MINUTE_MS = 60_000;
 const HOUR_MS = 60 * MINUTE_MS;
 
 export const startHours = (country: string): WorkHours => ({ ...START, days: workDaysOf(country) });
 
-const isOpen = (hours: WorkHours, day: string) => hours.days.includes(weekdayOf(day));
+const isOpen = (hours: Pick<WorkHours, 'days'>, day: string) => hours.days.includes(weekdayOf(day));
 
 /** The day itself, or the next one on which the company works. */
-export function workdayFrom(hours: WorkHours, day: string): string {
+export function workdayFrom(hours: Pick<WorkHours, 'days'>, day: string): string {
   for (let ahead = 0; ahead < WEEK_DAYS; ahead += 1) {
     const next = dayAfter(day, ahead);
     if (isOpen(hours, next)) return next;

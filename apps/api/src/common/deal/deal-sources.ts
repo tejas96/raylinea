@@ -10,6 +10,7 @@ import {
   wayOf,
 } from '@raylinea/domain';
 import type { CompanyTx } from '../db/company-db';
+import type { CompanySelf } from '../db/company-self.repository';
 import { Registry } from '../registry';
 
 /** What a source is asked about: the sale, and whose it is. */
@@ -25,9 +26,8 @@ export interface DealSource<Part extends keyof DealFacts = keyof DealFacts> {
   /** For every sale that is asked, in one read: a board asks for hundreds. */
   read(
     tx: CompanyTx,
-    companyId: string,
+    self: CompanySelf,
     deals: readonly DealRef[],
-    zoned: { readonly timeZone: string },
   ): Promise<ReadonlyMap<string, DealFacts[Part]>>;
 }
 
@@ -41,17 +41,14 @@ export interface Deal {
 export class DealSources extends Registry<DealSource> {
   async of(
     tx: CompanyTx,
-    { companyId, timeZone }: { readonly companyId: string; readonly timeZone: string },
+    self: CompanySelf,
     deals: readonly DealRef[],
   ): Promise<ReadonlyMap<string, Deal>> {
     if (deals.length === 0) return new Map();
     const now = Date.now();
-    const at: LookedAt = { today: dayAt({ timeZone }, now), time: timeAt({ timeZone }, now) };
+    const at: LookedAt = { today: dayAt(self, now), time: timeAt(self, now) };
     const parts = await Promise.all(
-      this.all().map(
-        async (source) =>
-          [source.name, await source.read(tx, companyId, deals, { timeZone })] as const,
-      ),
+      this.all().map(async (source) => [source.name, await source.read(tx, self, deals)] as const),
     );
     return new Map(
       deals.map(({ leadId }) => {

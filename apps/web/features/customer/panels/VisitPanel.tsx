@@ -1,6 +1,6 @@
 'use client';
 import type { Lead } from '@raylinea/contracts';
-import { useCompanyDays, useKnownMe, useLeadActs } from '@raylinea/data/react';
+import { useCompanyDays, useKnownMe, useLeadActs, useNextWorkday } from '@raylinea/data/react';
 import { LOST_NOTE_MAX } from '@raylinea/domain';
 import { type ComboboxOption, DatePicker, TextAct, Textarea, TimeField } from '@raylinea/ui';
 import { useState } from 'react';
@@ -26,6 +26,7 @@ interface Typed {
 export function VisitPanel({ open, onClose, lead }: VisitPanelProps) {
   const t = useT();
   const days = useCompanyDays();
+  const nextWorkday = useNextWorkday();
   const me = useKnownMe();
   const sayFailure = useSayFailure();
   const { visit, dropVisit } = useLeadActs();
@@ -49,7 +50,7 @@ export function VisitPanel({ open, onClose, lead }: VisitPanelProps) {
     const who = value.who?.value ?? me?.member?.id;
     const answer = await visit.run({
       id: lead.id,
-      dueOn: value.dueOn ?? days?.after(1) ?? '',
+      dueOn: value.dueOn ?? nextWorkday ?? '',
       dueTime: value.dueTime,
       note: value.note.trim() === '' ? null : value.note,
       ...(who === undefined ? {} : { assigneeId: who }),
@@ -70,7 +71,7 @@ export function VisitPanel({ open, onClose, lead }: VisitPanelProps) {
       <div className="grid grid-cols-2 gap-(--sp-4)">
         <DatePicker
           label={t('field.dueOn')}
-          value={value.dueOn ?? days?.after(1)}
+          value={value.dueOn ?? nextWorkday ?? undefined}
           min={days?.today}
           onChange={(dueOn) => set({ dueOn })}
         />

@@ -1,15 +1,24 @@
 'use client';
 import type { LeadRules, LeadSetUp, LeadStage, Territories } from '@raylinea/contracts';
-import { isBuiltIn, type Read, STAGE_MEANINGS } from '@raylinea/domain';
+import { isBuiltIn, type Read, STAGE_MEANINGS, workdayFrom } from '@raylinea/domain';
 import { companyReads } from '../cache/keys';
 import { useCompanyRead } from './company-read';
 import { useRepositories } from './context';
+import { useCompanyDays } from './days';
 import { useWrite } from './write';
 
 /** Boards, stages, sources, reasons and own fields: what every screen of a lead is drawn with. */
 export function useLeadSetUp(): Read<LeadSetUp> {
   const { leadSetUp } = useRepositories();
   return useCompanyRead(companyReads.leadSetUp(), leadSetUp.read);
+}
+
+/** Tomorrow, or the next day on which the company works. */
+export function useNextWorkday(): string | null {
+  const setUp = useLeadSetUp();
+  const days = useCompanyDays();
+  if (setUp.kind !== 'ready' || days === null) return null;
+  return workdayFrom({ days: setUp.value.workDays }, days.after(1));
 }
 
 export function useLeadRules(): Read<LeadRules> {

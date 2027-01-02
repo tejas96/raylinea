@@ -50,8 +50,8 @@ export class LeadCreation {
       ...(await this.like(tx, sight, sent)),
       customer,
       email: sent.email == null ? null : emailKeyOf(sent.email),
-      // Whoever adds one works on it. What a partner brings goes to the team by its rules.
-      ownerId: isPartner ? undefined : actor.memberId,
+      // What a partner brings goes to the team by its rules.
+      writerId: isPartner ? undefined : actor.memberId,
       partnerId: isPartner ? actor.memberId : sent.partnerId,
       key,
     });

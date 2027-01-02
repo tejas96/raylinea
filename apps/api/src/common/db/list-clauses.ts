@@ -13,8 +13,11 @@ type Value = AnyPgColumn | SQL;
 
 export interface FilterColumn {
   readonly value: Value;
-  /** How its two ends are read by `between`. `instant`: as days on the clock of `timeZone`. */
-  readonly as?: 'text' | 'number' | 'day' | 'instant';
+  /**
+   * How its two ends are read by `between`. `instant`: as days on the clock of `timeZone`. A `phone` is
+   * stored with its country and without signs, and found as people write it.
+   */
+  readonly as?: 'text' | 'phone' | 'number' | 'day' | 'instant';
 }
 
 /** What a list can be ordered, filtered and searched by, each by the name that its contract gives. */
@@ -79,7 +82,7 @@ function rangeOf(
 ): SQL | undefined {
   const isEnd = as === 'number' ? isNumber : isDay;
   const { from, to } = ends;
-  if (as === 'text') return refuse('has a range on a text');
+  if (as === 'text' || as === 'phone') return refuse('has a range on a text');
   for (const end of [from, to]) if (end !== null && !isEnd(end)) refuse('has a wrong end');
   const read = {
     number: sql`${value}::numeric`,
@@ -93,8 +96,22 @@ function rangeOf(
   );
 }
 
+/** A plus and up to three digits of the country stand before the number itself. */
+const NUMBER_STARTS_BY = 5;
+
+function phoneClause(is: 'contains' | 'equals' | 'startsWith', text: SQL, typed: string): SQL {
+  // The zero before a number at home is not stored.
+  const digits = typed.replace(/\D/g, '').replace(/^0+/, '');
+  if (digits === '') return sql`false`;
+  const at = sql`position(${digits} in ${text})`;
+  if (is === 'contains') return sql`${at} > 0`;
+  const starts = sql`${at} between 1 and ${NUMBER_STARTS_BY}`;
+  return is === 'startsWith' ? starts : sql`(${starts} and ${text} like ${`%${digits}`})`;
+}
+
 function clauseOf(filter: ColumnFilter, column: FilterColumn, timeZone: string): SQL | undefined {
   const text = sql`${column.value}::text`;
+  if (column.as === 'phone' && 'value' in filter) return phoneClause(filter.is, text, filter.value);
   switch (filter.is) {
     case 'contains':
       return sql`${text} ilike ${`%${literal(filter.value)}%`}`;

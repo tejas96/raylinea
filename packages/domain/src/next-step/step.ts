@@ -7,6 +7,7 @@ import type { DealFacts, DueMoment, LookedAt } from './facts';
  */
 export const NEXT_STEPS = [
   'owner',
+  'silent',
   'followUp',
   'visitNow',
   'firstTalk',

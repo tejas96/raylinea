@@ -1,3 +1,5 @@
+import type { LeadSight } from './rights';
+
 /** An area as a company draws it: a place of the address, or the first signs of a post code. */
 export const PLACE_KINDS = ['region', 'district', 'city', 'postCode'] as const;
 export type PlaceKind = (typeof PLACE_KINDS)[number];
@@ -57,6 +59,23 @@ export interface SharingRules {
   /** The people who take new leads, in their order. */
   readonly memberIds: readonly string[];
   readonly lastGivenTo: string | null;
+}
+
+/**
+ * Whether somebody who types a new lead has it from then on. In the office, where one person writes down
+ * what others sell, the rules give it out; who sells, or sees only their own leads, keeps it.
+ */
+export function keepsTyped(
+  { memberId, rights }: Pick<LeadSight, 'memberId' | 'rights'>,
+  rules: Pick<SharingRules, 'isOn' | 'memberIds'>,
+  areas: readonly Area[],
+): boolean {
+  return (
+    !rules.isOn ||
+    !rights.has('lead.seeAll') ||
+    rules.memberIds.includes(memberId) ||
+    areas.some(({ memberIds }) => memberIds.includes(memberId))
+  );
 }
 
 /**

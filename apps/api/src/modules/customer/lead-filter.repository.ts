@@ -90,7 +90,7 @@ export function filterColumns(
 ): Readonly<Record<string, FilterColumn>> {
   return {
     name: { value: customer.name },
-    phone: { value: customer.phone },
+    phone: { value: customer.phone, as: 'phone' },
     email: { value: customer.email },
     type: { value: customer.type },
     language: { value: customer.language },

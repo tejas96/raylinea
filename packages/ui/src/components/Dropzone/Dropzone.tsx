@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { useT } from '@raylinea/i18n/react';
 import { AnimatePresence } from 'motion/react';
-import { type RefObject, useId, useRef, useState } from 'react';
+import { type RefObject, useEffect, useId, useRef, useState } from 'react';
 import { type FocusAfter, type FocusHandle, useFocusAfter } from '../../primitives/FocusAfter';
 import { cn } from '../../shadcn/cn';
 import { FIELD_LABEL, FieldMessage } from '../../shadcn/field';
@@ -28,6 +28,7 @@ export function Dropzone({
   onRemove,
   disabled = false,
   error,
+  startsOpen = false,
 }: DropzoneProps) {
   const t = useT();
   const format = useFormat();
@@ -37,6 +38,11 @@ export function Dropzone({
   const input = useRef<HTMLInputElement>(null);
   const [refused, setRefused] = useState<readonly Refused[]>([]);
   const lots = useRef(0);
+  const opens = useRef(startsOpen);
+  useEffect(() => {
+    if (opens.current) input.current?.click();
+    opens.current = false;
+  }, []);
   const add = (dropped: readonly File[]) => {
     const sorted = sortFiles(dropped, limits, files.length);
     // Each new lot takes the place of the last one's refusals.

@@ -76,7 +76,7 @@ const asked: Detail = ({ t }, { kind }) => {
 const date: Detail = ({ pack, dayOf }, { day, time, assignee, text }) => {
   const at = textIn(time);
   const clock = at === null || pack === null ? at : formatTime(pack.formats, at);
-  const whole = [textIn(day) === null ? null : dayOf(String(day)), clock, textIn(assignee)]
+  const whole = [textIn(assignee), textIn(day) === null ? null : dayOf(String(day)), clock]
     .filter((part) => part !== null)
     .join(', ');
   return textIn(text) === null ? whole || null : `${whole}: ${String(text)}`;

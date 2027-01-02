@@ -4,6 +4,7 @@ import {
   boardFor,
   type CustomerType,
   giveTo,
+  keepsTyped,
   outcomeOf,
   type RoofType,
   stageLike,
@@ -52,6 +53,8 @@ export interface LeadSeed {
   readonly source?: string;
   /** `undefined`: by the rules of the company. */
   readonly ownerId?: string | null;
+  /** Somebody of the company typed it: it is theirs, unless the rules give it to who sells. */
+  readonly writerId?: string;
   readonly partnerId?: string | null;
   readonly stage?: StageRow;
   /** What else a list knows of it. */
@@ -91,7 +94,7 @@ export async function makeLead(
   const stamp = firstVersion(actor);
   const { person, place } = await placed(tx, company, seed, stamp);
   const stage = seed.stage ?? (await firstStage(tx, companyId, person.type));
-  const owner = await ownerFor(tx, company, seed.ownerId, place.address);
+  const owner = await ownerFor(tx, company, seed, place.address);
   const arrivedAt = seed.more?.arrivedAt ?? stamp.createdAt;
   const outcome = outcomeOf(stage);
   // Nobody waits for the first call of a lead that came closed or from an old list.
@@ -206,22 +209,29 @@ export async function firstStage(
 async function ownerFor(
   tx: CompanyTx,
   company: LeadCompany,
-  named: string | null | undefined,
+  { ownerId, writerId }: Pick<LeadSeed, 'ownerId' | 'writerId'>,
   address: Readonly<Record<string, string>>,
 ): Promise<{ readonly id: string | null; readonly isGiven: boolean }> {
-  if (named !== undefined) return { id: named, isGiven: false };
+  if (ownerId !== undefined) return { id: ownerId, isGiven: false };
   const { self } = company;
-  if (!company.rules.givesOut) return { id: null, isGiven: false };
+  const writer = { id: writerId ?? null, isGiven: false };
+  if (!company.rules.givesOut) return writer;
   // Held, or two leads at one moment go to the same person.
   const rules = await lockRules(tx, self.companyId);
   const able = (await sightsOf(tx, self.companyId)).filter(({ isFromOutside }) => !isFromOutside);
+  const areas = await areasOfCompany(tx, self.companyId);
+  const typist = able.find(({ memberId }) => memberId === writerId);
+  const isOn = company.rules.givesOut;
+  if (typist !== undefined && keepsTyped(typist, { isOn, memberIds: rules.memberIds }, areas)) {
+    return writer;
+  }
   const given = giveTo(
-    { isOn: true, memberIds: rules.memberIds, lastGivenTo: rules.lastGivenTo },
-    await areasOfCompany(tx, self.companyId),
+    { isOn, memberIds: rules.memberIds, lastGivenTo: rules.lastGivenTo },
+    areas,
     address,
     new Set(able.map(({ memberId }) => memberId)),
   );
-  if (given === null) return { id: null, isGiven: false };
+  if (given === null) return writer;
   await changeRules(tx, self.companyId, { lastGivenTo: given.memberId });
   return { id: given.memberId, isGiven: true };
 }

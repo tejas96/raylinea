@@ -19,7 +19,7 @@ import { areaWords } from '@raylinea/i18n/react';
 import { useMemo } from 'react';
 import { useMoment } from '../use-moment';
 
-const { useReader } = areaWords('log', 'field', 'roles', 'country', 'market');
+const { useReader } = areaWords('log', 'field', 'roles', 'country', 'deal', 'market');
 
 /** The words of `@raylinea/i18n` for what happened, for the person at this screen and their company. */
 export interface LogWords {

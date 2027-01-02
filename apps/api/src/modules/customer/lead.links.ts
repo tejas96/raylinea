@@ -8,6 +8,7 @@ import { memberNames, nextVersion } from '../../common/db/versions';
 import { DealSources } from '../../common/deal/deal-sources';
 import { type NoticeRule, NoticeRules } from '../../common/notices/notice-rules';
 import { OpenWork } from '../../common/work/open-work';
+import { MarketPackService } from '../market/market.public';
 import { passAllLeadTasks, type TaskKindRule, TaskKinds } from '../task/task.public';
 import { noteDate } from './lead.dates';
 import { passOn } from './lead.giving';
@@ -33,10 +34,15 @@ export class LeadLinks implements OnModuleInit {
     @Inject(NoticeRules) private readonly notices: NoticeRules,
     @Inject(OpenWork) private readonly openWork: OpenWork,
     @Inject(TaskKinds) private readonly kinds: TaskKinds,
+    @Inject(MarketPackService) private readonly market: MarketPackService,
   ) {}
 
   onModuleInit(): void {
-    this.deals.register({ name: 'lead', read: leadFactsOf });
+    this.deals.register({
+      name: 'lead',
+      read: async (tx, self, deals) =>
+        leadFactsOf(tx, self, deals, await this.market.packFor(self)),
+    });
     for (const rule of RULES) this.notices.register(rule);
     this.openWork.register({ name: 'lead', count: countOwn, handOver });
     this.kinds.register(followUps);

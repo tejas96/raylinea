@@ -25,8 +25,8 @@ export const HOME_LINES = [
 ] as const;
 export type HomeLineKind = (typeof HOME_LINES)[number];
 
-/** `others`: it is somebody else's turn. */
-export const HOME_GROUPS = ['late', 'today', 'others'] as const;
+/** `next`: here already, and its time comes when the company works again. `others`: it is somebody else's turn. */
+export const HOME_GROUPS = ['late', 'today', 'next', 'others'] as const;
 export type HomeGroup = (typeof HOME_GROUPS)[number];
 
 /**

@@ -21,9 +21,11 @@ export function Day({ home, onAll, isListOnly }: DayProps) {
   const { faceOf, asks } = useDayLines();
   const { lines, counts } = home;
   const own = counts.late + counts.today;
-  const first = isListOnly ? undefined : lines.find(({ group }) => group !== 'others');
+  const first = isListOnly
+    ? undefined
+    : lines.find(({ group }) => group === 'late' || group === 'today');
   const step = first === undefined ? null : faceOf(first)?.step;
-  const total = own + counts.others;
+  const total = own + counts.next + counts.others;
   const rowsOf = (group: string) =>
     lines
       .filter((line) => line !== first && line.group === group)

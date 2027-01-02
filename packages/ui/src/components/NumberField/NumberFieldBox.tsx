@@ -18,7 +18,8 @@ function onNumberKey(
   steppers: boolean,
 ) {
   if (e.key === 'Enter') {
-    e.preventDefault();
+    // In a form, Enter would send the form.
+    if (e.currentTarget.form !== null) e.preventDefault();
     draft.commit();
     return;
   }

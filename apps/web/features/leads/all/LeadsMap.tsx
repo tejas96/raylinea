@@ -72,6 +72,7 @@ function Land({
   const tiles = useMapTiles();
   const names = useDealNames();
   const [inView, setInView] = useState<ReadonlySet<string> | null>(null);
+  const [isAway, setAway] = useState(tiles === null);
   const marks = useMemo(
     () =>
       pins.map(
@@ -105,9 +106,13 @@ function Land({
         pins={marks}
         onOpen={(id) => go(addressOf(id))}
         onView={(keys) => setInView(new Set(keys))}
+        onAway={() => {
+          setAway(true);
+          setInView(null);
+        }}
       />
       <div className="flex flex-col gap-(--sp-3)">
-        {isReady ? (
+        {isReady && !isAway ? (
           <Text variant="label">
             {t('leads.inView', { count: seen.length, others: pins.length - seen.length })}
           </Text>

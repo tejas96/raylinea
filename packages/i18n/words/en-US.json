@@ -1,4 +1,8 @@
 {
+  "customerType": {
+    "institution": "School, hospital or public agency",
+    "ownersGroup": "Condo or HOA"
+  },
   "event": {
     "auth.deletionCancelled": "Deletion of the own account canceled",
     "company.deletionCancelled": "Deletion of the company canceled",
@@ -8,7 +12,8 @@
     "company.registrationRemoved": "License removed"
   },
   "fact": {
-    "company.postCode": "ZIP code of the company"
+    "company.postCode": "ZIP code of the company",
+    "site.postCode": "ZIP code of the house"
   },
   "field": {
     "colour": "Color",
@@ -26,6 +31,17 @@
     "step.look": "Logo and color",
     "step.lookAct": "Add logo and color",
     "step.lookDo": "Put your logo and your color on everything customers see."
+  },
+  "leadColumn": {
+    "postCode": "ZIP code"
+  },
+  "leadSet": {
+    "colour": "Color",
+    "tone.neutral": "Gray"
+  },
+  "logTried": {
+    "changeLicences": "change the licenses and registrations",
+    "seeLicences": "see the licenses and registrations"
   },
   "market": {
     "ZZ_LICENSE.name": "License"
@@ -66,6 +82,8 @@
     "metric": "Meters"
   },
   "from": {
+    "customerType.institution": "v-4wkj",
+    "customerType.ownersGroup": "o0wOjJ",
     "event.auth.deletionCancelled": "LSAOhb",
     "event.company.deletionCancelled": "2_2R26",
     "event.company.registrationAdded": "lGRRy2",
@@ -73,6 +91,7 @@
     "event.company.registrationEnding": "Emi7c1",
     "event.company.registrationRemoved": "gyEsuh",
     "fact.company.postCode": "QLsY5-",
+    "fact.site.postCode": "IReilQ",
     "field.colour": "Op36WN",
     "field.moneyYearStartMonth": "95SePU",
     "field.registration": "8-yOiA",
@@ -82,6 +101,11 @@
     "home.step.look": "rnTCv5",
     "home.step.lookAct": "TvPEcl",
     "home.step.lookDo": "xlCy8P",
+    "leadColumn.postCode": "-nUxZi",
+    "leadSet.colour": "Op36WN",
+    "leadSet.tone.neutral": "1KxYCR",
+    "logTried.changeLicences": "NVaXyM",
+    "logTried.seeLicences": "Ot1dT5",
     "market.ZZ_LICENSE.name": "8-yOiA",
     "me.colour": "ExaBPb",
     "me.colourName.harbour": "1xLSiw",

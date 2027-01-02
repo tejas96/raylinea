@@ -4,7 +4,7 @@ import { isFromOutside, type SubjectKind } from '@raylinea/domain';
 import type { Actor } from '../../common/auth/actor';
 import { CreationReplies, creationKeyOf } from '../../common/creation-key';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
-import { memberFaces, nextVersion, refuseStale } from '../../common/db/versions';
+import { memberFaces, memberNames, nextVersion, refuseStale } from '../../common/db/versions';
 import { refuse } from '../../common/errors/refuse';
 import { Subjects } from '../../common/subjects/subjects';
 import { changeNote, lockOwnNote, type NoteRow } from './note.repository';
@@ -46,7 +46,7 @@ export class NoteService {
       if (found === null || people === null) {
         return refuse('SUBJECT_UNKNOWN', 'There is no such record to write about.');
       }
-      refuseBlind(people, sent.mentions);
+      await refuseBlind(tx, actor.companyId, people, sent.mentions);
       const { label, customerId, leadId, projectId } = found;
       const keyed = await writeNote(
         tx,
@@ -79,7 +79,9 @@ export class NoteService {
       await refuseStale(tx, actor.companyId, row, sent.version);
       const mentions = sent.mentions ?? row.mentions;
       const subject = { kind: row.subjectKind, id: row.subjectId };
-      refuseBlind(
+      await refuseBlind(
+        tx,
+        actor.companyId,
         (await this.readersOf(tx, actor, subject)) ?? [],
         mentions.filter((one) => !row.mentions.includes(one)),
       );
@@ -133,8 +135,16 @@ export class NoteService {
   }
 }
 
-function refuseBlind(people: readonly string[], named: readonly string[]): void {
-  if (named.some((id) => !people.includes(id))) {
-    refuse('MENTION_BLIND', 'Somebody named here does not see this record.');
-  }
+async function refuseBlind(
+  tx: CompanyTx,
+  companyId: string,
+  people: readonly string[],
+  named: readonly string[],
+): Promise<void> {
+  const blind = named.find((id) => !people.includes(id));
+  if (blind === undefined) return;
+  const names = await memberNames(tx, companyId, [blind]);
+  refuse('MENTION_BLIND', 'Somebody named here does not see this record.', {
+    name: names.get(blind) ?? '',
+  });
 }

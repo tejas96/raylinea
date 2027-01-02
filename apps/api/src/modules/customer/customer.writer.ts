@@ -7,7 +7,6 @@ import {
   consentOf,
   dayAt,
   informUntil,
-  isMobile,
   type MarketPack,
   openChannels,
   yearlyUseOf,
@@ -127,11 +126,6 @@ export class CustomerWriter {
       companyId,
       words.map(({ row: { writtenBy } }) => writtenBy),
     );
-    const person = {
-      phone: row.phone,
-      email: row.email,
-      isMobile: row.phone === null ? null : isMobile(pack.formats, row.phone),
-    };
     const lines = CONSENT_PURPOSES.flatMap((purpose) =>
       channelsOf(pack.channels).map((channel): ConsentLine => {
         const view = consentOf({ pack: pack.channels, words, ...at }, channel, purpose);
@@ -144,7 +138,7 @@ export class CustomerWriter {
         };
       }),
     );
-    return { channels: [...openChannels(pack.channels, person, words)], consents: lines };
+    return { channels: [...openChannels(pack, row, words)], consents: lines };
   }
 }
 

@@ -25,6 +25,6 @@ export function useLeadFacts() {
         .filter((fact) => fact !== null)
         .join(', '),
     next: (lead: Lead) =>
-      nextOf(lead.next, { name: lead.customer.name, hasPhone: lead.customer.phone !== null }),
+      nextOf(lead.next, { name: lead.customer.name, hasPhone: lead.channels.includes('call') }),
   };
 }

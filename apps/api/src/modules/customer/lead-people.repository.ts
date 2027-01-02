@@ -80,6 +80,26 @@ export async function takeUnanswered(
     .returning();
 }
 
+/** The sales of a customer that go on. */
+export async function openLeadsOf(
+  tx: CompanyTx,
+  companyId: string,
+  customerId: string,
+): Promise<readonly string[]> {
+  const rows = await tx
+    .select({ id: lead.id })
+    .from(lead)
+    .where(
+      and(
+        eq(lead.tenantId, companyId),
+        eq(lead.customerId, customerId),
+        eq(lead.outcome, 'open'),
+        isNull(lead.archivedAt),
+      ),
+    );
+  return rows.map(({ id }) => id);
+}
+
 /** Whether any lead was ever written down here. */
 export async function hasLeads(tx: CompanyTx, companyId: string): Promise<boolean> {
   const rows = await tx

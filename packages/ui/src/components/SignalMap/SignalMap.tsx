@@ -12,13 +12,22 @@ const WORLD = { latitude: 20, longitude: 20 };
 const FAR = 1;
 
 /** Houses on the land. What is late is red and is seen first; a crowd is one mark with its number. */
-export function SignalMap({ tiles, instead, ...rest }: SignalMapProps) {
+export function SignalMap({ tiles, instead, onAway, ...rest }: SignalMapProps) {
   const [isBroken, setBroken] = useState(false);
   if (tiles === null || isBroken) return instead;
-  return <Land tiles={tiles} {...rest} onBroken={() => setBroken(true)} />;
+  return (
+    <Land
+      tiles={tiles}
+      {...rest}
+      onBroken={() => {
+        setBroken(true);
+        onAway?.();
+      }}
+    />
+  );
 }
 
-type LandProps = Omit<SignalMapProps, 'tiles' | 'instead'> & {
+type LandProps = Omit<SignalMapProps, 'tiles' | 'instead' | 'onAway'> & {
   readonly tiles: string;
   readonly onBroken: () => void;
 };

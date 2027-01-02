@@ -67,10 +67,11 @@ export class HomeService {
     const answers: Awaited<ReturnType<HomeLineSource['read']>>[] = [];
     for (const source of this.lines.all()) answers.push(await source.read(tx, actor, limit));
     const sumOf = (group: keyof HomeCounts) =>
-      answers.reduce((sum, { counts }) => sum + counts[group], 0);
+      answers.reduce((sum, { counts }) => sum + (counts[group] ?? 0), 0);
     const counts: HomeCounts = {
       late: sumOf('late'),
       today: sumOf('today'),
+      next: sumOf('next'),
       others: sumOf('others'),
       tomorrow: sumOf('tomorrow'),
       noDay: sumOf('noDay'),

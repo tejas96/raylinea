@@ -11,6 +11,7 @@ export {
   channelsOf,
   consentOf,
   openChannels,
+  wantsSilence,
 } from './consent';
 export { addressKeyOf, DOUBLE_REASONS, type DoubleReason, emailKeyOf } from './doubles';
 export {

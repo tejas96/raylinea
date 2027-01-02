@@ -65,24 +65,26 @@ export function HouseFacts({ site }: { readonly site: Site }) {
     },
   ];
   return (
-    <div className="flex flex-col gap-(--sp-4)">
-      {site.pin === null || tiles === null ? null : (
-        <PinMap
-          label={t('customer.onMap')}
-          tiles={tiles}
-          instead={null}
-          at={site.pin}
-          near={null}
-          isSmall
-        />
-      )}
-      <FactList
-        title={t('customer.house')}
-        facts={facts}
-        at={fact}
-        onAt={setFact}
-        foot={<SaveFailure of={form} />}
-      />
-    </div>
+    <FactList
+      title={t('customer.house')}
+      facts={facts}
+      at={fact}
+      onAt={setFact}
+      foot={
+        <>
+          <SaveFailure of={form} />
+          {site.pin === null || tiles === null ? null : (
+            <PinMap
+              label={t('customer.onMap')}
+              tiles={tiles}
+              instead={null}
+              at={site.pin}
+              near={null}
+              isSmall
+            />
+          )}
+        </>
+      }
+    />
   );
 }

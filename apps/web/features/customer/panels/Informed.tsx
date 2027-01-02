@@ -13,7 +13,7 @@ import { SendWords, type WordsToSend } from './SendWords';
 /** A person who came from a list has to hear that their data is here, from whom, and how long it stays. */
 export function Informed() {
   const { t, language, languages } = useReader();
-  const { dayOf } = useMoment();
+  const { dateOf } = useMoment();
   const sayFailure = useSayFailure();
   const names = useDealNames();
   const wordsFor = useWordsFor('toCustomer', 'deal', 'market');
@@ -41,11 +41,11 @@ export function Informed() {
     });
   };
   if (informedAt !== null) {
-    return <Text color="secondary">{t('customer.toldOn', { day: dayOf(informedAt) })}</Text>;
+    return <Text color="secondary">{t('customer.toldOn', { day: dateOf(informedAt) })}</Text>;
   }
   return (
     <div className="flex flex-col gap-(--sp-4)">
-      <Text>{t('customer.tellBy', { day: dayOf(informBy ?? '') })}</Text>
+      <Text>{t('customer.tellBy', { day: dateOf(informBy ?? '') })}</Text>
       {made === null ? null : <SendWords words={made} />}
       {customer.mayChange ? (
         <div className="flex flex-wrap gap-(--sp-2)">

@@ -249,6 +249,14 @@ export async function addOwnField(
   await tx.insert(ownField).values(values);
 }
 
+export async function workDaysOf(tx: CompanyTx, companyId: string): Promise<readonly number[]> {
+  const rows = await tx
+    .select({ workDays: leadRules.workDays })
+    .from(leadRules)
+    .where(eq(leadRules.tenantId, companyId));
+  return foundOne(rows).workDays;
+}
+
 export async function lockRules(tx: CompanyTx, companyId: string): Promise<RulesRow> {
   const rows = await tx
     .select()

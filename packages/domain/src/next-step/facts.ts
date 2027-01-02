@@ -17,6 +17,8 @@ export interface LeadFacts {
   readonly hasOwner: boolean;
   readonly hasPhone: boolean;
   readonly hasEmail: boolean;
+  /** They said stop to every way by which they could be reached. */
+  readonly wantsSilence: boolean;
   /** The first time the customer was reached, or only tried. */
   readonly triedOn: string | null;
   readonly reachedOn: string | null;

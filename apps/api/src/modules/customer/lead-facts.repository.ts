@@ -3,13 +3,18 @@ import {
   dayAt,
   isReached,
   type LeadFacts,
+  type MarketPack,
+  openChannels,
   TALK_RESULTS,
   type TaskKind,
+  wantsSilence,
   yearlyUseOf,
 } from '@raylinea/domain';
 import { and, desc, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
 import type { CompanyTx } from '../../common/db/company-db';
+import type { CompanySelf } from '../../common/db/company-self.repository';
 import type { DealRef } from '../../common/deal/deal-sources';
+import { consentsOf } from './consent.repository';
 
 export type LeadTaskRow = typeof task.$inferSelect;
 
@@ -116,13 +121,18 @@ async function billsAsked(tx: CompanyTx, companyId: string, customerIds: readonl
 /** What the part `lead` of a sale knows: the source that the line and the next step are made from. */
 export async function leadFactsOf(
   tx: CompanyTx,
-  companyId: string,
+  self: CompanySelf,
   deals: readonly DealRef[],
-  zoned: { readonly timeZone: string },
+  pack: MarketPack,
 ): Promise<ReadonlyMap<string, LeadFacts>> {
+  const { companyId } = self;
   const ids = deals.map(({ leadId }) => leadId);
   const rows = await tx
-    .select({ lead, phone: customer.phone, email: customer.email, address: site.address })
+    .select({
+      lead,
+      person: { id: customer.id, phone: customer.phone, email: customer.email },
+      address: site.address,
+    })
     .from(lead)
     .innerJoin(
       customer,
@@ -142,9 +152,15 @@ export async function leadFactsOf(
     companyId,
     deals.map(({ customerId }) => customerId),
   );
-  const day = (at: Date | null | undefined) => (at == null ? null : dayAt(zoned, +at));
+  const words = await consentsOf(
+    tx,
+    companyId,
+    rows.map(({ person }) => person),
+  );
+  const day = (at: Date | null | undefined) => (at == null ? null : dayAt(self, +at));
   return new Map(
-    rows.map(({ lead: row, phone, email, address }) => {
+    rows.map(({ lead: row, person, address }) => {
+      const said = words.get(person.id) ?? [];
       const followUp = taskOf(row.id, 'followUp');
       const visit = taskOf(row.id, 'visit');
       const meter = meters.get(row.siteId);
@@ -153,11 +169,12 @@ export async function leadFactsOf(
         row.id,
         {
           outcome: row.outcome,
-          arrivedOn: dayAt(zoned, +row.arrivedAt),
+          arrivedOn: dayAt(self, +row.arrivedAt),
           closedOn: day(row.closedAt),
           hasOwner: row.ownerId !== null,
-          hasPhone: phone !== null,
-          hasEmail: email !== null,
+          hasPhone: person.phone !== null,
+          hasEmail: person.email !== null,
+          wantsSilence: wantsSilence(said, openChannels(pack, person, said)),
           triedOn: day(row.triedAt),
           reachedOn: day(row.reachedAt),
           lastTalkOn: day(row.lastTalkAt),

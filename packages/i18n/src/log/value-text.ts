@@ -89,6 +89,7 @@ export const SAID: Readonly<Record<string, Say>> = {
   billAmount: amountText,
   sizeKwp: numberText('kWp'),
   loadKw: numberText('kW'),
+  yearlyUse: numberText('kWh'),
   logoFileId: pictureText,
   photoFileId: pictureText,
   moneyYearStartMonth: ({ language }, value) =>

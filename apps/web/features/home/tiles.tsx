@@ -1,16 +1,18 @@
 'use client';
 import { useKnownMe, useTaskPeople } from '@raylinea/data/react';
-import type { Right } from '@raylinea/domain';
+import type { Page, Right } from '@raylinea/domain';
 import { PeopleList, Text } from '@raylinea/ui';
 import type { ComponentType } from 'react';
 import { useFaces, useGo } from '../shared';
-import { LateCalls } from './LateCalls';
+import { LateCalls, NewLeads } from './LeadTiles';
 import { useT } from './words';
 
 interface HomeTile {
   readonly key: string;
   /** Who sees it. */
   readonly right: Right;
+  /** The page that it is cut from: hidden from a role, so is the tile. */
+  readonly page?: Page;
   /** Draws nothing while it has nothing to say. */
   readonly Tile: ComponentType;
 }
@@ -57,5 +59,6 @@ function TeamToday() {
  */
 export const homeTiles: readonly HomeTile[] = [
   { key: 'team', right: 'task.seeTeam', Tile: TeamToday },
-  { key: 'lateCalls', right: 'lead.seeAll', Tile: LateCalls },
+  { key: 'newLeads', right: 'lead.seeAll', page: 'leads', Tile: NewLeads },
+  { key: 'lateCalls', right: 'lead.seeAll', page: 'leads', Tile: LateCalls },
 ];

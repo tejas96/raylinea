@@ -6,14 +6,20 @@ import {
   type ConsentWay,
   type ContactChannel,
   channelsOf,
+  type MarketPack,
+  openChannels,
+  wantsSilence,
 } from '@raylinea/domain';
 import type { Actor } from '../../common/auth/actor';
+import type { CompanyTx } from '../../common/db/company-db';
 import { nextVersion } from '../../common/db/versions';
 import { refuse } from '../../common/errors/refuse';
 import { MarketPackService } from '../market/market.public';
-import { addConsents } from './consent.repository';
+import { endLeadTask } from '../task/task.public';
+import { addConsents, consentsOf } from './consent.repository';
 import { type CustomerRow, changeCustomer } from './customer.repository';
 import { CustomerService, noteCustomer } from './customer.service';
+import { openLeadsOf } from './lead-people.repository';
 
 interface SaidWord {
   readonly channel?: ContactChannel;
@@ -65,8 +71,18 @@ export class ConsentService {
           facts: { channels: [...channels], purpose, way, words: words || null },
         },
       );
+      if (state === 'stopped' && purpose === 'order') await this.endTalks(tx, actor, row, pack);
       return row;
     });
+  }
+
+  /** Nobody is reminded to call who may not be called. */
+  private async endTalks(tx: CompanyTx, actor: Actor, row: CustomerRow, pack: MarketPack) {
+    const words = (await consentsOf(tx, actor.companyId, [row])).get(row.id) ?? [];
+    if (!wantsSilence(words, openChannels(pack, row, words))) return;
+    for (const id of await openLeadsOf(tx, actor.companyId, row.id)) {
+      await endLeadTask(tx, actor, id, 'followUp', 'dropped');
+    }
   }
 
   informed(actor: Actor, id: string, way: ConsentWay): Promise<Customer> {

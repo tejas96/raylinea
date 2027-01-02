@@ -13,6 +13,7 @@ import {
   ownFieldsOf,
   type StageRow,
   stagesOf,
+  workDaysOf,
 } from './lead-set-up.repository';
 
 export interface SetUpChange {
@@ -104,5 +105,5 @@ export async function wholeOf(tx: CompanyTx, companyId: string): Promise<LeadSet
   const ownFields = (await ownFieldsOf(tx, companyId)).map(
     ({ id, name, kind, options, version }) => ({ id, name, kind, options: [...options], version }),
   );
-  return { boards, choices, ownFields };
+  return { boards, choices, ownFields, workDays: [...(await workDaysOf(tx, companyId))] };
 }

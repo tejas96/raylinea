@@ -1,5 +1,7 @@
 import type { AdvertNeed, ChannelsPack, ContactChannel } from '../channels/pack';
 import { dayAfter } from '../format/instant';
+import { isMobile } from '../format/phone';
+import type { MarketPack } from '../market/pack';
 
 /** What a word to a person is for. `order`: news about what they ordered, which no stop ends but their own. */
 export const CONSENT_PURPOSES = ['order', 'advert'] as const;
@@ -55,13 +57,21 @@ const needOf = (pack: ChannelsPack, channel: ContactChannel): AdvertNeed =>
 
 const WHY = { yes: 'needsYes', signedYes: 'needsSignedYes', never: 'never' } as const;
 
+const isStopOfOrder = ({ purpose, state }: ConsentWord) =>
+  purpose === 'order' && state === 'stopped';
+
 /** What the newest word of a person on one channel lets the company do. A stop counts from its own minute. */
 export function consentOf(
   { pack, words, enquiredOn, today }: ConsentCase,
   channel: ContactChannel,
   purpose: ConsentPurpose,
 ): ConsentView {
-  const word = words.find((each) => each.channel === channel && each.purpose === purpose);
+  // Who wants no word about their own order wants no adverts either.
+  const word = words.find(
+    (each) =>
+      each.channel === channel &&
+      (each.purpose === purpose || (purpose === 'advert' && isStopOfOrder(each))),
+  );
   const at = { channel, purpose, state: word?.state ?? 'notAsked', on: word?.on ?? null } as const;
   if (word?.state === 'stopped') return { ...at, may: false, why: 'stopped', until: null };
   if (word?.state === 'given') return { ...at, may: true, why: 'given', until: null };
@@ -85,23 +95,23 @@ export const channelsOf = ({ usual }: ChannelsPack): readonly ContactChannel[] =
 
 /** The ways by which this person can be reached about their own wish, the market's usual one first. */
 export function openChannels(
-  pack: ChannelsPack,
-  person: {
-    readonly phone: string | null;
-    readonly email: string | null;
-    readonly isMobile: boolean | null;
-  },
+  { channels, formats }: Pick<MarketPack, 'channels' | 'formats'>,
+  person: { readonly phone: string | null; readonly email: string | null },
   words: readonly ConsentWord[],
 ): readonly ContactChannel[] {
   const has = (channel: ContactChannel) => {
     if (channel === 'mail') return person.email !== null;
     if (channel === 'letter') return false;
     if (person.phone === null) return false;
-    return channel === 'call' || person.isMobile !== false;
+    return channel === 'call' || isMobile(formats, person.phone) !== false;
   };
   const isStopped = (channel: ContactChannel) =>
-    words.some(
-      (word) => word.channel === channel && word.purpose === 'order' && word.state === 'stopped',
-    );
-  return channelsOf(pack).filter((channel) => has(channel) && !isStopped(channel));
+    words.find((word) => word.channel === channel && word.purpose === 'order')?.state === 'stopped';
+  return channelsOf(channels).filter((channel) => has(channel) && !isStopped(channel));
 }
+
+/** Every way to them is stopped by their own word: nobody calls or writes until they come back. */
+export const wantsSilence = (
+  words: readonly ConsentWord[],
+  open: readonly ContactChannel[],
+): boolean => open.length === 0 && words.some(isStopOfOrder);

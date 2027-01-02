@@ -13,7 +13,7 @@ const ROWS = 2;
 /** One person's question about their data: until when it has to be answered, and what was answered. */
 export function DataCase({ of }: { readonly of: DataRequestCase }) {
   const t = useT();
-  const { dayOf } = useMoment();
+  const { dateOf } = useMoment();
   const today = useCompanyDays()?.today ?? '';
   const { change } = useDataRequestActs();
   const [answer, setAnswer] = useState('');
@@ -28,9 +28,12 @@ export function DataCase({ of }: { readonly of: DataRequestCase }) {
         <Text color={isLate ? 'danger' : 'secondary'}>
           {answeredAt === null
             ? answerBy === null
-              ? t('dataRequest.askedOn', { day: dayOf(askedOn) })
-              : t('dataRequest.answerBy', { day: dayOf(answerBy) })
-            : t('dataRequest.answeredOn', { day: dayOf(answeredAt), who: of.answeredByName ?? '' })}
+              ? t('dataRequest.askedOn', { day: dateOf(askedOn) })
+              : t('dataRequest.answerBy', { day: dateOf(answerBy) })
+            : t('dataRequest.answeredOn', {
+                day: dateOf(answeredAt),
+                who: of.answeredByName ?? '',
+              })}
         </Text>
         {of.answer === null ? null : <Text>{of.answer}</Text>}
       </div>
@@ -42,12 +45,12 @@ export function DataCase({ of }: { readonly of: DataRequestCase }) {
             disabled={change.pending}
             onClick={() => void change.run({ id, version, isConfirmed: true })}
           >
-            {t('dataRequest.confirm', { day: dayOf(confirmBy) })}
+            {t('dataRequest.confirm', { day: dateOf(confirmBy) })}
           </Button>
         </div>
       ) : null}
       {answeredAt === null ? (
-        <div className="flex flex-col items-start gap-(--sp-3)">
+        <div className="flex flex-col gap-(--sp-3)">
           <Textarea
             label={t('dataRequest.answer')}
             rows={ROWS}
@@ -55,15 +58,17 @@ export function DataCase({ of }: { readonly of: DataRequestCase }) {
             onChange={setAnswer}
           />
           <Failure of={change.failure} />
-          <Button
-            size="sm"
-            variant="secondary"
-            loading={change.pending}
-            disabled={answer.trim() === ''}
-            onClick={() => void change.run({ id, version, answer })}
-          >
-            {t('dataRequest.isAnswered')}
-          </Button>
+          <div>
+            <Button
+              size="sm"
+              variant="secondary"
+              loading={change.pending}
+              disabled={answer.trim() === ''}
+              onClick={() => void change.run({ id, version, answer })}
+            >
+              {t('dataRequest.isAnswered')}
+            </Button>
+          </div>
         </div>
       ) : null}
     </li>

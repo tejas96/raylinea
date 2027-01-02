@@ -182,6 +182,7 @@ function usePeopleFacts(form: SaleFormState, mayAssign: boolean): readonly Fact[
         isPartner={key === 'partner'}
         value={person}
         canClear
+        startsOpen
         onChange={(next) => {
           form.set({ [key]: next });
           if (next !== null) done();
