@@ -5,7 +5,7 @@ Lines: nothing missing · clicks · easy to understand · look · speed · links
 
 ## How to read this
 
-- Scored on 2 Jan 2027, from the notes only. Nobody opened the reference for it. **Ours** stays empty until our app runs.
+- Scored on 2 Jan 2027, from the notes only. Nobody opened the reference for it. **Ours** is filled in for each part when it runs (part 1: 2 Jan 2027).
 - Proof: `T-…` = a line in `.qa/clone/claims.jsonl` · `HR-2-…` = a line in `features/hr.jsonl` · `pic 192` = the file in `.qa/clone/shots/` that starts with 192 · "test notes" = the notes of 26 Dec 2026 in `.qa/clone/outside/`.
 - "not seen" = we only have their word. It costs no point. A fault that we did see costs points.
 - A click = one tap, or one choice in a list (open + pick = 2). Typed fields are counted apart. The count starts on the page that is named.
@@ -17,22 +17,22 @@ Lines: nothing missing · clicks · easy to understand · look · speed · links
 
 | line | theirs | why and proof | ours | why |
 |---|---|---|---|---|
-| nothing missing | 8 | Eight ready roles and own roles, devices with sign-out, act as a teammate, a log with old and new value, to-dos and a search box are all there; missing are a country question, one person in two companies, and taking out all data or the account by oneself (T-341, T-5263, T-687, T-6315, T-7180; account only by mail T-7195; pic 051) | | |
-| number of clicks | 7 | Invite and to-do take 3 clicks each, but the set-up has five pages and the menu is so long that Settings needs scrolling (pic 194, 080, 051) | | |
-| easy to understand | 6 | The five set-up steps are plain, but the home page says that nothing waits while a to-do is a day late, and the log shows addresses of the server and names of data fields (good: T-7133, pic 194; bad: pic 200 with 234, pic 502) | | |
-| look | 7 | Calm, tidy, one style on every page; a heavy dark menu, a to-do board whose fourth column is cut off at 1,100 px, and only the menu can be dark in the pictures, though their lessons speak of a dark look (pic 200, 234, 508; T-575) | | |
-| speed | not measured | Pages come in empty first and then fade in (pic 050, 228, 365) | | |
-| links with other modules | 8 | One button and one search box make a lead, quote, job, ticket or invoice from any page, and the bell brings offers and tickets together; the home page does not count late to-dos (T-683, T-7180, pic 193, 195, 505, 506) | | |
-| automation and AI | 6 | Reminders, a sample company and a company text written by AI, and little more at the door (T-541, T-7132, T-7136; AI text not seen) | | |
-| works in every country | 2 | The sign-in page says that it is made for Indian firms; set-up asks for an Indian state and tax number, never for a country; the 8 languages are Indian ones and English (pic 192, 194, T-7134, T-343) | | |
+| nothing missing | 8 | Eight ready roles and own roles, devices with sign-out, act as a teammate, a log with old and new value, to-dos and a search box are all there; missing are a country question, one person in two companies, and taking out all data or the account by oneself (T-341, T-5263, T-687, T-6315, T-7180; account only by mail T-7195; pic 051) | 7 | Country first, several companies for one person, all data in one file, own deletion, files on a to-do, licences with an end and "see the app as this role" are there, and theirs has none of the first four; but no mail goes out, so an only owner who forgot the password reads "Your team knows now" and is locked out (/forgot), there is no help page, no sample company, and no to-do on a lead or project (2A, 3A, end of part 3) |
+| number of clicks | 7 | Invite and to-do take 3 clicks each, but the set-up has five pages and the menu is so long that Settings needs scrolling (pic 194, 080, 051) | 7 | In after 2 clicks with the country preset, a to-do from any page in 3 or by the key T in none; but an invite takes 5 from Team and 6 from elsewhere, and leaves the page one was on; giving a to-do to somebody opens a window first (4) |
+| easy to understand | 6 | The five set-up steps are plain, but the home page says that nothing waits while a to-do is a day late, and the log shows addresses of the server and names of data fields (good: T-7133, pic 194; bad: pic 200 with 234, pic 502) | 8 | Home names the 29 late ones first, the log reads "Legal name: nothing → …", each step says the next one; but the search finds no settings page ("logo", "roles", "log", "bank account" = nothing), a to-do added on a long list lands far below without a word, and a seller reads "can create projects, record payments" where no such page is (/, /settings/log, /tasks) |
+| look | 7 | Calm, tidy, one style on every page; a heavy dark menu, a to-do board whose fourth column is cut off at 1,100 px, and only the menu can be dark in the pictures, though their lessons speak of a dark look (pic 200, 234, 508; T-575) | 7 | One calm style, whole in light and dark, good on a phone, and a door of its own; but the count hides the bell, the team table is cut at 1,100 px, the table of notices folds its words into a third of the page, and after the door nothing is its own (/settings/team, /me/notices) |
+| speed | not measured | Pages come in empty first and then fade in (pic 050, 228, 365) | 7 (not compared) | Production copy on this machine, no network between: api 9 to 27 ms (middle of 25), page to page 35 to 340 ms, first opening 0.1 s for the door and 0.5 to 0.6 s for the rest; but each page brings 630 to 815 KB, comes in empty as theirs does, and a slow phone (1.6 Mbit/s, processor 4 times slower) shows white for 5 s |
+| links with other modules | 8 | One button and one search box make a lead, quote, job, ticket or invoice from any page, and the bell brings offers and tickets together; the home page does not count late to-dos (T-683, T-7180, pic 193, 195, 505, 506) | 3 | To-do, person, notice, log, search and home hang together and late ones are counted; but there is no lead, quote, job, ticket or invoice to link to, and "New" makes two things (2A to 2F, 3A to 3F, 4A, 5B) |
+| automation and AI | 6 | Reminders, a sample company and a company text written by AI, and little more at the door (T-541, T-7132, T-7136; AI text not seen) | 4 | The bell rang at the minute a to-do was due, the GSTIN filled PAN and state, a typed "tomorrow at 10" becomes day and time; no AI anywhere, no ready rule, no sample company (AI with 2A on, flows 7B, assistant 7C) |
+| works in every country | 2 | The sign-in page says that it is made for Indian firms; set-up asks for an Indian state and tax number, never for a country; the 8 languages are Indian ones and English (pic 192, 194, T-7134, T-343) | 7 | India, Germany and the USA each have their own numbers, address, money, days, bank account, law for the log and time zone, all seen; but a firm in any other country cannot open a company, there are 4 languages, and an American reads "Metres" and "colour" (/new-company, /settings/company) |
 
 Clicks of the three most common jobs:
 
 | job | theirs | ours |
 |---|---|---|
-| a · New company until a first quote can be made | 1 to sign up (not seen) + 2 of the 5 set-up pages = **3**; all five pages = 6 | |
-| b · Invite a colleague | in the set-up page **1** + 2 fields (role is preset; another role +2); from the user list 5 + 2 fields | |
-| c · A to-do for tomorrow, from a lead | add → tomorrow → save = **3** + 1 field (pic 080) | |
+| a · New company until a first quote can be made | 1 to sign up (not seen) + 2 of the 5 set-up pages = **3**; all five pages = 6 | Sign up + open the company = **2** + 4 fields, and one is in. **No quote can be made today** (comes with 2C and 2D). Address and tax number: 1 more click + 5 fields |
+| b · Invite a colleague | in the set-up page **1** + 2 fields (role is preset; another role +2); from the user list 5 + 2 fields | From the list of people invite → role (2) → make → copy = **5** + 2 fields; from any other page **6** + 2. No page with 1 click |
+| c · A to-do for tomorrow, from a lead | add → tomorrow → save = **3** + 1 field (pic 080) | From any page new → to-do → add = **3** + 1 field, the day is read from the words; by keys **0** (T, text, Enter). **From a lead: not there** (2A) |
 
 What ours must do to be higher:
 1. Ask the country with the company name, and set money, tax, address, phone and units from it. Let one person be in several companies.
@@ -40,6 +40,18 @@ What ours must do to be higher:
 3. A log in plain words, old value → new value, with no server address and no field name.
 4. Invite in 3 clicks at most from any place, with a link to copy. A working quote after one set-up page.
 5. Own button to take out all data and to delete the account.
+
+### Round 1 of ours, 2 Jan 2027, save 4c9021f92
+
+Five companies made through the app (one in India, two each in Germany and the USA), about 320 to-dos and four people in the Indian one, at 1440, 1100, 820 and 390 px. Not tried: the file of all data was made but not opened, deletion was seen and not pressed, no mail service, no real phone number. Sum without speed: theirs 44, ours 43. Clearly higher (2 points or more): easy to understand, every country. Not clearly higher, and what to do:
+
+1. **Nothing missing (7 to 8):** connect a mail service (the owner chooses it), or give an only owner another way back; a help page with a way to write to us; the sample company at the end of part 3.
+2. **Clicks (7 to 7):** the invite starts with the role used last (Sales the first time), "Make the invite" copies the link in the same press, and it opens over the page like a to-do: 3 from any page, 2 from Team. "For me" opens the list of people at once, with no window.
+3. **Look (7 to 7):** the count beside the bell, not on it; the team table folds "Sign-in" and "Last here" under the name below 1,280 px; the table of notices takes the whole width; the roof line of the door goes on into the app.
+4. **Speed (not compared):** the server draws the frame and the first list, `auth/me` and the page's data go out together, and the door loads under 200 KB. Goal: first words in 2 s on the slow phone.
+5. **Links (3 to 8):** each later part adds its line to "New", the search, the bell, the home and "about" of a to-do. Score again after 2F.
+6. **Automation and AI (4 to 6):** the text about the company written from three answers, a to-do line read by AI when the words alone do not tell, the week's late ones told to the owner on Monday, the sample company; ready flows with 7B.
+7. Also, where we are ahead: settings pages into the search (`settingsParts` is not read there, though its note says so); "Added: tomorrow, open" on the page of to-dos; a role says only what has a page today; an own English for the USA; a plain pack for a country that has none yet.
 
 ## 2 Sell
 

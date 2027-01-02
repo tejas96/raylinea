@@ -3,6 +3,7 @@
 You are the only helper that writes product code at this moment. You build one step whole: domain, tables, contracts, api, data, screens, words (English only; the other languages are filled later by one helper, except `de`, `hi`, `mr` keys that the check demands: run `pnpm words`).
 
 **Read first, and no more than this:** `.qa/guide.md` (all), `.qa/clone/architecture.md`, `.qa/clone/design.md` (for screens), your journey's plan, your brief, your lines (`node .qa/clone/tools/lines.mjs --part N --module x`), your link rows (`grep` the line ids in `.qa/clone/links.jsonl`), the pains named in the plan, and the one module of the code that is nearest to yours as a pattern.
+**The bar is in `.qa/score.md`**, section of your part: the points of the other product, the clicks of its three most common jobs, and "what ours must do to be higher". Count the same jobs in your screens and beat them.
 **The lines are the order.** Each one gets built as it is written, or better. A word "guess" in a line is ours: you may choose a simpler way for the same job. If a line cannot be built now, say which and why; never leave half of it on a screen.
 
 **How to build**
@@ -31,3 +32,5 @@ Mark each line that truly works: `node .qa/clone/tools/mark.mjs built --where "â
 - Secrets of links stand behind `#`, never in a path or query. A file for download dies after a day.
 - Say what a button does: "Mark as done", not "Done". Nothing floats over a form.
 - Do not use real-looking phone numbers in tests: a made-up number can belong to somebody. Use the numbers that a country keeps for films and tests where there are some (USA 555-0100 to 0199, Germany 030 23125 xxx), and for India let nothing be sent.
+- **A line is built only when every half-sentence of its `detail` works**, and its links show at the other end. The check of journey 1 found 17 of 36 lines that said more than the app did. Read each line again, word for word, before you mark it. If a part waits, leave the line open and say which part.
+- A log or timeline entry names the thing itself (which account, from whom to whom, what was tried), never only "something was removed".
