@@ -98,3 +98,6 @@ Never print the values of `.env.local` (no `cat`, no `grep` without `-o` of the 
 7. **A toast and a panel:** beside an open side panel the toast stands at the other side. Do not place one by hand.
 
 - **Token of the job server**: lives 12 hours. `pnpm -s infra:token` makes a new one (last: 2 January, 06:34 UTC). "Unauthorized" in the worker or api log = run it, then start api and worker again.
+
+## The frozen copy (for checkers, while somebody builds)
+The last saved version runs beside the work, with its own folder, database (`raylinea_check`), job space and files: web http://localhost:3202 (production build), api http://localhost:8284. Folder: `/tmp/claude-0/s/934884919360/scratchpad/frozen`. Nobody edits there. The lead brings it to the newest version (`frozen-tools/prepare.sh`, then `run.sh api | worker | web`). A checker uses only these addresses, and reads the code in that folder, not in the working tree.

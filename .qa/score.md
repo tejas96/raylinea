@@ -53,6 +53,58 @@ Five companies made through the app (one in India, two each in Germany and the U
 6. **Automation and AI (4 to 6):** the text about the company written from three answers, a to-do line read by AI when the words alone do not tell, the week's late ones told to the owner on Monday, the sample company; ready flows with 7B.
 7. Also, where we are ahead: settings pages into the search (`settingsParts` is not read there, though its note says so); "Added: tomorrow, open" on the page of to-dos; a role says only what has a page today; an own English for the USA; a plain pack for a country that has none yet.
 
+### Round 2 of ours, 2 Jan 2027, save 6da8493a0
+
+Fresh eyes: another helper than in round 1. Companies made through the app in India, Germany, the USA, Kenya and Brazil; in the Indian one three people and 260 to-dos. 20 pages of the app, sign-in and sign-up opened at 1440, 1100 and 390 px, light and dark; to-dos by day once at each width; forgot, invite and new company in light; five pages in German and in Hindi on the phone. Production build; slow phone as in round 1 (1.6 Mbit/s, processor 4 times slower). Not tried: a mail service, the finished file of all data, deletion to the end, a real phone number, two people in one form.
+
+| line | theirs | round 1 | round 2 | why |
+|---|---|---|---|---|
+| nothing missing | 8 | 7 | 8 | New: a help page with ten answers, keys and a tour, a company in any country, to-dos by day, and a forgot page that tells the truth. Still missing: no mail goes out, so an only owner without the password reads "Ask whoever set Raylinea up for you" and stays out; no way to write to us from the help; no sample company (end of part 3); no to-do on a lead or project (2A, 3A) |
+| number of clicks | 7 | 7 | 8 | Invite 3 from any page and 2 from Team (was 6 and 5), to-do 2 (was 3) or none by the key T. Not 9: "Add the address" opens the top of a form of 15 to 18 fields with nothing chosen, and the address stands 776 px (USA) to 1,137 px (Kenya) down; a to-do for somebody else takes 4, as the name in the typed line is not read; no quote can be made (2C, 2D) |
+| easy to understand | 6 | 8 | 8 | Two of the three faults of round 1 are gone: the search finds "logo", "roles", "bank account", "log", and a new to-do says "Added under Tomorrow". The third stays and is worse to read: a seller's own first page says "Can have their own to-dos, see money, create projects, and record payments", about the reader as if about somebody else, and of pages that are not there. Also: "GSTIN" finds nothing; Home shows 28 and To-dos 22 with no word why; Esc on the bell and then at once Ctrl K opens a search that takes no letters |
+| look | 7 | 7 | 8 | The three faults of round 1 are mended on the desk: the count stands beside the bell, the team table folds at 1,100 px, the table of notices has the whole width. The roof line of the door goes on into the first steps and the empty list, and there are six colours. Not 9: see the list below |
+| speed | not measured | 7 (not compared) | 8 (not compared) | First words on the slow phone after 0.95 to 1.1 s on every page (was 5 s), on a desk 0.1 to 0.5 s; page to page 75 to 125 ms, to-dos 300 ms, a page of the settings 0.8 s the first time. Not 9: on the slow phone a button answers only after 3.0 to 3.9 s, and a page still brings 560 to 890 KB |
+| links with other modules | 8 | 3 | 3 | Settings and help are in the search now, but there is still no lead, quote, job, ticket or invoice to link to, and "New" makes two things. Score again after 2A to 2F (lead, quote, offer), 3A to 3F (job, visit, stock), 4A (invoice), 5B (ticket) |
+| automation and AI | 6 | 4 | 4 | Nothing new: GSTIN fills PAN and state and the typed day is read (seen again); the bell at the minute and the word about a licence that ends are in the code and were not tried again. No AI, no ready rule, no sample company. Score again after 2A (AI), part 3 (sample company), 7B (flows), 7C (assistant) |
+| works in every country | 2 | 7 | 8 | Kenya and Brazil opened with their own currency, calling code, zone and date form, and the page says plainly what nobody checked; an American reads "color", "Meters", "license". Not 9: four languages, so a Brazilian works in English; outside India, Germany and the USA the address is "line 1 to 4" and no tax number is checked |
+
+Sum without speed: theirs 44, ours 47 (round 1: 43). Clearly higher (2 points or more): easy to understand, every country.
+
+Clicks counted again:
+
+| job | theirs | round 1 | round 2 |
+|---|---|---|---|
+| a · New company until a first quote | 3, all five pages 6 | 2 + 4 fields, no quote | **2** + 4 fields, still no quote (2C, 2D). Address and tax number: 1 more + 4 or 5 fields, and a scroll to find them |
+| b · Invite a colleague | 1 in the set-up page, 5 from the user list | 5 from Team, 6 from elsewhere | New → invite → make = **3** + 2 fields from any page, **2** from Team; the role used last is preset and the link is copied. To send it is 1 more, as no mail goes out |
+| c · A to-do for tomorrow | 3 + 1 field, from a lead | 3 + 1 field, by keys 0 | To-do button → add = **2** + 1 field, by keys **0**, on a phone **3**. For somebody else **4**. From a lead: not there (2A) |
+
+What keeps each page from a 9 in look (px at 1440, unless it says otherwise):
+
+1. **To-dos by day**: the board is 896 px wide with 222 px empty beside it, so 3 of 11 columns show; the days stand twice, as two rows of small buttons and again as column heads. At 1100 the third column is cut, the fault we counted against theirs.
+2. **Notices on a phone**: the dead column "Mail, Not connected" takes 80 px, the words get 90 px and fold into 3 lines, in German into 5. At 1100 half of the lines fold into two.
+3. **Settings on a phone**: eight names in a strip that runs out on both sides, with no sign that there is more; the name in use stands against the edge; way back, strip and title say the same place three times.
+4. **Logo and colour, dark**: the first colour dot cannot be seen (contrast 1.08 to 1), the other five have 1.7 to 2.2. They need a ring.
+5. **Team**: the table is 18 px wider than its box and slides sideways, at 390 px by 12. On the phone four lines per person, all small and grey alike.
+6. **Width and place differ from page to page**: content ends at 1,001, 1,177, 1,399 or 1,417 px; the main button stands right of the title on Team and Roles, under it on Getting paid, and on a phone here and there.
+7. **Empty pages**: Getting paid, Devices, "no page here" and the first page of a new teammate are one line of text on a white page. The roof line is only on the first steps and the empty to-do list.
+8. **Home in the first days**: with the steps open, the right third is empty and the team of today is hidden; without them the page is good.
+9. **Message of a new to-do**: it covers "Settings" and the account at the foot of the menu while the panel is open.
+10. **One size for nearly all**: title 20 px, all else 13 and 15 px in two weights; on a phone the choices ("Sales", "No limit") are larger (16 px) than the buttons beside them. Nothing on Roles, Log or Data is first. Roles shows 17 small buttons before the list of roles; the log says "To-do created" and beside it "Added, To-dos".
+11. **To-dos at 1100 and 390**: the switch "As a list, By day" falls onto a line of its own, and so does "Days" on the log at 1100; on a phone three rows of controls stand before the first to-do.
+12. **Door**: the best page, 9 in light and dark. With a country of the general rules the form pushes the house out of the picture at 900 px height.
+
+What to do in the lines where we are not 2 points higher, what helps most first:
+
+1. **Links (3 to 8):** part 2 first. Each later step adds its line to "New", search, bell, home, and "about" of a to-do.
+2. **Automation and AI (4 to 8):** now, without a later part: the week's late ones told to the owner on Monday, the person read from the typed line ("Rohan: call Mrs Patil tomorrow"). With the AI key: the company text from three answers, a to-do line read by AI when the words alone do not tell. Later: sample company, flows, assistant.
+3. **Look (8 to 9):** points 1 to 6 above, in that order. The board over the whole width with columns of 210 px and no second row of days; no Mail column until mail is connected; on a phone one button with the name of the page that opens the list of the settings.
+4. **Nothing missing (8 to 10):** a mail service (the owner chooses it); until then a second way back for an only owner, such as a printed recovery code made in the first days; "Write to us" on the help page; the sample company.
+5. **Clicks (8 to 9):** "Add the address" opens a panel over the page with only what the papers need; the name in the typed line gives the to-do to that person; the to-do button also in the bar of the phone.
+6. **Speed (8 to 9):** buttons alive within 2 s on the slow phone. It brings 200 KB a second, so what a page needs before it answers must stay under about 250 KB of script (390 to 730 KB come today), and the rest may come after.
+7. Also, where we are ahead: the first page speaks to the reader ("You can…") and names only what has a page today; the search finds the fields of the company page (GSTIN, PAN, address); the search takes the first letter also right after another panel closes.
+
+About the other product's points: its "clicks" line says an invite takes 3, its own table says 1 in the set-up and 5 from the user list. By the table a 7 is kind. The other points fit the notes. None was changed.
+
 ## 2 Sell
 
 | line | theirs | why and proof | ours | why |
