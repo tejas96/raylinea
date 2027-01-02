@@ -6,9 +6,14 @@ import type { NoToken, StudioExit, StudioFrame, StudioOptions, StudioTheme } fro
 const V = 1 satisfies FrameSaid['v'];
 /** The frame shows itself by now also where the studio said nothing: what the browser says instead is seen. */
 const SHOW_BY_MS = 2_000;
-const NO_TOKEN: ReadonlySet<string> = new Set<NoToken>(['signed-out', 'no-right', 'not-now']);
+/** Every reason of `FrameLend`, which has no list to import here: one that is added there and not here does not compile. */
+const NO_TOKEN: Readonly<Record<NoToken, true>> = {
+  'signed-out': true,
+  'no-right': true,
+  'not-now': true,
+};
 
-const isNoToken = (answer: string): answer is NoToken => NO_TOKEN.has(answer);
+const isNoToken = (answer: string): answer is NoToken => Object.hasOwn(NO_TOKEN, answer);
 
 /** A message of this version. The studio's own address sent it, so its parts are as `FrameSaid` says. */
 function saidIn(data: unknown): FrameSaid | null {

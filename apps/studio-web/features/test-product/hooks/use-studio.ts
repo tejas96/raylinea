@@ -1,11 +1,12 @@
 'use client';
+import { TOKEN_REFUSALS } from '@raylinea/domain';
 import { openStudio, type StudioFrame, type StudioTheme } from '@raylinea/studio-connect';
 import { type RefObject, useEffect, useInsertionEffect, useRef, useState } from 'react';
 import { lendToken } from '../actions';
 import type { TestPerson } from '../cards';
 
 /** What the page answers when the studio asks for a token: one, or why there is none. */
-export const LEND_ANSWERS = ['token', 'signed-out', 'no-right', 'not-now', 'silence'] as const;
+export const LEND_ANSWERS = ['token', ...TOKEN_REFUSALS, 'silence'] as const;
 export type LendAnswer = (typeof LEND_ANSWERS)[number];
 
 export interface StudioChoices {

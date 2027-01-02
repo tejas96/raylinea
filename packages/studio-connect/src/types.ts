@@ -1,11 +1,13 @@
+import type { FrameLend, FrameSetup } from '@raylinea/contracts';
+
 /** `device`: light or dark as the person's own device. */
-export type StudioTheme = 'light' | 'dark' | 'device';
+export type StudioTheme = NonNullable<FrameSetup['theme']> | 'device';
 
 /**
  * Why there is no token. `signed-out`: the person is not signed in to your product. `no-right`: they may
  * not use the studio. `not-now`: your server did not answer; the studio asks again, and nothing is lost.
  */
-export type NoToken = 'signed-out' | 'no-right' | 'not-now';
+export type NoToken = Extract<FrameLend, { kind: 'no-token' }>['why'];
 
 /** Where the person goes: to the deal they worked on (`dealId` is the studio's own id of it), or to your start page. */
 export type StudioExit = { readonly to: 'deal'; readonly dealId: string } | { readonly to: 'home' };

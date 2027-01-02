@@ -1,4 +1,5 @@
 'use client';
+import { APPEARANCES } from '@raylinea/domain';
 import type { StudioTheme } from '@raylinea/studio-connect';
 import { Pressable } from '@raylinea/ui';
 import { useEffect, useRef, useState, useTransition } from 'react';
@@ -48,8 +49,6 @@ const YES_NO = [
   { value: 'yes', name: 'Yes' },
 ] as const;
 type YesNo = (typeof YES_NO)[number]['value'];
-
-const THEMES: readonly StudioTheme[] = ['device', 'light', 'dark'];
 
 /**
  * A bare product, for a developer: it sends its cards, lends a token and shows the studio through the plug.
@@ -137,7 +136,7 @@ export function TestProductScreen() {
         <Pick
           label="Theme"
           value={theme}
-          options={THEMES.map((value) => ({ value, name: value }))}
+          options={APPEARANCES.map((value) => ({ value, name: value }))}
           onChange={setTheme}
         />
         <Pick
