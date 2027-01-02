@@ -1,6 +1,7 @@
 'use client';
-import { onlineManager, useQuery } from '@tanstack/react-query';
+import { onlineManager, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSyncExternalStore } from 'react';
+import { DataError } from '../errors/errors';
 import { readRelease } from '../transport/read-release';
 
 const RELEASE_EVERY_MS = 300_000;
@@ -27,6 +28,22 @@ export function useIsOutdated({
   });
   return data !== null && data !== undefined && data !== own;
 }
+
+/**
+ * Whether an answer of the server came that this page cannot read: the page is then too old to go on,
+ * if a newer one is there.
+ */
+export function useIsUnreadable(): boolean {
+  const cache = useQueryClient().getQueryCache();
+  return useSyncExternalStore(
+    (onChange) => cache.subscribe(onChange),
+    () => cache.getAll().some(({ state }) => isUnreadable(state.error)),
+    () => false,
+  );
+}
+
+const isUnreadable = (error: unknown) =>
+  error instanceof DataError && error.failure === 'unreadable_answer';
 
 /** Whether the device has a network. What is read waits without one, and goes on by itself. */
 export function useIsOnline(): boolean {

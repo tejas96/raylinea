@@ -10,6 +10,7 @@ export const COMPANY_EVENTS = {
   'auth.passwordReset': { action: 'update', subject: 'member' },
   'auth.actingStarted': { action: 'signIn', subject: 'member' },
   'auth.actingStopped': { action: 'signIn', subject: 'member' },
+  'auth.lookedAs': { action: 'signIn', subject: 'member' },
   'auth.refused': { action: 'refuse', subject: 'member' },
 
   'company.created': { action: 'create', subject: 'company' },

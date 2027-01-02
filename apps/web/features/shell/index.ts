@@ -1,3 +1,3 @@
 export { Frame } from './frame/Frame';
-export { usePicture } from './frame/use-account';
+export { useEnterCompany, usePicture } from './frame/use-account';
 export { Page } from './page/Page';

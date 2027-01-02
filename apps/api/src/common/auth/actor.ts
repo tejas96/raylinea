@@ -24,6 +24,12 @@ export interface EventActor {
   readonly trace: RequestTrace | null;
 }
 
+/** They see the app as somebody else sees it, and write nothing. */
+export interface Looking {
+  readonly kind: 'member' | 'role';
+  readonly name: string | null;
+}
+
 /** A signed-in member of a company, with what they may do there. Every service method takes it first. */
 export interface Actor extends EventActor, Permissions {
   readonly kind: 'person';
@@ -37,6 +43,7 @@ export interface Actor extends EventActor, Permissions {
   readonly marketCode: string;
   readonly currencyCode: string;
   readonly timeZone: string;
+  readonly looking: Looking | null;
 }
 
 /** A signed-in person, in a company or in none yet. */

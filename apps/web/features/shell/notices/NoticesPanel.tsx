@@ -14,8 +14,7 @@ import {
   useFormat,
 } from '@raylinea/ui';
 import { useState } from 'react';
-import { AppLink, useGo } from '../../shared';
-import { addressOf } from '../menu/records';
+import { AppLink, addressOf, useGo } from '../../shared';
 import { useNoticeFace } from './notice-words';
 
 interface NoticesPanelProps {

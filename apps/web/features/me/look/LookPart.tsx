@@ -1,10 +1,19 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
-import { useChangeProfile } from '@raylinea/data/react';
+import { useChangeProfile, usePutAway } from '@raylinea/data/react';
 import { LANGUAGES, LIVE_LANGUAGES, MEASUREMENT_SYSTEMS } from '@raylinea/domain';
-import { useReader } from '@raylinea/i18n/react';
-import { PageHead, SegmentedControl, Select, SettingRow, useFormat, useToast } from '@raylinea/ui';
+import { useReader, useT } from '@raylinea/i18n/react';
+import {
+  PageHead,
+  SegmentedControl,
+  Select,
+  SettingRow,
+  Switch,
+  useFormat,
+  useToast,
+} from '@raylinea/ui';
 import { useLook, useRefusal } from '../../shared';
+import { ColourRow } from './ColourRow';
 
 /** A roof as people know one, for the line that shows the units. */
 const ROOF = { metres: 12, squareMetres: 96 } as const;
@@ -54,6 +63,7 @@ export function LookPart({ me }: { me: Me }) {
           ]}
         />
       </SettingRow>
+      <ColourRow />
       <SettingRow name={t('me.menu')}>
         <SegmentedControl
           ariaLabel={t('me.menu')}
@@ -87,6 +97,23 @@ export function LookPart({ me }: { me: Me }) {
           ]}
         />
       </SettingRow>
+      <TaskButtonRow />
     </div>
+  );
+}
+
+/** The small button of the to-dos in the corner of each page. The key for it stays. */
+function TaskButtonRow() {
+  const t = useT();
+  const { isAway, put, bring } = usePutAway();
+  const isShown = !isAway('taskButton');
+  return (
+    <SettingRow name={t('me.taskButton')} about={t('me.taskButtonWhat')}>
+      <Switch
+        ariaLabel={t('me.taskButton')}
+        checked={isShown}
+        onChange={(next) => void (next ? bring('taskButton') : put('taskButton'))}
+      />
+    </SettingRow>
   );
 }

@@ -19,6 +19,7 @@ export {
   formatTime,
   formatWeekday,
   monthNames,
+  timeAt,
   weekdayNames,
   type Zoned,
 } from './datetime';

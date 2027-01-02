@@ -31,14 +31,16 @@ export function TopBar({ bar, menu, wide }: TopBarOwnProps) {
           wide && 'rounded-t-page border',
         )}
       >
-        <IconButton
-          variant="ghost"
-          label={menu.label}
-          onClick={menu.onPress}
-          opener={{ 'aria-expanded': menu.open }}
-        >
-          <ShellGlyph name="sidebar" size="sm" tone="current" />
-        </IconButton>
+        <div data-tour="menu-button" className="shrink-0">
+          <IconButton
+            variant="ghost"
+            label={menu.label}
+            onClick={menu.onPress}
+            opener={{ 'aria-expanded': menu.open }}
+          >
+            <ShellGlyph name="sidebar" size="sm" tone="current" />
+          </IconButton>
+        </div>
         <div className="min-w-0 flex-1">
           <PageTrail
             oneLine
@@ -50,6 +52,7 @@ export function TopBar({ bar, menu, wide }: TopBarOwnProps) {
         </div>
         {wide ? (
           <Press
+            data-tour="search"
             aria-label={t('frame.search')}
             aria-keyshortcuts="Meta+K Control+K"
             onClick={bar.onSearch}
@@ -60,14 +63,22 @@ export function TopBar({ bar, menu, wide }: TopBarOwnProps) {
             <Keys of={keys} />
           </Press>
         ) : (
-          <IconButton variant="ghost" label={t('frame.search')} onClick={bar.onSearch}>
-            <ShellGlyph name="search" size="sm" tone="current" />
-          </IconButton>
+          <div data-tour="search" className="shrink-0">
+            <IconButton variant="ghost" label={t('frame.search')} onClick={bar.onSearch}>
+              <ShellGlyph name="search" size="sm" tone="current" />
+            </IconButton>
+          </div>
         )}
         {bar.acts === undefined ? null : (
-          <div className="flex shrink-0 items-center md:gap-2">{bar.acts}</div>
+          <div data-tour="acts" className="flex shrink-0 items-center md:gap-2">
+            {bar.acts}
+          </div>
         )}
-        {bar.make === undefined ? null : <MakeNew {...bar.make} wide={wide} />}
+        {bar.make === undefined ? null : (
+          <div data-tour="make" className="shrink-0">
+            <MakeNew {...bar.make} wide={wide} />
+          </div>
+        )}
       </div>
     </header>
   );

@@ -32,7 +32,7 @@ export function MePage({ part }: { part: MePart }) {
   if (me.kind !== 'ready' || me.value === null) return null;
   // While acting, the server answers with the other person's seat: what is changed here would be theirs or
   // one's own, and nobody could tell.
-  if (me.value.actingName !== null) {
+  if (me.value.actingName !== null || me.value.looking !== null) {
     return (
       <PageMessage
         glyph="lock"

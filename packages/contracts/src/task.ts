@@ -112,6 +112,23 @@ export const taskContract = c.router(
       summary: 'How many stand in each section of a view',
       responses: { 200: countsSchema, ...signedInRefusals },
     },
+    people: {
+      method: 'GET',
+      path: '/people',
+      summary: 'Who of the team has something late or due today, the most first',
+      responses: {
+        200: z.object({
+          items: z.array(
+            z.object({
+              member: memberFaceSchema,
+              late: z.number().int(),
+              today: z.number().int(),
+            }),
+          ),
+        }),
+        ...signedInRefusals,
+      },
+    },
     read: {
       method: 'GET',
       path: '/:id',

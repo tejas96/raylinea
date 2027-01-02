@@ -17,7 +17,7 @@ export async function changeOwn(
   tx: CompanyTx,
   companyId: string,
   memberId: string,
-  values: Partial<Pick<typeof membership.$inferSelect, 'mutedNotices' | 'photoFileId' | 'version'>>,
+  values: Partial<typeof membership.$inferSelect>,
 ): Promise<void> {
   await tx
     .update(membership)

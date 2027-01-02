@@ -1514,6 +1514,55 @@
                             ]
                           }
                         },
+                        "browserNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "mailNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "putAway": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "firstDays",
+                              "tour",
+                              "taskButton",
+                              "company.address",
+                              "company.look",
+                              "team.invite",
+                              "task.first"
+                            ]
+                          }
+                        },
                         "photoFileId": {
                           "type": "string",
                           "format": "uuid",
@@ -1528,6 +1577,9 @@
                         "rights",
                         "hiddenPages",
                         "mutedNotices",
+                        "browserNotices",
+                        "mailNotices",
+                        "putAway",
                         "photoFileId"
                       ],
                       "nullable": true
@@ -1597,6 +1649,27 @@
                       "type": "string",
                       "nullable": true
                     },
+                    "looking": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "member",
+                            "role"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "services": {
                       "type": "object",
                       "properties": {
@@ -1620,6 +1693,7 @@
                     "member",
                     "company",
                     "actingName",
+                    "looking",
                     "services"
                   ]
                 }
@@ -2307,6 +2381,55 @@
                                     ]
                                   }
                                 },
+                                "browserNotices": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "x-extensible-enum": [
+                                      "task.given",
+                                      "task.due",
+                                      "task.teamDue",
+                                      "task.done",
+                                      "team.joined",
+                                      "team.inviteExpired",
+                                      "team.roleGiven",
+                                      "company.downloadReady",
+                                      "company.deletionAsked"
+                                    ]
+                                  }
+                                },
+                                "mailNotices": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "x-extensible-enum": [
+                                      "task.given",
+                                      "task.due",
+                                      "task.teamDue",
+                                      "task.done",
+                                      "team.joined",
+                                      "team.inviteExpired",
+                                      "team.roleGiven",
+                                      "company.downloadReady",
+                                      "company.deletionAsked"
+                                    ]
+                                  }
+                                },
+                                "putAway": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "x-extensible-enum": [
+                                      "firstDays",
+                                      "tour",
+                                      "taskButton",
+                                      "company.address",
+                                      "company.look",
+                                      "team.invite",
+                                      "task.first"
+                                    ]
+                                  }
+                                },
                                 "photoFileId": {
                                   "type": "string",
                                   "format": "uuid",
@@ -2321,6 +2444,9 @@
                                 "rights",
                                 "hiddenPages",
                                 "mutedNotices",
+                                "browserNotices",
+                                "mailNotices",
+                                "putAway",
                                 "photoFileId"
                               ],
                               "nullable": true
@@ -2390,6 +2516,27 @@
                               "type": "string",
                               "nullable": true
                             },
+                            "looking": {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "x-extensible-enum": [
+                                    "member",
+                                    "role"
+                                  ]
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "name"
+                              ],
+                              "nullable": true
+                            },
                             "services": {
                               "type": "object",
                               "properties": {
@@ -2413,6 +2560,7 @@
                             "member",
                             "company",
                             "actingName",
+                            "looking",
                             "services"
                           ]
                         }
@@ -3116,6 +3264,55 @@
                                 ]
                               }
                             },
+                            "browserNotices": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "task.given",
+                                  "task.due",
+                                  "task.teamDue",
+                                  "task.done",
+                                  "team.joined",
+                                  "team.inviteExpired",
+                                  "team.roleGiven",
+                                  "company.downloadReady",
+                                  "company.deletionAsked"
+                                ]
+                              }
+                            },
+                            "mailNotices": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "task.given",
+                                  "task.due",
+                                  "task.teamDue",
+                                  "task.done",
+                                  "team.joined",
+                                  "team.inviteExpired",
+                                  "team.roleGiven",
+                                  "company.downloadReady",
+                                  "company.deletionAsked"
+                                ]
+                              }
+                            },
+                            "putAway": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "firstDays",
+                                  "tour",
+                                  "taskButton",
+                                  "company.address",
+                                  "company.look",
+                                  "team.invite",
+                                  "task.first"
+                                ]
+                              }
+                            },
                             "photoFileId": {
                               "type": "string",
                               "format": "uuid",
@@ -3130,6 +3327,9 @@
                             "rights",
                             "hiddenPages",
                             "mutedNotices",
+                            "browserNotices",
+                            "mailNotices",
+                            "putAway",
                             "photoFileId"
                           ],
                           "nullable": true
@@ -3199,6 +3399,27 @@
                           "type": "string",
                           "nullable": true
                         },
+                        "looking": {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "member",
+                                "role"
+                              ]
+                            },
+                            "name": {
+                              "type": "string",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "name"
+                          ],
+                          "nullable": true
+                        },
                         "services": {
                           "type": "object",
                           "properties": {
@@ -3222,6 +3443,7 @@
                         "member",
                         "company",
                         "actingName",
+                        "looking",
                         "services"
                       ],
                       "nullable": true
@@ -4954,6 +5176,55 @@
                             ]
                           }
                         },
+                        "browserNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "mailNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "putAway": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "firstDays",
+                              "tour",
+                              "taskButton",
+                              "company.address",
+                              "company.look",
+                              "team.invite",
+                              "task.first"
+                            ]
+                          }
+                        },
                         "photoFileId": {
                           "type": "string",
                           "format": "uuid",
@@ -4968,6 +5239,9 @@
                         "rights",
                         "hiddenPages",
                         "mutedNotices",
+                        "browserNotices",
+                        "mailNotices",
+                        "putAway",
                         "photoFileId"
                       ],
                       "nullable": true
@@ -5037,6 +5311,27 @@
                       "type": "string",
                       "nullable": true
                     },
+                    "looking": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "member",
+                            "role"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "services": {
                       "type": "object",
                       "properties": {
@@ -5060,6 +5355,7 @@
                     "member",
                     "company",
                     "actingName",
+                    "looking",
                     "services"
                   ]
                 }
@@ -7056,6 +7352,55 @@
                             ]
                           }
                         },
+                        "browserNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "mailNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "putAway": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "firstDays",
+                              "tour",
+                              "taskButton",
+                              "company.address",
+                              "company.look",
+                              "team.invite",
+                              "task.first"
+                            ]
+                          }
+                        },
                         "photoFileId": {
                           "type": "string",
                           "format": "uuid",
@@ -7070,6 +7415,9 @@
                         "rights",
                         "hiddenPages",
                         "mutedNotices",
+                        "browserNotices",
+                        "mailNotices",
+                        "putAway",
                         "photoFileId"
                       ],
                       "nullable": true
@@ -7139,6 +7487,27 @@
                       "type": "string",
                       "nullable": true
                     },
+                    "looking": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "member",
+                            "role"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "services": {
                       "type": "object",
                       "properties": {
@@ -7162,6 +7531,7 @@
                     "member",
                     "company",
                     "actingName",
+                    "looking",
                     "services"
                   ]
                 }
@@ -7867,6 +8237,55 @@
                             ]
                           }
                         },
+                        "browserNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "mailNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "putAway": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "firstDays",
+                              "tour",
+                              "taskButton",
+                              "company.address",
+                              "company.look",
+                              "team.invite",
+                              "task.first"
+                            ]
+                          }
+                        },
                         "photoFileId": {
                           "type": "string",
                           "format": "uuid",
@@ -7881,6 +8300,9 @@
                         "rights",
                         "hiddenPages",
                         "mutedNotices",
+                        "browserNotices",
+                        "mailNotices",
+                        "putAway",
                         "photoFileId"
                       ],
                       "nullable": true
@@ -7950,6 +8372,27 @@
                       "type": "string",
                       "nullable": true
                     },
+                    "looking": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "member",
+                            "role"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "services": {
                       "type": "object",
                       "properties": {
@@ -7973,6 +8416,7 @@
                     "member",
                     "company",
                     "actingName",
+                    "looking",
                     "services"
                   ]
                 }
@@ -8129,6 +8573,920 @@
                           "type": "string",
                           "enum": [
                             "FORBIDDEN"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/looking": {
+      "put": {
+        "summary": "See the app as a teammate or a role sees it; nothing can be written meanwhile",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "description": "Body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "member",
+                      "role"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "person": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "phoneE164": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "language": {
+                          "type": "string"
+                        },
+                        "look": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "device",
+                            "light",
+                            "dark"
+                          ]
+                        },
+                        "menuLook": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "page",
+                            "dark"
+                          ]
+                        },
+                        "measurementSystem": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "metric",
+                            "imperial"
+                          ],
+                          "nullable": true
+                        },
+                        "deletesAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "email",
+                        "phoneE164",
+                        "language",
+                        "look",
+                        "menuLook",
+                        "measurementSystem",
+                        "deletesAt"
+                      ]
+                    },
+                    "mustChoosePassword": {
+                      "type": "boolean"
+                    },
+                    "companies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "role": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "name": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "preset": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "owner",
+                                  "admin",
+                                  "sales",
+                                  "designer",
+                                  "projectManager",
+                                  "fieldTechnician",
+                                  "accounts",
+                                  "channelPartner"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "preset"
+                            ]
+                          },
+                          "isCurrent": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "role",
+                          "isCurrent"
+                        ]
+                      }
+                    },
+                    "member": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "role": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "name": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "preset": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "owner",
+                                "admin",
+                                "sales",
+                                "designer",
+                                "projectManager",
+                                "fieldTechnician",
+                                "accounts",
+                                "channelPartner"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "preset"
+                          ]
+                        },
+                        "isOwner": {
+                          "type": "boolean"
+                        },
+                        "rights": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "lead.seeAll",
+                              "lead.assign",
+                              "lead.import",
+                              "lead.export",
+                              "lead.delete",
+                              "proposal.delete",
+                              "quote.seeCost",
+                              "design.unlock",
+                              "discount.approve",
+                              "lead.editBoards",
+                              "money.see",
+                              "money.seeOnHome",
+                              "price.seeBuying",
+                              "payment.record",
+                              "payment.delete",
+                              "project.editMoney",
+                              "expense.project",
+                              "expense.office",
+                              "invoice.draft",
+                              "invoice.issue",
+                              "partner.pay",
+                              "books.see",
+                              "books.keep",
+                              "project.create",
+                              "project.moveBack",
+                              "project.editBoards",
+                              "checklist.edit",
+                              "stock.change",
+                              "monitoring.manage",
+                              "task.use",
+                              "task.give",
+                              "task.seeTeam",
+                              "task.manage",
+                              "automation.see",
+                              "automation.switch",
+                              "automation.edit",
+                              "employee.see",
+                              "employee.edit",
+                              "attendance.manage",
+                              "hr.approve",
+                              "hr.manage",
+                              "asset.manage",
+                              "hiring.manage",
+                              "review.manage",
+                              "helpdesk.manage",
+                              "hr.report",
+                              "hr.settings",
+                              "salary.see",
+                              "payroll.run",
+                              "payroll.approve",
+                              "person.actAs",
+                              "team.manage",
+                              "role.manage",
+                              "company.edit",
+                              "log.see"
+                            ]
+                          }
+                        },
+                        "hiddenPages": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "inbox",
+                              "leads",
+                              "quickQuote",
+                              "designs",
+                              "proposals",
+                              "studies",
+                              "projects",
+                              "schedule",
+                              "surveys",
+                              "subsidy",
+                              "stock",
+                              "purchases",
+                              "payments",
+                              "invoices",
+                              "partners",
+                              "service",
+                              "monitoring",
+                              "customerActivity",
+                              "tasks",
+                              "automations",
+                              "officeExpenses",
+                              "books",
+                              "people"
+                            ]
+                          }
+                        },
+                        "mutedNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "browserNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "mailNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "putAway": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "firstDays",
+                              "tour",
+                              "taskButton",
+                              "company.address",
+                              "company.look",
+                              "team.invite",
+                              "task.first"
+                            ]
+                          }
+                        },
+                        "photoFileId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "role",
+                        "isOwner",
+                        "rights",
+                        "hiddenPages",
+                        "mutedNotices",
+                        "browserNotices",
+                        "mailNotices",
+                        "putAway",
+                        "photoFileId"
+                      ],
+                      "nullable": true
+                    },
+                    "company": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "colour": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "logoFileId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "nullable": true
+                        },
+                        "marketCode": {
+                          "type": "string",
+                          "pattern": "^[A-Z]{2}$"
+                        },
+                        "packRevision": {
+                          "type": "integer"
+                        },
+                        "currencyCode": {
+                          "type": "string",
+                          "minLength": 3,
+                          "maxLength": 3
+                        },
+                        "timeZone": {
+                          "type": "string"
+                        },
+                        "measurementSystem": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "metric",
+                            "imperial"
+                          ]
+                        },
+                        "deletesAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "colour",
+                        "logoFileId",
+                        "marketCode",
+                        "packRevision",
+                        "currencyCode",
+                        "timeZone",
+                        "measurementSystem",
+                        "deletesAt"
+                      ],
+                      "nullable": true
+                    },
+                    "actingName": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "looking": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "member",
+                            "role"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "name"
+                      ],
+                      "nullable": true
+                    },
+                    "services": {
+                      "type": "object",
+                      "properties": {
+                        "mail": {
+                          "type": "boolean"
+                        },
+                        "files": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "mail",
+                        "files"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "person",
+                    "mustChoosePassword",
+                    "companies",
+                    "member",
+                    "company",
+                    "actingName",
+                    "looking",
+                    "services"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "UNAUTHENTICATED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_FOUND"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "CANNOT_ACT_AS"
                           ]
                         },
                         "message": {
@@ -8569,6 +9927,55 @@
                             ]
                           }
                         },
+                        "browserNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "mailNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "putAway": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "firstDays",
+                              "tour",
+                              "taskButton",
+                              "company.address",
+                              "company.look",
+                              "team.invite",
+                              "task.first"
+                            ]
+                          }
+                        },
                         "photoFileId": {
                           "type": "string",
                           "format": "uuid",
@@ -8583,6 +9990,9 @@
                         "rights",
                         "hiddenPages",
                         "mutedNotices",
+                        "browserNotices",
+                        "mailNotices",
+                        "putAway",
                         "photoFileId"
                       ],
                       "nullable": true
@@ -8652,6 +10062,27 @@
                       "type": "string",
                       "nullable": true
                     },
+                    "looking": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "member",
+                            "role"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "services": {
                       "type": "object",
                       "properties": {
@@ -8675,6 +10106,7 @@
                     "member",
                     "company",
                     "actingName",
+                    "looking",
                     "services"
                   ]
                 }
@@ -17839,6 +19271,55 @@
                             ]
                           }
                         },
+                        "browserNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "mailNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "putAway": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "firstDays",
+                              "tour",
+                              "taskButton",
+                              "company.address",
+                              "company.look",
+                              "team.invite",
+                              "task.first"
+                            ]
+                          }
+                        },
                         "photoFileId": {
                           "type": "string",
                           "format": "uuid",
@@ -17853,6 +19334,9 @@
                         "rights",
                         "hiddenPages",
                         "mutedNotices",
+                        "browserNotices",
+                        "mailNotices",
+                        "putAway",
                         "photoFileId"
                       ],
                       "nullable": true
@@ -17922,6 +19406,27 @@
                       "type": "string",
                       "nullable": true
                     },
+                    "looking": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "member",
+                            "role"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "services": {
                       "type": "object",
                       "properties": {
@@ -17945,6 +19450,7 @@
                     "member",
                     "company",
                     "actingName",
+                    "looking",
                     "services"
                   ]
                 }
@@ -21051,6 +22557,55 @@
                             ]
                           }
                         },
+                        "browserNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "mailNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "putAway": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "firstDays",
+                              "tour",
+                              "taskButton",
+                              "company.address",
+                              "company.look",
+                              "team.invite",
+                              "task.first"
+                            ]
+                          }
+                        },
                         "photoFileId": {
                           "type": "string",
                           "format": "uuid",
@@ -21065,6 +22620,9 @@
                         "rights",
                         "hiddenPages",
                         "mutedNotices",
+                        "browserNotices",
+                        "mailNotices",
+                        "putAway",
                         "photoFileId"
                       ],
                       "nullable": true
@@ -21134,6 +22692,27 @@
                       "type": "string",
                       "nullable": true
                     },
+                    "looking": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "member",
+                            "role"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "services": {
                       "type": "object",
                       "properties": {
@@ -21157,6 +22736,7 @@
                     "member",
                     "company",
                     "actingName",
+                    "looking",
                     "services"
                   ]
                 }
@@ -24606,7 +26186,7 @@
     },
     "/profile": {
       "patch": {
-        "summary": "Change the own name, language, look, units or notices",
+        "summary": "Change the own name, language, look, units, notices or what is put away",
         "tags": [
           "profile"
         ],
@@ -24662,6 +26242,53 @@
                         "team.inviteExpired",
                         "team.roleGiven",
                         "company.downloadReady"
+                      ]
+                    }
+                  },
+                  "browserNotices": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "task.given",
+                        "task.due",
+                        "task.teamDue",
+                        "task.done",
+                        "team.joined",
+                        "team.inviteExpired",
+                        "team.roleGiven",
+                        "company.downloadReady"
+                      ]
+                    }
+                  },
+                  "mailNotices": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "task.given",
+                        "task.due",
+                        "task.teamDue",
+                        "task.done",
+                        "team.joined",
+                        "team.inviteExpired",
+                        "team.roleGiven",
+                        "company.downloadReady"
+                      ]
+                    }
+                  },
+                  "putAway": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "firstDays",
+                        "tour",
+                        "taskButton",
+                        "company.address",
+                        "company.look",
+                        "team.invite",
+                        "task.first"
                       ]
                     }
                   }
@@ -24953,6 +26580,55 @@
                             ]
                           }
                         },
+                        "browserNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "mailNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "putAway": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "firstDays",
+                              "tour",
+                              "taskButton",
+                              "company.address",
+                              "company.look",
+                              "team.invite",
+                              "task.first"
+                            ]
+                          }
+                        },
                         "photoFileId": {
                           "type": "string",
                           "format": "uuid",
@@ -24967,6 +26643,9 @@
                         "rights",
                         "hiddenPages",
                         "mutedNotices",
+                        "browserNotices",
+                        "mailNotices",
+                        "putAway",
                         "photoFileId"
                       ],
                       "nullable": true
@@ -25036,6 +26715,27 @@
                       "type": "string",
                       "nullable": true
                     },
+                    "looking": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "member",
+                            "role"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "services": {
                       "type": "object",
                       "properties": {
@@ -25059,6 +26759,7 @@
                     "member",
                     "company",
                     "actingName",
+                    "looking",
                     "services"
                   ]
                 }
@@ -25663,6 +27364,55 @@
                             ]
                           }
                         },
+                        "browserNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "mailNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "putAway": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "firstDays",
+                              "tour",
+                              "taskButton",
+                              "company.address",
+                              "company.look",
+                              "team.invite",
+                              "task.first"
+                            ]
+                          }
+                        },
                         "photoFileId": {
                           "type": "string",
                           "format": "uuid",
@@ -25677,6 +27427,9 @@
                         "rights",
                         "hiddenPages",
                         "mutedNotices",
+                        "browserNotices",
+                        "mailNotices",
+                        "putAway",
                         "photoFileId"
                       ],
                       "nullable": true
@@ -25746,6 +27499,27 @@
                       "type": "string",
                       "nullable": true
                     },
+                    "looking": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "member",
+                            "role"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "services": {
                       "type": "object",
                       "properties": {
@@ -25769,6 +27543,7 @@
                     "member",
                     "company",
                     "actingName",
+                    "looking",
                     "services"
                   ]
                 }
@@ -26565,6 +28340,55 @@
                             ]
                           }
                         },
+                        "browserNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "mailNotices": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.given",
+                              "task.due",
+                              "task.teamDue",
+                              "task.done",
+                              "team.joined",
+                              "team.inviteExpired",
+                              "team.roleGiven",
+                              "company.downloadReady",
+                              "company.deletionAsked"
+                            ]
+                          }
+                        },
+                        "putAway": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "firstDays",
+                              "tour",
+                              "taskButton",
+                              "company.address",
+                              "company.look",
+                              "team.invite",
+                              "task.first"
+                            ]
+                          }
+                        },
                         "photoFileId": {
                           "type": "string",
                           "format": "uuid",
@@ -26579,6 +28403,9 @@
                         "rights",
                         "hiddenPages",
                         "mutedNotices",
+                        "browserNotices",
+                        "mailNotices",
+                        "putAway",
                         "photoFileId"
                       ],
                       "nullable": true
@@ -26648,6 +28475,27 @@
                       "type": "string",
                       "nullable": true
                     },
+                    "looking": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "member",
+                            "role"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "name"
+                      ],
+                      "nullable": true
+                    },
                     "services": {
                       "type": "object",
                       "properties": {
@@ -26671,6 +28519,7 @@
                     "member",
                     "company",
                     "actingName",
+                    "looking",
                     "services"
                   ]
                 }
@@ -29897,6 +31746,7 @@
                               "auth.passwordReset",
                               "auth.actingStarted",
                               "auth.actingStopped",
+                              "auth.lookedAs",
                               "auth.refused",
                               "company.created",
                               "company.changed",
@@ -30537,6 +32387,7 @@
                               "auth.passwordReset",
                               "auth.actingStarted",
                               "auth.actingStopped",
+                              "auth.lookedAs",
                               "auth.refused",
                               "company.created",
                               "company.changed",
@@ -34044,6 +35895,345 @@
                     "later",
                     "noDate",
                     "done"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "UNAUTHENTICATED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/people": {
+      "get": {
+        "summary": "Who of the team has something late or due today, the most first",
+        "tags": [
+          "task"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "member": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "photoFileId": {
+                                "type": "string",
+                                "format": "uuid",
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "photoFileId"
+                            ]
+                          },
+                          "late": {
+                            "type": "integer"
+                          },
+                          "today": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "member",
+                          "late",
+                          "today"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
                   ]
                 }
               }
@@ -39616,6 +41806,796 @@
                           "type": "string",
                           "x-extensible-enum": [
                             "NUMBER_GIVEN"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/home": {
+      "get": {
+        "summary": "What to do today, and the steps of the first days",
+        "tags": [
+          "home"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "default": 10,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "company.address",
+                              "company.look",
+                              "team.invite",
+                              "task.first"
+                            ]
+                          },
+                          "isDone": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "isDone"
+                        ]
+                      }
+                    },
+                    "lines": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "task.mine",
+                              "task.given",
+                              "team.invited"
+                            ]
+                          },
+                          "group": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "late",
+                              "today",
+                              "others"
+                            ]
+                          },
+                          "subject": {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "company",
+                                  "member",
+                                  "role",
+                                  "invitation",
+                                  "session",
+                                  "file",
+                                  "task",
+                                  "customer",
+                                  "site",
+                                  "lead",
+                                  "quote",
+                                  "proposal",
+                                  "project"
+                                ]
+                              },
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "label": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "id",
+                              "label"
+                            ]
+                          },
+                          "personName": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "detail": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "day": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "time": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "kind",
+                          "group",
+                          "subject",
+                          "personName",
+                          "detail",
+                          "day",
+                          "time"
+                        ]
+                      }
+                    },
+                    "counts": {
+                      "type": "object",
+                      "properties": {
+                        "late": {
+                          "type": "integer"
+                        },
+                        "today": {
+                          "type": "integer"
+                        },
+                        "others": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "late",
+                        "today",
+                        "others"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "steps",
+                    "lines",
+                    "counts"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "UNAUTHENTICATED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/home/waiting": {
+      "get": {
+        "summary": "How much waits on each page; a page where nothing waits is left out",
+        "tags": [
+          "home"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "place": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "home",
+                              "inbox",
+                              "leads",
+                              "quickQuote",
+                              "designs",
+                              "proposals",
+                              "studies",
+                              "projects",
+                              "schedule",
+                              "surveys",
+                              "subsidy",
+                              "stock",
+                              "purchases",
+                              "payments",
+                              "invoices",
+                              "partners",
+                              "service",
+                              "monitoring",
+                              "customerActivity",
+                              "tasks",
+                              "automations",
+                              "officeExpenses",
+                              "books",
+                              "people"
+                            ]
+                          },
+                          "count": {
+                            "type": "integer"
+                          },
+                          "isLate": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "place",
+                          "count",
+                          "isLate"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "UNAUTHENTICATED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "FORBIDDEN"
                           ]
                         },
                         "message": {

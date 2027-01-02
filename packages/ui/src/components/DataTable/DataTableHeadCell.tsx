@@ -3,10 +3,10 @@ import { Press } from '../../shadcn/press';
 import { TableHead, type TablePin } from '../../shadcn/table';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { nextSort } from './DataTable.logic';
-import type { DataTableProps, SortWay } from './DataTable.types';
+import type { DataTableHead, DataTableProps } from './DataTable.types';
 
 interface DataTableHeadCellProps<Key extends string> {
-  column: { key: Key; head: DataTableProps<unknown>['label']; sorts?: SortWay };
+  column: DataTableHead<Key>;
   sorting: DataTableProps<unknown, Key>['sorting'];
   figure?: boolean;
   pin?: TablePin;
@@ -19,14 +19,15 @@ export function DataTableHeadCell<Key extends string>({
   figure,
   pin,
 }: DataTableHeadCellProps<Key>) {
-  const { key, head, sorts } = column;
-  if (sorting === undefined || sorts === undefined) {
+  const { head } = column;
+  if (sorting === undefined || column.sorts === undefined) {
     return (
       <TableHead end={figure} pin={pin}>
         <span className="block truncate">{head}</span>
       </TableHead>
     );
   }
+  const { key, sorts } = column;
   const way = sorting.by?.key === key ? sorting.by.way : undefined;
   return (
     <TableHead

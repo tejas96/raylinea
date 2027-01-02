@@ -9,7 +9,7 @@ import type { FilterBarProps } from './FilterBar.types';
 import { FilterButton } from './FilterButton';
 
 /** The letters first, then the questions; what does not fit goes on a second line. */
-export function FilterBar({ label, search, filters, onClear }: FilterBarProps) {
+export function FilterBar({ label, search, filters, other, onClear }: FilterBarProps) {
   const t = useT();
   const field = useRef<FocusHandle>(null);
   const bar = useRef<HTMLFieldSetElement>(null);
@@ -37,7 +37,8 @@ export function FilterBar({ label, search, filters, onClear }: FilterBarProps) {
       {filters.map((filter) => (
         <FilterButton key={filter.key} filter={filter} />
       ))}
-      <Pop show={isAsked(filters, search)} className="inline-flex">
+      {other?.field}
+      <Pop show={isAsked(filters, search) || other?.isAsked === true} className="inline-flex">
         <Button variant="ghost" className="px-3" onClick={clear}>
           {t('filter.clear')}
         </Button>

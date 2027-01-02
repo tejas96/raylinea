@@ -6,6 +6,7 @@ import { eventContract, noticeContract } from './event';
 import { factContract } from './fact';
 import { fileContract } from './file';
 import { healthContract } from './health';
+import { homeContract } from './home';
 import { marketPackContract } from './market';
 import { numberContract } from './number';
 import { profileContract } from './profile';
@@ -27,6 +28,8 @@ export * from './event';
 export * from './fact';
 export * from './file';
 export * from './health';
+// The first page, and what waits in the menu.
+export * from './home';
 // What every list of records takes.
 export * from './list';
 // The languages a person can choose.
@@ -68,6 +71,7 @@ export const apiContract = c.router(
     search: searchContract,
     fact: factContract,
     number: numberContract,
+    home: homeContract,
   },
   { strictStatusCodes: true, commonResponses: sharedRefusals },
 );

@@ -1,13 +1,17 @@
 'use client';
-import type { Device, Invitation, Member, Paginated } from '@raylinea/contracts';
-import type { Read } from '@raylinea/domain';
+import type { Invitation, Member, Paginated } from '@raylinea/contracts';
+import { MAX_PAGE_LIMIT } from '@raylinea/contracts';
+import { mapRead, type Read } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import { ApiError } from '../errors/errors';
 import type { TeamListState, TeamRepository } from '../team/repository';
+import { type NamedDevice, named } from './auth';
 import { useCompanyList, useCompanyRead } from './company-read';
 import { useRepositories } from './context';
 import { readOf } from './read';
 import { useEntry, useMeWrite, useWrite } from './write';
+
+export type { TeamListState };
 
 export function useTeam(state: TeamListState): Read<Paginated<Member>> {
   const { team } = useRepositories();
@@ -19,17 +23,27 @@ export function useMember(id: string): Read<Member> {
   return useCompanyRead(['member', id], (signal) => team.read(id, signal));
 }
 
+const PICKED = { page: 1, limit: MAX_PAGE_LIMIT, filters: [], state: 'on' } as const;
+
+/** People to choose from, by what is typed: the first ones while nothing is. */
+export function useColleagues(search = ''): Read<readonly Member[]> {
+  const { team } = useRepositories();
+  const people = useCompanyList(['member', 'pick'], { ...PICKED, search }, team.list);
+  return mapRead(people, ({ items }) => items);
+}
+
 /** The open work of a person, for the question who takes it over. */
 export function useOpenWork(id: string) {
   const { team } = useRepositories();
   return useCompanyRead(['member', id, 'work'], (signal) => team.work(id, signal));
 }
 
-export function useMemberDevices(id: string): Read<readonly Device[]> {
+export function useMemberDevices(id: string): Read<readonly NamedDevice[]> {
   const { team } = useRepositories();
-  return useCompanyRead(['member', id, 'device'], (signal) => team.devices(id, signal), {
-    isEmpty: (devices) => devices.length === 0,
+  const devices = useCompanyRead(['member', id, 'device'], (signal) => team.devices(id, signal), {
+    isEmpty: (all) => all.length === 0,
   });
+  return mapRead(devices, (all) => all.map(named));
 }
 
 /** What an admin does for a person. */

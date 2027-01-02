@@ -1,16 +1,19 @@
 import type { ReactNode, Ref } from 'react';
 import { isPlainPress } from '../../primitives/plain-press';
+import { cn } from '../../shadcn/cn';
 
 export interface TextLinkProps {
   readonly href: string;
   /** The app's own way to go there. A press with a key held, or the middle button, is the browser's. */
   readonly onNavigate: (href: string) => void;
+  /** `ink` for the name of a record in a list: a page of blue names is hard to read. */
+  readonly tone?: 'link' | 'ink';
   readonly children: ReactNode;
   readonly ref?: Ref<HTMLAnchorElement>;
 }
 
 /** Words in a line that lead to another page. */
-export function TextLink({ href, onNavigate, children, ref }: TextLinkProps) {
+export function TextLink({ href, onNavigate, tone = 'link', children, ref }: TextLinkProps) {
   return (
     <a
       ref={ref}
@@ -20,7 +23,10 @@ export function TextLink({ href, onNavigate, children, ref }: TextLinkProps) {
         event.preventDefault();
         onNavigate(href);
       }}
-      className="rounded-2xs text-info no-underline underline-offset-4 hover:underline"
+      className={cn(
+        'rounded-2xs no-underline underline-offset-4 hover:underline',
+        tone === 'link' ? 'text-info' : 'text-inherit',
+      )}
     >
       {children}
     </a>

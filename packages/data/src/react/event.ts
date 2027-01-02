@@ -1,7 +1,8 @@
 'use client';
-import type { LogEntry, LogFilter, Paginated } from '@raylinea/contracts';
+import type { LogEntry, LogFilter, Notice, Paginated } from '@raylinea/contracts';
 import { DEFAULT_PAGE_LIMIT } from '@raylinea/contracts';
-import type { Read } from '@raylinea/domain';
+import { type DeviceName, deviceNameOf, mapRead, type Read } from '@raylinea/domain';
+import { useEffect } from 'react';
 import type { PageOf } from '../event/repository';
 import { useAction } from './action';
 import { useCompanyFeed, useCompanyRead } from './company-read';
@@ -20,9 +21,19 @@ export function useTimeline(subject: { readonly kind: string; readonly id: strin
   );
 }
 
-export function useLog(filter: LogFilter & PageOf): Read<Paginated<LogEntry>> {
+/** A line of the log, its device by the names that a person knows it by. */
+export type NamedLogEntry = Omit<LogEntry, 'device'> & { readonly device: DeviceName | null };
+
+export function useLog(filter: LogFilter & PageOf): Read<Paginated<NamedLogEntry>> {
   const { event } = useRepositories();
-  return useCompanyRead(['log', filter], (signal) => event.log(filter, signal));
+  const read = useCompanyRead(['log', filter], (signal) => event.log(filter, signal));
+  return mapRead(read, ({ items, ...page }) => ({
+    ...page,
+    items: items.map((entry) => ({
+      ...entry,
+      device: entry.device === null ? null : deviceNameOf(entry.device),
+    })),
+  }));
 }
 
 /** Answers with the text of a CSV file. */
@@ -33,13 +44,35 @@ export function useExportLog() {
 
 export function useNotices(only: 'all' | 'unread') {
   const { event } = useRepositories();
-  return useCompanyFeed(['notice', only], (page) => event.notices({ page, limit, only }));
+  const unread = useUnread();
+  const count = unread.kind === 'ready' ? unread.value : null;
+  const feed = useCompanyFeed(['notice', only], (page) => event.notices({ page, limit, only }));
+  const { readAgain } = feed;
+  // The number on the bell is asked again by itself: when it moves, the list has missed a line.
+  useEffect(() => {
+    if (count !== null) readAgain();
+  }, [count, readAgain]);
+  return feed;
 }
 
 /** The number on the bell, asked again twice a minute. */
 export function useUnread(): Read<number> {
   const { event } = useRepositories();
   return useCompanyRead(['notice', 'unread'], event.unread, { every: () => UNREAD_EVERY_MS });
+}
+
+/** As many as the device tells one by one. */
+const FRESH_LIMIT = 5;
+
+/** The newest unread ones, asked again also while the person is in another window: for the device's own notices. */
+export function useFreshNotices({ enabled }: { enabled: boolean }): Read<readonly Notice[]> {
+  const { event } = useRepositories();
+  const fresh = useCompanyRead(
+    ['notice', 'fresh'],
+    () => event.notices({ page: 1, limit: FRESH_LIMIT, only: 'unread' }),
+    { enabled, every: () => UNREAD_EVERY_MS, isUnseen: true },
+  );
+  return mapRead(fresh, ({ items }) => items);
 }
 
 export function useNoticeActs() {

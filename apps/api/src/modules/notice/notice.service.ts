@@ -6,6 +6,7 @@ import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
 import type { StoredEvent } from '../../common/db/stored-event';
 import { EventListeners } from '../../common/events/event-listeners';
 import { NoticeRules } from '../../common/notices/notice-rules';
+import { NoticeMail, type NoticeMailWanted } from './notice.mail';
 import {
   addNotices,
   countUnread,
@@ -13,6 +14,7 @@ import {
   markAllRead,
   markRead,
   type NoticeRow,
+  readMarketCode,
   readReaders,
 } from './notice.repository';
 
@@ -24,6 +26,7 @@ export class NoticeService implements OnApplicationBootstrap {
     @Inject(CompanyDb) private readonly db: CompanyDb,
     @Inject(NoticeRules) private readonly rules: NoticeRules,
     @Inject(EventListeners) private readonly listeners: EventListeners,
+    @Inject(NoticeMail) private readonly mail: NoticeMail,
   ) {}
 
   /** After every module registered its rules, so that the listener hears each of their events. */
@@ -60,29 +63,40 @@ export class NoticeService implements OnApplicationBootstrap {
     await this.db.write(actor.companyId, (tx) => markAllRead(tx, actor));
   }
 
-  private write(event: StoredEvent): Promise<void> {
-    return this.db.write(event.tenantId, async (tx) => {
+  private async write(event: StoredEvent): Promise<void> {
+    const mails = await this.db.write(event.tenantId, async (tx) => {
+      const wanted: Omit<NoticeMailWanted, 'marketCode'>[] = [];
       for (const rule of this.rules.of(event.type)) {
         const readers = await this.readersOf(tx, event, await rule.to(event, tx));
-        await addNotices(
+        const added = await addNotices(
           tx,
-          readers
-            .filter(({ muted }) => isNoticeWanted(rule.kind, muted))
-            .map(({ id }) => ({
-              tenantId: event.tenantId,
-              membershipId: id,
-              eventId: event.id,
-              kind: rule.kind,
-              subjectKind: event.subjectKind,
-              subjectId: event.subjectId,
-              subjectLabel: event.subjectLabel,
-              actorName: event.actingName ?? event.actorName,
-              facts: { ...event.facts, ...rule.facts?.(event) },
-              createdAt: event.at,
-            })),
+          readers.map(({ id, muted }) => ({
+            tenantId: event.tenantId,
+            membershipId: id,
+            eventId: event.id,
+            kind: rule.kind,
+            subjectKind: event.subjectKind,
+            subjectId: event.subjectId,
+            subjectLabel: event.subjectLabel,
+            actorName: event.actingName ?? event.actorName,
+            facts: { ...event.facts, ...rule.facts?.(event) },
+            createdAt: event.at,
+            // What the person switched off stays in the list, and the bell does not count it.
+            readAt: isNoticeWanted(rule.kind, muted) ? null : event.at,
+          })),
         );
+        for (const notice of added) {
+          const reader = readers.find(({ id }) => id === notice.membershipId);
+          if (reader?.mailed.includes(notice.kind) === true) {
+            wanted.push({ notice, personId: reader.personId });
+          }
+        }
       }
+      if (wanted.length === 0) return [];
+      const marketCode = await readMarketCode(tx, event.tenantId);
+      return marketCode === null ? [] : wanted.map((each) => ({ ...each, marketCode }));
     });
+    for (const mail of mails) await this.mail.send(mail);
   }
 
   /** Nobody hears of what they did themselves, also not when they did it as somebody else. */

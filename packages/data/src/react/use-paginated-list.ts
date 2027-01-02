@@ -2,7 +2,7 @@
 import type { Paginated } from '@raylinea/contracts';
 import { mapRead, type Read } from '@raylinea/domain';
 import { keepPreviousData, type QueryKey, useInfiniteQuery } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { readFailureOf, readOf } from './read';
 
 interface PaginatedListOptions<TItem extends { id: string }> {
@@ -49,6 +49,9 @@ export function usePaginatedList<TItem extends { id: string }>({
   /* The pull's own wait, from the press to the answer: a read again the cache starts by itself is no pull. */
   const [pulling, setPulling] = useState(false);
 
+  const { refetch } = query;
+  const readAgain = useCallback(() => void refetch({ cancelRefetch: false }), [refetch]);
+
   /* One array per answer, so a screen that memoises on the rows redraws only when they move. */
   const items = useMemo(
     () => dedupeById(query.data?.pages.flatMap((page) => page.items) ?? []),
@@ -77,6 +80,8 @@ export function usePaginatedList<TItem extends { id: string }>({
       void query.refetch().finally(() => setPulling(false));
     },
     pulling,
+    /** Reads the pages again without a sign of it, when something else says that they changed. */
+    readAgain,
   };
 }
 

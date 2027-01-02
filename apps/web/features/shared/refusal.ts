@@ -62,7 +62,8 @@ const WORDS: Readonly<Record<string, Say>> = {
   FILE_STORE_ABSENT: (t) => t('refusal.filesAbsent'),
   CONFLICT: changedOf,
   NOT_FOUND: (t) => t('refusal.gone'),
-  FORBIDDEN: (t) => t('refusal.notAllowed'),
+  FORBIDDEN: (t, { right }) =>
+    right === 'looking' ? t('refusal.onlyLooking') : t('refusal.notAllowed'),
   UNAUTHENTICATED: (t) => t('refusal.signedOut'),
   VALIDATION_FAILED: (t) => t('refusal.unread'),
 };

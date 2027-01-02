@@ -101,6 +101,11 @@ export const membership = pgTable(
     phoneE164: text('phone_e164'),
     photoFileId: uuid('photo_file_id'),
     mutedNotices: text('muted_notices').array().notNull(),
+    /** The kinds of notice that also come by the browser, and by mail. */
+    browserNotices: text('browser_notices').array().notNull().default([]),
+    mailNotices: text('mail_notices').array().notNull().default([]),
+    /** What the person wants to see no more: the first days, the tour. */
+    putAway: text('put_away').array().notNull().default([]),
     joinedAt: at('joined_at').notNull(),
     lastSeenAt: at('last_seen_at'),
     offAt: at('off_at'),

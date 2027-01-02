@@ -9,6 +9,7 @@ import type {
 } from '@raylinea/contracts';
 import {
   dayAt,
+  deviceNameOf,
   type EventType,
   formatClockAt,
   isEventType,
@@ -63,8 +64,22 @@ function logWire(row: EventRow, reader: ReadonlySet<Right>): LogEntry {
   };
 }
 
-const plain = (value: PlainValue) =>
-  value === null ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+/** The fields that hold names of ours, and the words of those names. */
+const WORDS_OF: Readonly<Record<string, string | undefined>> = {
+  role: 'role',
+  rights: 'right',
+  hiddenPages: 'page',
+};
+
+/** A list or an address is its words in a row: a table has no room for more. */
+const plain = (value: PlainValue): string => {
+  if (value === null) return '';
+  return typeof value === 'object'
+    ? Object.values(value)
+        .map((each) => plain(each))
+        .join(', ')
+    : String(value);
+};
 
 /** What happened: one record's history, and the whole log for who may see it. */
 @Injectable()
@@ -141,6 +156,17 @@ export class EventService implements OnModuleInit {
       const said = t(name as `event.${EventType}`);
       return said === name ? fallback : said;
     };
+    const said = (field: string, value: PlainValue) => {
+      const area = WORDS_OF[field];
+      if (area === undefined) return plain(value);
+      const names = Array.isArray(value) ? value : [value];
+      return names.map((name) => word(`${area}.${plain(name)}`, plain(name))).join(', ');
+    };
+    const deviceWords = (userAgent: string) => {
+      const { browser, system } = deviceNameOf(userAgent);
+      if (browser !== null && system !== null) return t('me.deviceOn', { browser, system });
+      return browser ?? system ?? t('me.deviceUnknown');
+    };
     return {
       name: `${t('log.file', { day: dayAt(pack, Date.now()) })}.csv`,
       head: [
@@ -162,18 +188,18 @@ export class EventService implements OnModuleInit {
           row.actorRole === null ? '' : word(`role.${row.actorRole}`, row.actorRole),
           row.actingName === null ? '' : (row.actorName ?? ''),
           isEventType(row.type) ? word(`event.${row.type}`, row.type) : row.type,
-          row.subjectLabel ?? '',
+          said(row.subjectKind, row.subjectLabel),
           changes
             .map(({ field, from, to }) =>
               t('log.change', {
                 field: word(`field.${field}`, field),
-                from: plain(from),
-                to: plain(to),
+                from: said(field, from),
+                to: said(field, to),
               }),
             )
             .join('; '),
           row.address ?? '',
-          row.device ?? '',
+          row.device === null ? '' : deviceWords(row.device),
         ];
       },
     };

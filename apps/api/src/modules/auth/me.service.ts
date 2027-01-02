@@ -1,6 +1,6 @@
 import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import type { Me } from '@raylinea/contracts';
-import { ALL_RIGHTS, isNoticeKind } from '@raylinea/domain';
+import { ALL_RIGHTS, isNoticeKind, PUT_AWAY } from '@raylinea/domain';
 import type { Actor, SignedIn } from '../../common/auth/actor';
 import { CompanyDb } from '../../common/db/company-db';
 import { MAILER, type Mailer } from '../../common/mail/mail.port';
@@ -48,7 +48,8 @@ export class MeService {
         isCurrent: id === actor?.companyId,
       })),
       ...(actor === null ? { member: null, company: null } : await this.inCompany(actor)),
-      actingName: actor?.acting?.name ?? null,
+      actingName: actor?.looking == null ? (actor?.acting?.name ?? null) : null,
+      looking: actor?.looking ?? null,
       services: {
         mail: this.mailer.isSet,
         files: ENV.OBJECT_STORE_PROVIDER !== undefined,
@@ -75,6 +76,9 @@ export class MeService {
         rights: ALL_RIGHTS.filter((right) => actor.rights.has(right)),
         hiddenPages: [...actor.hiddenPages],
         mutedNotices: (seat?.member.mutedNotices ?? []).filter(isNoticeKind),
+        browserNotices: (seat?.member.browserNotices ?? []).filter(isNoticeKind),
+        mailNotices: (seat?.member.mailNotices ?? []).filter(isNoticeKind),
+        putAway: PUT_AWAY.filter((name) => seat?.member.putAway.includes(name)),
         photoFileId: seat?.member.photoFileId ?? null,
       },
       company: {

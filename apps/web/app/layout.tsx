@@ -1,4 +1,5 @@
 import { documentLanguageOf } from '@raylinea/i18n';
+import { MAIN_COLOUR_START } from '@raylinea/theme';
 import type { Metadata, Viewport } from 'next';
 import { type ReactNode, Suspense } from 'react';
 import '@raylinea/theme/tokens.css';
@@ -22,9 +23,15 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const [first, build] = await Promise.all([firstPage(), release()]);
   const look = first.look === 'device' ? undefined : first.look;
+  const colour = first.colour === MAIN_COLOUR_START ? undefined : first.colour;
   return (
     // The person's own look and language come after sign-in and move both attributes.
-    <html {...documentLanguageOf(first.language)} data-theme={look} suppressHydrationWarning>
+    <html
+      {...documentLanguageOf(first.language)}
+      data-theme={look}
+      data-colour={colour}
+      suppressHydrationWarning
+    >
       <body>
         <Suspense>
           <AppProviders first={first} release={build}>

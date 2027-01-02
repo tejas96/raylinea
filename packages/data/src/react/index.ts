@@ -6,12 +6,28 @@
 export type { ListState } from '../client/filters';
 export type { Action, ActionAnswer, ActionOptions } from './action';
 export { useAction } from './action';
-export * from './auth';
+export {
+  type NamedDevice,
+  useActAs,
+  useChangePassword,
+  useDevices,
+  useForgot,
+  useLookAs,
+  useReset,
+  useResetLink,
+  useSignIn,
+  useSignOut,
+  useSignOutDevice,
+  useSignUp,
+  useStopActing,
+  useSwitchCompany,
+} from './auth';
 export * from './company';
 export { useCompanyFeed, useCompanyList, useCompanyRead } from './company-read';
 export * from './event';
 export * from './fact';
 export * from './file';
+export * from './home';
 export * from './list-state';
 export * from './market';
 export * from './market-rules';
@@ -22,7 +38,8 @@ export { DataProvider } from './provider';
 export { readAs } from './read-as';
 export * from './role';
 export * from './search';
-export { type Access, useAccess, useMe } from './seat';
+export { type Access, useAccess, useKnownMe, useMe } from './seat';
+export { useSettled } from './settled';
 export * from './task';
 export * from './team';
 export { usePaginatedList } from './use-paginated-list';

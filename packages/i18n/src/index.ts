@@ -5,6 +5,7 @@
  */
 export { type DocumentLanguage, documentLanguageOf } from './document-language';
 export { loadWords } from './load-words';
+export { noticeText, type ToldNotice } from './notice-text';
 export type { PreparedWords } from './prepared';
 export {
   createTranslator,

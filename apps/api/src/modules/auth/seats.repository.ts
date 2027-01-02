@@ -18,6 +18,14 @@ export async function readSeat(tx: CompanyTx, companyId: string, memberId: strin
   return row ?? null;
 }
 
+export async function readRole(tx: CompanyTx, companyId: string, roleId: string) {
+  const [row] = await tx
+    .select()
+    .from(role)
+    .where(and(eq(role.tenantId, companyId), eq(role.id, roleId)));
+  return row ?? null;
+}
+
 export async function readProfile(tx: CompanyTx, companyId: string) {
   const [row] = await tx
     .select()

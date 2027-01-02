@@ -51,7 +51,7 @@ export class ProfileService implements OnModuleInit {
   }
 
   async change(signedIn: SignedIn, sent: ProfileChange): Promise<void> {
-    const { name, mutedNotices, ...looks } = sent;
+    const { name, mutedNotices, browserNotices, mailNotices, putAway, ...looks } = sent;
     if (Object.values(looks).some((value) => value !== undefined)) {
       await this.accounts.change(signedIn.personId, looks);
     }
@@ -60,11 +60,12 @@ export class ProfileService implements OnModuleInit {
       await this.writeDetails(signedIn, person, { name });
     }
     const { actor, ownMemberId } = signedIn;
-    if (mutedNotices !== undefined && actor !== null && ownMemberId !== null) {
+    const lists = Object.entries({ mutedNotices, browserNotices, mailNotices, putAway }).flatMap(
+      ([list, names]) => (names === undefined ? [] : [[list, [...new Set<string>(names)]]]),
+    );
+    if (lists.length > 0 && actor !== null && ownMemberId !== null) {
       await this.db.write(actor.companyId, (tx) =>
-        changeOwn(tx, actor.companyId, ownMemberId, {
-          mutedNotices: [...new Set(mutedNotices)],
-        }),
+        changeOwn(tx, actor.companyId, ownMemberId, Object.fromEntries(lists)),
       );
     }
   }

@@ -6,11 +6,11 @@ import { useReader, useRich } from '@raylinea/i18n/react';
 import { Button, Input, Select, TextAct } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { AppLink, Failure, useCheck, useSignOut } from '../../shared';
+import { AppLink, Failure, useCheck, useMarketName, useSignOut } from '../../shared';
 import { ForPerson } from '../DoorGate';
 import { DoorPage } from '../DoorPage';
 import { usePanel } from '../panel-context';
-import { useMarketName } from '../use-market-name';
+
 import { CountrySets } from './CountrySets';
 
 export function NewCompany() {

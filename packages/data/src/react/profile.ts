@@ -1,5 +1,5 @@
 'use client';
-import { MUTABLE_NOTICE_KINDS, type MutableNoticeKind } from '@raylinea/domain';
+import { MUTABLE_NOTICE_KINDS, type MutableNoticeKind, type NoticeChannel } from '@raylinea/domain';
 import { useRepositories } from './context';
 import { useKnownMe } from './seat';
 import { useMeWrite, useWrite } from './write';
@@ -19,20 +19,36 @@ export function useChangePhoto() {
   return useMeWrite(profile.changePhoto);
 }
 
-/** The switches of the bell: the word of each is `noticeKind.<kind>`. */
-export function useNoticeSwitches() {
-  const muted = useKnownMe()?.member?.mutedNotices ?? [];
+/**
+ * One row for each kind of notice, with its three ways: the bell counts it, the browser shows it, a mail
+ * brings it. Each is kept by itself.
+ */
+export function useNoticeChannels() {
+  const member = useKnownMe()?.member;
   const change = useChangeProfile();
-  const isOn = (kind: MutableNoticeKind) => !muted.includes(kind);
+  const { mutedNotices = [], browserNotices = [], mailNotices = [] } = member ?? {};
+  const isOn = (kind: MutableNoticeKind, channel: NoticeChannel) => {
+    if (channel === 'bell') return !mutedNotices.includes(kind);
+    return (channel === 'browser' ? browserNotices : mailNotices).includes(kind);
+  };
+  const turned = (channel: NoticeChannel, kind: MutableNoticeKind, wanted: boolean) =>
+    MUTABLE_NOTICE_KINDS.filter((each) =>
+      each === kind ? wanted : isOn(each, channel) === (channel !== 'bell'),
+    );
   return {
-    switches: MUTABLE_NOTICE_KINDS.map((kind) => ({ kind, isOn: isOn(kind) })),
+    rows: MUTABLE_NOTICE_KINDS.map((kind) => ({
+      kind,
+      bell: isOn(kind, 'bell'),
+      browser: isOn(kind, 'browser'),
+      mail: isOn(kind, 'mail'),
+    })),
     change,
-    toggle: (kind: MutableNoticeKind) =>
-      change.run({
-        mutedNotices: MUTABLE_NOTICE_KINDS.filter((each) =>
-          each === kind ? isOn(each) : !isOn(each),
-        ),
-      }),
+    toggle: (kind: MutableNoticeKind, channel: NoticeChannel) => {
+      const next = !isOn(kind, channel);
+      if (channel === 'bell') return change.run({ mutedNotices: turned(channel, kind, !next) });
+      if (channel === 'browser') return change.run({ browserNotices: turned(channel, kind, next) });
+      return change.run({ mailNotices: turned(channel, kind, next) });
+    },
   };
 }
 

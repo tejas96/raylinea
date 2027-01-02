@@ -21,6 +21,7 @@ A module adds itself in `onModuleInit`, and `common/` never names one. `modules/
 - `SearchSources`: the search box. `OpenWork`: what is handed over when a person leaves.
 - `makeTask` (`modules/task/task.public.ts`): a to-do that a rule writes, once for each `sourceKey`.
 - `hangFile` (`modules/file/file.public.ts`): ties an uploaded file to your record.
+- `HomeSteps`, `HomeLines`, `WaitingCounts` (`common/home`): a step of the first days, what a person has to do today, and the count behind a page's line in the menu. Their names are lines in `packages/domain/src/home/`.
 - `FactSources` (`common/facts`): what is known of your record, for conditions, prices and templates. The names are lines in `packages/domain/src/facts/`; `GET /facts/…` shows them, without those of a right the reader lacks.
 - `NumberService.giver` (`modules/number/number.public.ts`): the next number of a paper, without a gap. Ask for it before the transaction, call it inside, before you lock a row. Your table has a unique key of company, kind and number.
 

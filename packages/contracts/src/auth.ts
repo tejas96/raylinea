@@ -135,6 +135,13 @@ export const authContract = c.router(
       summary: 'Work as a teammate; the log names both',
       responses: { 200: meSchema, ...recordRefusals, 422: refusal('CANNOT_ACT_AS') },
     },
+    lookAs: {
+      method: 'PUT',
+      path: '/looking',
+      body: z.object({ kind: z.enum(['member', 'role']), id: uuidSchema }),
+      summary: 'See the app as a teammate or a role sees it; nothing can be written meanwhile',
+      responses: { 200: meSchema, ...recordRefusals, 422: refusal('CANNOT_ACT_AS') },
+    },
     stopActing: {
       method: 'DELETE',
       path: '/acting',

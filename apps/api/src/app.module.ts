@@ -11,6 +11,7 @@ import { EventModule } from './modules/event/event.public';
 import { FactModule } from './modules/fact/fact.public';
 import { FileModule } from './modules/file/file.public';
 import { HealthModule } from './modules/health/health.public';
+import { HomeModule } from './modules/home/home.public';
 import { MarketModule } from './modules/market/market.public';
 import { NoticeModule } from './modules/notice/notice.public';
 import { NumberModule } from './modules/number/number.public';
@@ -42,6 +43,7 @@ import { TeamModule } from './modules/team/team.public';
     SearchModule,
     FactModule,
     NumberModule,
+    HomeModule,
   ],
 })
 export class AppModule {}

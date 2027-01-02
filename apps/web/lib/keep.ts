@@ -1,4 +1,5 @@
 import { isUiLanguage, LOOKS, type Look, type UiLanguage } from '@raylinea/domain';
+import { MAIN_COLOUR_START, MAIN_COLOURS, type MainColourName } from '@raylinea/theme';
 
 /**
  * What this browser keeps for the next visit, in cookies and not in its storage: the server reads them
@@ -7,12 +8,16 @@ import { isUiLanguage, LOOKS, type Look, type UiLanguage } from '@raylinea/domai
 const YEAR_SECONDS = 31_536_000;
 const LANGUAGE = 'raylinea_language';
 const LOOK = 'raylinea_look';
+const COLOUR = 'raylinea_colour';
 const MENU = 'raylinea_menu';
 const FOLDED = 'folded';
+
+export const COLOUR_NAMES = Object.keys(MAIN_COLOURS) as readonly MainColourName[];
 
 export interface Kept {
   readonly language: UiLanguage | null;
   readonly look: Look;
+  readonly colour: MainColourName;
   readonly isMenuFolded: boolean;
 }
 
@@ -23,6 +28,7 @@ export function keptFrom(cookie: (name: string) => string | undefined): Kept {
   return {
     language: isUiLanguage(language) ? language : null,
     look: look ?? 'device',
+    colour: COLOUR_NAMES.find((each) => each === cookie(COLOUR)) ?? MAIN_COLOUR_START,
     isMenuFolded: cookie(MENU) === FOLDED,
   };
 }
@@ -34,6 +40,18 @@ function write(name: string, value: string): void {
 
 export const keepLanguage = (language: UiLanguage) => write(LANGUAGE, language);
 export const keepMenuFolded = (isFolded: boolean) => write(MENU, isFolded ? FOLDED : 'open');
+
+/** Puts the main colour on the page and keeps it. The first one is the page's own and needs no mark. */
+export function keepColour(colour: MainColourName): void {
+  write(COLOUR, colour);
+  if (colour === MAIN_COLOUR_START) delete document.documentElement.dataset.colour;
+  else document.documentElement.dataset.colour = colour;
+}
+
+/** The main colour on the page now. */
+export const shownColour = (): MainColourName =>
+  COLOUR_NAMES.find((each) => each === document.documentElement.dataset.colour) ??
+  MAIN_COLOUR_START;
 
 /** Puts the look on the page and keeps it. `device` leaves the page to what the device is set to. */
 export function keepLook(look: Look): void {

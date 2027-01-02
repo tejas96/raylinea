@@ -15,6 +15,10 @@ import { accessOf, matchedRouteKey, ROUTE_ACCESS, type RouteAccess, routeKey } f
 import { type Actor, attachSignedIn } from './actor';
 import { SessionReader } from './session-reader';
 
+const READS = ['GET', 'HEAD'];
+/** What a person who only looks may still send: to see pictures, to stop, to look at another, to leave. */
+const SENDS = /\/(?:files\/links|auth\/(?:acting|looking|company|sign-out|sign-out-everywhere))$/;
+
 /** The name of what the actor lacks, or `null` when the route is open to them. */
 function lacking(access: RouteAccess, actor: Actor): string | null {
   if (access === 'member') return null;
@@ -65,6 +69,9 @@ export class AccessGuard implements CanActivate {
     if (signedIn === null) throw new UnauthorizedException('Sign in to continue.');
     if (access === 'own-password') return true;
     if (signedIn.mustChoosePassword) throw refusal('Choose your own password first.', 'password');
+    if (signedIn.actor?.looking != null && !READS.includes(req.method) && !SENDS.test(req.path)) {
+      throw refusal('You only look at the app now.', 'looking');
+    }
     if (access === 'signed-in') return true;
     // 403 and not 401: the person is signed in, and belongs to no company (now).
     if (signedIn.actor === null) throw refusal('This needs a company.', 'company');

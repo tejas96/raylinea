@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import {
   isUiLanguage,
   mayActAs,
+  type Permissions,
   permissionsAs,
   permissionsOf,
   permissionsShared,
@@ -11,7 +12,7 @@ import {
   type UiLanguage,
 } from '@raylinea/domain';
 import type { Request } from 'express';
-import { type Actor, type RequestTrace, type SignedIn, traceOf } from './actor';
+import { type Actor, type Looking, type RequestTrace, type SignedIn, traceOf } from './actor';
 import { sessionSecretOf } from './cookies';
 import { hashSecret } from './secrets';
 import { type OpenSession, SessionAdminRepository } from './session.admin.repository';
@@ -40,16 +41,34 @@ function actingSeat(own: Seat, row: OpenSession): Seat | null {
     : null;
 }
 
+/** Nobody sees by a look what their own role does not show them. */
+const lookedAt = (mine: Permissions, theirs: Permissions): Permissions => ({
+  ...permissionsShared(mine, theirs),
+  hiddenPages: theirs.hiddenPages,
+});
+
+/** Whose app the person looks at, while they only look. */
+function lookingOf(acting: Seat | null, { session, lookingRole }: OpenSession): Looking | null {
+  if (!session.isLooking) return null;
+  if (acting !== null) return { kind: 'member', name: acting.member.name };
+  return lookingRole === null ? null : { kind: 'role', name: lookingRole.name };
+}
+
 function actorIn(
   company: Company & { readonly timeZone: string },
   own: Seat,
-  acting: Seat | null,
+  row: OpenSession,
   language: UiLanguage,
   trace: RequestTrace,
 ): Actor {
-  const { member, role } = acting ?? own;
+  const acting = actingSeat(own, row);
+  const looking = lookingOf(acting, row);
+  const { member } = acting ?? own;
+  // A look at a role is the own seat with that role on it.
+  const role = looking?.kind === 'role' && row.lookingRole ? row.lookingRole : (acting ?? own).role;
+  const isOwner = member.isOwner && looking === null;
   const mine = permissionsOf(own.role, own.member.isOwner);
-  const theirs = permissionsOf(role, member.isOwner);
+  const theirs = permissionsOf(role, isOwner);
   return {
     kind: 'person',
     companyId: company.id,
@@ -59,8 +78,9 @@ function actorIn(
     roleName: role.name ?? role.preset,
     acting: acting === null ? null : { memberId: own.member.id, name: own.member.name },
     trace,
-    isOwner: member.isOwner,
-    ...permissionsAs(mine, theirs),
+    isOwner,
+    looking,
+    ...(looking === null ? permissionsAs(mine, theirs) : lookedAt(mine, theirs)),
     grants: permissionsShared(mine, theirs),
     language,
     marketCode: company.marketCode,
@@ -99,13 +119,7 @@ export class SessionReader {
       actor:
         own === null || row.company === null
           ? null
-          : actorIn(
-              { ...row.company, timeZone: row.timeZone ?? 'UTC' },
-              own,
-              actingSeat(own, row),
-              language,
-              trace,
-            ),
+          : actorIn({ ...row.company, timeZone: row.timeZone ?? 'UTC' }, own, row, language, trace),
     };
   }
 

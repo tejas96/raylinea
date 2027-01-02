@@ -26,10 +26,13 @@ const DIAGONAL = Math.SQRT1_2;
 export const lineAt = (box: WayBox) => box.height - UNDER;
 export const placeOf = (part: WayPart) => WAY_PARTS.indexOf(part);
 
+/** Where the roof of one of `count` equal places starts. */
+export const startIn = (place: number, count: number, width: number) =>
+  (place * width) / count + UNDER;
+
 /** Where a part's roof starts. */
-export function startOf(part: WayPart, width: number): number {
-  return (placeOf(part) * width) / WAY_PARTS.length + UNDER;
-}
+export const startOf = (part: WayPart, width: number) =>
+  startIn(placeOf(part), WAY_PARTS.length, width);
 
 /** The ink from the first part to the far foot of the roof, which starts at `start`. */
 export function inkPath(box: WayBox, start: number): string {

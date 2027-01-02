@@ -1,8 +1,8 @@
 import type { Look, MeasurementSystem, MenuLook } from '@raylinea/domain';
 import { isNotNull } from 'drizzle-orm';
-import { index, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { boolean, index, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 import { uuidv7 } from '../uuid';
-import { membership } from './team';
+import { membership, role } from './team';
 import { tenant } from './tenant';
 
 const at = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
@@ -50,6 +50,10 @@ export const session = pgTable(
     activeTenantId: uuid('active_tenant_id').references(() => tenant.id),
     /** The teammate as whom the person works now. */
     actingMembershipId: uuid('acting_membership_id').references(() => membership.id),
+    /** The role whose app the person looks at now. */
+    lookingRoleId: uuid('looking_role_id').references(() => role.id, { onDelete: 'set null' }),
+    /** They only look, as the teammate or the role: nothing can be written. */
+    isLooking: boolean('is_looking').notNull().default(false),
     device: text('device').notNull(),
     address: text('address'),
     createdAt: at('created_at').notNull(),

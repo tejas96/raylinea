@@ -17,7 +17,7 @@ export function SettingRow({ name, about, mark, children }: SettingRowProps) {
     <div className="flex min-w-0 items-center gap-4 border-0 border-b border-solid border-border py-4 last:border-b-0">
       {mark}
       <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <div className="flex min-w-32 flex-1 flex-col gap-0.5 text-sm">
+        <div className="flex min-w-44 flex-1 flex-col gap-0.5 text-sm">
           <span className="font-medium text-foreground">{name}</span>
           {about === undefined ? null : (
             <span className="text-pretty text-muted-foreground [overflow-wrap:anywhere]">

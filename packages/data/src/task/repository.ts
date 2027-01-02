@@ -24,6 +24,8 @@ export function createTaskRepository({ task }: ApiClient) {
       answerOf(task.list({ query: listQueryOf(state), fetchOptions: { signal } }), 200),
     counts: (query: TaskScope, signal?: AbortSignal) =>
       answerOf(task.counts({ query, fetchOptions: { signal } }), 200),
+    people: async (signal?: AbortSignal) =>
+      (await answerOf(task.people({ fetchOptions: { signal } }), 200)).items,
     read: (id: string, signal?: AbortSignal) =>
       answerOf(task.read({ params: { id }, fetchOptions: { signal } }), 200),
     async create(body: NewTask) {

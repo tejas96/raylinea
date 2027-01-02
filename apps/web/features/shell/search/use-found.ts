@@ -5,7 +5,7 @@ import type { Read } from '@raylinea/domain';
 import type { Translate } from '@raylinea/i18n';
 import { useT } from '@raylinea/i18n/react';
 import type { SearchFound, SearchHitGroup, ShellGlyphName } from '@raylinea/ui';
-import { recordPlaces } from '../menu/records';
+import { recordPlaces } from '../../shared';
 
 /** One thing the search can do by itself: open a page, make something, sign out. */
 export interface SearchAct {

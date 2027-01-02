@@ -186,11 +186,16 @@ export function formatWeekday(
  * An event's time (an item emitted, a call placed), where `formatTime` takes a slot's digits.
  */
 export function formatClockAt(pack: FormatPack, value: string | number): string {
+  const hhmm = timeAt(pack, value);
+  return hhmm === '' ? '' : formatTime(pack, hhmm);
+}
+
+/** The time the company's clock shows at an instant, as `HH:mm`. */
+export function timeAt({ timeZone }: Zoned, value: string | number): string {
   const epoch = toEpoch(value);
   if (epoch === null) return '';
-  const minutes = localMinutes(epoch, pack.timeZone);
-  const hhmm = `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
-  return formatTime(pack, hhmm);
+  const minutes = localMinutes(epoch, timeZone);
+  return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 }
 
 /** The company's day an instant falls on, as `YYYY-MM-DD`; a bare day is its own. */

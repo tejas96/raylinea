@@ -4,11 +4,18 @@ import { InvitationAdminRepository } from './invitation.admin.repository';
 import { InvitationService } from './invitation.service';
 import { MemberLoginService } from './member-login.service';
 import { TeamController } from './team.controller';
+import { TeamHome } from './team.home';
 import { TeamService } from './team.service';
 
 @Module({
   imports: [AuthModule],
   controllers: [TeamController],
-  providers: [TeamService, MemberLoginService, InvitationService, InvitationAdminRepository],
+  providers: [
+    TeamService,
+    MemberLoginService,
+    InvitationService,
+    InvitationAdminRepository,
+    TeamHome,
+  ],
 })
 export class TeamModule {}

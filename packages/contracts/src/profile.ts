@@ -1,4 +1,10 @@
-import { LOOKS, MEASUREMENT_SYSTEMS, MENU_LOOKS, MUTABLE_NOTICE_KINDS } from '@raylinea/domain';
+import {
+  LOOKS,
+  MEASUREMENT_SYSTEMS,
+  MENU_LOOKS,
+  MUTABLE_NOTICE_KINDS,
+  PUT_AWAY,
+} from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { phoneE164Schema, uuidSchema } from './common';
@@ -8,6 +14,7 @@ import { meSchema, namesOf, personNameSchema, typedPasswordSchema } from './pers
 
 const c = initContract();
 const EMAIL_MAX = 254;
+const noticeKindsSchema = z.array(z.enum(namesOf(MUTABLE_NOTICE_KINDS)));
 
 export const profileChangeSchema = z.object({
   name: personNameSchema.optional(),
@@ -16,8 +23,13 @@ export const profileChangeSchema = z.object({
   menuLook: z.enum(MENU_LOOKS).optional(),
   /** `null` follows the company. */
   measurementSystem: z.enum(MEASUREMENT_SYSTEMS).nullable().optional(),
-  /** The whole list of what is switched off in this company. */
-  mutedNotices: z.array(z.enum(namesOf(MUTABLE_NOTICE_KINDS))).optional(),
+  /** The whole list of what the bell does not count in this company. */
+  mutedNotices: noticeKindsSchema.optional(),
+  /** The whole lists of what also comes by the browser, and by mail. */
+  browserNotices: noticeKindsSchema.optional(),
+  mailNotices: noticeKindsSchema.optional(),
+  /** The whole list of what the person put away in this company. */
+  putAway: z.array(z.enum(PUT_AWAY)).optional(),
 });
 export type ProfileChange = z.infer<typeof profileChangeSchema>;
 
@@ -28,7 +40,7 @@ export const profileContract = c.router(
       method: 'PATCH',
       path: '',
       body: profileChangeSchema,
-      summary: 'Change the own name, language, look, units or notices',
+      summary: 'Change the own name, language, look, units, notices or what is put away',
       responses: { 200: meSchema, ...signedInRefusals },
     },
     changeLogin: {

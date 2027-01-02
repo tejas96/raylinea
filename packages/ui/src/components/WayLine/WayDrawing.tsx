@@ -7,8 +7,10 @@ import { cn } from '../../shadcn/cn';
 import {
   halfRing,
   inkPath,
+  lineAt,
   lostPath,
   restPath,
+  startIn,
   startOf,
   sunOf,
   type WayBox,
@@ -82,6 +84,46 @@ export function WayDrawing({ box, width, at, plant, isLost, isEmpty }: WayDrawin
         </>
       )}
       {isLost === true ? null : <Sun box={box} width={width} at={at} plant={plant} />}
+    </svg>
+  );
+}
+
+interface StepsDrawingProps {
+  box: WayBox;
+  width: number;
+  /** The step in hand, from 0. -1: all are done, and the line is all ink. */
+  place: number;
+  count: number;
+}
+
+/** The same line for a few steps that are no part of a job's way: no sun stands on it. */
+export function StepsDrawing({ box, width, place, count }: StepsDrawingProps) {
+  const walk = useWalk(place < 0 ? width : startIn(place, count, width));
+  const ink = useTransform(walk, (x) => inkPath(box, x));
+  const rest = useTransform(walk, (x) => restPath(box, x, width));
+  const y = lineAt(box);
+  const edge = box.stroke / 2;
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox={`0 0 ${width} ${box.height}`}
+      width={width}
+      height={box.height}
+      fill="none"
+      strokeWidth={box.stroke}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="block overflow-visible rtl:-scale-x-100"
+    >
+      {place < 0 ? (
+        <path d={`M${edge} ${y}L${width - edge} ${y}`} className="stroke-chosen" />
+      ) : (
+        <>
+          <motion.path d={rest} className="stroke-input" />
+          <motion.path d={ink} className="stroke-chosen" />
+        </>
+      )}
     </svg>
   );
 }

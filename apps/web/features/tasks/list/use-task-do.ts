@@ -1,0 +1,67 @@
+'use client';
+import { useTaskActs } from '@raylinea/data/react';
+import { useT } from '@raylinea/i18n/react';
+import { useToast } from '@raylinea/ui';
+import { useDue, useRefusal } from '../../shared';
+
+/** As much of a to-do as an act on it needs: a line of the first page has no more. */
+export interface TaskInHand {
+  readonly id: string;
+  readonly title: string;
+  readonly dueOn: string | null;
+}
+
+/** What one press does with a to-do. Each is done at once, and the message takes it back. */
+export function useTaskDo() {
+  const t = useT();
+  const toast = useToast();
+  const say = useRefusal();
+  const due = useDue();
+  const { setDone, move, remove } = useTaskActs();
+  const refused = (error: unknown) => toast.say({ tone: 'danger', title: say(error) });
+
+  const tick = async (task: TaskInHand, isDone: boolean): Promise<void> => {
+    const answer = await setDone.run({ id: task.id, isDone });
+    if (answer.kind === 'failed') refused(answer.error);
+    if (answer.kind !== 'done') return;
+    toast.say({
+      id: task.id,
+      tone: 'success',
+      title: isDone ? t('task.isDone') : t('task.isOpen'),
+      message: t('task.named', { title: task.title }),
+      act: { label: t('save.undo'), onPress: () => void tick(task, !isDone) },
+    });
+  };
+  const moveTo = async (task: TaskInHand, dueOn: string): Promise<void> => {
+    const answer = await move.run({ id: task.id, dueOn });
+    if (answer.kind === 'failed') refused(answer.error);
+    if (answer.kind !== 'done') return;
+    const before = task.dueOn;
+    toast.say({
+      id: task.id,
+      tone: 'success',
+      title: t('task.movedTo', { day: due(dueOn, null).said }),
+      message: t('task.named', { title: task.title }),
+      act:
+        before === null || before === dueOn
+          ? undefined
+          : {
+              label: t('save.undo'),
+              onPress: () => void moveTo({ ...task, dueOn }, before),
+            },
+    });
+  };
+  const drop = async ({ id }: TaskInHand): Promise<boolean> => {
+    const answer = await remove.run(id);
+    if (answer.kind === 'failed') refused(answer.error);
+    if (answer.kind !== 'done') return false;
+    toast.say({ tone: 'success', title: t('task.isDeleted') });
+    return true;
+  };
+  return {
+    tick: (task: TaskInHand, isDone: boolean) => void tick(task, isDone),
+    moveTo: (task: TaskInHand, dueOn: string) => void moveTo(task, dueOn),
+    drop,
+    isOut: (id: string) => setDone.pendingFor(id) || move.pendingFor(id),
+  };
+}

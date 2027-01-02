@@ -4,6 +4,7 @@ import { type CompanyRepository, createCompanyRepository } from './company/repos
 import { createEventRepository, type EventRepository } from './event/repository';
 import { createFactRepository, type FactRepository } from './fact/repository';
 import { createFileRepository, type FileRepository } from './file/repository';
+import { createHomeRepository, type HomeRepository } from './home/repository';
 import { createMarketRepository, type MarketRepository } from './market/repository';
 import { createNumberRepository, type NumberRepository } from './number/repository';
 import { createProfileRepository, type ProfileRepository } from './profile/repository';
@@ -20,6 +21,7 @@ export interface Repositories {
   event: EventRepository;
   fact: FactRepository;
   file: FileRepository;
+  home: HomeRepository;
   market: MarketRepository;
   number: NumberRepository;
   profile: ProfileRepository;
@@ -42,6 +44,7 @@ export function createRepositoryRegistry(config: TransportConfig): Repositories 
     event: createEventRepository(api),
     fact: createFactRepository(api),
     file: createFileRepository(api),
+    home: createHomeRepository(api),
     market: createMarketRepository(api),
     number: createNumberRepository(api),
     profile: createProfileRepository(api),

@@ -40,6 +40,7 @@ export class AuthController {
     reset: 'public',
     changePassword: 'own-password',
     actAs: 'member',
+    lookAs: 'member',
     stopActing: 'signed-in',
   })
   handler(@Req() req: Request) {
@@ -97,6 +98,10 @@ export class AuthController {
       },
       actAs: async ({ body }) => {
         await this.auth.actAs(signedInOf(req), actorOf(req), body.memberId);
+        return { status: 200, body: await this.meAgain(req) };
+      },
+      lookAs: async ({ body }) => {
+        await this.auth.lookAs(signedInOf(req), actorOf(req), body);
         return { status: 200, body: await this.meAgain(req) };
       },
       stopActing: async () => {

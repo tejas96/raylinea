@@ -30,6 +30,7 @@ import {
 import { refuse } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
 import { type Subject, type SubjectRef, Subjects } from '../../common/subjects/subjects';
+import { countByPerson } from './task.home.repository';
 import {
   addTask,
   changeTask,
@@ -73,6 +74,22 @@ export class TaskService {
 
   counts(actor: Actor, scope: TaskScope): Promise<TaskCounts> {
     return this.db.read(actor.companyId, (tx) => countTasks(tx, actor, scope, todayOf(actor)));
+  }
+
+  /** Who of the team has something up to today. */
+  people(actor: Actor) {
+    return this.db.read(actor.companyId, async (tx) => {
+      const counts = await countByPerson(tx, actor, todayOf(actor));
+      const faces = await memberFaces(
+        tx,
+        actor.companyId,
+        counts.map(({ memberId }) => memberId),
+      );
+      return counts.flatMap(({ memberId, ...count }) => {
+        const member = faces.get(memberId);
+        return member === undefined ? [] : [{ member, ...count }];
+      });
+    });
   }
 
   read(actor: Actor, id: string): Promise<Task> {

@@ -1,0 +1,63 @@
+'use client';
+import { useAccess } from '@raylinea/data/react';
+import { useT } from '@raylinea/i18n/react';
+import { PartsPage } from '@raylinea/ui';
+import { notFound } from 'next/navigation';
+import { useState } from 'react';
+import { GoTo, useGo } from '../shared';
+import { Page } from '../shell';
+import { BesideContext } from './beside';
+import { OpenedContext } from './opened';
+import { settingsParts } from './parts';
+
+/** Everything that holds for the whole company, one part at a time, each behind its own right. */
+export function SettingsPage({ path }: { path: readonly string[] }) {
+  const t = useT();
+  const go = useGo();
+  const { can } = useAccess();
+  const [beside, setBeside] = useState<HTMLElement | null>(null);
+  const [opened, setOpened] = useState<string | null>(null);
+  const [name, ...rest] = path;
+  const open = settingsParts.filter(({ right }) => right === undefined || can(right));
+  const first = open[0];
+  if (name === undefined) {
+    return first === undefined ? null : <GoTo href={`/settings/${first.key}`} />;
+  }
+  const part = settingsParts.find(({ key }) => key === name);
+  if (part === undefined) notFound();
+  const { Body, label, right, shape } = part;
+  return (
+    <Page
+      title={opened ?? label(t)}
+      above={[
+        { label: t('settings.title'), href: '/settings' },
+        ...(opened === null ? [] : [{ label: label(t), href: `/settings/${part.key}` }]),
+      ]}
+      right={right}
+    >
+      <PartsPage
+        label={t('settings.parts')}
+        parts={open.map((each) => ({
+          key: each.key,
+          label: each.label(t),
+          href: `/settings/${each.key}`,
+          group: t(`settings.group.${each.group}`),
+        }))}
+        current={part.key}
+        onNavigate={({ href }) => go(href)}
+        wide={shape === 'wide'}
+        beside={
+          shape === 'beside' ? (
+            <div ref={setBeside} className="lg:sticky lg:top-(--sp-6)" />
+          ) : undefined
+        }
+      >
+        <BesideContext value={beside}>
+          <OpenedContext value={setOpened}>
+            <Body key={part.key} path={rest} />
+          </OpenedContext>
+        </BesideContext>
+      </PartsPage>
+    </Page>
+  );
+}

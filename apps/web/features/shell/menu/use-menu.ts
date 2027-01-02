@@ -1,10 +1,11 @@
 'use client';
-import { useAccess } from '@raylinea/data/react';
+import { useAccess, useWaiting } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import type { SideMenuGroup, SideMenuItem } from '@raylinea/ui';
 import { usePathname } from 'next/navigation';
 import { type MenuEntry, makeEntries, menuFoot, menuGroups, ownPages } from './entries';
 
+/** `/` holds every address, and only its own page is meant. */
 const isUnder = (pathname: string, href: string) =>
   pathname === href || pathname.startsWith(`${href}/`);
 
@@ -29,13 +30,22 @@ export function useMenu(): Menu {
   const t = useT();
   const pathname = usePathname();
   const { can, sees } = useAccess();
-  const isFor = ({ page, right }: MenuEntry) =>
-    (page === undefined || sees(page)) && (right === undefined || can(right));
-  const itemOf = ({ key, label, glyph, href }: MenuEntry): SideMenuItem => ({
-    key,
-    label: label(t),
-    glyph,
-    href,
+  const waiting = useWaiting();
+  const isFor = ({ page, right = [] }: MenuEntry) => {
+    const rights = [right].flat();
+    return (page === undefined || sees(page)) && (rights.length === 0 || rights.some(can));
+  };
+  const waitingOf = ({ waiting: place }: MenuEntry): SideMenuItem['waiting'] => {
+    if (place === undefined || waiting.kind !== 'ready') return undefined;
+    const count = waiting.value.find((each) => each.place === place)?.count ?? 0;
+    return count === 0 ? undefined : { count, said: t('menu.waiting', { count }) };
+  };
+  const itemOf = (entry: MenuEntry): SideMenuItem => ({
+    key: entry.key,
+    label: entry.label(t),
+    glyph: entry.glyph,
+    href: entry.href,
+    waiting: waitingOf(entry),
   });
   const groups = menuGroups
     .map((group) => ({ ...group, entries: group.entries.filter(isFor) }))

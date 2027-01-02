@@ -21,6 +21,7 @@ export * from './events';
 export * from './facts';
 export * from './files';
 export * from './format';
+export * from './home';
 export * from './identity';
 export * from './market';
 export * from './money';

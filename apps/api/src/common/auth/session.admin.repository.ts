@@ -6,6 +6,7 @@ import { ADMIN_DB } from '../db/admin.token';
 
 const actingMember = alias(membership, 'acting_member');
 const actingRole = alias(role, 'acting_role');
+const lookingRole = alias(role, 'looking_role');
 
 /**
  * The guard's one read: the session, its person, and the membership it works with now, each only while
@@ -19,7 +20,7 @@ export class SessionAdminRepository {
   async open(tokenHash: string, now: Date) {
     const [row] = await this.db
       .select({
-        session: { id: session.id, lastSeenAt: session.lastSeenAt },
+        session: { id: session.id, lastSeenAt: session.lastSeenAt, isLooking: session.isLooking },
         person: {
           id: person.id,
           name: person.name,
@@ -32,6 +33,7 @@ export class SessionAdminRepository {
         role,
         actingMember,
         actingRole,
+        lookingRole,
       })
       .from(session)
       .innerJoin(person, and(eq(person.id, session.personId), isNull(person.deletedAt)))
@@ -57,6 +59,13 @@ export class SessionAdminRepository {
       .leftJoin(
         actingRole,
         and(eq(actingRole.tenantId, actingMember.tenantId), eq(actingRole.id, actingMember.roleId)),
+      )
+      .leftJoin(
+        lookingRole,
+        and(
+          eq(lookingRole.tenantId, membership.tenantId),
+          eq(lookingRole.id, session.lookingRoleId),
+        ),
       )
       .where(and(eq(session.tokenHash, tokenHash), gt(session.expiresAt, now)));
     return row ?? null;

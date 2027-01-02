@@ -3,7 +3,8 @@ import type { TranslatedText } from '@raylinea/contracts';
 import { useT } from '@raylinea/i18n/react';
 import { Button, SidePanel } from '@raylinea/ui';
 import { type FormEvent, type ReactNode, useId } from 'react';
-import { Failure, useHold, useLeave } from '../shared';
+import { Failure } from './Failure';
+import { useHold, useLeave } from './leave/leave-context';
 
 interface FormPanelProps {
   readonly open: boolean;
@@ -12,6 +13,10 @@ interface FormPanelProps {
   readonly isDirty: boolean;
   readonly isOut: boolean;
   readonly failure: unknown;
+  /** The verb of its one button, where "Save changes" is not what it does. */
+  readonly act?: TranslatedText;
+  /** It is sent, and the panel shows what came of it: the button begins again, and Cancel is Close. */
+  readonly isOver?: boolean;
   readonly onSend: () => void;
   readonly onClose: () => void;
   readonly children: ReactNode;
@@ -24,6 +29,8 @@ export function FormPanel({
   isDirty,
   isOut,
   failure,
+  act,
+  isOver = false,
   onSend,
   onClose,
   children,
@@ -45,11 +52,11 @@ export function FormPanel({
         <div className="flex flex-col gap-(--sp-3)">
           <Failure of={failure} />
           <div className="flex gap-(--sp-2)">
-            <Button submits form={form} loading={isOut}>
-              {t('save.changes')}
+            <Button submits form={form} variant={isOver ? 'secondary' : 'primary'} loading={isOut}>
+              {act ?? t('save.changes')}
             </Button>
             <Button variant="ghost" disabled={isOut} onClick={() => leave(onClose)}>
-              {t('me.cancel')}
+              {isOver ? t('save.close') : t('save.cancel')}
             </Button>
           </div>
         </div>

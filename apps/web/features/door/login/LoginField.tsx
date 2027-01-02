@@ -2,7 +2,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { useReader } from '@raylinea/i18n/react';
 import { AnimatePresence, Input, Select, Unfold } from '@raylinea/ui';
-import { useMarketName } from '../use-market-name';
+import { useMarketName } from '../../shared';
 import type { Login } from './use-login';
 
 interface LoginFieldProps {

@@ -8,6 +8,7 @@ import {
   PASSWORD_MAX,
   PASSWORD_MIN,
   PERSON_NAME_MAX,
+  PUT_AWAY,
   ROLE_PRESETS,
 } from '@raylinea/domain';
 import { z } from 'zod';
@@ -82,6 +83,11 @@ export const meSchema = z.object({
       rights: z.array(extensibleEnum(namesOf(ALL_RIGHTS))),
       hiddenPages: z.array(extensibleEnum(namesOf(ALL_PAGES))),
       mutedNotices: z.array(extensibleEnum(namesOf(ALL_NOTICE_KINDS))),
+      /** The kinds that also come by the browser, and by mail. */
+      browserNotices: z.array(extensibleEnum(namesOf(ALL_NOTICE_KINDS))),
+      mailNotices: z.array(extensibleEnum(namesOf(ALL_NOTICE_KINDS))),
+      /** What they want to see no more on the first page and round it. */
+      putAway: z.array(extensibleEnum(PUT_AWAY)),
       photoFileId: uuidSchema.nullable(),
     })
     .nullable(),
@@ -102,6 +108,14 @@ export const meSchema = z.object({
     .nullable(),
   /** The name of the person who works as `member`, while somebody does. */
   actingName: z.string().nullable(),
+  /** Set while the person only looks at the app as `member`, or as a role, sees it. Nothing is written then. */
+  looking: z
+    .object({
+      kind: extensibleEnum(['member', 'role']),
+      /** The teammate's name; for a role the company's own name for it, `null` for a ready one. */
+      name: z.string().nullable(),
+    })
+    .nullable(),
   /** What this installation can do: without a mail service every link is copied by hand. */
   services: z.object({ mail: z.boolean(), files: z.boolean() }),
 });

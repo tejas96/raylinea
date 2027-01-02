@@ -1,6 +1,6 @@
 'use client';
 import type { CompanyDownload, CompanyProfile } from '@raylinea/contracts';
-import type { Read } from '@raylinea/domain';
+import { BRAND_COLOUR_PATTERN, isPaleOnPaper, type Read } from '@raylinea/domain';
 import { useCompanyRead } from './company-read';
 import { useRepositories } from './context';
 import { useEntry, useWrite } from './write';
@@ -49,4 +49,14 @@ export function useDeleteCompany() {
 export function useKeepCompany() {
   const { company } = useRepositories();
   return useWrite((_: undefined) => company.cancelDeletion());
+}
+
+const COLOUR = new RegExp(BRAND_COLOUR_PATTERN, 'i');
+
+/** What is to be said about a typed colour of the company: it is no colour, or hard to see on paper. */
+export function useColourCheck(): (typed: string) => 'unread' | 'pale' | null {
+  return (typed) => {
+    if (!COLOUR.test(typed)) return 'unread';
+    return isPaleOnPaper(typed) ? 'pale' : null;
+  };
 }

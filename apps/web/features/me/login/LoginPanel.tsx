@@ -4,8 +4,7 @@ import { useChangeLogin } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { Input, PasswordField, PhoneField, useToast } from '@raylinea/ui';
 import { useState } from 'react';
-import { isCode, useCheck } from '../../shared';
-import { FormPanel } from '../FormPanel';
+import { FormPanel, isCode, useCheck } from '../../shared';
 
 /** The two addresses together, for one of them must stay. The password says that it is really them. */
 export function LoginPanel({

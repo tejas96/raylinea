@@ -76,14 +76,31 @@ export class SessionsAdminRepository {
   async enter(sessionId: string, companyId: string): Promise<void> {
     await this.db
       .update(session)
-      .set({ activeTenantId: companyId, actingMembershipId: null })
+      .set({
+        activeTenantId: companyId,
+        actingMembershipId: null,
+        lookingRoleId: null,
+        isLooking: false,
+      })
       .where(eq(session.id, sessionId));
   }
 
-  async actAs(sessionId: string, memberId: string | null): Promise<void> {
+  /** As whom the session goes on: a teammate, a role to look at, or the person themselves. */
+  async actAs(
+    sessionId: string,
+    {
+      memberId = null,
+      roleId = null,
+      isLooking = false,
+    }: {
+      readonly memberId?: string | null;
+      readonly roleId?: string | null;
+      readonly isLooking?: boolean;
+    },
+  ): Promise<void> {
     await this.db
       .update(session)
-      .set({ actingMembershipId: memberId })
+      .set({ actingMembershipId: memberId, lookingRoleId: roleId, isLooking })
       .where(eq(session.id, sessionId));
   }
 }

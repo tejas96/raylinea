@@ -50,8 +50,8 @@ Never print the values of `.env.local` (no `cat`, no `grep` without `-o` of the 
 1. **Page:** `apps/web/app/(app)/<name>/page.tsx` only takes the address apart and draws a part of `features/<name>/index.ts`. The part wraps itself in `<Page>` from `features/shell`: title, way back, acts. Example: `features/me/MePage.tsx`.
 2. **Menu:** one line in `menuGroups` (groups `day`, `sell`, `build`, `money`, `care`) or `menuFoot` in `features/shell/menu/entries.ts`, with `page` or `right` from the roles. Who may not see it gets no line. The search finds the page from the same line.
 3. **"New":** one line in `makeEntries` in the same file. The button is drawn when the first line is there.
-4. **Search and notices:** one line in `recordPlaces` (`features/shell/menu/records.ts`) says where a record opens. The api's side is its `SearchSources` entry. Until the line is there, a notice about that record opens nothing.
-5. **`/` goes to `/me`** until home exists: change `app/(app)/page.tsx`.
+4. **Search and notices:** one line in `recordPlaces` (`features/shared/records/places.ts`) says where a record opens. The api's side is its `SearchSources` entry. Until the line is there, a notice about that record opens nothing.
+5. **`/` is home** (`features/home`). See the part of step 1D below.
 6. **List:** `useRecords` and `RecordList` from `features/shared`. Search, filters, order and page stand in the address.
 7. **Form:** `useDraft` and `SaveFailure` (somebody else changed it), `useCheck` for what is missing, `useHold` while something is not saved.
 8. **Files and history:** `FileSend`, `RecordHistory`. **Links:** `AppLink` or `useGo`, never the router: they ask before typed text is lost.
@@ -60,3 +60,17 @@ Never print the values of `.env.local` (no `cat`, no `grep` without `-o` of the 
 11. **After a build of `i18n`** start `next dev` again, or the page reports a hydration error that is not there.
 12. **Side effects:** the packages now say they have none, so a build leaves out what a page does not use. A file that does something as it is imported goes in `sideEffects` of its `package.json` (contracts has one).
 13. **Door tries:** 40 from one address in 15 minutes. Keep the session in a file (`storageState`) in place of signing in again.
+
+## What step 1D adds to plug into
+1. **Home, api:** names in `packages/domain/src/home/` (`HOME_STEPS`, `HOME_LINES`), then `HomeSteps`, `HomeLines`, `WaitingCounts` (`apps/api/src/common/home/home-sources.ts`) in `onModuleInit`. Examples: `task.home.ts`, `team.home.ts` (its queries in `team.home.repository.ts`), `company.home.ts`. A step is done when the data says so; nobody ticks it.
+2. **Home, web:** `stepFaces` (`features/home/steps.ts`), `useDayLines` (`use-day-lines.ts`: what the line says, its one act), `homeTiles` (`tiles.tsx`). One thing is first and large, the rest are lines, at most ten.
+3. **Menu:** `waiting` on a menu entry shows its count, `letter` is the key after `G`. Keys: `T` a to-do, `?` the list, `Ctrl K` the search.
+4. **Settings:** one line in `settingsParts` (`features/settings/parts.ts`), with `group`, `right` and `shape`. Props in `part-props.ts`.
+5. **To-dos:** `features/tasks`: `QuickLine` reads a typed line ("tomorrow at 10") through the reader in `packages/data/src/react/task.ts`, in each language; the days and parts of the day come from `packages/domain/src/format/day-words.ts`, never from a list of ours. Small words beside a day are `task.line.before` and `task.line.after`.
+6. **Typed text:** `useDraft` keeps what is typed apart from what is saved (`features/shared/draft`). Two people in two places: both stay. In one place: the second is asked. `useAutosave` saves as one types. `keepAs` keeps it on the device; each password goes in `secret`.
+7. **Rights:** `useAccess().can('…')`. While somebody looks or works as a teammate the server answers for the teammate; a write while only looking is refused with `right: 'looking'`.
+8. **Notices:** three ways per kind: bell, browser (only while a tab is open), mail (only with a mail service; else the page says "Not connected"). A new kind is in the table by itself.
+9. **A mail or a file writes a day** with `formatDate` and the company's pack. A second `Intl.DateTimeFormat` outside `packages/domain/src/format/` stops the invariants.
+10. **Database calls only in `*.repository.ts`**, also for the first page: dependency-cruiser stops the rest.
+11. **Checks that take a minute and find much:** `pnpm exec depcruise --config .dependency-cruiser.cjs apps packages tests`, the static invariants, `pnpm check:dupes`, `pnpm words check`.
+12. **`pnpm words`** says which translations to look at again after the English changed: `pnpm words checked all <name>`.

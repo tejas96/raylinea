@@ -13,7 +13,10 @@ import { useEntry, useWrite } from './write';
 /** A device with the names a person knows it by. */
 export type NamedDevice = Device & DeviceName;
 
-const named = (device: Device): NamedDevice => ({ ...device, ...deviceNameOf(device.device) });
+export const named = (device: Device): NamedDevice => ({
+  ...device,
+  ...deviceNameOf(device.device),
+});
 
 type SignIn = Parameters<AuthRepository['signIn']>[0];
 type Entered = Extract<Awaited<ReturnType<AuthRepository['signIn']>>, { kind: 'signedIn' }>;
@@ -96,6 +99,12 @@ export function useSignOutDevice() {
 export function useActAs() {
   const { auth } = useRepositories();
   return useEntry(auth.actAs);
+}
+
+/** The app as a teammate or a role sees it. Nothing is written while it lasts; `useStopActing` ends it. */
+export function useLookAs() {
+  const { auth } = useRepositories();
+  return useEntry(auth.lookAs);
 }
 
 export function useStopActing() {

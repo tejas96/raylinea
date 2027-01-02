@@ -5,6 +5,7 @@ import { PERSON_NAME_MAX } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { Input, PageHead, SaveBar, useToast } from '@raylinea/ui';
 import { Failure, useCheck, useDraft, useRoleName } from '../../shared';
+import { Companies } from './Companies';
 import { DeleteAccount } from './DeleteAccount';
 import { PhotoRow } from './PhotoRow';
 
@@ -22,6 +23,7 @@ export function YouPart({ me }: { me: Me }) {
           role={me.member === null ? null : roleName(me.member.role)}
         />
       </div>
+      <Companies me={me} />
       <DeleteAccount />
     </div>
   );

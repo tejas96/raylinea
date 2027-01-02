@@ -11,13 +11,13 @@ import {
 import type { Actor, RequestTrace, SignedIn } from '../../common/auth/actor';
 import { hashPassword, isPassword } from '../../common/auth/passwords';
 import { type Try, TryLimit } from '../../common/auth/tries';
-import { CompanyDb } from '../../common/db/company-db';
+import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
 import { ContractException } from '../../common/errors/contract-exception';
 import { refuse, refuseConflict } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
 import { MarketPackService } from '../market/market.public';
 import { AccountsAdminRepository, type Person } from './accounts.admin.repository';
-import { readSeat } from './seats.repository';
+import { readRole, readSeat } from './seats.repository';
 import { SessionsAdminRepository } from './sessions.admin.repository';
 import { deviceOf, type OpenedSession, SessionsService } from './sessions.service';
 
@@ -114,13 +114,59 @@ export class AuthService {
   }
 
   async actAs(signedIn: SignedIn, actor: Actor, memberId: string): Promise<void> {
+    await this.takeSeatOf(signedIn, actor, memberId, 'auth.actingStarted');
+    await this.sessions.actAs(signedIn.sessionId, { memberId });
+  }
+
+  /** The app as a teammate or a role sees it, with nothing to write. */
+  async lookAs(
+    signedIn: SignedIn,
+    actor: Actor,
+    { kind, id }: { readonly kind: 'member' | 'role'; readonly id: string },
+  ): Promise<void> {
+    if (kind === 'member') {
+      await this.takeSeatOf(signedIn, actor, id, 'auth.lookedAs');
+      await this.sessions.actAs(signedIn.sessionId, { memberId: id, isLooking: true });
+      return;
+    }
+    await this.db.read(actor.companyId, async (tx) => {
+      const own = await this.ownSeat(tx, signedIn, actor);
+      const role = await readRole(tx, actor.companyId, id);
+      if (role === null) throw new NotFoundException('There is no such role.');
+      const mine = permissionsOf(own.role, own.member.isOwner);
+      if (!mine.rights.has('role.manage') || role.preset === 'owner') {
+        refuse('CANNOT_ACT_AS', 'You cannot look at the app as this role.');
+      }
+    });
+    await this.sessions.actAs(signedIn.sessionId, { roleId: id, isLooking: true });
+  }
+
+  async stopActing(signedIn: SignedIn): Promise<void> {
+    const actor = signedIn.actor;
+    if (actor?.acting != null && actor.looking === null) {
+      await this.opener.note(signedIn, 'auth.actingStopped');
+    }
+    await this.sessions.actAs(signedIn.sessionId, {});
+  }
+
+  private async ownSeat(tx: CompanyTx, { ownMemberId }: SignedIn, actor: Actor) {
+    const own = await readSeat(tx, actor.companyId, ownMemberId ?? actor.memberId);
+    if (own === null) throw new NotFoundException('There is no such person.');
+    return own;
+  }
+
+  /** Refuses whoever may not work as the teammate, and writes down who begins it. */
+  private async takeSeatOf(
+    signedIn: SignedIn,
+    actor: Actor,
+    memberId: string,
+    type: 'auth.actingStarted' | 'auth.lookedAs',
+  ): Promise<void> {
     const { companyId } = actor;
     await this.db.write(companyId, async (tx) => {
-      const own = await readSeat(tx, companyId, signedIn.ownMemberId ?? actor.memberId);
+      const own = await this.ownSeat(tx, signedIn, actor);
       const teammate = await readSeat(tx, companyId, memberId);
-      if (own === null || teammate === null) {
-        throw new NotFoundException('There is no such person.');
-      }
+      if (teammate === null) throw new NotFoundException('There is no such person.');
       const mine = permissionsOf(own.role, own.member.isOwner);
       const { isOwner, name } = teammate.member;
       const theirs = { isOwner, rights: permissionsOf(teammate.role, isOwner).rights };
@@ -134,17 +180,8 @@ export class AuthService {
         roleName: own.role.name ?? own.role.preset,
         acting: null,
       };
-      await recordEvent(tx, asMyself, {
-        type: 'auth.actingStarted',
-        subject: { id: memberId, label: name },
-      });
+      await recordEvent(tx, asMyself, { type, subject: { id: memberId, label: name } });
     });
-    await this.sessions.actAs(signedIn.sessionId, memberId);
-  }
-
-  async stopActing(signedIn: SignedIn): Promise<void> {
-    if (signedIn.actor?.acting != null) await this.opener.note(signedIn, 'auth.actingStopped');
-    await this.sessions.actAs(signedIn.sessionId, null);
   }
 
   /** The devices to choose from when a company lets a person stay signed in on no more. */

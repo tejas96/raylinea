@@ -1,6 +1,5 @@
-import { redirect } from 'next/navigation';
+import { HomePage } from '../../features/home';
 
-/** The start of the app is the person's own page until the day's page is there. */
 export default function StartPage() {
-  redirect('/me');
+  return <HomePage />;
 }

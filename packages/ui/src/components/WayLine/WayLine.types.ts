@@ -41,6 +41,23 @@ export interface CompanyLineProps {
   readonly label: TranslatedText;
 }
 
+/** One thing of the way into the app. */
+export interface StepsLineStep {
+  readonly key: string;
+  readonly label: TranslatedText;
+  readonly isDone: boolean;
+}
+
+/** **A few things to do once**, in their order, on the same line that later carries each job. */
+export interface StepsLineProps {
+  readonly label: TranslatedText;
+  readonly steps: readonly StepsLineStep[];
+  /** The step in hand, where the roof stands. `null` once all are done. */
+  readonly at: string | null;
+  /** A press on a step that is not done takes it in hand. */
+  readonly onPick: (key: string) => void;
+}
+
 /** The line of a page that holds nothing yet: where on the way its records stand. */
 export interface EmptyLineProps {
   readonly at: WayPart;

@@ -1,5 +1,5 @@
 import type { PaginationQuery } from '@raylinea/contracts';
-import { membership, notice } from '@raylinea/db';
+import { membership, notice, tenant } from '@raylinea/db';
 import { and, desc, eq, inArray, isNull } from 'drizzle-orm';
 import type { Actor } from '../../common/auth/actor';
 import type { CompanyTx } from '../../common/db/company-db';
@@ -50,10 +50,24 @@ export async function markAllRead(tx: CompanyTx, actor: Actor): Promise<void> {
     .where(and(ownOf(actor), isNull(notice.readAt)));
 }
 
+/** The company's market, by which a mail writes a day. */
+export async function readMarketCode(tx: CompanyTx, companyId: string): Promise<string | null> {
+  const [company] = await tx
+    .select({ marketCode: tenant.marketCode })
+    .from(tenant)
+    .where(eq(tenant.id, companyId));
+  return company?.marketCode ?? null;
+}
+
 /** The active ones of the members, with what each has switched off. */
 export function readReaders(tx: CompanyTx, companyId: string, ids: readonly string[]) {
   return tx
-    .select({ id: membership.id, muted: membership.mutedNotices })
+    .select({
+      id: membership.id,
+      muted: membership.mutedNotices,
+      mailed: membership.mailNotices,
+      personId: membership.personId,
+    })
     .from(membership)
     .where(
       and(
@@ -64,14 +78,18 @@ export function readReaders(tx: CompanyTx, companyId: string, ids: readonly stri
     );
 }
 
-/** One event gives one person one line, however often the listener runs. */
+/**
+ * One event gives one person one line, however often the listener runs. Answers with the lines that are
+ * new, so that a mail goes out once too.
+ */
 export async function addNotices(
   tx: CompanyTx,
   rows: readonly (typeof notice.$inferInsert)[],
-): Promise<void> {
-  if (rows.length > 0)
-    await tx
-      .insert(notice)
-      .values([...rows])
-      .onConflictDoNothing();
+): Promise<readonly NoticeRow[]> {
+  if (rows.length === 0) return [];
+  return tx
+    .insert(notice)
+    .values([...rows])
+    .onConflictDoNothing()
+    .returning();
 }

@@ -19,10 +19,10 @@ export interface TaskScope {
 }
 
 const isThere = (companyId: string) => and(eq(task.tenantId, companyId), isNull(task.archivedAt));
-const isOpen = isNull(task.doneAt);
+export const isOpen = isNull(task.doneAt);
 
 /** One's own and those one gave; all of them only with the right. The same rule as `maySeeTask`. */
-function seenBy(actor: Actor): SQL | undefined {
+export function seenBy(actor: Actor): SQL | undefined {
   return and(
     isThere(actor.companyId),
     actor.rights.has('task.seeTeam')
@@ -31,7 +31,7 @@ function seenBy(actor: Actor): SQL | undefined {
   );
 }
 
-function inScope(actor: Actor, { view, subjectKind, subjectId, assigneeId }: TaskScope) {
+export function inScope(actor: Actor, { view, subjectKind, subjectId, assigneeId }: TaskScope) {
   const views = {
     mine: eq(task.assigneeId, actor.memberId),
     given: and(eq(task.giverId, actor.memberId), ne(task.assigneeId, actor.memberId)),
@@ -60,7 +60,7 @@ function inSection(section: TaskSection | undefined, today: string): SQL | undef
 }
 
 /** By day, then by time; one without a time stands at the end of its day. */
-const due = sql`(${task.dueOn} + coalesce(${task.dueTime}, '23:59:59')::time)`;
+export const due = sql`(${task.dueOn} + coalesce(${task.dueTime}, '23:59:59')::time)`;
 
 export async function listTasks(
   tx: CompanyTx,

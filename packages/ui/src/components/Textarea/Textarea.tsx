@@ -17,7 +17,7 @@ const COUNT_INK: Record<CountLevel, string> = {
   full: 'text-destructive',
 };
 
-/** A field of several lines, which grows with its words. With `maxLength` it counts them. */
+/** A field of several lines, which grows with its words. Near `maxLength` it counts them. */
 export function Textarea({
   value,
   onChange,
@@ -66,7 +66,7 @@ export function Textarea({
       />
       <div className="flex items-baseline justify-between gap-3">
         <FieldMessage id={`${id}-note`} error={error} helper={helper} />
-        {maxLength === undefined ? null : (
+        {maxLength === undefined || countLevel(length, maxLength) === 'ok' ? null : (
           <span
             className={cn(
               'ms-auto mt-1.5 text-xs tabular-nums transition-colors',

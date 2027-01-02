@@ -17,7 +17,7 @@ export function NextStep({ sentence, note, act, other }: NextStepProps) {
     );
   }
   return (
-    <div className="flex flex-wrap items-start justify-between gap-x-12 gap-y-4">
+    <div className="flex flex-wrap items-start justify-between gap-x-12 gap-y-4 md:flex-nowrap">
       <div className="flex max-w-160 min-w-0 flex-col gap-2">
         <Text variant="display" as="h2">
           {sentence}

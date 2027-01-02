@@ -7,28 +7,30 @@ import type { Pager } from '../Pagination/Pagination.types';
 /** `up` is A to Z, the smallest or the oldest first. */
 export type SortWay = 'up' | 'down';
 
-interface DataTableHead<Key extends string> {
-  readonly key: Key;
-  readonly head: TranslatedText;
-  /** The way a first press sorts it: a name `up`, a sum or a day `down`. Without it, it does not sort. */
-  readonly sorts?: SortWay;
-}
+export type DataTableHead<Key extends string> = { readonly head: TranslatedText } & (
+  | {
+      readonly key: Key;
+      /** The way a first press sorts it: a name `up`, a sum or a day `down`. Without it, it does not sort. */
+      readonly sorts: SortWay;
+    }
+  | { readonly key: string; readonly sorts?: undefined }
+);
 
 /** The record's name, which is the row's link. It stays as the other columns slide under it. */
-export interface DataTableName<Row, Key extends string = string> extends DataTableHead<Key> {
+export type DataTableName<Row, Key extends string = string> = DataTableHead<Key> & {
   readonly of: (row: Row) => string;
   readonly href: (row: Row) => string;
   /** A mark before the name: a face, a kind's tile. */
   readonly mark?: (row: Row) => ReactNode;
-}
+};
 
-export interface DataTableColumn<Row, Key extends string = string> extends DataTableHead<Key> {
+export type DataTableColumn<Row, Key extends string = string> = DataTableHead<Key> & {
   /** One line. What does not fit is cut, and a tip says the whole. */
   readonly cell: (row: Row) => ReactNode;
   /** A figure: it stands at the end, so its units line up from row to row. */
   readonly figure?: boolean;
   readonly width?: 'narrow' | 'middle' | 'wide';
-}
+};
 
 export interface DataTableSort<Key extends string = string> {
   readonly key: Key;

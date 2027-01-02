@@ -1,4 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import type { ReactNode } from 'react';
 
 export interface FilterOption {
   readonly value: string;
@@ -46,6 +47,8 @@ export interface FilterBarProps {
   readonly label: TranslatedText;
   readonly search?: FilterSearch;
   readonly filters: readonly Filter[];
+  /** A question with a field of its own, such as a range of days, and whether it is answered. */
+  readonly other?: { readonly isAsked: boolean; readonly field: ReactNode };
   /** Takes every filter off at once, the letters too. It is there only while one is on. */
   readonly onClear: () => void;
 }

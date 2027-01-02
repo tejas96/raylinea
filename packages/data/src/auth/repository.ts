@@ -27,6 +27,7 @@ export function createAuthRepository({ auth }: ApiClient) {
     changePassword: (body: Sent['changePassword']['body']) =>
       answerOf(auth.changePassword({ body }), 204),
     actAs: (memberId: string) => answerOf(auth.actAs({ body: { memberId } }), 200),
+    lookAs: (body: Sent['lookAs']['body']) => answerOf(auth.lookAs({ body }), 200),
     stopActing: () => answerOf(auth.stopActing(), 200),
   };
 }

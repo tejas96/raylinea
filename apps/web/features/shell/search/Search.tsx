@@ -1,8 +1,7 @@
 'use client';
 import { SearchPalette } from '@raylinea/ui';
 import { useState } from 'react';
-import { useGo } from '../../shared';
-import { addressOf } from '../menu/records';
+import { addressOf, useGo } from '../../shared';
 import { type SearchLocal, useFound } from './use-found';
 
 interface SearchProps extends SearchLocal {

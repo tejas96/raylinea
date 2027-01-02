@@ -16,3 +16,9 @@ export {
   taskSection,
   taskSectionDays,
 } from './rules';
+export {
+  createLineReader,
+  type LineMoment,
+  type LineWords,
+  type TypedTask,
+} from './typed-line';

@@ -16,6 +16,7 @@ export class TaskController {
   @RouteAccessMap(taskContract, {
     list: USES,
     counts: USES,
+    people: { page: 'tasks', right: 'task.seeTeam' },
     read: USES,
     create: USES,
     change: USES,
@@ -29,6 +30,7 @@ export class TaskController {
     return tsRestHandler(taskContract, {
       list: async ({ query }) => ({ status: 200, body: await this.tasks.list(actor, query) }),
       counts: async ({ query }) => ({ status: 200, body: await this.tasks.counts(actor, query) }),
+      people: async () => ({ status: 200, body: { items: await this.tasks.people(actor) } }),
       read: async ({ params }) => ({ status: 200, body: await this.tasks.read(actor, params.id) }),
       create: async ({ body, headers }) => ({
         status: 201,

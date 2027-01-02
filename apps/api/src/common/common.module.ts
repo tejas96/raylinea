@@ -15,6 +15,7 @@ import { EventActivityRegistration } from './events/event.activities';
 import { EventListeners } from './events/event-listeners';
 import { FactSources } from './facts/fact-sources';
 import { EnvelopeExceptionFilter } from './filters/envelope-exception.filter';
+import { HomeLines, HomeSteps, WaitingCounts } from './home/home-sources';
 import { MAILER } from './mail/mail.port';
 import { mailProvider } from './mail/mail.providers';
 import { NoticeRules } from './notices/notice-rules';
@@ -33,6 +34,9 @@ const registries = [
   Subjects,
   OpenWork,
   FactSources,
+  HomeSteps,
+  HomeLines,
+  WaitingCounts,
 ];
 
 /**

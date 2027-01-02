@@ -1,11 +1,17 @@
 'use client';
-import type { Me } from '@raylinea/contracts';
-import { useIsOnline, useIsOutdated, useKeepAccount, useStopActing } from '@raylinea/data/react';
+import type { Me, TranslatedText } from '@raylinea/contracts';
+import {
+  type Action,
+  useAccess,
+  useIsOnline,
+  useKeepAccount,
+  useKeepCompany,
+  useStopActing,
+} from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { Banner, Button, useFormat, useToast } from '@raylinea/ui';
-import { useContext, useState } from 'react';
-import { useLeave, useRefusal } from '../../shared';
-import { ReleaseContext } from '../providers/release-context';
+import { useLeave, useRefusal, useRoleName } from '../../shared';
+import { Newer } from './Newer';
 
 /** What stands over every page until it is settled. Most days there is none of it, and no room for it. */
 export function Banners({ me }: { me: Me }) {
@@ -14,34 +20,47 @@ export function Banners({ me }: { me: Me }) {
       <Acting me={me} />
       <Offline />
       <Newer />
-      <Deletion me={me} />
+      <CompanyDeletion me={me} />
+      <AccountDeletion me={me} />
     </div>
   );
 }
 
-function Acting({ me }: { me: Me }) {
-  const t = useT();
-  const stop = useStopActing();
+/** One press that settles a banner, and what is said when it is done or refused. */
+function useSettle(call: Action<undefined, unknown>, done?: TranslatedText): () => void {
   const say = useRefusal();
   const toast = useToast();
-  const { leave } = useLeave();
-  const stopNow = async (): Promise<void> => {
-    const answer = await stop.run(undefined);
+  const settle = async (): Promise<void> => {
+    const answer = await call.run(undefined);
     if (answer.kind === 'failed') toast.say({ tone: 'danger', title: say(answer.error) });
+    if (answer.kind === 'done' && done !== undefined) toast.say({ tone: 'success', title: done });
   };
+  return () => void settle();
+}
+
+/** Somebody works as a teammate, or only looks at the app as another person or a role sees it. */
+function Acting({ me }: { me: Me }) {
+  const t = useT();
+  const roleName = useRoleName();
+  const stop = useStopActing();
+  const stopNow = useSettle(stop);
+  const { leave } = useLeave();
+  const { looking, actingName, member } = me;
+  const name = member?.name ?? '';
+  const seen =
+    looking?.kind === 'role' && member !== null
+      ? t('shell.lookingRole', { role: roleName(member.role) })
+      : t('shell.lookingPerson', { name });
   return (
     <Banner
-      open={me.actingName !== null}
+      open={actingName !== null || looking !== null}
       tone="warning"
-      title={t('shell.actingTitle', { name: me.member?.name ?? '' })}
-      message={t('shell.actingWhat', { who: me.actingName ?? '' })}
+      title={looking === null ? t('shell.actingTitle', { name }) : seen}
+      message={
+        looking === null ? t('shell.actingWhat', { who: actingName ?? '' }) : t('shell.lookingWhat')
+      }
       act={
-        <Button
-          size="sm"
-          variant="secondary"
-          loading={stop.pending}
-          onClick={() => leave(() => void stopNow())}
-        >
+        <Button size="sm" variant="secondary" loading={stop.pending} onClick={() => leave(stopNow)}>
           {t('shell.stopActing')}
         </Button>
       }
@@ -62,52 +81,45 @@ function Offline() {
   );
 }
 
-/** A new release came. The page goes on as it is, and reloads when the person says so. */
-function Newer() {
+/** Everybody in the company knows that it ends, and who can change the company can stop it. */
+function CompanyDeletion({ me }: { me: Me }) {
   const t = useT();
-  const { leave } = useLeave();
-  const own = useContext(ReleaseContext);
-  const isOutdated = useIsOutdated({ own, address: '/version' });
-  const [isPutOff, setPutOff] = useState(false);
+  const format = useFormat();
+  const { can } = useAccess();
+  const keep = useKeepCompany();
+  const keepNow = useSettle(keep, t('shell.companyKept'));
+  const deletesAt = me.company?.deletesAt ?? null;
+  const day = deletesAt === null ? '' : format.date(deletesAt);
   return (
     <Banner
-      open={isOutdated && !isPutOff}
-      tone="info"
-      title={t('shell.newer')}
-      message={t('shell.newerWhat')}
+      open={deletesAt !== null}
+      tone="warning"
+      title={t('shell.companyDeletion', { company: me.company?.name ?? '', day })}
+      message={t('shell.companyDeletionWhat')}
       act={
-        <>
-          <Button size="sm" variant="ghost" onClick={() => setPutOff(true)}>
-            {t('shell.later')}
+        can('company.edit') ? (
+          <Button size="sm" variant="secondary" loading={keep.pending} onClick={keepNow}>
+            {t('shell.keepCompany')}
           </Button>
-          <Button size="sm" variant="secondary" onClick={() => leave(() => location.reload())}>
-            {t('shell.reload')}
-          </Button>
-        </>
+        ) : undefined
       }
     />
   );
 }
 
-function Deletion({ me }: { me: Me }) {
+function AccountDeletion({ me }: { me: Me }) {
   const t = useT();
   const format = useFormat();
   const keep = useKeepAccount();
-  const say = useRefusal();
-  const toast = useToast();
+  const keepNow = useSettle(keep, t('me.kept'));
   const { deletesAt } = me.person;
-  const keepNow = async (): Promise<void> => {
-    const answer = await keep.run(undefined);
-    if (answer.kind === 'failed') toast.say({ tone: 'danger', title: say(answer.error) });
-    if (answer.kind === 'done') toast.say({ tone: 'success', title: t('me.kept') });
-  };
   return (
     <Banner
       open={deletesAt !== null}
       tone="warning"
       title={t('shell.deletionTitle', { day: deletesAt === null ? '' : format.date(deletesAt) })}
       act={
-        <Button size="sm" variant="secondary" loading={keep.pending} onClick={() => void keepNow()}>
+        <Button size="sm" variant="secondary" loading={keep.pending} onClick={keepNow}>
           {t('shell.keepAccount')}
         </Button>
       }

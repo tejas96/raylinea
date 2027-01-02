@@ -16,6 +16,7 @@ export function DateRangePicker({
   helper,
   error,
   onChange,
+  inBar = false,
   ...choices
 }: DateRangePickerProps) {
   const t = useT();
@@ -25,14 +26,14 @@ export function DateRangePicker({
   const calendar = useRef<HTMLDivElement>(null);
   return (
     <div className="min-w-0">
-      <span id={`${id}-label`} className={FIELD_LABEL}>
+      <span id={`${id}-label`} className={inBar ? 'rl-spoken-only' : FIELD_LABEL}>
         {label}
       </span>
       <Popover open={open} onOpenChange={setOpen}>
         <DateTrigger
           id={id}
           shown={value === null ? null : format.dateRange(value.from, value.to)}
-          placeholder={t('date.selectRange')}
+          placeholder={inBar ? label : t('date.selectRange')}
           labelled
           noted={(error ?? helper) !== undefined}
           wrong={error !== undefined}
@@ -57,7 +58,7 @@ export function DateRangePicker({
   );
 }
 
-type ChoicesProps = Omit<DateRangePickerProps, 'label' | 'disabled' | 'helper' | 'error'>;
+type ChoicesProps = Omit<DateRangePickerProps, 'label' | 'inBar' | 'disabled' | 'helper' | 'error'>;
 
 /** The ranges by name, and the calendar for any other. */
 function Choices({ value, onChange, presets = [], min, max }: ChoicesProps) {

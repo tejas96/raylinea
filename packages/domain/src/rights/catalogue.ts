@@ -25,14 +25,9 @@ const SEES_PAY = ['employee.see', 'salary.see'] as const;
  * A new module adds its lines here, in the order the page shows them.
  */
 export const RIGHTS = {
-  'lead.seeAll': {
-    group: 'sell',
-    start: [...STAFF_BUT_FIELD, 'fieldTechnician', 'channelPartner'],
-  },
-  'lead.assign': {
-    group: 'sell',
-    start: [...STAFF_BUT_FIELD, 'fieldTechnician', 'channelPartner'],
-  },
+  // A partner from outside sees only the customers that they bring, and a technician only their own work.
+  'lead.seeAll': { group: 'sell', start: STAFF_BUT_FIELD },
+  'lead.assign': { group: 'sell', start: STAFF_BUT_FIELD },
   'lead.import': { group: 'sell', start: ['sales'] },
   'lead.export': { group: 'sell', start: ['sales', 'designer', 'projectManager'] },
   'lead.delete': { group: 'sell', start: [] },

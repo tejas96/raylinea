@@ -11,13 +11,13 @@
 
 ## The parts that exist
 
-- The frame round a page: `AppFrame`, and `AppFrameWait` until the person is known. The top of a page: `PageHead`. The parts of a settings page: `PartsPage`, its lines `SettingRow`, its foot `SaveBar`.
-- Before the app: `DoorFrame` with the house (`DoorScene`), `PasswordField`. In place of a whole page: `StatePage`. What to do next: `NextStep`, `FirstPage`. Notices: `NoticeBell`, `NoticeList`. Keys: `ShortcutList`. A link or a small act in a line of text: `TextLink`, `TextAct`. The way from lead to power on: `WayLine`, `WayMark`.
+- The frame round a page: `AppFrame`, and `AppFrameWait` until the person is known. The top of a page: `PageHead`. The parts of a settings page: `PartsPage` (its menu in groups, `wide` for a list), its lines `SettingRow`, its foot `SaveBar`. A form with what it makes beside it: `PageColumns`.
+- Before the app: `DoorFrame` with the house (`DoorScene`), `PasswordField`. In place of a whole page: `StatePage`. What to do next: `NextStep`, `FirstPage`. Steps that tick themselves: `StepsLine`. A walk over the real screen: `Tour`. Notices: `NoticeBell`, `NoticeList`. Keys: `ShortcutList`. A link or a small act in a line of text: `TextLink`, `TextAct`. The way from lead to power on: `WayLine`, `WayMark`.
 - Search over everything: `SearchPalette`. Round the app, inside a `Suspense`: `LanguageProvider`, or `useT` and `useFormat` throw.
-- A list of records: `DataTable`. The same list by stage: `Board`. One row with a mark: `ListRow`. A face: `Avatar`.
+- A list of records: `DataTable`. The same list by stage: `Board`. One row with a mark: `ListRow`. Work to tick off, each with its one act: `WorkList`. People with one fact each: `PeopleList`. Old beside new: `CompareTable`. Ticks in rows and columns: `TickTable`. A face: `Avatar`.
 - To choose: a few, all in view: `RadioGroup` for one, `CheckboxGroup` for many. One of a short list: `Select`. Found by typing, in a long list or at the server: `Combobox`, `MultiCombobox`.
-- When: `DatePicker`, `DateRangePicker`, `TimeField`. Files: `Dropzone`. A name under a paper: `SignaturePad`; a paper prints it with `strokePath`.
-- What a list is asked, over it: `FilterBar`. Its foot, with the pages: `Pagination`, which `DataTable` has.
+- When: `DatePicker`, `DateRangePicker`, `TimeField`. A colour: `ColourChoice` for one of ours, `ColourField` for any. Files: `Dropzone`. The head of a company's papers: `Letterhead`. A name under a paper: `SignaturePad`; a paper prints it with `strokePath`.
+- What a list is asked, over it: `FilterBar`, with `other` for a field of its own (`DateRangePicker` with `inBar`). Its foot, with the pages: `Pagination`, which `DataTable` has.
 - What was just done: `useToast` (one `ToastHost` round the app). What stands until it is settled: `Banner`. How far a thing has come: `Progress`. A part that comes into the page and leaves it: `Unfold`.
 - The parts of one thing, one in view: `Tabs`; two looks of one list: `SegmentedControl`. Rows that open in place: `Accordion`. A way walked in order: `Stepper`.
 - What happened, newest first: `Timeline`. Photos: `PhotoGallery`, and `PhotoRow` for a few in a line; both open the same full window.

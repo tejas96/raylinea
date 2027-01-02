@@ -38,6 +38,11 @@ export const MUTABLE_NOTICE_KINDS = ALL_NOTICE_KINDS.filter(
   (kind): kind is MutableNoticeKind => LINES[kind].mutable,
 );
 
+/** Where a notice reaches a person. The bell keeps a copy of each, also of one it does not count. */
+export const NOTICE_CHANNELS = ['bell', 'browser', 'mail'] as const;
+export type NoticeChannel = (typeof NOTICE_CHANNELS)[number];
+
+/** Whether the bell counts it. One that is switched off is kept there as read. */
 export function isNoticeWanted(kind: NoticeKind, muted: readonly string[]): boolean {
   return !LINES[kind].mutable || !muted.includes(kind);
 }

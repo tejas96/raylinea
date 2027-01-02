@@ -1,9 +1,9 @@
 'use client';
 import { type NamedDevice, useDevices, useSignOutDevice } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
-import { Button, ConfirmDialog, PageHead, ReadFrame, SettingRow, useToast } from '@raylinea/ui';
+import { Button, ConfirmDialog, PageHead, ReadFrame, useToast } from '@raylinea/ui';
 import { useState } from 'react';
-import { useDeviceName, useLeave, useRefusal, useSignOut, useWhen } from '../../shared';
+import { DeviceRow, useDeviceName, useLeave, useRefusal, useSignOut } from '../../shared';
 
 /** Everywhere a person is signed in, and the way to end it. */
 export function DevicesPart() {
@@ -22,7 +22,7 @@ export function DevicesPart() {
           all === null ? null : (
             <>
               {all.map((device) => (
-                <DeviceRow key={device.id} device={device} />
+                <OwnDevice key={device.id} device={device} />
               ))}
               {all.length > 1 ? <Everywhere /> : null}
             </>
@@ -33,41 +33,20 @@ export function DevicesPart() {
   );
 }
 
-function DeviceRow({ device }: { device: NamedDevice }) {
-  const t = useT();
+function OwnDevice({ device }: { device: NamedDevice }) {
   const say = useRefusal();
   const toast = useToast();
-  const whenOf = useWhen();
+  const t = useT();
   const nameOf = useDeviceName();
   const end = useSignOutDevice();
-  const name = nameOf(device);
   const out = async (): Promise<void> => {
     const answer = await end.run(device.id);
     if (answer.kind === 'done') {
-      toast.say({ tone: 'success', title: t('me.deviceIsOut', { device: name }) });
+      toast.say({ tone: 'success', title: t('me.deviceIsOut', { device: nameOf(device) }) });
     }
     if (answer.kind === 'failed') toast.say({ tone: 'danger', title: say(answer.error) });
   };
-  const seen = device.isThis
-    ? t('me.deviceThis')
-    : t('me.deviceSeen', { when: whenOf(device.lastSeenAt) });
-  return (
-    <SettingRow
-      name={name}
-      about={device.address === null ? seen : t('me.deviceFrom', { seen, address: device.address })}
-    >
-      {device.isThis ? null : (
-        <Button
-          size="sm"
-          variant="secondary"
-          loading={end.pendingFor(device.id)}
-          onClick={() => void out()}
-        >
-          {t('me.deviceOut')}
-        </Button>
-      )}
-    </SettingRow>
-  );
+  return <DeviceRow device={device} isOut={end.pendingFor(device.id)} onOut={() => void out()} />;
 }
 
 function Everywhere() {

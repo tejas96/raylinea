@@ -18,6 +18,8 @@ export interface CompanyReadOptions<T> {
   readonly isEmpty?: (value: T) => boolean;
   /** Milliseconds until it is read again by itself, from the last value; `false` stops it. */
   readonly every?: (value: T | undefined) => number | false;
+  /** Goes on with `every` while the person looks at another window. */
+  readonly isUnseen?: boolean;
 }
 
 /**
@@ -27,7 +29,7 @@ export interface CompanyReadOptions<T> {
 export function useCompanyRead<T>(
   name: readonly unknown[],
   read: (signal: AbortSignal) => Promise<T>,
-  { enabled = true, isEmpty, every }: CompanyReadOptions<T> = {},
+  { enabled = true, isEmpty, every, isUnseen = false }: CompanyReadOptions<T> = {},
 ): Read<T> {
   const seat = useSeat();
   const { companyId, memberId } = seat ?? NOBODY;
@@ -36,6 +38,7 @@ export function useCompanyRead<T>(
     queryFn: ({ signal }) => read(signal),
     enabled: enabled && seat !== null,
     refetchInterval: every === undefined ? false : ({ state }) => every(state.data as T),
+    refetchIntervalInBackground: isUnseen,
   });
   return readOf(query, isEmpty);
 }
