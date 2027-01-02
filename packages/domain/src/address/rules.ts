@@ -68,3 +68,21 @@ export function addressLines(pack: AddressPack, address: Address): readonly stri
   };
   return pack.printed.map((line) => printedLine(line, readPart)).filter((line) => line !== '');
 }
+
+/** The post code and the town, as a map is asked for them: "94607 Oakland". The house is left out. */
+export function placeTextOf(address: Address): string | null {
+  const text = [address.postCode?.trim() ?? '', placeOf(address) ?? ''];
+  return text.filter((part) => part !== '').join(' ') || null;
+}
+
+/** The lines of an address without a form, the one that names the town last. */
+const FREE_LINES = ['line4', 'line3', 'line2'] as const;
+
+/** Where a house is, as people say it: the quarter and the town. */
+export function placeOf(address: Address): string | null {
+  const given = (name: string) => address[name]?.trim() ?? '';
+  const town = given('city') || (FREE_LINES.map(given).find((line) => line !== '') ?? '');
+  const quarter = given('area');
+  const named = quarter.toLowerCase() === town.toLowerCase() ? [town] : [quarter, town];
+  return named.filter((name) => name !== '').join(', ') || null;
+}

@@ -1,13 +1,13 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
 import { useMe } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { PageHead, PartsList, PartsPage, useWindowStep } from '@raylinea/ui';
 import dynamic from 'next/dynamic';
 import { type ComponentType, Suspense } from 'react';
 import { nextTurn, PageMessage, useGo } from '../shared';
 import { Page } from '../shell';
 import { type MePart, partsIn } from './parts';
+import { useT } from './words';
 
 interface Props {
   readonly me: Me;

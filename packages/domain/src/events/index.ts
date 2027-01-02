@@ -10,6 +10,8 @@ export {
   isEventType,
   LOG_FILE_LINES_MAX,
   PROOF_EVENT_TYPES,
+  TIMELINE_PARTS_SHOWN,
+  timelineTypesOf,
 } from './catalogue';
 export {
   changesBetween,

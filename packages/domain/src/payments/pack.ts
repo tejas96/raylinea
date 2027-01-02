@@ -40,10 +40,20 @@ export interface CashRule {
   readonly toldAbove: MinorUnits | null;
 }
 
+/** How a customer pays for the whole system. */
+export interface Financing {
+  readonly id: string;
+  readonly name: PackLabel;
+  /** Whether somebody else gives the money, so that the offer names them. */
+  readonly hasLender: boolean;
+}
+
 /** `pack.payments`: how money moves in this market. */
 export interface PaymentsPack {
   /** The usual ones first. */
   readonly ways: readonly PayWay[];
+  /** The usual one first. */
+  readonly financing: readonly Financing[];
   readonly payCode: PayCode | null;
   readonly accountFields: readonly AccountField[];
   readonly cash: CashRule;
@@ -53,6 +63,7 @@ export interface PaymentsPack {
 
 export const NO_PAYMENTS: PaymentsPack = {
   ways: [],
+  financing: [],
   payCode: null,
   accountFields: [],
   cash: { most: null, since: null, toldAbove: null },

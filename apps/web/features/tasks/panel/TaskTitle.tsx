@@ -1,9 +1,9 @@
 'use client';
 import { TASK_TITLE_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Text, TitleField } from '@raylinea/ui';
 import type { ReactNode } from 'react';
 import { useDue, useMoment } from '../../shared';
+import { useT } from '../words';
 import type { OpenTask } from './use-open-task';
 
 interface TaskTitleProps {

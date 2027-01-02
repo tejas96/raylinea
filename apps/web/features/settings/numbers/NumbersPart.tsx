@@ -1,10 +1,10 @@
 'use client';
 import { useNumberSeries } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button, PageHead, ReadFrame, SettingRow } from '@raylinea/ui';
 import { useState } from 'react';
 import { NumberPanel } from './NumberPanel';
 import { useNumberWords } from './use-number-words';
+import { useT } from './words';
 
 /** How each kind of paper is numbered. */
 export function NumbersPart() {

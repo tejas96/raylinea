@@ -1,9 +1,9 @@
 'use client';
 import type { Task } from '@raylinea/contracts';
 import { useKnownMe } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import type { MenuItem, WorkLine } from '@raylinea/ui';
 import { useDue, useFaces, useMoment } from '../../shared';
+import { useT } from '../words';
 import { type TaskInHand, useTaskDo } from './use-task-do';
 import { useTaskMoves } from './use-task-moves';
 

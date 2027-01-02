@@ -2,9 +2,11 @@ import type { AddressPack } from '../address/pack';
 import type { ChannelsPack } from '../channels/pack';
 import type { CompanyPack } from '../company/pack';
 import type { CountriesPack } from '../countries/pack';
+import type { EnergyPack } from '../energy/pack';
 import type { FormatPack } from '../format/pack';
 import type { IdentityPack } from '../identity/pack';
 import type { PaymentsPack } from '../payments/pack';
+import type { PrivacyPack } from '../privacy/pack';
 import type { TaxPack } from '../tax/pack';
 import type { TermsPack } from '../terms/pack';
 import type { MarketCode } from './code';
@@ -38,6 +40,10 @@ export interface MarketPack {
   readonly terms: TermsPack;
   /** `pack.channels`: how and when people may be reached, and where leads come from. */
   readonly channels: ChannelsPack;
+  /** `pack.energy`: the connection to the grid, its companies, and how use is known. */
+  readonly energy: EnergyPack;
+  /** `pack.privacy`: what the company owes the people whose data it keeps. */
+  readonly privacy: PrivacyPack;
   /** `pack.payments`: ways to pay, the pay code and the form for a bank account. */
   readonly payments: PaymentsPack;
   /** `pack.company`: how long records are kept, days to step back, the shape of an invoice number. */

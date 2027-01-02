@@ -1,7 +1,6 @@
 'use client';
 import type { Member } from '@raylinea/contracts';
 import { type TeamListState, useAccess, useTeam } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Avatar, Button, FirstPage, PageHead, useFormat } from '@raylinea/ui';
 import {
   RecordList,
@@ -12,6 +11,7 @@ import {
   useRolesNamed,
 } from '../../shared';
 import { Invitations } from './Invitations';
+import { useT } from './words';
 
 const FACE = 28;
 

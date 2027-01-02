@@ -1,4 +1,4 @@
-import type { Right } from '../rights';
+import type { Page, Right } from '../rights';
 
 interface NoticeLine {
   /** Whether a person can switch it off. One about the whole company's end cannot be. */
@@ -7,6 +7,8 @@ interface NoticeLine {
   readonly isGeneral?: true;
   /** One of these rights brings it; without the list it can reach everybody. */
   readonly reaches?: readonly Right[];
+  /** It comes only to somebody who sees this page: to look at it needs no right. */
+  readonly onPage?: Page;
   /** Only the owner gets it. */
   readonly isForOwner?: true;
   /** The page of the app that it opens, where the page of its record does not say what it is about. */
@@ -15,9 +17,11 @@ interface NoticeLine {
 
 export type NoticePage =
   | 'help/write'
+  | 'leads?people=mine'
   | 'me/sign-in'
   | 'settings/data'
   | 'settings/paid'
+  | 'settings/privacy'
   | 'tasks?view=team';
 
 /**
@@ -40,6 +44,30 @@ export const NOTICE_KINDS = {
     isGeneral: true,
     reaches: ['task.seeTeam'],
     opens: 'tasks?view=team',
+  },
+  'lead.given': { mutable: true, onPage: 'leads' },
+  'lead.givenMany': { mutable: true, onPage: 'leads', opens: 'leads?people=mine' },
+  'lead.designGiven': { mutable: true, onPage: 'leads' },
+  'lead.askedAgain': { mutable: true, onPage: 'leads' },
+  'lead.followUpDue': { mutable: true, onPage: 'leads' },
+  'lead.visitDue': { mutable: true, onPage: 'leads' },
+  'lead.unanswered': {
+    mutable: true,
+    isGeneral: true,
+    reaches: ['lead.assign'],
+  },
+  'lead.clearingSoon': {
+    mutable: true,
+    isGeneral: true,
+    reaches: ['lead.delete'],
+    opens: 'settings/privacy',
+  },
+  'note.mentioned': { mutable: true },
+  'customer.paperReceived': { mutable: true, onPage: 'leads' },
+  'customer.dataDue': {
+    mutable: false,
+    isGeneral: true,
+    reaches: ['lead.delete'],
   },
   'team.workHandedOver': { mutable: true, reaches: ['task.use'] },
   'team.joined': { mutable: true, reaches: ['team.manage'] },
@@ -88,10 +116,15 @@ export function noticePageOf(kind: string): NoticePage | null {
 /** Whether a notice of this kind can come to somebody with these rights, so that its switch means something. */
 export function canReach(
   kind: NoticeKind,
-  person: { readonly isOwner: boolean; readonly rights: readonly string[] },
+  person: {
+    readonly isOwner: boolean;
+    readonly rights: readonly string[];
+    readonly hiddenPages: readonly string[];
+  },
 ): boolean {
-  const { reaches, isForOwner } = LINES[kind];
+  const { reaches, isForOwner, onPage } = LINES[kind];
   if (isForOwner) return person.isOwner;
+  if (onPage !== undefined && person.hiddenPages.includes(onPage)) return false;
   return reaches === undefined || reaches.some((right) => person.rights.includes(right));
 }
 

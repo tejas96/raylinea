@@ -8,7 +8,6 @@ import {
   useMarketRules,
   useRegistrations,
 } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { PageHead, ReadFrame, Text } from '@raylinea/ui';
 import { RecordHistory } from '../../shared';
 import { Beside } from '../beside';
@@ -20,6 +19,7 @@ import { CompanyTax } from './CompanyTax';
 import { CompanyWays } from './CompanyWays';
 import { Registrations } from './Registrations';
 import { useCompanyForm } from './use-company-form';
+import { useT } from './words';
 
 /** What stands on every paper of the company. */
 export function CompanyPart() {

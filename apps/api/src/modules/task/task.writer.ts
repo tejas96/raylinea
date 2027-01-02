@@ -50,6 +50,7 @@ export class TaskWriter {
       const subject = subjectOf(row);
       return {
         id: row.id,
+        kind: row.kind,
         title: row.title,
         note: row.note,
         assignee: face(row.assigneeId) ?? { id: row.assigneeId, name: '', photoFileId: null },

@@ -2,7 +2,6 @@
 import type { MarketChoice, Me } from '@raylinea/contracts';
 import { useCountries, useCreateCompany } from '@raylinea/data/react';
 import { COMPANY_NAME_MAX } from '@raylinea/domain';
-import { useReader, useRich } from '@raylinea/i18n/react';
 import { Button, Input, TextAct } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -11,6 +10,7 @@ import { ClosedPlaces } from '../ClosedPlaces';
 import { ForPerson } from '../DoorGate';
 import { DoorPage } from '../DoorPage';
 import { usePanel } from '../panel-context';
+import { useReader, useRich } from '../words';
 import { CountrySets } from './CountrySets';
 
 export function NewCompany() {

@@ -1,5 +1,6 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import { dayAt, type EventFacts, taskRemindAt } from '@raylinea/domain';
+import type { Actor } from '../../common/auth/actor';
 import { type EventActor, systemActor } from '../../common/auth/actor';
 import { ClockJobs } from '../../common/clock/clock-jobs';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
@@ -10,12 +11,15 @@ import { recordEvent } from '../../common/events/event.repository';
 import { EventListeners } from '../../common/events/event-listeners';
 import { FactSources } from '../../common/facts/fact-sources';
 import { NoticeRules } from '../../common/notices/notice-rules';
+import { PersonalData } from '../../common/personal-data/personal-data';
 import { SearchSources } from '../../common/search/search-sources';
 import { Subjects } from '../../common/subjects/subjects';
 import { OpenWork } from '../../common/work/open-work';
 import { readProfile } from '../auth/auth.public';
 import { TaskAdminRepository } from './task.admin.repository';
 import { taskFacts } from './task.facts';
+import { TaskKinds } from './task.kinds';
+import { clearTasksOf, countTasksOf, tasksOf } from './task.of-customer.repository';
 import {
   changeTask,
   countOpenOf,
@@ -23,6 +27,7 @@ import {
   lockOpenOf,
   lockWithDay,
   readTasks,
+  type TaskRow,
   takeDue,
 } from './task.repository';
 
@@ -44,6 +49,8 @@ export class TaskLinks implements OnModuleInit {
     @Inject(Subjects) private readonly subjects: Subjects,
     @Inject(OpenWork) private readonly openWork: OpenWork,
     @Inject(FactSources) private readonly facts: FactSources,
+    @Inject(TaskKinds) private readonly kinds: TaskKinds,
+    @Inject(PersonalData) private readonly data: PersonalData,
   ) {}
 
   onModuleInit(): void {
@@ -51,11 +58,17 @@ export class TaskLinks implements OnModuleInit {
     this.subjects.register({
       name: 'task',
       read: async (tx, actor, ids) =>
-        (await readTasks(tx, actor, ids)).map((row) => ({
-          ...row,
-          label: row.title,
-          memberId: row.assigneeId,
-        })),
+        namedAll(tx, actor, this.subjects, await readTasks(tx, actor, ids)),
+    });
+    this.data.register({
+      name: 'task',
+      kept: async (tx, companyId, customerId) => [
+        { what: 'tasks', count: await countTasksOf(tx, companyId, customerId), stays: false },
+      ],
+      take: async (tx, companyId, customerId) => ({
+        tasks: await tasksOf(tx, companyId, customerId),
+      }),
+      clear: clearTasksOf,
     });
     this.facts.register({ name: 'task', read: taskFacts });
     this.search.register({
@@ -163,6 +176,7 @@ export class TaskLinks implements OnModuleInit {
   private remind(companyId: string, now: Date): Promise<void> {
     return this.db.write(companyId, async (tx) => {
       for (const row of await takeDue(tx, companyId, now)) {
+        if (await this.kinds.tell(tx, systemActor(companyId), row, 'task.due')) continue;
         await recordEvent(tx, systemActor(companyId), {
           type: 'task.due',
           subject: { id: row.id, label: row.title },
@@ -215,4 +229,16 @@ export class TaskLinks implements OnModuleInit {
       }
     });
   }
+}
+
+/** The next word with a customer has no words of its own: it goes by the customer's name. */
+async function namedAll(tx: CompanyTx, actor: Actor, subjects: Subjects, rows: readonly TaskRow[]) {
+  const leadOf = ({ title, leadId }: TaskRow) =>
+    title === '' && leadId !== null ? [{ kind: 'lead', id: leadId } as const] : [];
+  const label = await subjects.labels(tx, actor, rows.flatMap(leadOf));
+  return rows.map((row) => ({
+    ...row,
+    label: leadOf(row).map(label)[0] ?? row.title,
+    memberId: row.assigneeId,
+  }));
 }

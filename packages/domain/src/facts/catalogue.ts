@@ -1,5 +1,6 @@
 import type { FactKind } from '../conditions/condition';
 import { COMPANY_FACTS } from './company-facts';
+import { LEAD_FACTS } from './lead-facts';
 import type { FactLine } from './line';
 import { MEMBER_FACTS, PERSON_FACTS } from './people-facts';
 import { TASK_FACTS } from './task-facts';
@@ -13,6 +14,7 @@ export const FACT_CATALOGUE = {
   ...PERSON_FACTS,
   ...MEMBER_FACTS,
   ...TASK_FACTS,
+  ...LEAD_FACTS,
 } as const satisfies Readonly<Record<string, FactLine>>;
 
 export type FactName = keyof typeof FACT_CATALOGUE;

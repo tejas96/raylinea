@@ -1,9 +1,9 @@
 'use client';
 import type { SecretLink, TranslatedText } from '@raylinea/contracts';
 import { useKnownMe } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button, ShellGlyph, type ShellGlyphName, Text } from '@raylinea/ui';
 import { useChat, useCopy, useMoment } from '../../shared';
+import { useT } from './words';
 
 interface SendLinkProps {
   readonly use: 'invite' | 'reset';

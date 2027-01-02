@@ -1,7 +1,9 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
 import { type Right, ROLE_PRESETS } from '@raylinea/domain';
-import { useReader } from '@raylinea/i18n/react';
+import { areaWords } from '@raylinea/i18n/react';
+
+const { useReader } = areaWords('roles');
 
 /** What a ready role is for, in one sentence. */
 export function useRoleAbout(): (preset: string) => TranslatedText | undefined {

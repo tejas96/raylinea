@@ -1,11 +1,11 @@
 'use client';
 import type { CompanyRegistration } from '@raylinea/contracts';
 import { type MarketRules, useRegistrations } from '@raylinea/data/react';
-import { useReader } from '@raylinea/i18n/react';
 import { Button, SettingRow, Text } from '@raylinea/ui';
 import { useState } from 'react';
 import { useMoment, useRegions } from '../../shared';
 import { RegistrationPanel } from './RegistrationPanel';
+import { useReader } from './words';
 
 /** Licences and entries: each with its state and its last day. One that is over leaves the papers by itself. */
 export function Registrations({ rules }: { rules: MarketRules }) {

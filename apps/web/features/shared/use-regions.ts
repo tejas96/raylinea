@@ -1,7 +1,9 @@
 'use client';
 import { type MarketRules, readAs, useMarketRules } from '@raylinea/data/react';
-import { useReader } from '@raylinea/i18n/react';
+import { areaWords } from '@raylinea/i18n/react';
 import { useMemo } from 'react';
+
+const { useReader } = areaWords('market');
 
 interface RegionChoice {
   readonly value: string;

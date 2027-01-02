@@ -2,10 +2,10 @@
 import type { Home } from '@raylinea/contracts';
 import { useAccess } from '@raylinea/data/react';
 import { HOME_GROUPS } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { NextStep, RestLine, TextAct, TextLink, WorkList } from '@raylinea/ui';
 import { useGo, useOverPage } from '../shared';
 import { useDayLines } from './use-day-lines';
+import { useT } from './words';
 
 interface DayProps {
   readonly home: Home;

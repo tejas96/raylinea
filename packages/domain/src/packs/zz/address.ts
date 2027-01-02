@@ -21,4 +21,5 @@ export const ZZ_ADDRESS: AddressPack = {
   printed: ['{line1}', '{line2}', '{line3}', '{line4}'],
   regions: [],
   hasRegionWords: false,
+  languageByRegion: {},
 };

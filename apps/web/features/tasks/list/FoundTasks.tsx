@@ -1,7 +1,7 @@
 'use client';
 import { useTasks } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { EmptyState, ReadFrame, WorkList } from '@raylinea/ui';
+import { useT } from '../words';
 import type { TaskListScope } from './TaskSections';
 import { useTaskAsks } from './use-task-asks';
 import { useTaskRow } from './use-task-row';

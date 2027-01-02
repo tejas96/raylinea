@@ -5,9 +5,11 @@ import { packVersion } from '../../market/version';
 import { IN_ADDRESS } from './address';
 import { IN_CHANNELS } from './channels';
 import { IN_COMPANY } from './company';
+import { IN_ENERGY } from './energy';
 import { IN_FORMATS } from './formats';
 import { IN_IDENTITY } from './identity';
 import { IN_PAYMENTS } from './payments';
+import { IN_PRIVACY } from './privacy';
 import { IN_SOURCES } from './sources';
 import { IN_TAX } from './tax';
 import { IN_TERMS } from './terms';
@@ -21,6 +23,8 @@ export const IN_PACK: MarketPack = {
   identity: IN_IDENTITY,
   terms: IN_TERMS,
   channels: IN_CHANNELS,
+  energy: IN_ENERGY,
+  privacy: IN_PRIVACY,
   payments: IN_PAYMENTS,
   company: IN_COMPANY,
   countries: NO_COUNTRIES,

@@ -3,6 +3,7 @@ export { type AccountCheck, type AccountProblem, checkAccount, shownAccount } fr
 export {
   type AccountField,
   type CashRule,
+  type Financing,
   PAY_CODES,
   type PayCode,
   type PaymentsPack,

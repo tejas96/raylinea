@@ -2,10 +2,10 @@
 import type { Role } from '@raylinea/contracts';
 import { useRoleActs } from '@raylinea/data/react';
 import { ROLE_NAME_MAX, ROLE_NOTE_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Input, Select, Textarea } from '@raylinea/ui';
 import { useState } from 'react';
 import { FormPanel, isCode, useCheck, useGo, useRoleAbout, useRoleName } from '../../shared';
+import { useT } from './words';
 
 interface NewRoleProps {
   readonly open: boolean;

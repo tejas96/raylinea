@@ -1,10 +1,14 @@
 import type { Zoned } from '../format/datetime';
-import { dayAfter, instantOf } from '../format/instant';
+import { dayAfter, instantOf, minutesOf } from '../format/instant';
 import type { Right } from '../rights';
 
 export const TASK_TITLE_MAX = 150;
 export const TASK_NOTE_MAX = 4_000;
 export const TASK_COMMENT_MAX = 2_000;
+
+/** `followUp`: the next word with a customer. `visit`: a day at their house. Both belong to a lead. */
+export const TASK_KINDS = ['todo', 'followUp', 'visit'] as const;
+export type TaskKind = (typeof TASK_KINDS)[number];
 
 /** Where a to-do stands on the list, in the order the list shows. */
 export const TASK_SECTIONS = [
@@ -32,12 +36,6 @@ export interface TaskDue {
 /** What comes up: the days up to a week from today. */
 const SOON_DAYS = 7;
 const MORNING = '09:00';
-const HOUR_MINUTES = 60;
-
-function minutesOf(time: string): number {
-  const [hours = 0, minutes = 0] = time.split(':').map(Number);
-  return hours * HOUR_MINUTES + minutes;
-}
 
 /** The instant a to-do is due: its time, or the morning of its day. `null` without a day. */
 export function taskDueAt({ dueOn, dueTime }: TaskDue, zoned: Zoned): number | null {

@@ -1,7 +1,6 @@
 'use client';
 import type { Role } from '@raylinea/contracts';
 import { roleChangeOf, roleFormOf, useLookAs, useRoleActs } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button, type MenuItem, PageHead, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { PageMessage, useGo, useLeave, useRoleName, useSayFailure } from '../../shared';
@@ -9,6 +8,7 @@ import { useOpened } from '../opened';
 import { DeleteRole } from './DeleteRole';
 import { NewRole } from './NewRole';
 import { RoleRights } from './RoleRights';
+import { useT } from './words';
 
 interface RolePageProps {
   readonly id: string;

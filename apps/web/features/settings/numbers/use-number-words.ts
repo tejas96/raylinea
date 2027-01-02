@@ -2,7 +2,7 @@
 import type { NumberSeries, TranslatedText } from '@raylinea/contracts';
 import type { NumberCheck } from '@raylinea/data/react';
 import { ALL_NUMBER_KINDS } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
+import { useT } from './words';
 
 /** The name of a kind of paper, and what is wrong with its numbers. */
 export function useNumberWords() {

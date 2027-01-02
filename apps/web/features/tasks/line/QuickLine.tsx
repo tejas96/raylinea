@@ -2,10 +2,10 @@
 import type { NewTask, Task } from '@raylinea/contracts';
 import { useTaskActs } from '@raylinea/data/react';
 import { TASK_SECTIONS, TASK_TITLE_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { AnimatePresence, Button, Chip, Input, Unfold, useToast } from '@raylinea/ui';
 import { type FormEvent, useState } from 'react';
 import { Failure, useHold, useKept } from '../../shared';
+import { useT } from '../words';
 import { LineDay } from './LineDay';
 import { LinePerson } from './LinePerson';
 import { useLineNote } from './use-line-note';

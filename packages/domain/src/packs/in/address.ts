@@ -94,4 +94,17 @@ export const IN_ADDRESS: AddressPack = {
     { code: 'AP', name: 'Andhra Pradesh', officeCode: '37', timeZone: null },
     { code: 'LA', name: 'Ladakh', officeCode: '38', timeZone: null },
   ],
+  languageByRegion: {
+    MH: 'mr',
+    UP: 'hi',
+    BR: 'hi',
+    MP: 'hi',
+    RJ: 'hi',
+    HR: 'hi',
+    DL: 'hi',
+    UK: 'hi',
+    HP: 'hi',
+    JH: 'hi',
+    CG: 'hi',
+  },
 };

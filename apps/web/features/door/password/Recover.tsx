@@ -1,7 +1,6 @@
 'use client';
 import { readRecoveryCode, useRecover } from '@raylinea/data/react';
 import { PASSWORD_MAX, PASSWORD_MIN, RECOVERY_CODE_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Button, Input, PasswordField, TextAct } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -9,6 +8,7 @@ import { AppLink, Failure, isCode, useCheck } from '../../shared';
 import { DoorPage } from '../DoorPage';
 import { LoginField } from '../login/LoginField';
 import { useLogin } from '../login/use-login';
+import { useT } from '../words';
 
 /** The way in for an owner who kept the code: a new password, and nobody else is asked. */
 export function Recover({ onOther }: { onOther: () => void }) {

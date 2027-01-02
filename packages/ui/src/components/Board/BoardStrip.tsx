@@ -17,8 +17,8 @@ interface BoardStripProps<Stage extends string> {
 }
 
 /**
- * Every column with its count, over a board too wide for its window: those in view are lit, a press
- * slides the board to one, and a card can be let go on it.
+ * Every column with its count, over the board of a phone, which shows one at a time: the one in view
+ * is lit, and a press slides the board to another.
  */
 export function BoardStrip<Stage extends string>({
   label,
@@ -32,7 +32,7 @@ export function BoardStrip<Stage extends string>({
   return (
     <nav
       aria-label={label}
-      className="-mx-1 mb-2 flex gap-1 p-1 max-md:overflow-x-auto max-md:[scrollbar-width:none] md:flex-wrap"
+      className="-mx-1 mb-2 flex gap-1 overflow-x-auto p-1 [scrollbar-width:none] md:hidden"
     >
       {columns.map(({ key, label: name, count, tone }) => (
         <Press

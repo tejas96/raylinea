@@ -1,7 +1,7 @@
 'use client';
 import type { SignInHelp } from '@raylinea/contracts';
-import { useRich, useT } from '@raylinea/i18n/react';
 import { Text, TextLink } from '@raylinea/ui';
+import { useRich, useT } from '../words';
 
 /**
  * Nobody in the company opens the login of its owner. Where no mail goes out, only who runs this

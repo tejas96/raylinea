@@ -1,3 +1,5 @@
+import type { TimelinePart } from '../leads';
+
 /** What an event did, for the log's filter. */
 export const EVENT_ACTIONS = [
   'create',
@@ -25,6 +27,9 @@ export const SUBJECT_KINDS = [
   'customer',
   'site',
   'lead',
+  'talk',
+  'note',
+  'paper',
   'quote',
   'proposal',
   'project',
@@ -38,4 +43,6 @@ export interface EventLine {
   readonly starts?: true;
   /** It proves something about money or a paper, so the law says how long its lines stay. */
   readonly isProof?: true;
+  /** It stands on the timeline of the customer it is about, in this part. */
+  readonly shows?: TimelinePart;
 }

@@ -1,7 +1,7 @@
 'use client';
 import { useTaskDays } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import type { MenuItem } from '@raylinea/ui';
+import { useT } from '../words';
 import type { TaskInHand, useTaskDo } from './use-task-do';
 
 interface TaskMovesInput {

@@ -2,7 +2,6 @@
 import type { SignInHelp } from '@raylinea/contracts';
 import { useForgot, useSignInHelp } from '@raylinea/data/react';
 import { RESET_LINK_LIFE_MS } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Button, TextAct } from '@raylinea/ui';
 import { useState } from 'react';
 import { AppLink, Failure, isCode, useCheck } from '../../shared';
@@ -10,6 +9,7 @@ import { DoorPage } from '../DoorPage';
 import { DoorRead } from '../DoorRead';
 import { LoginField } from '../login/LoginField';
 import { useLogin } from '../login/use-login';
+import { useT } from '../words';
 import { OwnerHelp } from './OwnerHelp';
 import { Recover } from './Recover';
 

@@ -10,6 +10,11 @@ export const DE_PAYMENTS: PaymentsPack = {
     { id: 'loan', name: { en: 'Loan' }, notes: ['bank', 'reference'], least: null },
     { id: 'cash', name: { en: 'Cash' }, notes: [], least: null },
   ],
+  financing: [
+    { id: 'own', name: { en: 'Own money' }, hasLender: false },
+    { id: 'loan', name: { en: 'Loan' }, hasLender: true },
+    { id: 'lease', name: { en: 'Rent of the system' }, hasLender: true },
+  ],
   payCode: 'giroCode',
   accountFields: [
     {

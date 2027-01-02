@@ -89,4 +89,17 @@ export const US_SOURCES = [
     'company.withdrawal.byRegion.TX',
     'https://www.tdlr.texas.gov/media/pdf/RSR-at-a-glance.pdf',
   ),
+  unproven(
+    'energy.gridCompanies',
+    null,
+    'The large utilities of six states, from common knowledge. Others are typed.',
+  ),
+  unproven('payments.financing', null, 'The ways in common use.'),
+  proven(
+    'privacy.requestsByRegion.CA',
+    'https://cppa.ca.gov/faq.html',
+    'Only for companies over a size: 28,488,750 USD of sales, or the data of 100,000 people.',
+  ),
+  unproven('privacy.requestsByRegion.TX', null, '45 days: to be read in the law of Texas.'),
+  unproven('privacy.leadKeep', null, 'A start value of 24 months.'),
 ];

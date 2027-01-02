@@ -1,14 +1,13 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { EventFacts, PlainValue } from '@raylinea/domain';
-import type { Translate } from '../translator';
-import { pageText, rightText, roleText } from './change-text';
 import type { LogReader } from './reader';
+import { pageText, rightText, roleText } from './value-text';
 
 const textIn = (value: PlainValue | undefined) =>
   typeof value === 'string' && value !== '' ? value : null;
 
 /** Why something was refused, by the code of the answer. */
-const WHY: Readonly<Record<string, (t: Translate) => TranslatedText>> = {
+const WHY: Readonly<Record<string, (t: LogReader['t']) => TranslatedText>> = {
   OWNER_STAYS: (t) => t('logDetail.refusedOwner'),
   OWNER_ONLY: (t) => t('logDetail.ownerOnly'),
   BEYOND_OWN_RIGHTS: (t) => t('logDetail.refusedBeyond'),
@@ -20,7 +19,7 @@ const WHY: Readonly<Record<string, (t: Translate) => TranslatedText>> = {
   MAY_NOT_GIVE: (t) => t('logDetail.refusedGive'),
 };
 
-type Act = (t: Translate, who: string) => TranslatedText;
+type Act = (t: LogReader['t'], who: string) => TranslatedText;
 
 const person = {
   add: (t) => t('logTried.addPerson'),
@@ -53,15 +52,15 @@ const ON_PERSON: Readonly<Record<string, Act>> = {
   'PUT /auth/acting': person.workAs,
 };
 
-const seeTasks = (t: Translate) => t('logTried.seeTasks');
-const changeTask = (t: Translate) => t('logTried.changeTask');
-const changeRole = (t: Translate) => t('logTried.changeRole');
-const changeAccounts = (t: Translate) => t('logTried.changeAccounts');
-const changeLicences = (t: Translate) => t('logTried.changeLicences');
-const download = (t: Translate) => t('logTried.download');
+const seeTasks = (t: LogReader['t']) => t('logTried.seeTasks');
+const changeTask = (t: LogReader['t']) => t('logTried.changeTask');
+const changeRole = (t: LogReader['t']) => t('logTried.changeRole');
+const changeAccounts = (t: LogReader['t']) => t('logTried.changeAccounts');
+const changeLicences = (t: LogReader['t']) => t('logTried.changeLicences');
+const download = (t: LogReader['t']) => t('logTried.download');
 
 /** The others: the record stands behind in brackets. A new route that can be refused adds its line. */
-const ON_RECORD: Readonly<Record<string, (t: Translate) => TranslatedText>> = {
+const ON_RECORD: Readonly<Record<string, (t: LogReader['t']) => TranslatedText>> = {
   'DELETE /team/invitations/:id': (t) => t('logTried.takeInviteBack'),
   'GET /team/invitations': (t) => t('logTried.seeInvites'),
   'PUT /auth/looking': (t) => t('logTried.lookAs'),

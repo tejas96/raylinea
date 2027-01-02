@@ -12,6 +12,7 @@ export {
   fileRefusal,
   holdsType,
   isFileKind,
+  PAPERS_BY_LINK_MAX,
   READ_LINK_SECONDS,
   SHORT_LIVED_KINDS,
   UNFINISHED_FILE_LIFE_MS,

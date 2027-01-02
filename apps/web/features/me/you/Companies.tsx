@@ -1,9 +1,9 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
-import { useT } from '@raylinea/i18n/react';
 import { Button, SettingRow, Text } from '@raylinea/ui';
 import { useGo, useRoleName } from '../../shared';
 import { useEnterCompany } from '../../shell';
+import { useT } from './words';
 
 /** Every company the person works in. One login opens all of them. */
 export function Companies({ me }: { me: Me }) {

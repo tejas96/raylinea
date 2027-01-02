@@ -1,11 +1,11 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
 import { PASSWORD_MAX, PASSWORD_MIN } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Button, PasswordField } from '@raylinea/ui';
 import { type ReactNode, useState } from 'react';
 import { Failure, useCheck } from '../../shared';
 import { DoorPage } from '../DoorPage';
+import { useT } from '../words';
 
 interface NewPasswordFormProps {
   readonly title: TranslatedText;

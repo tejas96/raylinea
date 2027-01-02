@@ -85,6 +85,7 @@ export const SHELL_GLYPHS = {
   gauge: Lucide.GaugeIcon,
   globe: Lucide.GlobeIcon,
   grid: Lucide.LayoutGridIcon,
+  grip: Lucide.GripVerticalIcon,
   heading: Lucide.HeadingIcon,
   headset: Lucide.HeadsetIcon,
   house: Lucide.HouseIcon,

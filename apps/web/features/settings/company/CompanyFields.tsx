@@ -1,12 +1,11 @@
 'use client';
 import type { MarketRules } from '@raylinea/data/react';
 import { COMPANY_NAME_MAX } from '@raylinea/domain';
-import { useReader, useT } from '@raylinea/i18n/react';
 import { Input, PhoneField, Text, TextAct } from '@raylinea/ui';
-import { useRegions } from '../../shared';
-import { AddressFields } from './AddressFields';
+import { AddressFields, useRegions } from '../../shared';
 import { FormSection } from './FormSection';
 import type { CompanyForm, CompanyFormState } from './use-company-form';
+import { useReader, useT } from './words';
 import { placeOfZone } from './zone-place';
 
 interface PartProps {
@@ -55,6 +54,7 @@ export function CompanyAddress({ value, set, rules, isResting }: CompanyAddressP
         onChange={(address) => set({ address })}
         rules={rules}
         isResting={isResting}
+        sayLoose={(name) => t('settings.mayBeEmpty', { name })}
       />
       {isResting ? <StillMissing address={value.address} rules={rules} /> : null}
       <ZoneOffer value={value} set={set} rules={rules} />

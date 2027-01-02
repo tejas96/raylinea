@@ -17,7 +17,6 @@ import {
   OverPageContext,
   TourContext,
   useGo,
-  useHelp,
 } from '../../shared';
 import { type MenuEntry, overAt } from '../menu/entries';
 import { useMenu } from '../menu/use-menu';
@@ -70,6 +69,7 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
   // A page names itself as it wakes. Told at once, React empties each part whose code is still on its way.
   const namePlace = useCallback((next: PagePlace) => startTransition(() => setPlace(next)), []);
   const [over, setOver] = useState<Over>(null);
+  const [about, setAbout] = useState<string | null>(null);
   // What stood over the last page does not belong to the next one.
   const pathname = usePathname();
   const [shownAt, setShownAt] = useState(pathname);
@@ -80,8 +80,16 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
   const close = () => setOver(null);
   const at = OVER_PAGES.find((name) => name === over) ?? null;
   const overPages = useMemo(
-    () => ({ at, open: (name: OverPage) => setOver(name), close: () => setOver(null) }),
-    [at],
+    () => ({
+      at,
+      about,
+      open: (name: OverPage, of?: string) => {
+        setAbout(of ?? null);
+        setOver(name);
+      },
+      close: () => setOver(null),
+    }),
+    [at, about],
   );
   const tour = useMemo(() => ({ start: () => setOver('tour') }), []);
   // What the person chose on another device is where this one begins.
@@ -101,31 +109,13 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
   const open = (href: string) => {
     const name = OVER_PAGES.find((each) => overAt(each) === href);
     if (name === undefined) go(href);
-    else setOver(name);
+    else overPages.open(name);
   };
   const { groups, foot, current, make, pages } = useMenu();
   const ownActs = useOwnActs({
     tour: tour.start,
     actAs: () => setOver('actAs'),
   });
-  const questions: SearchAct[] = [
-    ...useHelp().map(
-      ({ key, ask, finds }): SearchAct => ({
-        key: `help-${key}`,
-        label: ask(t),
-        finds: finds(t),
-        glyph: 'info',
-        act: () => go(`/help/${key}`),
-      }),
-    ),
-    {
-      key: 'write',
-      label: t('help.writeAct'),
-      finds: t('find.write'),
-      glyph: 'comment',
-      act: () => setOver('write'),
-    },
-  ];
   const account = useAccount(me, ownActs);
   const company = useCompanyMenu(me);
   useShortcuts({
@@ -194,7 +184,7 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
         onClose={close}
         pages={pages.map(actOf)}
         acts={[...make.map(actOf), ...ownActs.filter(({ isPage }) => isPage !== true)]}
-        questions={questions}
+        onWrite={() => setOver('write')}
       />
       <ActAsPicker open={over === 'actAs'} onClose={close} />
       <NoticesPanel open={over === 'notices'} onClose={close} />

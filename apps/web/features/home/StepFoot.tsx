@@ -2,12 +2,12 @@
 import type { Home } from '@raylinea/contracts';
 import { useHome } from '@raylinea/data/react';
 import type { HomeStep } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Button, Text, TextLink } from '@raylinea/ui';
 import { useGo } from '../shared';
 import { stepFaces } from './steps';
 import { useFirstDays } from './use-first-days';
 import { useStepAct } from './use-step-act';
+import { useT } from './words';
 
 const HOME = { page: '/' } as const;
 

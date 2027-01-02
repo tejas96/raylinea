@@ -15,6 +15,7 @@ Next.js App Router on port 3002. The door (`app/(door)`), the frame with every p
 ## A new page
 
 - A route under `app/(app)/`, its screen in a feature, and `<Page>` round it (`features/shell`): title, way back, acts.
+- Its words: `words.ts` in the feature, `export const { useT, useReader, useRich } = areaWords('<area>');`, and every part takes its hooks from there. `useT` of `@raylinea/i18n/react` knows only the common words (`packages/i18n/CLAUDE.md`).
 - Its line in `menuGroups` or `menuFoot` (`features/shell/menu/entries.ts`), on the day the page works. Search finds it from there, also by the other names in `finds`.
 - What can be made from anywhere: a line in `makeEntries`. A record with a page: a line in `recordPlaces` (`features/shared/records/places.ts`), and search and notices open it.
 - A page of the settings: a line in `settingsPlaces` (`features/shared/settings-places.ts`), and what it draws in `features/settings/parts.ts`. It is in the menu, in the search and behind any one of its `rights` at once.
@@ -39,6 +40,7 @@ The server draws every page with its words in it, and a page carries only its ow
 - Read through the hooks of `@raylinea/data`. On the server they wait for the answer with the person's own cookie, and the page brings the answers along. Nothing is set up for a page, and no answer is kept on the server.
 - So every part is also drawn on the server: no `window`, `document`, clock or chance while it draws. What only the browser knows comes through `useSyncExternalStore` with a value for the server (`useMedia`, `useWindowStep`), or in an effect. A day or an hour is the company's, through `useMoment` and `useFormat`.
 - A page with parts of its own (the settings, one's profile) names each with `dynamic(() => nextTurn(import('./part')…))`, written out, inside one `<Suspense>`.
+- The words of an area come with the page that says them (`CarriedWords`), and those of a panel with its code. Ask for a pack of another area only in the part that says it.
 - A panel, a dialog, a palette: `later(() => import('./Panel')…)`. It comes in a quiet moment, or when it is opened before that. So does a second look of a page that few choose (the board of the to-dos).
 - What the layout of `app/(app)` names is on every page: it takes only small `index.ts` files, whose panels are `later`.
 - `motion/react` is a small stand-in here (`SMALL_MOTION` in `next.config.ts`): parts are drawn at once, and what moves them comes after the page (`packages/ui/src/motion`).

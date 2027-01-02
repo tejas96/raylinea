@@ -11,6 +11,7 @@ interface BoardCardProps {
   id: string;
   name: string;
   href: string;
+  face: ReactNode;
   children: ReactNode;
   acts: MenuItem[];
   actsLabel: TranslatedText;
@@ -35,6 +36,7 @@ export function BoardCard({
   id,
   name,
   href,
+  face,
   children,
   acts,
   actsLabel,
@@ -97,6 +99,7 @@ export function BoardCard({
         >
           {name}
         </a>
+        {face}
         {acts.length === 0 ? null : (
           <span className="relative z-1 -my-2 -me-2 shrink-0">
             <Menu items={acts} label={actsLabel} />

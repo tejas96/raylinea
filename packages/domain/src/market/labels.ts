@@ -93,6 +93,11 @@ export function packLabels(pack: MarketPack): Labels {
       ({ name }) => name,
     ),
     ...named(
+      payments.financing,
+      ({ id }) => at(`financing.${id}`),
+      ({ name }) => name,
+    ),
+    ...named(
       payments.accountFields,
       ({ name }) => at(`account.${name}`),
       ({ label }) => label,

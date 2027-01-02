@@ -1,12 +1,12 @@
 'use client';
 import { useReset, useResetLink } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
 import { AppLink, isCode, useGo } from '../../shared';
 import { DoorPage } from '../DoorPage';
 import { DoorRead } from '../DoorRead';
 import { useHash } from '../use-hash';
+import { useT } from '../words';
 import { NewPasswordForm } from './NewPasswordForm';
 
 /** The page that a link from a mail opens. */

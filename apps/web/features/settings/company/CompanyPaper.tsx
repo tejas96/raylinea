@@ -2,9 +2,9 @@
 import type { CompanyProfile, CompanyRegistration } from '@raylinea/contracts';
 import type { MarketRules } from '@raylinea/data/react';
 import type { PaperLine } from '@raylinea/domain';
-import { useReader } from '@raylinea/i18n/react';
 import { Letterhead, Text, useFormat } from '@raylinea/ui';
 import { usePicture } from '../../shell';
+import { useReader } from './words';
 
 interface CompanyPaperProps {
   readonly company: CompanyProfile;

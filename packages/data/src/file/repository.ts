@@ -6,7 +6,7 @@ import { FileRefusedError } from '../errors/errors';
 import { getBytes } from '../transport/get-bytes';
 import { type PutOptions, putBytes } from '../transport/put-bytes';
 
-async function checksumOf(bytes: ArrayBuffer): Promise<string> {
+export async function checksumOf(bytes: ArrayBuffer): Promise<string> {
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
   return btoa(String.fromCharCode(...hash));
 }

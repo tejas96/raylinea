@@ -1,4 +1,4 @@
-import { type IdentityPack, PLAIN_NUMBER } from '../../identity/pack';
+import { type IdentityPack, NO_INCENTIVE_CHECKS, PLAIN_NUMBER } from '../../identity/pack';
 
 const KEPT = { keptNumber: 'whole', keptCopy: 'yes', pattern: null, check: 'none' } as const;
 
@@ -84,4 +84,5 @@ export const DE_IDENTITY: IdentityPack = {
       isUsual: false,
     },
   ],
+  incentiveChecks: NO_INCENTIVE_CHECKS,
 };

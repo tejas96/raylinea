@@ -1,8 +1,8 @@
 'use client';
 import type { Role } from '@raylinea/contracts';
-import { useT } from '@raylinea/i18n/react';
 import { CheckboxGroup } from '@raylinea/ui';
 import { useRoleName } from '../../shared';
+import { useT } from './words';
 
 interface GivesToProps {
   readonly roles: readonly Role[];

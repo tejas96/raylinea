@@ -3,6 +3,7 @@ import { useT } from '@raylinea/i18n/react';
 import { motion } from 'motion/react';
 import type { MouseEvent } from 'react';
 import { isPlainPress } from '../../primitives/plain-press';
+import { Checkbox } from '../../shadcn/checkbox';
 import { cn } from '../../shadcn/cn';
 import { TableCell } from '../../shadcn/table';
 import { Menu } from '../Menu/Menu';
@@ -11,16 +12,29 @@ import type { DataTableProps } from './DataTable.types';
 
 type DataTableRowProps<Row> = Pick<DataTableProps<Row>, 'name' | 'columns' | 'onOpen' | 'acts'> & {
   row: Row;
+  /** Whether it is chosen, and the press that turns it; none where nothing is chosen. */
+  isChosen: boolean;
+  onChoose: (() => void) | undefined;
 };
 
 /** A press on something of its own inside the row, or the end of a mark over its words, opens nothing. */
 function isRowPress(event: MouseEvent<HTMLTableRowElement>): boolean {
-  const own = (event.target as Element).closest('a, button, input, [role^="menu"]');
+  const own = (event.target as Element).closest(
+    'a, button, input, [role="checkbox"], [role^="menu"]',
+  );
   return own === null && isPlainPress(event) && !window.getSelection()?.toString();
 }
 
 /** One record. A new order slides it to its new place. */
-export function DataTableRow<Row>({ row, name, columns, onOpen, acts }: DataTableRowProps<Row>) {
+export function DataTableRow<Row>({
+  row,
+  name,
+  columns,
+  onOpen,
+  acts,
+  isChosen,
+  onChoose,
+}: DataTableRowProps<Row>) {
   const t = useT();
   const calm = useShouldReduceMotion();
   const slide = useTempoTransition(spring.reflow);
@@ -43,6 +57,13 @@ export function DataTableRow<Row>({ row, name, columns, onOpen, acts }: DataTabl
         className={cn(columns.some(({ folds }) => folds !== undefined) && 'max-xl:py-2')}
       >
         <span className="flex min-w-0 items-center gap-3">
+          {onChoose === undefined ? null : (
+            <Checkbox
+              aria-label={t('list.choose', { name: said })}
+              checked={isChosen}
+              onCheckedChange={onChoose}
+            />
+          )}
           {name.mark === undefined ? null : <span className="shrink-0">{name.mark(row)}</span>}
           <span className="flex min-w-0 flex-col">
             <a

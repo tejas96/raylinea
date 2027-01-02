@@ -1,7 +1,7 @@
 'use client';
-import { useT } from '@raylinea/i18n/react';
 import { Calendar, ConfirmDialog, Dialog } from '@raylinea/ui';
 import { type ReactNode, useState } from 'react';
+import { useT } from '../words';
 import { type TaskInHand, useTaskDo } from './use-task-do';
 
 interface TaskAsks {

@@ -34,6 +34,8 @@ export interface SelectProps {
    * visible name is the column header. Ignored when `label` is set, so the two cannot disagree.
    */
   ariaLabel?: TranslatedText;
+  /** The list is open from the start: the field took the place of words that somebody pressed. */
+  startsOpen?: boolean;
 }
 
 export interface WebSelectProps extends SelectProps {

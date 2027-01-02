@@ -2,10 +2,10 @@
 import type { Role } from '@raylinea/contracts';
 import { type RoleForm, roleChangeOf, roleFormOf, useRoleActs } from '@raylinea/data/react';
 import { ROLE_NAME_MAX, ROLE_NOTE_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Input, SaveBar, Text, TextAct, Textarea, useToast } from '@raylinea/ui';
 import { isCode, SaveFailure, useRoleName, useRoleSentences, useSavedForm } from '../../shared';
 import { RightTicks } from './RightTicks';
+import { useT } from './words';
 
 interface RoleRightsProps {
   readonly role: Role;

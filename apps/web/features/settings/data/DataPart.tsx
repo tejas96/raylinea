@@ -2,13 +2,13 @@
 import type { CompanyProfile } from '@raylinea/contracts';
 import { useCompany, useKnownMe } from '@raylinea/data/react';
 import { DEVICE_LIMITS } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { PageHead, ReadFrame, Select, SettingRow } from '@raylinea/ui';
 import { CountryRow } from './CountryRow';
 import { DeleteCompany } from './DeleteCompany';
 import { DownloadRow } from './DownloadRow';
 import { LogKept } from './LogKept';
 import { useSaveLimit } from './use-save-limit';
+import { useT } from './words';
 
 const NO_LIMIT = 'none';
 

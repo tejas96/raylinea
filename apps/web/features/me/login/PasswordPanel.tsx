@@ -1,10 +1,10 @@
 'use client';
 import { useChangePassword } from '@raylinea/data/react';
 import { PASSWORD_MAX, PASSWORD_MIN } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { PasswordField, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { FormPanel, isCode, useCheck } from '../../shared';
+import { useT } from './words';
 
 const NOTHING = { current: '', next: '' };
 export function PasswordPanel({ open, onClose }: { open: boolean; onClose: () => void }) {

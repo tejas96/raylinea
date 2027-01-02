@@ -20,4 +20,5 @@ export {
   type MinorUnits,
   minorUnits,
   minorUnitsOfDecimal,
+  minorUnitsToDecimal,
 } from './minor-units';

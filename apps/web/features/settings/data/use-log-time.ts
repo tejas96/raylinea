@@ -1,7 +1,7 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
 import { useMarketRules } from '@raylinea/data/react';
-import { useReader } from '@raylinea/i18n/react';
+import { useReader } from './words';
 
 interface LogTime {
   /** How long the changes of money and papers stay. */

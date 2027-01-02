@@ -87,4 +87,17 @@ export const DE_SOURCES = [
     `${LAW}/bgb/__355.html`,
     'A lawyer should confirm it for a contract made at home.',
   ),
+  unproven('energy', null, 'Use is asked for a year, as the bill comes once a year.'),
+  unproven('payments.financing', null, 'The ways in common use.'),
+  proven(
+    'privacy.requests',
+    'https://www.datenschutzkonferenz-online.de/media/kp/dsk_kpnr_6.pdf',
+    'Art. 12 GDPR: one month, two more when the person is told so in the first.',
+  ),
+  unproven('privacy.leadKeep', null, 'No number in the law: a start value of 6 months.'),
+  proven(
+    'privacy.notice',
+    'https://datenschutzkonferenz-online.de/media/oh/OH-Werbung_Februar%202022_final.pdf',
+    'Art. 13 and 14 GDPR.',
+  ),
 ];

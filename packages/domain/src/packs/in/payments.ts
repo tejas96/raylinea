@@ -25,6 +25,11 @@ export const IN_PAYMENTS: PaymentsPack = {
     },
     { id: 'cash', name: { en: 'Cash' }, notes: [], least: null },
   ],
+  financing: [
+    { id: 'own', name: { en: 'Own money' }, hasLender: false },
+    { id: 'loan', name: { en: 'Loan' }, hasLender: true },
+    { id: 'powerSale', name: { en: 'Pays for the power only (PPA)' }, hasLender: true },
+  ],
   payCode: 'upi',
   accountFields: [
     {

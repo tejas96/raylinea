@@ -1,9 +1,9 @@
 'use client';
 import type { Task } from '@raylinea/contracts';
 import { readAs, type TaskDay, useKnownMe, useTaskDayColumns } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Avatar, Board, type BoardColumn, useFormat } from '@raylinea/ui';
 import { useDue, useFaces } from '../../shared';
+import { useT } from '../words';
 import type { TaskListScope } from './TaskSections';
 import { useTaskAsks } from './use-task-asks';
 import { useTaskDo } from './use-task-do';

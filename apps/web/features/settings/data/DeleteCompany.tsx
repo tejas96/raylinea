@@ -1,12 +1,12 @@
 'use client';
 import { useDeleteCompany } from '@raylinea/data/react';
 import { DELETION_WAIT_MS } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Button, Dialog, Input, SettingRow, Text, useFormat, useToast } from '@raylinea/ui';
 import { type FormEvent, useState } from 'react';
 import { Failure } from '../../shared';
 import { DownloadRow } from './DownloadRow';
 import { useLogTime } from './use-log-time';
+import { useT } from './words';
 
 const DAY_MS = 86_400_000;
 const days = DELETION_WAIT_MS / DAY_MS;

@@ -1,7 +1,7 @@
 'use client';
 import type { OpenInvitation, useAcceptInvitation } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { useRoleName } from '../../shared';
+import { useT } from '../words';
 
 type Accepted = Parameters<ReturnType<typeof useAcceptInvitation>['run']>[0];
 

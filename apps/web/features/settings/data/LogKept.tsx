@@ -1,11 +1,11 @@
 'use client';
 import type { CompanyProfile } from '@raylinea/contracts';
 import { LOG_DAYS_MAX, LOG_DAYS_MIN, LOG_YEAR_DAYS, LOG_YEARS } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Button, Dialog, NumberField, Select, SettingRow } from '@raylinea/ui';
 import { useState } from 'react';
 import { useLogTime } from './use-log-time';
 import { useSaveLimit } from './use-save-limit';
+import { useT } from './words';
 
 const OTHER = 'other';
 const OFFERED = [LOG_DAYS_MIN, ...LOG_YEARS.map((years) => years * LOG_YEAR_DAYS)];

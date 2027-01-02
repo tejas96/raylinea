@@ -1,8 +1,10 @@
 'use client';
 import { type Country, useMarketRules } from '@raylinea/data/react';
-import { useReader } from '@raylinea/i18n/react';
+import { areaWords } from '@raylinea/i18n/react';
 import { useCallback, useMemo } from 'react';
 import { useMarketName } from '../use-market-name';
+
+const { useReader } = areaWords('market');
 
 /** The names of countries and currencies as the reader's own device says them. */
 export function useWorldNames() {

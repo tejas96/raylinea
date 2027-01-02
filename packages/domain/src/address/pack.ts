@@ -44,6 +44,8 @@ export interface AddressPack {
   readonly regions: readonly Region[];
   /** Whether the names of the regions are words (`market.IN.region.MH`): written in several scripts. */
   readonly hasRegionWords: boolean;
+  /** The language that people of a region write, where it is another than the market's first one. */
+  readonly languageByRegion: Readonly<Record<string, string>>;
 }
 
 /** What a pack stored before this key is read with. */
@@ -52,4 +54,5 @@ export const NO_ADDRESS_FORM: AddressPack = {
   printed: [],
   regions: [],
   hasRegionWords: false,
+  languageByRegion: {},
 };

@@ -17,6 +17,13 @@ import { API_PORT_DEFAULT, originSchema } from './fragments';
  */
 export const webEnvSchema = z.object({
   NEXT_PUBLIC_API_URL: originSchema.default(`http://localhost:${API_PORT_DEFAULT}`),
+  /**
+   * The pictures of the map, with `{z}`, `{x}` and `{y}` in the address. The public ones are for a little
+   * use; `off` shows no map, and a list of towns stands in its place.
+   */
+  MAP_TILE_URL: z
+    .union([z.literal('off'), z.string().url()])
+    .default('https://tile.openstreetmap.org/{z}/{x}/{y}.png'),
 });
 
 export type WebEnv = z.infer<typeof webEnvSchema>;

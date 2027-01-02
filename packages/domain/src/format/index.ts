@@ -27,7 +27,7 @@ export {
 export { westernDigits } from './digits';
 export { FIGURE_SLOT } from './figure-slot';
 export { formatFileSize } from './file-size';
-export { dayAfter, instantOf } from './instant';
+export { dayAfter, instantOf, minutesOf, monthsAfter, weekdayOf } from './instant';
 export {
   directionOf,
   isUiLanguage,
@@ -96,5 +96,5 @@ export {
 export { isTimeZone, packOnTenantTime, startZone } from './tenant-pack';
 export { TRANSPORT_FAILURES, type TransportFailure } from './transport-failure';
 export { type TimeSlots, timesFor } from './typed-time';
-export { isFirstWorkday } from './week';
+export { isFirstWorkday, workDaysOf } from './week';
 export { localMinutes, zoneName } from './zone';

@@ -8,12 +8,15 @@ import type { Translate } from '@raylinea/i18n';
 export interface HelpQuestion {
   /** Its name in the address: `/help/invite`. */
   readonly key: string;
-  readonly ask: (t: Translate) => TranslatedText;
+  readonly ask: (t: Translate<'help'>) => TranslatedText;
   /** Two or three short sentences. A button in them has the name that stands on the button. */
-  readonly answer: (t: Translate) => TranslatedText;
+  readonly answer: (t: Translate<'help'>) => TranslatedText;
   /** What else people call it, with a comma between them. */
-  readonly finds: (t: Translate) => string;
-  readonly place: { readonly label: (t: Translate) => TranslatedText; readonly href: string };
+  readonly finds: (t: Translate<'help'>) => string;
+  readonly place: {
+    readonly label: (t: Translate<'help'>) => TranslatedText;
+    readonly href: string;
+  };
   /** Who may do it: nobody else is told how. Without one it is for everybody. */
   readonly right?: Right;
   /** The page that a role can hide, where it is done on one. */
@@ -41,6 +44,31 @@ export const helpQuestions: readonly HelpQuestion[] = [
     place: { label: (t) => t('page.tasks'), href: '/tasks' },
     right: 'task.use',
     page: 'tasks',
+  },
+  {
+    key: 'lead',
+    ask: (t) => t('help.lead'),
+    answer: (t) => t('help.leadHow', { make: t('shell.new') }),
+    finds: (t) => t('find.makeLead'),
+    place: { label: (t) => t('page.leads'), href: '/leads' },
+    page: 'leads',
+  },
+  {
+    key: 'old-list',
+    ask: (t) => t('help.oldList'),
+    answer: (t) => t('help.oldListHow'),
+    finds: (t) => t('find.leads'),
+    place: { label: (t) => t('help.oldListAct'), href: '/leads/import' },
+    right: 'lead.import',
+    page: 'leads',
+  },
+  {
+    key: 'stages',
+    ask: (t) => t('help.stages'),
+    answer: (t) => t('help.stagesHow'),
+    finds: (t) => t('find.leadSetUp'),
+    place: { label: (t) => t('settings.leads'), href: '/settings/leads' },
+    right: 'lead.editBoards',
   },
   {
     key: 'papers',
@@ -95,6 +123,14 @@ export const helpQuestions: readonly HelpQuestion[] = [
     answer: (t) => t('help.languageHow'),
     finds: (t) => t('find.meLook'),
     place: { label: (t) => t('me.look'), href: '/me/look' },
+  },
+  {
+    key: 'customer-data',
+    ask: (t) => t('help.customerData'),
+    answer: (t) => t('help.customerDataHow'),
+    finds: (t) => t('find.privacy'),
+    place: { label: (t) => t('settings.privacy'), href: '/settings/privacy' },
+    right: 'lead.delete',
   },
   {
     key: 'data',

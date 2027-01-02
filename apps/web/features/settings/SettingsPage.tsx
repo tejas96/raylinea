@@ -1,6 +1,5 @@
 'use client';
 import { useAccess } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { PageHead, PartsList, PartsPage, useWindowStep } from '@raylinea/ui';
 import { notFound } from 'next/navigation';
 import { Suspense, startTransition, useCallback, useState } from 'react';
@@ -9,6 +8,7 @@ import { Page } from '../shell';
 import { BesideContext } from './beside';
 import { OpenedContext } from './opened';
 import { settingsParts } from './parts';
+import { useT } from './words';
 
 /** Everything that holds for the whole company, one part at a time, each behind its own right. */
 export function SettingsPage({ path }: { path: readonly string[] }) {

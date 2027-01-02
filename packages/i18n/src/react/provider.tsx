@@ -1,34 +1,11 @@
 'use client';
 import type { UiLanguage } from '@raylinea/contracts';
 import { type FormatPack, languageRead, languagesOffered } from '@raylinea/domain';
-import {
-  createContext,
-  type ReactNode,
-  use,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
-import { loadWords } from '../load-words';
-import { type Translator, translatorOf } from '../translator';
-
-/** The reader's language and the company's market: one provider has both, so they cannot disagree. */
-export interface Reader extends Translator {
-  /** `null` until a company is known. */
-  readonly market: FormatPack | null;
-  /** What a person chooses from here. */
-  readonly languages: readonly UiLanguage[];
-  /**
-   * The person's own choice. It loads that language's file, and the page stays as it is meanwhile; it
-   * rejects, and nothing changes, when the file does not come.
-   */
-  readonly setLanguage: (next: UiLanguage) => Promise<void>;
-}
-
-const ReaderContext = createContext<Reader | null>(null);
+import { type ReactNode, use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { wordsScript } from '../carried-words';
+import { loadPack, loadWords, type Pack } from '../load-words';
+import type { PreparedWords } from '../prepared';
+import { bringHere, type Seat, SeatContext, useSeat } from './seat';
 
 export interface WordsProviderProps {
   /** What the page opens in while nobody is signed in: the one chosen on this device, or `matchLanguage`. */
@@ -68,13 +45,21 @@ export function WordsProvider({
   /** Where the page returns when a person signs out: never to that person's language. */
   const resting = useRef(language);
 
-  const turnTo = useCallback(async (next: UiLanguage): Promise<boolean> => {
-    asked.current = next;
-    const words = await loadWords(next);
-    if (asked.current !== next) return false;
-    setNow((before) => (before.language === next ? before : { language: next, words }));
-    return true;
-  }, []);
+  const [drawn] = useState(() => new Map<Pack, PreparedWords>());
+  const turnTo = useCallback(
+    async (next: UiLanguage): Promise<boolean> => {
+      asked.current = next;
+      // With the words of each part in view, or that part would go away until they are here.
+      const [words] = await Promise.all([
+        loadWords(next),
+        ...[...drawn.keys()].map((pack) => loadPack(next, pack)),
+      ]);
+      if (asked.current !== next) return false;
+      setNow((before) => (before.language === next ? before : { language: next, words }));
+      return true;
+    },
+    [drawn],
+  );
 
   const setLanguage = useCallback(
     async (next: UiLanguage) => {
@@ -98,25 +83,38 @@ export function WordsProvider({
     turnTo(follow ?? resting.current).catch(() => undefined);
   }, [follow, turnTo]);
 
-  const reader = useMemo<Reader>(
+  const seat = useMemo<Seat>(
     () => ({
-      ...translatorOf({ ...now, market }),
+      ...now,
       market,
       languages: languagesOffered(market),
       setLanguage,
+      translators: new Map(),
+      drawn,
     }),
-    [now, market, setLanguage],
+    [now, market, setLanguage, drawn],
   );
-  return <ReaderContext.Provider value={reader}>{children}</ReaderContext.Provider>;
+  return <SeatContext.Provider value={seat}>{children}</SeatContext.Provider>;
 }
 
-export function useReader(): Reader {
-  const reader = useContext(ReaderContext);
-  if (reader === null) throw new Error('useT and useReader need a LanguageProvider round the app');
-  return reader;
+/** Words of code that is on the page and not drawn yet: they come when `when` says it is quiet. */
+export function useQuietWords(when: (act: () => void) => void): void {
+  const { language } = useSeat();
+  useEffect(() => bringHere(language, when), [language, when]);
 }
 
-/** The words: `const t = useT(); t('timeline.today')`. */
-export function useT(): Translator['t'] {
-  return useReader().t;
+/**
+ * On the server: the words that were drawn since the last time it was asked, as a script that stands in
+ * front of the part of the page that says them. `null` when there is nothing new.
+ */
+export function useCarriedWords(): () => string | null {
+  const { language, drawn } = useSeat();
+  const [sent] = useState(() => new Set<Pack>());
+  return () => {
+    const fresh = [...drawn].filter(([pack]) => !sent.has(pack));
+    for (const [pack] of fresh) sent.add(pack);
+    return fresh.length === 0
+      ? null
+      : fresh.map(([pack, words]) => wordsScript(language, pack, words)).join('');
+  };
 }

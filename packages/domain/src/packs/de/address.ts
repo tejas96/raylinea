@@ -68,4 +68,5 @@ export const DE_ADDRESS: AddressPack = {
     { code: 'ST', name: 'Sachsen-Anhalt', officeCode: '15', timeZone: null },
     { code: 'TH', name: 'Thüringen', officeCode: '16', timeZone: null },
   ],
+  languageByRegion: {},
 };

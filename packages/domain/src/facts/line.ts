@@ -2,7 +2,16 @@ import type { FactKind } from '../conditions/condition';
 import type { Right } from '../rights';
 
 /** Lists that are not written here: a form asks for them. */
-export type FactList = 'markets' | 'regions' | 'languages' | 'roles' | 'members';
+export type FactList =
+  | 'markets'
+  | 'regions'
+  | 'languages'
+  | 'roles'
+  | 'members'
+  | 'customerTypes'
+  | 'sources'
+  | 'stages'
+  | 'financing';
 
 /** One thing the product knows of a record. Its words are `fact.<name>`. */
 export interface FactLine {

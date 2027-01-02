@@ -2,7 +2,7 @@
 
 ## Where files go
 
-- `src/<area>.ts`, or a folder when the area has several: one router per area, mounted in `v2` in `src/index.ts`. That one place puts `/v2` before every route: the live app answers in another shape at addresses that we need. Only the health routes and `GET /market-packs/{marketCode}` stand outside it.
+- `src/<area>.ts`, or a folder when the area has several: one router per area, mounted in `Areas` and `v2` in `src/index.ts`, whose types are written by name (inferred, they are too long to store). That one place puts `/v2` before every route: the live app answers in another shape at addresses that we need. Only the health routes and `GET /market-packs/{marketCode}` stand outside it.
 - `src/common.ts`: shared sets and schemas. `src/error.ts`: the error envelope.
 - `src/workflows/`: the messages of background jobs. `src/ports/`: a provider's interface and its DI token.
 - `openapi/openapi.json` is emitted by `pnpm check:openapi`. Never edit it by hand.

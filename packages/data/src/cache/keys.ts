@@ -1,33 +1,65 @@
 import type {
+  AnswerReport,
   CompanyAccount,
   CompanyDownload,
   CompanyProfile,
   CompanyRegistration,
+  Customer,
+  DataRequestCase,
   Device,
   FactBookRead,
   FileLink,
   Found,
+  FoundPlaces,
   Home,
+  ImportField,
   InvitationList,
+  KeptData,
+  Lead,
+  LeadColumn,
+  LeadCounts,
+  LeadDouble,
+  LeadImport,
+  LeadImportRow,
+  LeadMap,
+  LeadRules,
+  LeadSetUp,
+  LeadValues,
   LogEntry,
   LogFilter,
   Market,
   Me,
   Member,
+  MemberFace,
   Notice,
   NumberSeries,
+  OpenedPaperLink,
   Paginated,
+  Paper,
   Role,
   SignInHelp,
+  SourceReport,
   SupportMessage,
   Task,
   TaskCounts,
   TaskFile,
   TaskPerson,
+  Territories,
+  TimelineEntry,
   TimelineEvent,
   Waiting,
 } from '@raylinea/contracts';
-import type { MarketPack, NoticeSide, SubjectKind, TaskSection } from '@raylinea/domain';
+import type {
+  MarketPack,
+  NoticeSide,
+  SubjectKind,
+  TaskSection,
+  TimelinePart,
+} from '@raylinea/domain';
+import type { PageOf } from '../event/repository';
+import type { ImportRows } from '../lead/import-repository';
+import type { DoubleAsk, LeadListState, Period } from '../lead/repository';
+import type { Spot } from '../place/repository';
 import type { TaskScope } from '../task/repository';
 import type { OpenInvitation } from '../team/repository';
 
@@ -80,6 +112,7 @@ export const pageReads = namedIn('page', {
   resetLink: one<boolean, [token: string]>(),
   inviteLink: one<OpenInvitation | null, [token: string, personId: string | null]>(),
   release: one<string | null, [address: string]>(),
+  paperLink: one<OpenedPaperLink | null, [secret: string | null]>(),
 });
 
 /** What belongs to the person, whatever company they work in. */
@@ -118,6 +151,42 @@ export const companyReads = namedIn('company', {
     Task,
     [scope: TaskScope & { readonly search?: string }, section: TaskSection, limit: number]
   >(),
+  customer: one<Customer, [id: string | null]>(),
+  customerTimeline: feed<
+    TimelineEntry,
+    [id: string, part: TimelinePart | undefined, search: string]
+  >(),
+  papers: one<readonly Paper[], [customerId: string]>(),
+  dataRequests: one<
+    readonly DataRequestCase[],
+    [customerId: string | undefined, only: 'open' | 'all']
+  >(),
+  keptData: one<KeptData['items'], [customerId: string]>(),
+  leads: list<Lead>(),
+  lead: one<Lead, [id: string | null]>(),
+  leadsOf: one<readonly Lead[], [customerId: string]>(),
+  leadBoard: one<
+    readonly LeadColumn[],
+    [state: LeadListState, boardId: string | null, limit: number]
+  >(),
+  leadMap: one<LeadMap, [state: LeadListState]>(),
+  leadCounts: one<LeadCounts, [state: LeadListState]>(),
+  leadValues: one<LeadValues['items'], [state: LeadListState, field: string | null]>(),
+  leadDoubles: one<readonly LeadDouble[], [ask: DoubleAsk]>(),
+  leadSources: one<SourceReport, [period: Period | null]>(),
+  leadAnswers: one<AnswerReport, [period: Period | null]>(),
+  leadSetUp: one<LeadSetUp>(),
+  leadRules: one<LeadRules>(),
+  areas: one<Territories>(),
+  leadImports: one<Paginated<LeadImport>>(),
+  leadImport: one<LeadImport, [id: string]>(),
+  leadImportRows: one<
+    Paginated<LeadImportRow>,
+    [ask: PageOf & { readonly id: string; readonly result?: ImportRows }, version: number]
+  >(),
+  importFields: one<readonly ImportField[]>(),
+  notePeople: one<readonly MemberFace[], [kind: SubjectKind, id: string, search: string]>(),
+  places: one<FoundPlaces, [search: string, near: Spot | null]>(),
   fileLink: one<FileLink, [id: string | null]>(),
   fileLinks: one<ReadonlyMap<string, string>, [ids: readonly string[]]>(),
   fileBytes: one<Blob, [id: string | null]>(),

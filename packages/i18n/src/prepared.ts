@@ -6,7 +6,7 @@ export type Message = CompiledMessage;
 /** One word of one language. Where its translation is missing, the English stands there, marked. */
 export type Line = Message | { readonly en: Message };
 
-/** Every word of one language, by name: the one file an app loads for it. */
+/** Words of one language, by name: what one file of it holds. */
 export type PreparedWords = Readonly<Record<string, Line>>;
 
 /** A language's file as it comes when asked for alone. Some bundlers hand it over only as `default`. */

@@ -22,6 +22,7 @@
 @import "./components/EmptyState/EmptyState.css";
 @import "./components/PageTrail/PageTrail.css";
 @import "./components/RollingNumber/RollingNumber.css";
+@import "./components/SignalMap/SignalMap.css";
 @import "./components/StateBody/StateBody.css";
 @import "./components/TenantHeader/TenantHeader.css";
 @import "./components/Wordmark/Wordmark.css";

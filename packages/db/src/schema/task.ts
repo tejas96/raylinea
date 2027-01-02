@@ -1,3 +1,4 @@
+import type { TaskKind } from '@raylinea/domain';
 import { isNotNull, sql } from 'drizzle-orm';
 import {
   date,
@@ -19,6 +20,8 @@ export const task = pgTable(
   'task',
   {
     ...companyRowColumns(),
+    /** `followUp` and `visit` belong to a lead, which has one open of each. */
+    kind: text('kind').$type<TaskKind>().notNull().default('todo'),
     title: text('title').notNull(),
     note: text('note'),
     assigneeId: uuid('assignee_id').notNull(),
@@ -55,6 +58,17 @@ export const task = pgTable(
     index('task_tenant_assignee_due_idx').on(table.tenantId, table.assigneeId, table.dueOn),
     index('task_tenant_giver_due_idx').on(table.tenantId, table.giverId, table.dueOn),
     index('task_tenant_subject_idx').on(table.tenantId, table.subjectKind, table.subjectId),
+    uniqueIndex('task_tenant_lead_kind_key')
+      .on(table.tenantId, table.leadId, table.kind)
+      .where(
+        sql`${table.kind} <> 'todo' and ${table.doneAt} is null and ${table.archivedAt} is null`,
+      ),
+    index('task_tenant_lead_idx')
+      .on(table.tenantId, table.leadId, table.dueOn)
+      .where(isNotNull(table.leadId)),
+    index('task_tenant_customer_idx')
+      .on(table.tenantId, table.customerId, table.dueOn)
+      .where(isNotNull(table.customerId)),
     index('task_remind_idx')
       .on(table.remindAt)
       .where(

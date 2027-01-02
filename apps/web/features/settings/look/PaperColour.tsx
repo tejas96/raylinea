@@ -1,10 +1,10 @@
 'use client';
 import { useColourCheck, useFileBytes } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { MAIN_COLOURS, type MainColourName } from '@raylinea/theme';
 import { ColourChoice, ColourField, type ColourOption, TextAct } from '@raylinea/ui';
 import { useEffect, useState } from 'react';
 import { logoColours } from './logo-colour';
+import { useT } from './words';
 
 const NAMES = Object.keys(MAIN_COLOURS) as MainColourName[];
 

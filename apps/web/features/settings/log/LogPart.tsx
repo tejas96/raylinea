@@ -8,7 +8,6 @@ import {
   useLog,
 } from '@raylinea/data/react';
 import { LOG_PAGE_SIZES } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Button, DayList, EmptyState, PageHead, useFormat, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { saveFile } from '../../../lib/save-file';
@@ -16,6 +15,7 @@ import { useLogWords, useMoment, useRecords, useRefusal } from '../../shared';
 import { LogEntryPanel } from './LogEntryPanel';
 import { LogFilters } from './LogFilters';
 import { filterOf, type LogState, logStart } from './log-state';
+import { useT } from './words';
 
 /** Who changed what, and when: with the old value and the new one. Nobody can write in it. */
 export function LogPart() {

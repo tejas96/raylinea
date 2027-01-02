@@ -1,6 +1,5 @@
 'use client';
 import { type NamedDevice, useSignIn } from '@raylinea/data/react';
-import { useRich, useT } from '@raylinea/i18n/react';
 import { Button, PasswordField } from '@raylinea/ui';
 import { useState } from 'react';
 import { AppLink, Failure, useCheck } from '../../shared';
@@ -9,6 +8,7 @@ import { DoorPage } from '../DoorPage';
 import { useAsked, withNext } from '../door-params';
 import { LoginField } from '../login/LoginField';
 import { useLogin } from '../login/use-login';
+import { useRich, useT } from '../words';
 import { DeviceLimit } from './DeviceLimit';
 
 export function SignIn() {

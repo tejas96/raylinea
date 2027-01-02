@@ -2,7 +2,6 @@
 import type { Task, TaskFile } from '@raylinea/contracts';
 import { useFileLinks, useTaskFileActs, useTaskFiles } from '@raylinea/data/react';
 import { FILES_AT_ONCE_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import {
   AnimatePresence,
   Button,
@@ -14,6 +13,7 @@ import {
 } from '@raylinea/ui';
 import { useState } from 'react';
 import { Failure, FileSend, useMoment, useSayFailure } from '../../shared';
+import { useT } from '../words';
 
 /** Photos from the site and papers of an office. Whoever sees the to-do sees them, and the giver hears of each. */
 export function TaskFiles({ task }: { task: Task }) {

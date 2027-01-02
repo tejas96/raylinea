@@ -1,13 +1,13 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
 import { useAcceptInvitation, useInvitationLink, useMe } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { AppLink } from '../../shared';
 import { DoorPage } from '../DoorPage';
 import { DoorRead } from '../DoorRead';
 import { useHash } from '../use-hash';
+import { useT } from '../words';
 import type { Join } from './invite-head';
 import { JoinAsNew } from './JoinAsNew';
 import { JoinSignedIn } from './JoinSignedIn';

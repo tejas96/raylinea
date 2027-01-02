@@ -1,4 +1,4 @@
-import { type IdentityPack, PLAIN_NUMBER } from '../../identity/pack';
+import { type IdentityPack, NO_INCENTIVE_CHECKS, PLAIN_NUMBER } from '../../identity/pack';
 
 /** The states write their own numbers in their own ways, so any text with a letter or a digit is taken. */
 const ANY = {
@@ -44,4 +44,5 @@ export const US_IDENTITY: IdentityPack = {
     { ...KEPT, type: 'ownershipProof', name: { en: 'Proof of ownership' }, isUsual: false },
     { ...KEPT, type: 'ownersGroupLetter', name: { en: 'HOA approval letter' }, isUsual: false },
   ],
+  incentiveChecks: NO_INCENTIVE_CHECKS,
 };

@@ -1,9 +1,9 @@
 'use client';
 import { useTaskActs } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { useDue, useRefusal } from '../../shared';
+import { useT } from '../words';
 
 /** As much of a to-do as an act on it needs: a line of the first page has no more. */
 export interface TaskInHand {

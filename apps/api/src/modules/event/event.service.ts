@@ -36,7 +36,7 @@ const LOG_ONLY: readonly string[] = ['company', 'member', 'role', 'invitation', 
 
 const PORTION = 1_000;
 
-function timelineWire(stored: EventRow, reader: ReadonlySet<Right>): TimelineEvent {
+export function timelineWire(stored: EventRow, reader: ReadonlySet<Right>): TimelineEvent {
   const row = seen(stored, reader);
   return {
     id: row.id,

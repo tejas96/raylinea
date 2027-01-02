@@ -1,6 +1,6 @@
 'use client';
 import type { TurnedAlong } from '@raylinea/data/react';
-import { useReader } from '@raylinea/i18n/react';
+import { useReader } from './words';
 
 /** Rights and pages in one list, as a sentence names them: "See money, and the page Invoices". */
 export function useAlongSaid(): (along: TurnedAlong) => string {

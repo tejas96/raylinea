@@ -1,9 +1,9 @@
 'use client';
 import type { NamedDevice } from '@raylinea/data/react';
-import { useReader } from '@raylinea/i18n/react';
 import { Button, SettingRow, TextAct } from '@raylinea/ui';
 import { Failure, useDeviceName } from '../../shared';
 import { DoorPage } from '../DoorPage';
+import { useReader } from '../words';
 import { useWhen } from './use-when';
 
 interface DeviceLimitProps {

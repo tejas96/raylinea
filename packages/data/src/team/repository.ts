@@ -13,7 +13,7 @@ export interface TeamListState extends ListState {
   /** Only those who can be given this kind of work. */
   readonly takes?: WorkKindName;
   /** Only those whom the person may work as. */
-  readonly may?: 'actAs';
+  readonly may?: 'actAs' | 'bringLeads';
   /** Only those with one of these roles, their ids joined by a comma. */
   readonly roleIds?: string;
 }

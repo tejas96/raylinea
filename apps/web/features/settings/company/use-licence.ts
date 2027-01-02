@@ -1,9 +1,9 @@
 'use client';
 import type { CompanyRegistration, TranslatedText } from '@raylinea/contracts';
 import { type MarketRules, useSaveRegistration } from '@raylinea/data/react';
-import { useReader } from '@raylinea/i18n/react';
 import { useState } from 'react';
 import { useCheck } from '../../shared';
+import { useReader } from './words';
 
 export interface Licence {
   readonly type: string;

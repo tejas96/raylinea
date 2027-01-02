@@ -26,3 +26,9 @@ export function isFirstWorkday(day: string, country: string): boolean {
   const before = weekday === 1 ? WEEK_DAYS : weekday - 1;
   return !free.includes(weekday) && free.includes(before);
 }
+
+/** The weekdays on which people work in a country; 0 is Sunday. */
+export const workDaysOf = (country: string): readonly number[] => {
+  const free = weekOf(country).weekend.map((day) => day % WEEK_DAYS);
+  return [0, 1, 2, 3, 4, 5, 6].filter((day) => !free.includes(day));
+};

@@ -1,10 +1,11 @@
 'use client';
 import { useKnownMe, useTaskPeople } from '@raylinea/data/react';
 import type { Right } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { PeopleList, Text } from '@raylinea/ui';
 import type { ComponentType } from 'react';
 import { useFaces, useGo } from '../shared';
+import { LateCalls } from './LateCalls';
+import { useT } from './words';
 
 interface HomeTile {
   readonly key: string;
@@ -56,4 +57,5 @@ function TeamToday() {
  */
 export const homeTiles: readonly HomeTile[] = [
   { key: 'team', right: 'task.seeTeam', Tile: TeamToday },
+  { key: 'lateCalls', right: 'lead.seeAll', Tile: LateCalls },
 ];

@@ -1,13 +1,13 @@
 'use client';
 import { usePutAway } from '@raylinea/data/react';
 import { HOME_STEPS, type HomeStep } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { NextStep, StepsLine, TextAct } from '@raylinea/ui';
 import { useState } from 'react';
 import { useSayFailure, useTour } from '../shared';
 import { stepFaces } from './steps';
 import type { ShownStep } from './use-first-days';
 import { useStepAct } from './use-step-act';
+import { useT } from './words';
 
 interface StepsProps {
   readonly steps: readonly ShownStep[];

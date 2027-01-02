@@ -15,6 +15,8 @@ export function useOpener(open: boolean): () => HTMLElement | boolean {
   return useCallback(() => {
     if (document.activeElement?.closest(OPEN_LAYER) != null) return false;
     const { current } = opener;
+    // A letter key opened it: without this, the first link of the page would be next.
+    if (current === document.body) return document.querySelector('main') ?? true;
     return current instanceof HTMLElement && current.isConnected ? current : true;
   }, []);
 }

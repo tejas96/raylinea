@@ -8,13 +8,21 @@ export const HOME_STEPS = [
   'company.address',
   'company.look',
   'team.invite',
+  'lead.first',
   'task.first',
   'account.recovery',
 ] as const;
 export type HomeStep = (typeof HOME_STEPS)[number];
 
 /** What a line of the day is about. */
-export const HOME_LINES = ['task.mine', 'task.given', 'team.invited'] as const;
+export const HOME_LINES = [
+  'lead.unanswered',
+  'lead.followUp',
+  'lead.visit',
+  'task.mine',
+  'task.given',
+  'team.invited',
+] as const;
 export type HomeLineKind = (typeof HOME_LINES)[number];
 
 /** `others`: it is somebody else's turn. */

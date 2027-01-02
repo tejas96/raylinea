@@ -13,6 +13,8 @@ export const PACK_KEYS = [
   'identity',
   'terms',
   'channels',
+  'energy',
+  'privacy',
   'payments',
   'company',
   'countries',

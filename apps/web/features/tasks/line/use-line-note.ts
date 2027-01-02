@@ -2,8 +2,8 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { useMissedReminder } from '@raylinea/data/react';
 import type { TaskDue } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { useFormat } from '@raylinea/ui';
+import { useT } from '../words';
 import type { TypedLine } from './use-typed-task';
 
 /** What to say before a to-do is saved whose time is over already, so that nobody waits for its reminder. */

@@ -1,4 +1,4 @@
-import { type IdentityPack, PLAIN_NUMBER } from '../../identity/pack';
+import { type IdentityPack, NO_INCENTIVE_CHECKS, PLAIN_NUMBER } from '../../identity/pack';
 
 /** A number whose form nobody told us: any short text, in any script, kept as it was typed. */
 export const ANY_NUMBER = {
@@ -31,4 +31,5 @@ export const ZZ_IDENTITY: IdentityPack = {
   ],
   /* Which papers a customer has to show is a rule of the country and its network companies. */
   personalPapers: [],
+  incentiveChecks: NO_INCENTIVE_CHECKS,
 };

@@ -1,9 +1,9 @@
 'use client';
 import type { Task } from '@raylinea/contracts';
-import { useT } from '@raylinea/i18n/react';
 import { Button, Text } from '@raylinea/ui';
 import { SaveFailure } from '../../shared';
 import { type TaskInHand, useTaskDo } from '../list/use-task-do';
+import { useT } from '../words';
 import type { OpenTask } from './use-open-task';
 
 interface TaskFootProps {

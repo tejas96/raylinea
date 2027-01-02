@@ -17,6 +17,7 @@ import { takeCaller } from '../../../lib/caller';
 import type { FirstPage } from '../../../lib/first-page';
 import { keepLanguage, keepLook } from '../../../lib/keep';
 import { LeaveProvider, useRefusal } from '../../shared';
+import { CarriedWords } from './CarriedWords';
 import { FirstAnswers } from './FirstAnswers';
 import { ReleaseContext } from './release-context';
 import { WordsAhead } from './WordsAhead';
@@ -83,6 +84,7 @@ function Reading({ language, children }: { language: UiLanguage; children: React
         if (person !== null) void change.run({ language: next });
       }}
     >
+      <CarriedWords />
       <TipProvider>
         <ToastHost>
           <Unsaved failure={change.failure} />

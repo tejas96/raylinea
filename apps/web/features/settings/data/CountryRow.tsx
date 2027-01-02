@@ -1,7 +1,6 @@
 'use client';
 import type { CompanyProfile, MarketChoice } from '@raylinea/contracts';
 import { type Countries, useChangeMarket, useCountries } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button, Dialog, SettingRow, Text, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import {
@@ -11,6 +10,7 @@ import {
   useCompanyCountry,
   useCountryName,
 } from '../../shared';
+import { useT } from './words';
 
 /** The country, which sets the money, the taxes and the address. It stays from the first paper on. */
 export function CountryRow({ company }: { company: CompanyProfile }) {

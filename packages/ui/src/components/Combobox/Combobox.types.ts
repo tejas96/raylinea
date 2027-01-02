@@ -18,6 +18,8 @@ export interface ComboboxSearch {
   readonly onQuery: (query: string) => void;
   /** What it found for them. While the next answer is out, the rows of the last one stay. */
   readonly found: Read<readonly ComboboxOption[]>;
+  /** What an empty list says instead of "nothing found": that one types first, or that nobody searches now. */
+  readonly none?: TranslatedText | undefined;
 }
 
 /** The last row, when no option is called what was typed. */

@@ -52,6 +52,7 @@ export {
   FlagIcon,
   GaugeIcon,
   GlobeIcon,
+  GripVerticalIcon,
   HeadingIcon,
   HeadsetIcon,
   HouseIcon,

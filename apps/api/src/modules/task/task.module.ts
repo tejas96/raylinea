@@ -4,6 +4,7 @@ import { TaskAdminRepository } from './task.admin.repository';
 import { TaskController } from './task.controller';
 import { TaskFiles } from './task.files';
 import { TaskHome } from './task.home';
+import { TaskKinds } from './task.kinds';
 import { TaskLinks } from './task.links';
 import { TaskLists } from './task.lists';
 import { TaskService } from './task.service';
@@ -22,6 +23,8 @@ import { TaskWriter } from './task.writer';
     TaskHome,
     TaskWeek,
     TaskAdminRepository,
+    TaskKinds,
   ],
+  exports: [TaskKinds],
 })
 export class TaskModule {}

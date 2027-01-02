@@ -61,7 +61,22 @@ export const menuGroups: readonly MenuGroup[] = [
       },
     ],
   },
-  { key: 'sell', label: (t) => t('menu.sell'), entries: [] },
+  {
+    key: 'sell',
+    label: (t) => t('menu.sell'),
+    entries: [
+      {
+        key: 'leads',
+        label: (t) => t('page.leads'),
+        finds: (t) => t('find.leads'),
+        glyph: 'flag',
+        href: '/leads',
+        page: 'leads',
+        waiting: 'leads',
+        letter: 'l',
+      },
+    ],
+  },
   { key: 'build', label: (t) => t('menu.build'), entries: [] },
   { key: 'money', label: (t) => t('menu.money'), entries: [] },
   { key: 'care', label: (t) => t('menu.care'), entries: [] },
@@ -158,6 +173,15 @@ export const overAt = (name: OverPage) => `over:${name}`;
 
 /** What can be made from any page: the "New" menu, and the search finds it too. */
 export const makeEntries: readonly MenuEntry[] = [
+  {
+    key: 'make-lead',
+    label: (t) => t('search.lead'),
+    finds: (t) => t('find.makeLead'),
+    glyph: 'flag',
+    href: overAt('lead'),
+    page: 'leads',
+    letter: 'l',
+  },
   {
     key: 'make-task',
     label: (t) => t('task.one'),

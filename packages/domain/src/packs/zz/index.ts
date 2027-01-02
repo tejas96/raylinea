@@ -1,7 +1,9 @@
 import { NO_COMPANY_RULES } from '../../company/pack';
+import { NO_ENERGY } from '../../energy/pack';
 import { GENERAL_MARKET } from '../../market/code';
 import type { MarketPack } from '../../market/pack';
 import { packVersion } from '../../market/version';
+import { NO_PRIVACY } from '../../privacy/pack';
 import { ZZ_ADDRESS } from './address';
 import { ZZ_CHANNELS } from './channels';
 import { ZZ_COUNTRIES } from './countries';
@@ -25,6 +27,8 @@ export const ZZ_PACK: MarketPack = {
   identity: ZZ_IDENTITY,
   terms: {},
   channels: ZZ_CHANNELS,
+  energy: NO_ENERGY,
+  privacy: NO_PRIVACY,
   payments: ZZ_PAYMENTS,
   company: { ...NO_COMPANY_RULES, mayChooseMoneyYear: true },
   countries: ZZ_COUNTRIES,

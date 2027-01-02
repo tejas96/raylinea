@@ -1,7 +1,6 @@
 'use client';
 import type { InviteRequest, SentInvitation } from '@raylinea/contracts';
 import { useInvitationActs } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button, Text, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
 import { StepFoot } from '../../home';
@@ -9,6 +8,7 @@ import { copyWhenIn, FormPanel, useCopy, useGo, useOpening } from '../../shared'
 import { InviteFields } from './InviteFields';
 import { SendLink } from './SendLink';
 import { type InviteTyped, useInviteForm } from './use-invite-form';
+import { useT } from './words';
 
 type Done =
   | { readonly kind: 'link'; readonly sent: SentInvitation; readonly isCopied: boolean }

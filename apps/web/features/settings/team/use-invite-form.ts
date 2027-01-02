@@ -1,9 +1,9 @@
 'use client';
 import { useLastRole, useMarketRules, useRoles } from '@raylinea/data/react';
 import { PASSWORD_MIN } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { useState } from 'react';
 import { useCheck } from '../../shared';
+import { useT } from './words';
 
 const EMPTY = { name: '', email: '', phone: '', roleId: '', password: '' } as const;
 export type InviteTyped = Readonly<Record<keyof typeof EMPTY, string>>;

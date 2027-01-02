@@ -1,9 +1,9 @@
 'use client';
 import type { Task } from '@raylinea/contracts';
 import { useMember } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button, ShellGlyph } from '@raylinea/ui';
 import { useChat, useDue } from '../../shared';
+import { useT } from '../words';
 
 /** The giver tells the other person in the chat that both have open all day: what, when, and the link. */
 export function TellPerson({ task: { id, title, dueOn, dueTime, assignee } }: { task: Task }) {

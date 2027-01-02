@@ -1,9 +1,9 @@
 'use client';
 import { csvOf, useDevices, useKnownMe } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button, SettingRow } from '@raylinea/ui';
 import { saveFile } from '../../../lib/save-file';
 import { useDeviceName, useRoleName } from '../../shared';
+import { useT } from './words';
 
 /** What Raylinea holds of the person themselves, as a table. What they did belongs to their companies. */
 export function OwnDataRow() {

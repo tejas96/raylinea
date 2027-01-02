@@ -2,11 +2,12 @@
 import type { HomeLine } from '@raylinea/contracts';
 import { useTaskDays } from '@raylinea/data/react';
 import { HOME_LINES, type HomeLineKind } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import type { NextStepProps, WorkLine } from '@raylinea/ui';
 import type { ReactNode } from 'react';
 import { addressOf, useDue, useGo, useMoment } from '../shared';
 import { useTaskAsks, useTaskDo, useTaskMoves } from '../tasks';
+import { useLeadLines } from './use-lead-lines';
+import { useT } from './words';
 
 /** A line of the day in both of its forms: a row, and the one thing to do next. */
 export interface DayLine {
@@ -42,6 +43,7 @@ export function useDayLines(): DayLines {
     return href === null ? undefined : { href, onOpen: () => go(href) };
   };
 
+  const leads = useLeadLines(openOf);
   const faces: Readonly<Record<HomeLineKind, (line: HomeLine) => DayLine>> = {
     'task.mine': (line) => {
       const title = line.subject.label ?? '';
@@ -98,6 +100,7 @@ export function useDayLines(): DayLines {
         step: { sentence: t('task.named', { title }), open, note: t('home.hasIt', { who }) },
       };
     },
+    ...leads,
     'team.invited': (line) => {
       const who = line.personName ?? '';
       const isOver = line.group !== 'others';

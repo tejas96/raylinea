@@ -49,6 +49,7 @@ function BoardColumns<Card, Stage extends string>({
   nameOf,
   hrefOf,
   body,
+  face,
   onOpen,
   movesOf,
   onMove,
@@ -129,6 +130,7 @@ function BoardColumns<Card, Stage extends string>({
                     id={keyOf(card)}
                     name={name}
                     href={hrefOf(card)}
+                    face={face?.(card)}
                     acts={[
                       ...moveItems(columns, to, t, (key) => move(card, key, true)).map((act) => ({
                         ...act,

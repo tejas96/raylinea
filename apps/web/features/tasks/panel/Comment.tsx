@@ -1,9 +1,9 @@
 'use client';
 import { useTaskActs } from '@raylinea/data/react';
 import { TASK_COMMENT_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { AnimatePresence, Button, Textarea, Unfold } from '@raylinea/ui';
 import { Failure, useDraft } from '../../shared';
+import { useT } from '../words';
 
 const ROWS = 2;
 const NOTHING = { text: '' };

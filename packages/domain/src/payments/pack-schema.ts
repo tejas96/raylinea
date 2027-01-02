@@ -18,6 +18,9 @@ export const PAYMENTS_PACK_SCHEMA: z.ZodType<PaymentsPack, z.ZodTypeDef, unknown
         least: amount,
       }),
     ),
+    financing: z
+      .array(z.object({ id: z.string(), name: packLabel, hasLender: z.boolean() }))
+      .default([]),
     payCode: z.enum(PAY_CODES).nullable(),
     accountFields: z.array(
       z.object({

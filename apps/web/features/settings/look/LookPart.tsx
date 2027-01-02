@@ -9,7 +9,6 @@ import {
   useRegistrations,
 } from '@raylinea/data/react';
 import { COMPANY_ABOUT_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { PageHead, ReadFrame, Textarea } from '@raylinea/ui';
 import { useAutosave } from '../../shared';
 import { Beside } from '../beside';
@@ -17,6 +16,7 @@ import { CompanyPaper } from '../company/CompanyPaper';
 import { SavedLine } from '../SavedLine';
 import { LogoRow } from './LogoRow';
 import { PaperColour } from './PaperColour';
+import { useT } from './words';
 
 const ABOUT_ROWS = 5;
 

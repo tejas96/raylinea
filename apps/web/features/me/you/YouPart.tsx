@@ -2,11 +2,11 @@
 import type { Me } from '@raylinea/contracts';
 import { useChangeProfile } from '@raylinea/data/react';
 import { PERSON_NAME_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Input, PageHead, SaveBar, useToast } from '@raylinea/ui';
 import { Failure, useCheck, useDraft, useRoleName } from '../../shared';
 import { Companies } from './Companies';
 import { PhotoRow } from './PhotoRow';
+import { useT } from './words';
 
 /** What the team sees of a person. */
 export function YouPart({ me }: { me: Me }) {

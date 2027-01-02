@@ -108,15 +108,26 @@ export interface PersonalPaper {
   readonly check: CheckRule;
 }
 
+/** What the market's help for solar looks at before it pays: names that have to be the same, an account of a kind. */
+export interface IncentiveChecks {
+  /** The papers (`personalPapers`) on which the name has to be the same. */
+  readonly samePapers: readonly string[];
+  /** Whether the money goes only into an account that is tied to the person's ID. */
+  readonly asksAccountLink: boolean;
+}
+export const NO_INCENTIVE_CHECKS: IncentiveChecks = { samePapers: [], asksAccountLink: false };
+
 /** `pack.identity`: the numbers of a company besides its tax registrations, and a customer's papers. */
 export interface IdentityPack {
   readonly companyNumbers: readonly OfficialNumber[];
   readonly registrations: readonly RegistrationKind[];
   readonly personalPapers: readonly PersonalPaper[];
+  readonly incentiveChecks: IncentiveChecks;
 }
 
 export const NO_IDENTITY: IdentityPack = {
   companyNumbers: [],
   registrations: [],
   personalPapers: [],
+  incentiveChecks: NO_INCENTIVE_CHECKS,
 };

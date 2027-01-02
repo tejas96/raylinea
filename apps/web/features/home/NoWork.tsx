@@ -1,8 +1,8 @@
 'use client';
 import { useKnownMe } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { NextStep } from '@raylinea/ui';
 import { useGo } from '../shared';
+import { useT } from './words';
 
 /** The first page of a role without to-dos, such as a partner: what there is for them, and no more. */
 export function NoWork() {

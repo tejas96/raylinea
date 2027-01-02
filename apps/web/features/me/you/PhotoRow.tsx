@@ -1,10 +1,10 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
 import { useChangePhoto } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Avatar, Button, Dialog, hueOf, SettingRow, useToast } from '@raylinea/ui';
 import { Failure, FileSend, useNewPicture } from '../../shared';
 import { usePicture } from '../../shell';
+import { useT } from './words';
 
 const FACE = 64;
 

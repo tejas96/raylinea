@@ -2,9 +2,9 @@
 import type { Me } from '@raylinea/contracts';
 import { useNoticeChannels } from '@raylinea/data/react';
 import { NOTICE_CHANNELS } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { PageHead, TickTable, useToast } from '@raylinea/ui';
 import { useSayFailure } from '../../shared';
+import { useT } from '../words';
 
 /** Whether this browser may tell of notices: it asks the person the first time. */
 async function isBrowserWilling(): Promise<boolean> {

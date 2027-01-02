@@ -66,6 +66,7 @@ export function useOptions(
   return {
     query,
     found,
+    none: search?.none,
     rows: adds ? [...rows, { value: ADD, label: query }] : rows,
     onInputValueChange: (next: string, { reason }: Because) => {
       const now = reason === 'input-change' ? next : '';

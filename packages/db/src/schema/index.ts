@@ -1,6 +1,11 @@
 import * as company from './company';
+import * as customer from './customer';
+import * as customerWord from './customer-word';
 import * as event from './event';
 import * as file from './file';
+import * as lead from './lead';
+import * as leadImport from './lead-import';
+import * as leadSetUp from './lead-set-up';
 import * as link from './link';
 import * as market from './market';
 import * as number from './number';
@@ -29,13 +34,23 @@ export const schema = {
   ...link,
   ...number,
   ...support,
+  ...customer,
+  ...customerWord,
+  ...leadSetUp,
+  ...leadImport,
+  ...lead,
 };
 
 export * from './company';
 export { companyRowColumns } from './company-row';
 export { creationKeyColumns } from './creation-key';
+export * from './customer';
+export * from './customer-word';
 export * from './event';
 export * from './file';
+export * from './lead';
+export * from './lead-import';
+export * from './lead-set-up';
 export * from './link';
 export * from './market';
 export * from './number';

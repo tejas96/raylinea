@@ -2,10 +2,10 @@
 import { type ListControls, useLogSpans } from '@raylinea/data/react';
 import { EVENT_ACTIONS, EVENT_AREAS } from '@raylinea/domain';
 import { actionText, areaText } from '@raylinea/i18n';
-import { useT } from '@raylinea/i18n/react';
 import { DateRangePicker, FilterBar } from '@raylinea/ui';
 import { usePersonFilter } from '../../shared';
 import { isDay, type LogState } from './log-state';
+import { useT } from './words';
 
 /** What the log is asked: who, which part, what was done, and which days. */
 export function LogFilters({ list }: { readonly list: ListControls<LogState> }) {

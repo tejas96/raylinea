@@ -41,6 +41,17 @@ export function useColleagues(
   return mapRead(people, ({ items }) => items);
 }
 
+/** Those who bring leads from outside, found by typing. */
+export function usePartners(
+  search = '',
+  options?: { readonly enabled?: boolean },
+): Read<readonly Member[]> {
+  const { team } = useRepositories();
+  const picked = { ...PICKED, search, may: 'bringLeads' as const };
+  const people = useCompanyList(companyReads.colleagues(), picked, team.list, options);
+  return mapRead(people, ({ items }) => items);
+}
+
 /** Whom the person may work as, by name and by role. Empty only while nobody at all can be. */
 export function useActable(search: string, roleIds: readonly string[]) {
   const { team } = useRepositories();

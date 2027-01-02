@@ -1,9 +1,9 @@
 'use client';
 import { useSectionsFailure, useTaskSection } from '@raylinea/data/react';
 import type { TaskSection, TaskView } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { FailedRead, WorkList } from '@raylinea/ui';
 import { useRef, useState } from 'react';
+import { useT } from '../words';
 import { useTaskAsks } from './use-task-asks';
 import { useTaskRow } from './use-task-row';
 

@@ -12,6 +12,7 @@ import { ClockJobs } from './clock/clock-jobs';
 import { CreationReplies } from './creation-key';
 import { CompanyDb } from './db/company-db';
 import { dbProviders, dbProviderTokens } from './db/db.providers';
+import { DealSources } from './deal/deal-sources';
 import { EventActivityRegistration } from './events/event.activities';
 import { EventListeners } from './events/event-listeners';
 import { FactSources } from './facts/fact-sources';
@@ -20,6 +21,7 @@ import { HomeLines, HomeSteps, WaitingCounts, Welcomes } from './home/home-sourc
 import { MAILER } from './mail/mail.port';
 import { mailProvider } from './mail/mail.providers';
 import { NoticeRules } from './notices/notice-rules';
+import { PersonalData } from './personal-data/personal-data';
 import { SearchSources } from './search/search-sources';
 import { ShareLinkAdminRepository } from './share-links/share-link.admin.repository';
 import { ShareLinks } from './share-links/share-links';
@@ -37,6 +39,8 @@ const registries = [
   FactSources,
   HomeSteps,
   HomeLines,
+  DealSources,
+  PersonalData,
   WaitingCounts,
   Welcomes,
 ];

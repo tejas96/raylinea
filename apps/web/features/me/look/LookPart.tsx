@@ -2,9 +2,9 @@
 import type { Me } from '@raylinea/contracts';
 import { useChangeProfile, usePutAway } from '@raylinea/data/react';
 import { LANGUAGES, MEASUREMENT_SYSTEMS } from '@raylinea/domain';
-import { useReader, useT } from '@raylinea/i18n/react';
 import { PageHead, SegmentedControl, Select, SettingRow, Switch, useFormat } from '@raylinea/ui';
 import { useLook, useMenuLook, useSayFailure } from '../../shared';
+import { useReader, useT } from '../words';
 import { ColourRow } from './ColourRow';
 
 /** A roof as people know one, for the line that shows the units. */

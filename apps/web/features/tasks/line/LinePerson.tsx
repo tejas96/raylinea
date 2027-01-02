@@ -1,8 +1,8 @@
 'use client';
 import { readAs, useColleagues, useKnownMe } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Chip, ChipMenu, Text } from '@raylinea/ui';
 import { useState } from 'react';
+import { useT } from '../words';
 import type { TypedLine } from './use-typed-task';
 
 /** Whose it will be: one press shows the people. Who may not give work to others reads that it is their own. */

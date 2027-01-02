@@ -1,12 +1,12 @@
 'use client';
 import type { MarketRules } from '@raylinea/data/react';
 import { MEASUREMENT_SYSTEMS } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Combobox, SegmentedControl, Select, SettingRow, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
 import { DateFormSelect } from '../../shared';
 import { FormSection } from './FormSection';
 import type { CompanyForm } from './use-company-form';
+import { useT } from './words';
 import { placeOfZone } from './zone-place';
 
 interface CompanyWaysProps {

@@ -1,9 +1,9 @@
 'use client';
 import { type NamedDevice, useDevices, useSignOutDevice } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button, ConfirmDialog, FirstPage, PageHead, ReadFrame, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { DeviceRow, useDeviceName, useLeave, useRefusal, useSignOut } from '../../shared';
+import { useT } from '../words';
 
 /** Everywhere a person is signed in, and the way to end it. */
 export function DevicesPart() {

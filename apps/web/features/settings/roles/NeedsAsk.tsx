@@ -1,7 +1,7 @@
 'use client';
 import type { Right } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Button, Dialog, Text } from '@raylinea/ui';
+import { useT } from './words';
 
 interface NeedsAskProps {
   /** The right that was pressed; `null` while nothing is asked. */

@@ -1,9 +1,9 @@
 'use client';
 import { PERSON_NAME_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Input, PasswordField, PhoneField, SegmentedControl, Select, Text } from '@raylinea/ui';
 import { useRoleAbout, useRoleName } from '../../shared';
 import type { InviteForm } from './use-invite-form';
+import { useT } from './words';
 
 /** Who the new person is, what they may do, and how they get in the first time. */
 export function InviteFields({ form }: { form: InviteForm }) {

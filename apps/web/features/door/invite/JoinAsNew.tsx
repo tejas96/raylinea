@@ -1,10 +1,10 @@
 'use client';
 import { PASSWORD_MAX, PASSWORD_MIN, PERSON_NAME_MAX } from '@raylinea/domain';
-import { useReader } from '@raylinea/i18n/react';
 import { Button, Input, PasswordField, Text } from '@raylinea/ui';
 import { useState } from 'react';
 import { Failure, useCheck } from '../../shared';
 import { DoorPage } from '../DoorPage';
+import { useReader } from '../words';
 import { type JoinProps, loginOf, useInviteHead } from './invite-head';
 
 /** Somebody new: the name as their company typed it, and a password of their own. */

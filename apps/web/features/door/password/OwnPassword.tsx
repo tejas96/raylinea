@@ -1,9 +1,9 @@
 'use client';
 import { useChangePassword } from '@raylinea/data/react';
-import { useRich, useT } from '@raylinea/i18n/react';
 import { TextAct } from '@raylinea/ui';
 import { useSignOut } from '../../shared';
 import { ForPerson } from '../DoorGate';
+import { useRich, useT } from '../words';
 import { NewPasswordForm } from './NewPasswordForm';
 
 /** After a password that somebody else chose. Nothing of the company is shown until it is changed. */

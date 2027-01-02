@@ -41,6 +41,12 @@ export interface DataTableSort<Key extends string = string> {
   readonly way: SortWay;
 }
 
+/** Some rows chosen for one act on all of them. What is chosen stays as the pages turn. */
+export interface DataTableChoice {
+  readonly chosen: readonly string[];
+  readonly onChange: (chosen: readonly string[]) => void;
+}
+
 /** **A list of records, a column to a fact.** What it sorts, filters and pages is the caller's read. */
 export interface DataTableProps<Row, Key extends string = string> {
   /** The table's spoken name. */
@@ -55,6 +61,8 @@ export interface DataTableProps<Row, Key extends string = string> {
     readonly onSort: (sort: DataTableSort<Key>) => void;
   };
   readonly acts?: (row: Row) => MenuItem[];
+  /** A box before each name. */
+  readonly choice?: DataTableChoice;
   /** The table also asks for a page itself, when the last page's last row is gone. */
   readonly pager?: Pager;
   /** Without the card round it: a short list that is the whole page. */

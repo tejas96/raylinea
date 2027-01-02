@@ -113,4 +113,5 @@ export const US_ADDRESS: AddressPack = {
     { code: 'PR', name: 'Puerto Rico', officeCode: null, timeZone: 'America/Puerto_Rico' },
     { code: 'VI', name: 'Virgin Islands', officeCode: null, timeZone: 'America/Puerto_Rico' },
   ],
+  languageByRegion: {},
 };

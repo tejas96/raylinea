@@ -1,9 +1,9 @@
 'use client';
 import type { NamedLogEntry } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { CompareTable, SettingRow, SidePanel, Text } from '@raylinea/ui';
 import { useState } from 'react';
 import { AppLink, addressOf, useDeviceName, useLogWords, useMoment } from '../../shared';
+import { useT } from './words';
 
 /** One line of the log in full: the old value beside the new one, and from where it was done. */
 export function LogEntryPanel({

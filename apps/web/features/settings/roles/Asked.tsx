@@ -2,12 +2,12 @@
 import type { Role } from '@raylinea/contracts';
 import { rightNamed } from '@raylinea/data/react';
 import type { Right } from '@raylinea/domain';
-import { useReader, useT } from '@raylinea/i18n/react';
 import { Button, SettingRow, TextLink } from '@raylinea/ui';
 import { useSearchParams } from 'next/navigation';
 import { Fragment, useState } from 'react';
 import { useGo, useRoleName } from '../../shared';
 import { AnswerPanel } from './AnswerPanel';
+import { useReader, useT } from './words';
 
 /** What an owner asks most, and the rights that answer it. */
 const QUESTIONS = {

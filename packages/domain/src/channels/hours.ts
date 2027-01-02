@@ -1,23 +1,11 @@
 import { dayAt, type Zoned } from '../format/datetime';
-import { dayAfter, instantOf } from '../format/instant';
+import { dayAfter, instantOf, minutesOf, weekdayOf } from '../format/instant';
 import { localMinutes } from '../format/zone';
 import type { ChannelsPack, DayHours, WeekHours } from './pack';
 
-const HOUR_MINUTES = 60;
 const WEEK_DAYS = 7;
 const SUNDAY = 0;
 const SATURDAY = 6;
-const DAY_MS = 86_400_000;
-/** 1 January 1970 was a Thursday. */
-const FIRST_DAY = 4;
-
-const minutesOf = (time: string) => {
-  const [hours = 0, minutes = 0] = time.split(':').map(Number);
-  return hours * HOUR_MINUTES + minutes;
-};
-
-/** 0 is Sunday. */
-const weekdayOf = (day: string) => (Date.parse(day) / DAY_MS + FIRST_DAY) % WEEK_DAYS;
 
 function hoursOn(hours: WeekHours, day: string): DayHours | null {
   const weekday = weekdayOf(day);

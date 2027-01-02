@@ -31,25 +31,16 @@ import { ClockJobs } from '../../common/clock/clock-jobs';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
 import { foundOne } from '../../common/db/found-one';
 import { ContractException } from '../../common/errors/contract-exception';
-import { refuse, refuseConflict } from '../../common/errors/refuse';
+import { refuseConflict } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
 import { Subjects } from '../../common/subjects/subjects';
 import { ENV } from '../../config/env';
 import { FileAdminRepository } from './file.admin.repository';
 import { addFile, deleteFile, type FileRow, markUploaded, readFiles } from './file.repository';
+import { keyOf, type NewFile, refuseType } from './file.rules';
 import { wireOf } from './file.wire';
 
 const SECOND_MS = 1_000;
-
-export interface NewFile {
-  readonly kind: FileKind;
-  readonly name: string;
-  readonly contentType: string;
-  readonly byteSize: number;
-  readonly checksumSha256: string;
-}
-
-const keyOf = (row: Pick<FileRow, 'id' | 'tenantId'>) => `${row.tenantId}/${row.id}`;
 
 /** The files of a company: their rows here, their bytes in the store, and links between the two. */
 @Injectable()
@@ -240,6 +231,14 @@ export class FileService implements OnModuleInit {
     );
   }
 
+  /** The whole of a small file, for a module that reads what is in it. */
+  async bytesOf(companyId: string, id: string) {
+    const [row] = await this.db.read(companyId, (tx) => readFiles(tx, companyId, [id]));
+    if (row === undefined || row.uploadedAt === null) return null;
+    const bytes = await this.fromStore(() => this.store.readFirstBytes(keyOf(row), row.byteSize));
+    return { name: row.name, type: row.contentType, bytes };
+  }
+
   /** One file that no record names any more. */
   async remove(companyId: string, id: string): Promise<void> {
     await this.db.write(companyId, (tx) => deleteFile(tx, companyId, id));
@@ -293,8 +292,4 @@ export class FileService implements OnModuleInit {
       );
     }
   }
-}
-
-function refuseType(): never {
-  return refuse('FILE_TYPE_REFUSED', 'This kind of file cannot be stored here.');
 }

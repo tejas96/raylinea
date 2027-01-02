@@ -120,4 +120,9 @@ export const IN_IDENTITY: IdentityPack = {
       keptNumber: 'hidden',
     },
   ],
+  /* The national help for homes is paid only when the same person stands on all of them. */
+  incentiveChecks: {
+    samePapers: ['electricityBill', 'aadhaar', 'bankProof', 'ownershipProof'],
+    asksAccountLink: true,
+  },
 };

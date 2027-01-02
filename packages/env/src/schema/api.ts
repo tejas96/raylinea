@@ -80,6 +80,12 @@ const apiEnvObject = z.object({
   MAIL_FROM: z.string().min(3).optional(),
 
   /**
+   * The service that finds an address while somebody types it, one that speaks as Photon does. The public
+   * one is for a little use; `off` asks none, and an address is typed.
+   */
+  GEOCODER_URL: z.union([z.literal('off'), z.string().url()]).default('https://photon.komoot.io'),
+
+  /**
    * Where an only owner writes who cannot sign in: nobody in their company can help them. Without it the
    * page names no address.
    */

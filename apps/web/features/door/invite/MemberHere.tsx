@@ -1,10 +1,10 @@
 'use client';
 import { type OpenInvitation, useSignOut } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
 import { Failure } from '../../shared';
 import { DoorPage } from '../DoorPage';
+import { useT } from '../words';
 import { loginOf, useInviteHead } from './invite-head';
 
 /** Who works in the company already has nothing to join: the invite waits for the one it was made for. */

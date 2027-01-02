@@ -67,8 +67,8 @@ export async function hangFile(
     readonly fileId: string;
     readonly kind: FileKind;
     readonly subject: { readonly kind: SubjectKind; readonly id: string };
-    /** The member who hangs it, and who must have sent it. */
-    readonly by: string;
+    /** The member who hangs it, and who must have sent it; `null` for a customer on a page of their own. */
+    readonly by: string | null;
   },
 ): Promise<FileRow> {
   const { fileId, kind, subject, by } = use;

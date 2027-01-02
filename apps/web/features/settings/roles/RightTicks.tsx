@@ -2,7 +2,6 @@
 import type { Role } from '@raylinea/contracts';
 import { type RoleForm, rightNamed, type TurnedAlong, useRoleRights } from '@raylinea/data/react';
 import type { Right } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Accordion, CheckboxGroup, useToast } from '@raylinea/ui';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -10,6 +9,7 @@ import { useRoleName } from '../../shared';
 import { GivesTo } from './GivesTo';
 import { NeedsAsk } from './NeedsAsk';
 import { useAlongSaid } from './use-along-said';
+import { useT } from './words';
 
 interface RightTicksProps {
   readonly role: Role;

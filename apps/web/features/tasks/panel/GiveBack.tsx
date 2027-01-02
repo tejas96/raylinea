@@ -2,10 +2,10 @@
 import type { Task } from '@raylinea/contracts';
 import { useTaskActs } from '@raylinea/data/react';
 import { TASK_COMMENT_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Button, Dialog, Textarea, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { Failure } from '../../shared';
+import { useT } from '../words';
 
 interface GiveBackProps {
   readonly task: Task;

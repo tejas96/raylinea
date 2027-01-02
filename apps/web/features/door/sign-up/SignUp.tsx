@@ -1,7 +1,6 @@
 'use client';
 import { useSignUp } from '@raylinea/data/react';
 import { PASSWORD_MAX, PASSWORD_MIN, PERSON_NAME_MAX } from '@raylinea/domain';
-import { useReader, useRich } from '@raylinea/i18n/react';
 import { Button, Input, PasswordField } from '@raylinea/ui';
 import { useState } from 'react';
 import { AppLink, Failure, isCode, useCheck } from '../../shared';
@@ -11,6 +10,7 @@ import { useAsked, withNext } from '../door-params';
 import { LoginField } from '../login/LoginField';
 import { useLogin } from '../login/use-login';
 import { usePanel } from '../panel-context';
+import { useReader, useRich } from '../words';
 
 export function SignUp() {
   // The house has no panel yet: it is laid as the company is opened, on the next page.

@@ -27,6 +27,16 @@ export interface WordFile {
 export const hashOf = (english: string) =>
   createHash('sha256').update(english).digest('base64url').slice(0, 6);
 
+/** Words of an area that are on every page. The tool finds them, and a build only reads the list. */
+const EVERYWHERE = join(__dirname, '..', 'everywhere.json');
+
+export const readEverywhere = (): readonly string[] =>
+  existsSync(EVERYWHERE) ? (JSON.parse(readFileSync(EVERYWHERE, 'utf8')) as string[]) : [];
+
+export function writeEverywhere(names: readonly string[]): void {
+  writeIfNew(EVERYWHERE, `${JSON.stringify(names, null, 2)}\n`);
+}
+
 const pathOf = (code: string) => join(WORDS, `${code}.json`);
 
 /** One file for each language of the list, and no other. */

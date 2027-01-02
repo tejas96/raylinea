@@ -34,7 +34,7 @@ export function BoardColumnView({
   const t = useT();
   const format = useFormat();
   const frame = useRef<HTMLElement>(null);
-  const { key, label, tone, count, sum, cards, more } = column;
+  const { key, label, tone, count, sum, about, cards, more } = column;
   const left = count - cards.length;
   return (
     <section
@@ -72,6 +72,9 @@ export function BoardColumnView({
             </span>
           )}
         </h3>
+        {about === undefined || narrow ? null : (
+          <p className="m-0 mt-1 truncate text-xs text-muted-foreground">{about}</p>
+        )}
       </div>
       <ul className="m-0 flex flex-col gap-2 p-2 pt-0">{children}</ul>
       {left <= 0 || more === undefined ? null : (

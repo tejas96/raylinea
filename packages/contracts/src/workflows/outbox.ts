@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { businessEventWorkflow } from './business-event';
+import { leadImportWorkflow } from './lead-import';
 import { platformHealthcheckWorkflow } from './platform';
 import { defineWorkflow, type WorkflowDefinition, type WorkflowResult } from './registry';
 
@@ -47,6 +48,7 @@ export interface OutboxActivities {
 const OUTBOX_WORKFLOWS: readonly WorkflowDefinition[] = [
   platformHealthcheckWorkflow,
   businessEventWorkflow,
+  leadImportWorkflow,
 ];
 
 export const OUTBOX_WORKFLOW_NAMES: readonly string[] = OUTBOX_WORKFLOWS.map(

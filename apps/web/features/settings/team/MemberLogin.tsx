@@ -2,11 +2,11 @@
 import type { Member, SecretLink } from '@raylinea/contracts';
 import { useMemberActs, useMemberDevices } from '@raylinea/data/react';
 import { PASSWORD_MIN } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Button, Dialog, PasswordField, SettingRow, Text, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { DeviceRow, FormPanel, useCheck, useRefusal } from '../../shared';
 import { SendLink } from './SendLink';
+import { useT } from './words';
 
 /** How a person gets in again who cannot, and where they are signed in. */
 export function MemberLogin({ member }: { member: Member }) {

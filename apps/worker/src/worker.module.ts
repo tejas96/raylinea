@@ -4,6 +4,7 @@ import { TEMPORAL_WORKER_REGISTRATIONS } from './common/temporal/temporal.tokens
 import { TemporalWorkerHost } from './common/temporal/temporal.worker';
 import { businessEventWorkerRegistration } from './modules/business-event/business-event.public';
 import { clockWorkerRegistration } from './modules/clock/clock.public';
+import { leadImportWorkerRegistration } from './modules/lead-import/lead-import.public';
 import { outboxWorkerRegistration } from './modules/outbox/outbox.public';
 import { platformWorkerRegistration } from './modules/platform/platform.public';
 
@@ -24,6 +25,7 @@ import { platformWorkerRegistration } from './modules/platform/platform.public';
         outboxWorkerRegistration,
         businessEventWorkerRegistration,
         clockWorkerRegistration,
+        leadImportWorkerRegistration,
       ],
     },
     TemporalWorkerHost,

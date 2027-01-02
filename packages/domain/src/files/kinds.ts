@@ -16,6 +16,12 @@ const FILE_TYPES = {
   },
   'application/pdf': { ending: 'pdf', holds: [{ at: 0, bytes: [0x25, 0x50, 0x44, 0x46] }] },
   'application/zip': { ending: 'zip', holds: [{ at: 0, bytes: [0x50, 0x4b] }] },
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': {
+    ending: 'xlsx',
+    holds: [{ at: 0, bytes: [0x50, 0x4b] }],
+  },
+  // Plain text begins with nothing of its own. Whoever reads the file says what is wrong with it.
+  'text/csv': { ending: 'csv', holds: [] },
 } as const;
 export type FileType = keyof typeof FILE_TYPES;
 
@@ -44,6 +50,14 @@ export const FILE_KINDS = {
     types: [...IMAGES, 'application/pdf'],
     maxBytes: 15 * MEGABYTE,
     from: 'person',
+  },
+  /** A list of old customers. It is read once, and the list is not kept lying about. */
+  leadList: {
+    types: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/csv'],
+    maxBytes: 10 * MEGABYTE,
+    from: 'person',
+    right: 'lead.import',
+    lifeMs: DAY_MS,
   },
   companyDownload: {
     types: ['application/zip'],
@@ -82,6 +96,8 @@ export const SHORT_LIVED_KINDS = (Object.keys(FILE_KINDS) as readonly FileKind[]
 export const FILE_NAME_MAX = 200;
 /** How many a person sends at once. */
 export const FILES_AT_ONCE_MAX = 10;
+/** Of one paper, by the link of a customer, so that no address can fill the store: a bill has a few pages. */
+export const PAPERS_BY_LINK_MAX = 10;
 
 /** How long the link to send one file works, and the link to open one. */
 export const UPLOAD_LINK_SECONDS = 900;

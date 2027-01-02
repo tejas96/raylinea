@@ -1,10 +1,10 @@
 'use client';
 import type { Translate } from '@raylinea/i18n';
-import { useT } from '@raylinea/i18n/react';
 import { Accordion, Button, PageHead, SearchField, Text } from '@raylinea/ui';
 import { useState } from 'react';
 import { AppLink, fitsTyped, type HelpQuestion, useHelp, useOverPage, useTour } from '../shared';
 import { KeyList, Page } from '../shell';
+import { useT } from './words';
 
 /** Short answers to what people ask in their first days, and what the keyboard does, side by side. */
 export function HelpPage({ opened }: { opened: string | null }) {
@@ -35,7 +35,7 @@ export function HelpPage({ opened }: { opened: string | null }) {
 }
 
 /** The questions that say it themselves come before the ones that only speak of it. */
-function fitting(typed: string, all: readonly HelpQuestion[], t: Translate) {
+function fitting(typed: string, all: readonly HelpQuestion[], t: Translate<'help'>) {
   const isNamed = ({ ask }: HelpQuestion) => fitsTyped(typed, ask(t));
   const speaksOfIt = ({ ask, answer, finds }: HelpQuestion) =>
     fitsTyped(typed, ask(t), `${finds(t)} ${answer(t)}`);

@@ -1,9 +1,9 @@
 'use client';
 import { useTaskDays } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Calendar, Chip, Dialog } from '@raylinea/ui';
 import { useState } from 'react';
 import { useDue } from '../../shared';
+import { useT } from '../words';
 import type { TypedLine } from './use-typed-task';
 
 /** The day that the line will get: pressed, it goes; without one, one press gives it one. */

@@ -1,11 +1,11 @@
 'use client';
 import { useAccess, useKnownMe } from '@raylinea/data/react';
 import { TASK_NOTE_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { DatePicker, Text, TextAct, Textarea, TimeField } from '@raylinea/ui';
 import { useState } from 'react';
+import { PersonPick } from '../../shared';
 import { useReminderNote } from '../line/use-line-note';
-import { PersonPick } from '../person/PersonPick';
+import { useT } from '../words';
 import type { OpenTask } from './use-open-task';
 
 const NOTE_ROWS = 3;
@@ -24,6 +24,7 @@ export function TaskFields({ open: { form } }: { open: OpenTask }) {
       {can('task.give') ? (
         <PersonPick
           label={t('field.assignee')}
+          takes="task"
           value={value.assignee}
           // Nobody at all is no answer: the last one then stays.
           onChange={(assignee) => {

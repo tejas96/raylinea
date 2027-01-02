@@ -13,4 +13,7 @@ export const APPEND_ONLY_LEDGERS: Record<string, string> = {
   event:
     'what happened, to what, by whom; only the nightly job of the log removes an old entry, on the ' +
     'admin path',
+  consent:
+    'each yes and each stop of a person, which is the proof: a later word is a new row, and it stays ' +
+    'when the data of the person goes',
 };

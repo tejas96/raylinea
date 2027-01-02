@@ -1,10 +1,10 @@
 'use client';
 import type { Role } from '@raylinea/contracts';
 import { usePeopleOfRole, useRoleActs } from '@raylinea/data/react';
-import { useReader } from '@raylinea/i18n/react';
 import { Button, Dialog, Select, Text, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { Failure, isCode, useGo, useRoleName } from '../../shared';
+import { useReader } from './words';
 
 interface DeleteRoleProps {
   readonly open: boolean;

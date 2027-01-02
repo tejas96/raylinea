@@ -5,6 +5,7 @@ import type { Actor } from '../../common/auth/actor';
 import type { CompanyTx } from '../../common/db/company-db';
 import { memberNames } from '../../common/db/versions';
 import { HomeLines, HomeSteps, WaitingCounts } from '../../common/home/home-sources';
+import { type SubjectRef, Subjects } from '../../common/subjects/subjects';
 import { dueTasks, hasTasks } from './task.home.repository';
 import { countTasks, type TaskRow } from './task.repository';
 
@@ -19,6 +20,7 @@ export class TaskHome implements OnModuleInit {
     @Inject(HomeSteps) private readonly steps: HomeSteps,
     @Inject(HomeLines) private readonly lines: HomeLines,
     @Inject(WaitingCounts) private readonly waiting: WaitingCounts,
+    @Inject(Subjects) private readonly subjects: Subjects,
   ) {}
 
   onModuleInit(): void {
@@ -30,7 +32,7 @@ export class TaskHome implements OnModuleInit {
     this.lines.register({
       name: 'task',
       read: async (tx, actor, limit) =>
-        uses(actor) ? linesOf(tx, actor, limit) : { lines: [], counts: NONE },
+        uses(actor) ? linesOf(tx, actor, limit, this.subjects) : { lines: [], counts: NONE },
     });
     this.waiting.register({
       name: 'tasks',
@@ -46,7 +48,7 @@ export class TaskHome implements OnModuleInit {
 }
 
 /** My own that are late or due today, and the same of those that I gave to somebody else. */
-async function linesOf(tx: CompanyTx, actor: Actor, limit: number) {
+async function linesOf(tx: CompanyTx, actor: Actor, limit: number, subjects: Subjects) {
   const today = dayAt(actor, Date.now());
   const own = await dueTasks(tx, actor, 'mine', today, limit);
   const given = await dueTasks(tx, actor, 'given', today, limit);
@@ -57,9 +59,10 @@ async function linesOf(tx: CompanyTx, actor: Actor, limit: number) {
     ...given.map(({ assigneeId }) => assigneeId),
   ]);
   const nameOf = (id: string | null) => (id === null ? null : (names.get(id) ?? null));
+  const label = await subjects.labels(tx, actor, [...own, ...given].flatMap(leadOf));
   const lineOf = (row: TaskRow): Omit<HomeLine, 'kind' | 'group' | 'personName'> => ({
     id: row.id,
-    subject: { kind: 'task', id: row.id, label: row.title },
+    subject: subjectFor(row, label),
     detail: row.note,
     day: row.dueOn,
     time: row.dueTime?.slice(0, 'HH:mm'.length) ?? null,
@@ -68,7 +71,7 @@ async function linesOf(tx: CompanyTx, actor: Actor, limit: number) {
     lines: [
       ...own.map((row) => ({
         ...lineOf(row),
-        kind: 'task.mine' as const,
+        kind: OWN_LINES[row.kind],
         group: row.dueOn !== null && row.dueOn < today ? ('late' as const) : ('today' as const),
         personName: row.giverId === actor.memberId ? null : nameOf(row.giverId),
       })),
@@ -87,4 +90,16 @@ async function linesOf(tx: CompanyTx, actor: Actor, limit: number) {
       noDay: mine.noDate,
     },
   };
+}
+
+/** The next word with a customer is told as what it is, and opens the customer. */
+const OWN_LINES = { todo: 'task.mine', followUp: 'lead.followUp', visit: 'lead.visit' } as const;
+
+const leadOf = ({ kind, leadId }: TaskRow): SubjectRef[] =>
+  kind === 'todo' || leadId === null ? [] : [{ kind: 'lead', id: leadId }];
+
+function subjectFor(row: TaskRow, label: (ref: SubjectRef) => string | null): HomeLine['subject'] {
+  const [lead] = leadOf(row);
+  if (lead === undefined) return { kind: 'task', id: row.id, label: row.title };
+  return { kind: 'lead', id: lead.id, label: label(lead) ?? '' };
 }

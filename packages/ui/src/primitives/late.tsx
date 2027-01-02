@@ -21,7 +21,7 @@ export type Before<Props> = ComponentType<
   }
 >;
 
-/** A part that can be in the page from its first moment, and whether it was pressed before it came. */
+/** A part that can be in the page from its first moment, and whether it opens as it comes. */
 export type Started<Props> = Props & { readonly startsOpen?: boolean };
 
 interface Code<Props> {
@@ -62,6 +62,7 @@ function codeOf<Props>(load: () => Promise<ComponentType<Started<Props>>>): Code
 }
 
 const onServer = () => null;
+const opensAtOnce = (props: object) => 'startsOpen' in props && props.startsOpen === true;
 
 /**
  * **What opens over a page comes after the page.** The code of a menu, a tip or a list weighs more than the
@@ -95,7 +96,7 @@ export function late<Props extends object>(
     };
     const Part = useSyncExternalStore(subscribe, read, onServer);
     useEffect(() => whenQuiet(code.bring), []);
-    if (Part !== null) return <Part {...props} startsOpen={isStarted} />;
+    if (Part !== null) return <Part {...props} startsOpen={isStarted || opensAtOnce(props)} />;
     const start = () => {
       setStarted(true);
       code.bring();

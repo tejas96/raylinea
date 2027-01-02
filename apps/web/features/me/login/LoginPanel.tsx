@@ -1,10 +1,10 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
 import { useChangeLogin, useMarketRules } from '@raylinea/data/react';
-import { useReader } from '@raylinea/i18n/react';
 import { Input, PasswordField, PhoneField, useFormat, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { FormPanel, isCode, useCheck } from '../../shared';
+import { useReader } from './words';
 
 /** The two addresses together, for one of them must stay. The password says that it is really them. */
 export function LoginPanel({

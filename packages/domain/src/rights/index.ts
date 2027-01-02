@@ -16,6 +16,7 @@ export { ALL_PAGES, isPage, PAGES, type Page, startHiddenPagesOf } from './pages
 export {
   isFromOutside,
   isRoleOpen,
+  OUTSIDE_PRESETS,
   ROLE_NAME_MAX,
   ROLE_NOTE_MAX,
   ROLE_PRESETS,

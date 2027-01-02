@@ -1,5 +1,6 @@
 import { HttpStatus, Inject, Injectable } from '@nestjs/common';
 import {
+  SENDS_BY_LINK,
   TRIES_BY_ACCOUNT,
   TRIES_BY_ADDRESS,
   TRY_WINDOW_MS,
@@ -13,7 +14,7 @@ const SECOND_MS = 1_000;
 
 export interface Try {
   /** What is tried: counted apart from every other act. */
-  readonly act: 'signIn' | 'signUp' | 'forgot' | 'recover' | 'password' | 'support';
+  readonly act: 'signIn' | 'signUp' | 'forgot' | 'recover' | 'password' | 'support' | 'paper';
   /** The login or the person it is about. */
   readonly account: string;
   readonly address: string | null;
@@ -28,7 +29,10 @@ export class TryLimit {
   /** Counts this try in, or refuses with the time to wait when there were too many: known account or not. */
   async take({ act, account, address }: Try): Promise<void> {
     const now = Date.now();
-    const limits = { account: TRIES_BY_ACCOUNT, address: TRIES_BY_ADDRESS };
+    const limits =
+      act === 'paper'
+        ? { account: SENDS_BY_LINK, address: SENDS_BY_LINK }
+        : { account: TRIES_BY_ACCOUNT, address: TRIES_BY_ADDRESS };
     const [byAccount, byAddress] = await this.tries.take(
       { act, accountHash: hashSecret(account), addressHash: hashSecret(address ?? '') },
       { since: new Date(now - TRY_WINDOW_MS), now: new Date(now), limits },

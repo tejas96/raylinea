@@ -59,6 +59,12 @@ export const daySchema = z.string().regex(ISO_DAY).refine(isInCalendar, {
 /** ISO 4217 — the tenant's one currency, server-assigned from its market's pack. */
 export const currencyCodeSchema = z.string().length(3);
 
+/** An amount in the currency's smallest unit: "1250000" is 12,500.00. A `currencyCode` stands beside it. */
+export const amountSchema = z.string().regex(/^(0|[1-9]\d{0,14})$/);
+
+/** `HH:MM` on the company's clock. */
+export const clockTimeSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+
 /**
  * Our request-correlation header. The API assigns one per request before CORS and body
  * parsing (so even a parser 413 carries it) and echoes it on the response; a server render

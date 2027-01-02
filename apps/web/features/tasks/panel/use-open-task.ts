@@ -2,10 +2,10 @@
 import type { Task } from '@raylinea/contracts';
 import { useTask, useTaskActs } from '@raylinea/data/react';
 import { TASK_TITLE_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import type { ComboboxOption } from '@raylinea/ui';
 import { useState } from 'react';
 import { useCheck, useSavedForm } from '../../shared';
+import { useT } from '../words';
 
 /** A to-do as its form holds it. */
 export interface TaskForm {

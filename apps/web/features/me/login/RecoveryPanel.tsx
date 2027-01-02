@@ -1,11 +1,11 @@
 'use client';
 import { useKnownMe, useMakeRecoveryCode } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button, PasswordField, Text, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
 import { saveFile } from '../../../lib/save-file';
 import { StepFoot } from '../../home';
 import { FormPanel, isCode, useCheck, useCopy, useOpening } from '../../shared';
+import { useT } from './words';
 
 /** An owner's own way in for the day the password is lost. The password says that it is really them. */
 export function RecoveryPanel({ open, onClose }: { open: boolean; onClose: () => void }) {

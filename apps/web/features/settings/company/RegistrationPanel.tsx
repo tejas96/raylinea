@@ -1,10 +1,10 @@
 'use client';
 import type { CompanyRegistration } from '@raylinea/contracts';
 import { type MarketRules, useRemoveRegistration, useSaveRegistration } from '@raylinea/data/react';
-import { useReader } from '@raylinea/i18n/react';
 import { Combobox, DatePicker, Input, Select, TextAct, useToast } from '@raylinea/ui';
 import { FormPanel, useRefusal, useRegions } from '../../shared';
 import { type LicenceForm, useLicence } from './use-licence';
+import { useReader } from './words';
 
 interface RegistrationPanelProps {
   readonly saved: CompanyRegistration | null;

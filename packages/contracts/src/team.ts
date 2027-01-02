@@ -1,7 +1,7 @@
 import { WORK_KINDS } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
-import { paginated, uuidSchema } from './common';
+import { extensibleEnum, paginated, uuidSchema } from './common';
 import { changeRefusals, recordRefusals, refusal, SEAT_MOVED, signedInRefusals } from './error';
 import { invitationRoutes, inviteSchema } from './invitation';
 import { listQuerySchema } from './list';
@@ -48,7 +48,7 @@ export const memberSchema = z.object({
 export type Member = z.infer<typeof memberSchema>;
 
 /** Open work of a person, for the question who takes it over. */
-const workSchema = z.object({ kind: z.string(), count: z.number().int() });
+const workSchema = z.object({ kind: extensibleEnum(namesOf(WORK_KINDS)), count: z.number().int() });
 
 /** Why somebody does not reach the login of another person. `OWN_SEAT`: it is their own. */
 const REACH = ['OWNER_STAYS', 'BEYOND_OWN_RIGHTS', 'OWN_SEAT', 'NOT_ACTIVE'] as const;
@@ -63,8 +63,8 @@ export const teamRoutes = c.router({
       state: z.enum(['on', 'off', 'all']).default('on'),
       /** Only those whom the reader may give this kind of work, and who can do it. */
       takes: z.enum(namesOf(WORK_KINDS)).optional(),
-      /** Only those with whom the reader may do this. */
-      may: z.enum(['actAs']).optional(),
+      /** Only those with whom the reader may do this, or who bring leads from outside. */
+      may: z.enum(['actAs', 'bringLeads']).optional(),
       /** Besides the search: people of these roles, whose names only the reader's app knows. */
       roleIds: z.string().regex(ID_LIST).optional(),
     }),

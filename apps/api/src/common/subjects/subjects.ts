@@ -25,6 +25,11 @@ export interface SubjectReader {
   readonly name: SubjectKind;
   /** Those of the ids that exist and that the actor may see. */
   read(tx: CompanyTx, actor: Actor, ids: readonly string[]): Promise<readonly Subject[]>;
+  /**
+   * The members of the team who see it, for a kind that takes notes: only they can be named in one. People
+   * from outside are never among them.
+   */
+  seenBy?(tx: CompanyTx, companyId: string, id: string): Promise<readonly string[]>;
 }
 
 const keyOf = (ref: SubjectRef) => `${ref.kind}:${ref.id}`;

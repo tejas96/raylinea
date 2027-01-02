@@ -1,10 +1,10 @@
 'use client';
 import { useKnownMe, usePutAway } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { NextStep } from '@raylinea/ui';
 import { useOverPage, useSayFailure } from '../shared';
 import { Steps } from './FirstDays';
 import type { ShownStep } from './use-first-days';
+import { useT } from './words';
 
 /** The end of the first days: the whole line in ink, what is there now, and what comes. */
 export function Ready({ steps }: { steps: readonly ShownStep[] }) {

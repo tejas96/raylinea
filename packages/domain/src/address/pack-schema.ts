@@ -29,5 +29,6 @@ export const ADDRESS_PACK_SCHEMA: z.ZodType<AddressPack, z.ZodTypeDef, unknown> 
       }),
     ),
     hasRegionWords: z.boolean().default(false),
+    languageByRegion: z.record(z.string()).default({}),
   }),
 );

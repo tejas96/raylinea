@@ -2,7 +2,6 @@
 import type { Home } from '@raylinea/contracts';
 import { useAccess, useHome, useKnownMe, usePutAway } from '@raylinea/data/react';
 import { HOME_LINES_SHOWN } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { PageColumns, PageHead, ReadFrame, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
 import { Page } from '../shell';
@@ -13,6 +12,7 @@ import { Ready } from './Ready';
 import { homeTiles } from './tiles';
 import { useFirstDays } from './use-first-days';
 import { Welcome } from './Welcome';
+import { useT } from './words';
 
 /** The most the server gives in one answer. */
 const ALL_LINES = 100;

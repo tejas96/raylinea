@@ -26,3 +26,24 @@ export function instantOf(zoned: Zoned, day: string, minutes: number): number {
 export function dayAfter(day: string, days: number): string {
   return dayAt(UTC, Date.parse(day) + days * DAY_MS);
 }
+
+/** 1 January 1970 was a Thursday. */
+const FIRST_DAY = 4;
+const WEEK_DAYS = 7;
+
+/** 0 is Sunday. */
+export const weekdayOf = (day: string): number =>
+  (Date.parse(day) / DAY_MS + FIRST_DAY) % WEEK_DAYS;
+
+/** The same date some months later, or the last day of a month that is shorter. */
+export function monthsAfter(day: string, count: number): string {
+  const [year = 0, month = 1, date = 1] = day.split('-').map(Number);
+  const last = dayAt(UTC, Date.UTC(year, month + count, 0));
+  return `${last.slice(0, 8)}${String(Math.min(date, Number(last.slice(8)))).padStart(2, '0')}`;
+}
+
+/** Minutes past midnight of `HH:MM`. */
+export const minutesOf = (time: string): number => {
+  const [hours = 0, minutes = 0] = time.split(':').map(Number);
+  return hours * 60 + minutes;
+};

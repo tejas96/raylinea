@@ -1,9 +1,9 @@
 'use client';
 import type { HomeStep } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { SavedFoot, TextAct } from '@raylinea/ui';
 import { StepFoot } from '../home';
 import { type Autosave, SaveFailure, useMoment } from '../shared';
+import { useT } from './words';
 
 interface SavedLineProps<T extends object> {
   readonly of: Autosave<T>;

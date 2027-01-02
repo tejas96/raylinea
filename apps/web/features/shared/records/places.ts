@@ -19,6 +19,12 @@ export interface RecordPlace {
  */
 export const recordPlaces: Readonly<Partial<Record<SubjectKind, RecordPlace>>> = {
   task: { glyph: 'list-todo', group: (t) => t('page.tasks'), href: (id) => `/tasks/${id}` },
+  lead: { glyph: 'flag', group: (t) => t('page.leads'), href: (id) => `/leads/${id}` },
+  customer: {
+    glyph: 'user',
+    group: (t) => t('search.customers'),
+    href: (id) => `/customers/${id}`,
+  },
   member: { glyph: 'user', group: (t) => t('menu.team'), href: (id) => `/settings/team/${id}` },
   invitation: { glyph: 'send', group: (t) => t('menu.team'), href: () => '/settings/team' },
   role: {

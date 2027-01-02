@@ -1,8 +1,8 @@
 'use client';
 import type { Task } from '@raylinea/contracts';
-import { useT } from '@raylinea/i18n/react';
 import { Text } from '@raylinea/ui';
 import { AppLink, addressOf } from '../../shared';
+import { useT } from '../words';
 
 /** The record that a to-do belongs to, where it belongs to one. */
 export function TaskOrigin({ task: { subject } }: { task: Task }) {

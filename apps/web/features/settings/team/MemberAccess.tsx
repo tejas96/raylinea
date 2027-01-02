@@ -1,11 +1,11 @@
 'use client';
 import type { Member } from '@raylinea/contracts';
 import { useHandOverOwnership, useKnownMe, useMemberActs } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button, PasswordField, SettingRow, Text, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { FormPanel, useCheck, useRefusal } from '../../shared';
 import { SwitchOff } from './SwitchOff';
+import { useT } from './words';
 
 /** The end of a person's access, its return, and the company in other hands. */
 export function MemberAccess({ member }: { member: Member }) {

@@ -1,8 +1,10 @@
 'use client';
 import { useMarketRules } from '@raylinea/data/react';
 import { LANGUAGES, LIVE_LANGUAGES } from '@raylinea/domain';
-import { useReader } from '@raylinea/i18n/react';
+import { areaWords } from '@raylinea/i18n/react';
 import type { SearchAct } from './use-found';
+
+const { useReader } = areaWords('market');
 
 /** What the company's country calls the fields of a page: a tax number has another name in each market. */
 function useMarketFinds(): Readonly<Record<string, readonly string[]>> {

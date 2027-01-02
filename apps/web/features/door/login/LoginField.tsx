@@ -1,9 +1,9 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
 import { useMailMeant, useSettled } from '@raylinea/data/react';
-import { useReader, useRich } from '@raylinea/i18n/react';
 import { AnimatePresence, Input, Select, TextAct, Unfold } from '@raylinea/ui';
 import { useMarketName } from '../../shared';
+import { useReader, useRich } from '../words';
 import type { Login } from './use-login';
 
 interface LoginFieldProps {

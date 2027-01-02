@@ -31,6 +31,19 @@ const DataPart = dynamic<Props>(() =>
   nextTurn(import('./data/DataPart').then((file) => file.DataPart)),
 );
 
+const LeadsPart = dynamic<Props>(() =>
+  nextTurn(import('./leads/LeadsPart').then((file) => file.LeadsPart)),
+);
+const RulesPart = dynamic<Props>(() =>
+  nextTurn(import('./rules/RulesPart').then((file) => file.RulesPart)),
+);
+const AreasPart = dynamic<Props>(() =>
+  nextTurn(import('./areas/AreasPart').then((file) => file.AreasPart)),
+);
+const PrivacyPart = dynamic<Props>(() =>
+  nextTurn(import('./privacy/PrivacyPart').then((file) => file.PrivacyPart)),
+);
+
 interface PartBody {
   readonly Body: ComponentType<SettingsPartProps>;
   /** It draws something beside its form (`Beside`). */
@@ -45,9 +58,13 @@ const BODIES: Readonly<Record<(typeof settingsPlaces)[number]['key'], PartBody>>
   look: { Body: LookPart, hasBeside: true },
   numbers: { Body: NumbersPart },
   paid: { Body: PaidPart },
+  leads: { Body: LeadsPart },
+  rules: { Body: RulesPart },
+  areas: { Body: AreasPart },
   team: { Body: TeamPart },
   roles: { Body: RolesPart },
   log: { Body: LogPart },
+  privacy: { Body: PrivacyPart },
   data: { Body: DataPart },
 };
 

@@ -13,10 +13,10 @@ import {
   NUMBER_RESTARTS,
   RUNNING_NUMBER_MAX,
 } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Input, NumberField, RadioGroup, Text } from '@raylinea/ui';
 import { FormPanel, SaveFailure, useSavedForm } from '../../shared';
 import { useNumberWords } from './use-number-words';
+import { useT } from './words';
 
 interface NumberPanelProps {
   readonly series: NumberSeries;

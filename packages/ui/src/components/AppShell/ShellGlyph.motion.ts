@@ -69,6 +69,7 @@ export const GLYPH_MOVES: Readonly<Record<ShellGlyphName, readonly GlyphMove[]>>
   gauge: [swing([12, 14], -35, [0])],
   globe: [squeeze('X', 0.1, [1])],
   grid: [flash([0, 1, 2, 3], 0.2)],
+  grip: [squeeze('Y', 0.1, [0, 1, 2, 3, 4, 5])],
   heading: [pop()],
   headset: [swing([12, 3], 9)],
   house: [hop()],

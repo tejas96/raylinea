@@ -22,9 +22,11 @@ export function isRoleOpen(preset: RolePreset): boolean {
   return !NAME_ONLY.includes(preset);
 }
 
-/** A partner works from outside: they see nobody of the team but themselves. */
+/** Who works from outside: they see nobody of the team but themselves. */
+export const OUTSIDE_PRESETS: readonly RolePreset[] = ['channelPartner'];
+
 export function isFromOutside(preset: string): boolean {
-  return preset === 'channelPartner';
+  return OUTSIDE_PRESETS.some((each) => each === preset);
 }
 
 export const ROLE_NAME_MAX = 60;

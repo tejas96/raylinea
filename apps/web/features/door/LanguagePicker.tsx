@@ -1,8 +1,8 @@
 'use client';
 import { LANGUAGES } from '@raylinea/domain';
-import { useReader } from '@raylinea/i18n/react';
 import { Button, Menu, ShellGlyph, useToast } from '@raylinea/ui';
 import { useRefusal } from '../shared';
+import { useReader } from './words';
 
 /** Every language by its own name, so a person finds theirs on a page they cannot read. */
 export function LanguagePicker() {

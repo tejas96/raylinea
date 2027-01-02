@@ -44,7 +44,7 @@ const isDay = (text: string) => daySchema.safeParse(text).success;
 /** What somebody typed, as a text that `like` takes letter by letter. */
 export const literal = (typed: string) => typed.replace(/[\\%_]/g, '\\$&');
 
-function refuse(issue: string): never {
+export function refuse(issue: string): never {
   throw new ContractException(
     'VALIDATION_FAILED',
     'This list cannot be narrowed this way.',
@@ -53,7 +53,8 @@ function refuse(issue: string): never {
   );
 }
 
-function filtersOf(text: string | undefined): readonly ColumnFilter[] {
+/** The filters of a query, read and checked. */
+export function filtersOf(text: string | undefined): readonly ColumnFilter[] {
   if (text === undefined || text === '') return [];
   let sent: unknown;
   try {

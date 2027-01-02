@@ -4,7 +4,7 @@ import { ENV } from '../config/env';
 /** The pages of the web app that a mail leads to. */
 type LinkedPage = 'tasks' | 'settings/team' | 'settings/company' | NoticePage;
 /** The pages that somebody opens with nothing but a link. */
-type SecretPage = 'invite' | 'reset';
+type SecretPage = 'invite' | 'reset' | 'papers';
 
 /** An address of the web app. An id goes in as the last part, a secret never: see `secretLink`. */
 export function webLink(page: LinkedPage, last?: string): string {

@@ -1,6 +1,5 @@
 'use client';
 import type { MarketRules } from '@raylinea/data/react';
-import { useReader } from '@raylinea/i18n/react';
 import { Checkbox, Text, TextAct } from '@raylinea/ui';
 import { useRegions } from '../../shared';
 import { FormSection } from './FormSection';
@@ -8,6 +7,7 @@ import { NumberDoubts } from './NumberDoubts';
 import { OfficialNumbers } from './OfficialNumbers';
 import type { CompanyForm } from './use-company-form';
 import { useToldNumbers } from './use-told-numbers';
+import { useReader } from './words';
 
 interface CompanyNumbersProps {
   readonly value: CompanyForm;

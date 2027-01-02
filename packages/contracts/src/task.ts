@@ -2,6 +2,7 @@ import {
   FILES_AT_ONCE_MAX,
   SUBJECT_KINDS,
   TASK_COMMENT_MAX,
+  TASK_KINDS,
   TASK_NOTE_MAX,
   TASK_SECTIONS,
   TASK_TITLE_MAX,
@@ -9,7 +10,14 @@ import {
 } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
-import { createHeadersSchema, daySchema, extensibleEnum, paginated, uuidSchema } from './common';
+import {
+  clockTimeSchema,
+  createHeadersSchema,
+  daySchema,
+  extensibleEnum,
+  paginated,
+  uuidSchema,
+} from './common';
 import {
   changeRefusals,
   IDEMPOTENCY_KEY_REUSED,
@@ -24,7 +32,6 @@ import { memberFaceSchema } from './person';
 const c = initContract();
 const byId = z.object({ id: uuidSchema });
 
-const timeSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const titleSchema = z.string().trim().min(1).max(TASK_TITLE_MAX);
 const noteSchema = z.string().trim().max(TASK_NOTE_MAX);
 
@@ -33,6 +40,8 @@ const subjectSchema = z.object({ kind: z.enum(SUBJECT_KINDS), id: uuidSchema });
 
 export const taskSchema = z.object({
   id: uuidSchema,
+  /** The next word with a customer and a visit are named by what they are for; their title can be empty. */
+  kind: extensibleEnum(TASK_KINDS).optional(),
   title: z.string(),
   note: z.string().nullable(),
   assignee: memberFaceSchema,
@@ -72,7 +81,7 @@ const newTaskSchema = z.object({
   /** Without one, the person who writes it. */
   assigneeId: uuidSchema.optional(),
   dueOn: daySchema.nullable().optional(),
-  dueTime: timeSchema.nullable().optional(),
+  dueTime: clockTimeSchema.nullable().optional(),
   subject: subjectSchema.nullable().optional(),
 });
 export type NewTask = z.infer<typeof newTaskSchema>;

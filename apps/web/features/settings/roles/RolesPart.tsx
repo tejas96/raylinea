@@ -1,7 +1,6 @@
 'use client';
 import type { Role } from '@raylinea/contracts';
 import { useRoles } from '@raylinea/data/react';
-import { useReader } from '@raylinea/i18n/react';
 import { Button, PageHead, ReadFrame, SettingRow, Text, TextLink } from '@raylinea/ui';
 import { useState } from 'react';
 import { useGo, useRoleAbout, useRoleName } from '../../shared';
@@ -9,6 +8,7 @@ import type { SettingsPartProps } from '../part-props';
 import { Asked } from './Asked';
 import { NewRole } from './NewRole';
 import { RolePage } from './RolePage';
+import { useReader } from './words';
 
 /** Every role with what it is for, or one of them open. */
 export function RolesPart({ path: [id] }: SettingsPartProps) {

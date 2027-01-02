@@ -1,12 +1,12 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
-import { useT } from '@raylinea/i18n/react';
 import { Button, PageHead, SettingRow, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
 import { useMoment, useOverPage } from '../../shared';
 import { DeleteAccount } from './DeleteAccount';
 import { LoginPanel } from './LoginPanel';
 import { PasswordPanel } from './PasswordPanel';
+import { useT } from './words';
 
 type Open = 'email' | 'phone' | 'password' | null;
 

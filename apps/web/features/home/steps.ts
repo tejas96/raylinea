@@ -7,10 +7,10 @@ export type StepPlace = { readonly page: string } | { readonly over: OverPage };
 
 interface StepFace {
   /** Its name on the line. */
-  readonly label: (t: Translate) => TranslatedText;
+  readonly label: (t: Translate<'home' | 'me'>) => TranslatedText;
   /** What to do, and what it is good for. */
-  readonly sentence: (t: Translate) => TranslatedText;
-  readonly act: (t: Translate) => TranslatedText;
+  readonly sentence: (t: Translate<'home' | 'me'>) => TranslatedText;
+  readonly act: (t: Translate<'home' | 'me'>) => TranslatedText;
   /** Where it is done: on a page, or in what opens over this one. */
   readonly at: StepPlace;
 }
@@ -31,6 +31,12 @@ export const stepFaces: Readonly<Record<HomeStep, StepFace>> = {
     sentence: (t) => t('home.step.lookDo'),
     act: (t) => t('home.step.lookAct'),
     at: { page: '/settings/look' },
+  },
+  'lead.first': {
+    label: (t) => t('home.step.lead'),
+    sentence: (t) => t('home.step.leadDo'),
+    act: (t) => t('home.step.leadAct'),
+    at: { over: 'lead' },
   },
   'team.invite': {
     label: (t) => t('home.step.team'),

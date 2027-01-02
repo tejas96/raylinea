@@ -1,17 +1,20 @@
 import { directionOf, UI_LANGUAGES, type UiLanguage, wholeLanguageOf } from '@raylinea/domain';
 import { writeMade } from './made-files';
+import { packOf } from './packs';
 import { askable, type Prepared, prepare, preparedOver, prepareEnglish, sourceOf } from './prepare';
 import {
   englishOf,
   hashOf,
   isTidy,
   type Lines,
+  readEverywhere,
   readWords,
   strayFiles,
   type WordFile,
+  writeEverywhere,
   writeWords,
 } from './word-files';
-import { unusedIn } from './word-uses';
+import { everywhereIn, unusedIn } from './word-uses';
 
 /**
  * `pnpm words`                          tidies the files, makes what the apps read, and reports
@@ -74,6 +77,12 @@ function report(english: Lines, languages: ReadonlyMap<UiLanguage, Prepared>): v
   }
 }
 
+const NOT_YET: ReadonlySet<string> = new Set();
+
+/** The single words that are on every page now, by what the frame and the shared parts say. */
+const everywhereNow = (english: Lines) =>
+  everywhereIn(askable(english), (name) => packOf(name, NOT_YET));
+
 type Files = Map<UiLanguage, WordFile>;
 
 /** The languages a person named, or a refusal. */
@@ -119,6 +128,7 @@ function main([command = 'tidy', language = '', ...names]: readonly string[]): v
   const written: Files = new Map([[SOURCE, source], ...files]);
   if (command === 'tidy' || command === 'checked') {
     for (const [code, file] of written) writeWords(code, file);
+    writeEverywhere(everywhereNow(english));
   }
   if (command === 'check') {
     const untidy = [...written].filter(([code, file]) => !isTidy(code, file));
@@ -126,8 +136,12 @@ function main([command = 'tidy', language = '', ...names]: readonly string[]): v
       'run `pnpm words` and commit what it writes',
       untidy.map(([code]) => `words/${code}.json`),
     );
+    const isOld = readEverywhere().join() !== everywhereNow(english).join();
+    refuse('run `pnpm words` and commit what it writes', isOld ? ['everywhere.json'] : []);
   }
-  writeMade(english, Object.fromEntries([...ready].map(([code, { words }]) => [code, words])));
+  const everywhere = new Set(readEverywhere());
+  const languages = Object.fromEntries([...ready].map(([code, { words }]) => [code, words]));
+  writeMade(english, languages, (name) => packOf(name, everywhere));
   if (command !== 'make') report(english, ready);
 }
 

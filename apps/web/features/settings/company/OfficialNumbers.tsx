@@ -1,9 +1,9 @@
 'use client';
 import type { MarketRules } from '@raylinea/data/react';
 import type { OfficialNumber } from '@raylinea/domain';
-import { useReader } from '@raylinea/i18n/react';
 import { Input } from '@raylinea/ui';
 import type { ReactNode } from 'react';
+import { useReader } from './words';
 
 type Values = Readonly<Record<string, string>>;
 

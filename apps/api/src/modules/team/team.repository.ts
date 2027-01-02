@@ -1,6 +1,12 @@
 import type { ListQuery } from '@raylinea/contracts';
 import { membership, role } from '@raylinea/db';
-import { isFromOutside, PAY_RIGHTS, WORK_NEEDS, type WorkKindName } from '@raylinea/domain';
+import {
+  isFromOutside,
+  OUTSIDE_PRESETS,
+  PAY_RIGHTS,
+  WORK_NEEDS,
+  type WorkKindName,
+} from '@raylinea/domain';
 import {
   and,
   arrayContains,
@@ -11,6 +17,7 @@ import {
   isNotNull,
   isNull,
   not,
+  notInArray,
   or,
   type SQL,
   sql,
@@ -40,7 +47,10 @@ function canTake(kind: WorkKindName): SQL | undefined {
   const { right, page } = WORK_NEEDS[kind];
   return or(
     eq(membership.isOwner, true),
-    and(arrayContains(role.rights, [right]), not(arrayContains(role.hiddenPages, [page]))),
+    and(
+      right === null ? undefined : arrayContains(role.rights, [right]),
+      not(arrayContains(role.hiddenPages, [page])),
+    ),
   );
 }
 
@@ -48,7 +58,7 @@ function canTake(kind: WorkKindName): SQL | undefined {
 export interface MemberScope {
   readonly state: 'on' | 'off' | 'all';
   readonly takes?: WorkKindName;
-  readonly may?: 'actAs';
+  readonly may?: 'actAs' | 'bringLeads';
   /** Ids with a comma between: roles whose names hold what is searched for. */
   readonly roleIds?: string;
 }
@@ -109,7 +119,10 @@ export async function listMembers(
     inState[query.state],
     query.takes === undefined ? undefined : canTake(query.takes),
     query.takes === 'task' ? givableBy(actor) : undefined,
+    // A partner brings leads and hands them over: none is given to them to work on.
+    query.takes === 'lead' ? notInArray(role.preset, [...OUTSIDE_PRESETS]) : undefined,
     query.may === 'actAs' ? actableBy(actor) : undefined,
+    query.may === 'bringLeads' ? inArray(role.preset, [...OUTSIDE_PRESETS]) : undefined,
     clauses.where,
   );
   const [rows, [counted]] = await Promise.all([

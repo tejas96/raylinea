@@ -2,10 +2,10 @@
 import type { Role, TranslatedText } from '@raylinea/contracts';
 import { isLockedFor, useTurnRight } from '@raylinea/data/react';
 import type { Right } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { CheckboxGroup, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { AppLink, FormPanel, useRoleName } from '../../shared';
+import { useT } from './words';
 
 interface AnswerPanelProps {
   readonly title: TranslatedText;

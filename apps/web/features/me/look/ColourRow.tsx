@@ -1,9 +1,9 @@
 'use client';
-import { useT } from '@raylinea/i18n/react';
 import { MAIN_COLOUR_START, MAIN_COLOURS, type MainColourName } from '@raylinea/theme';
 import { ColourChoice, SettingRow } from '@raylinea/ui';
 import { useState, useSyncExternalStore } from 'react';
 import { COLOUR_NAMES, keepColour, shownColour } from '../../../lib/keep';
+import { useT } from '../words';
 
 /** Only this row changes the colour, and it says so itself. */
 const noChange = () => () => undefined;

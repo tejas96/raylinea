@@ -1,7 +1,6 @@
 'use client';
 import { type TaskListState, useAccess, useTaskCounts, useTasks } from '@raylinea/data/react';
 import { TASK_SECTIONS, TASK_VIEWS, type TaskView } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import {
   FilterBar,
   FirstPage,
@@ -20,6 +19,7 @@ import { QuickLine } from './line/QuickLine';
 import { FoundTasks } from './list/FoundTasks';
 import { isRowInView } from './list/row-in-view';
 import { TaskSections } from './list/TaskSections';
+import { useT } from './words';
 
 // Most look at the list, and then the board's code does not come with the page.
 const taskDays = () => import('./list/TaskDays').then((file) => file.TaskDays);

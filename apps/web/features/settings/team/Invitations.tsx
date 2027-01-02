@@ -1,11 +1,11 @@
 'use client';
 import type { Invitation, SecretLink } from '@raylinea/contracts';
 import { useInvitationActs, useInvitations } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button, ConfirmDialog, Dialog, Menu, SettingRow, Text, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { useMoment, useRefusal, useRoleName } from '../../shared';
 import { SendLink } from './SendLink';
+import { useT } from './words';
 
 /** Who was asked and has not come yet. A link is shown once, so another one is made to send it again. */
 export function Invitations() {

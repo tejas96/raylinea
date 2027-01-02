@@ -17,6 +17,7 @@ export {
 } from './number-check';
 export {
   type IdentityPack,
+  type IncentiveChecks,
   type KeptCopy,
   type KeptNumber,
   type NumberHolders,

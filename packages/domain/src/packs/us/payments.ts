@@ -16,6 +16,12 @@ export const US_PAYMENTS: PaymentsPack = {
     },
     { id: 'cash', name: { en: 'Cash' }, notes: [], least: null },
   ],
+  financing: [
+    { id: 'own', name: { en: 'Own money' }, hasLender: false },
+    { id: 'loan', name: { en: 'Loan' }, hasLender: true },
+    { id: 'lease', name: { en: 'Lease' }, hasLender: true },
+    { id: 'powerSale', name: { en: 'Power purchase agreement (PPA)' }, hasLender: true },
+  ],
   payCode: null,
   accountFields: [
     {

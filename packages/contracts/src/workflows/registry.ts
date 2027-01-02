@@ -21,6 +21,7 @@ export const TASK_QUEUES = [
   'raylinea-outbox',
   'raylinea-events',
   'raylinea-clock',
+  'raylinea-imports',
 ] as const;
 export type TaskQueue = (typeof TASK_QUEUES)[number];
 

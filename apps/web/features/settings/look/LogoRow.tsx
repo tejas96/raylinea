@@ -1,10 +1,10 @@
 'use client';
 import type { CompanyProfile } from '@raylinea/contracts';
 import { useChangeCompany } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button, Dialog, Letterhead, SettingRow, TenantMark, useToast } from '@raylinea/ui';
 import { Failure, FileSend, useNewPicture } from '../../shared';
 import { usePicture } from '../../shell';
+import { useT } from './words';
 
 const MARK = 48;
 

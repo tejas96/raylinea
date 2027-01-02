@@ -2,10 +2,10 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { MarketRules } from '@raylinea/data/react';
 import { type NumberDoubt, TELLS_REGION } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Banner, Button } from '@raylinea/ui';
 import { useRegions } from '../../shared';
 import type { CompanyForm } from './use-company-form';
+import { useT } from './words';
 
 interface NumberDoubtsProps {
   readonly value: CompanyForm;

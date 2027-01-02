@@ -1,10 +1,10 @@
 'use client';
 import { useKnownMe } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { FailedRead, SidePanel, Text } from '@raylinea/ui';
 import { useRef, useState } from 'react';
 import { RecordHistory, useLeave } from '../../shared';
 import { useTaskAsks } from '../list/use-task-asks';
+import { useT } from '../words';
 import { Comment } from './Comment';
 import { GiveBack } from './GiveBack';
 import { TaskFields } from './TaskFields';

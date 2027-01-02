@@ -22,6 +22,8 @@ export const DELETION_WAIT_MS = 30 * DAY_MS;
 export const TRY_WINDOW_MS = 15 * MINUTE_MS;
 export const TRIES_BY_ACCOUNT = 8;
 export const TRIES_BY_ADDRESS = 40;
+/** Somebody who sends their papers takes many pictures: as many from one link, and from one address. */
+export const SENDS_BY_LINK = 60;
 
 /** `device` follows what the computer or phone is set to. */
 export const LOOKS = ['device', 'light', 'dark'] as const;

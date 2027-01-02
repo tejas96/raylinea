@@ -1,12 +1,12 @@
 'use client';
 import { useTaskCounts } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { SidePanel, Text, TextLink } from '@raylinea/ui';
 import { usePathname } from 'next/navigation';
 import { recordAt, useGo } from '../../shared';
 import { QuickLine } from '../line/QuickLine';
 import { isRowInView } from '../list/row-in-view';
 import { TaskSections } from '../list/TaskSections';
+import { useT } from '../words';
 
 const MINE = { view: 'mine' } as const;
 

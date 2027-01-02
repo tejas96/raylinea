@@ -7,7 +7,7 @@ import type { ShellGlyphName } from '@raylinea/ui';
 export interface SettingsPlace {
   /** Its name in the address: `/settings/company`. */
   readonly key: string;
-  readonly group: 'company' | 'people' | 'safety';
+  readonly group: 'company' | 'sales' | 'people' | 'safety';
   readonly glyph: ShellGlyphName;
   readonly label: (t: Translate) => TranslatedText;
   /** What else people call it, or look for on it, with a comma between them. */
@@ -54,6 +54,30 @@ export const settingsPlaces = [
     rights: ['books.see'],
   },
   {
+    key: 'leads',
+    group: 'sales',
+    glyph: 'board',
+    label: (t) => t('settings.leads'),
+    finds: (t) => t('find.leadSetUp'),
+    rights: ['lead.editBoards'],
+  },
+  {
+    key: 'rules',
+    group: 'sales',
+    glyph: 'sort',
+    label: (t) => t('settings.rules'),
+    finds: (t) => t('find.leadRules'),
+    rights: ['lead.editBoards'],
+  },
+  {
+    key: 'areas',
+    group: 'sales',
+    glyph: 'map',
+    label: (t) => t('settings.areas'),
+    finds: (t) => t('find.areas'),
+    rights: ['lead.editBoards'],
+  },
+  {
     key: 'team',
     group: 'people',
     glyph: 'people',
@@ -75,6 +99,14 @@ export const settingsPlaces = [
     label: (t) => t('settings.log'),
     finds: (t) => t('find.log'),
     rights: ['log.see'],
+  },
+  {
+    key: 'privacy',
+    group: 'safety',
+    glyph: 'lock',
+    label: (t) => t('settings.privacy'),
+    finds: (t) => t('find.privacy'),
+    rights: ['lead.editBoards', 'lead.delete'],
   },
   {
     key: 'data',

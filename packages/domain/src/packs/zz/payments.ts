@@ -16,6 +16,10 @@ export const ZZ_PAYMENTS: PaymentsPack = {
     { id: 'card', name: { en: 'Card' }, notes: ['reference'], least: null },
     { id: 'cash', name: { en: 'Cash' }, notes: [], least: null },
   ],
+  financing: [
+    { id: 'own', name: { en: 'Own money' }, hasLender: false },
+    { id: 'loan', name: { en: 'Loan' }, hasLender: true },
+  ],
   accountFields: [
     { ...FIELD, name: 'holder', label: { en: 'Name on the account' }, isRequired: true },
     { ...FIELD, name: 'bank', label: { en: 'Bank' }, isRequired: false },

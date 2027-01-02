@@ -18,7 +18,8 @@ export interface TaskScope {
   readonly assigneeId?: string;
 }
 
-const isThere = (companyId: string) => and(eq(task.tenantId, companyId), isNull(task.archivedAt));
+export const isThere = (companyId: string) =>
+  and(eq(task.tenantId, companyId), isNull(task.archivedAt));
 export const isOpen = isNull(task.doneAt);
 
 /** One's own and those one gave; all of them only with the right. The same rule as `maySeeTask`. */
@@ -206,8 +207,9 @@ export async function changeTask(
   return foundOne(rows);
 }
 
+/** The next word with a customer goes with the lead and not with the to-dos. */
 const openOf = (companyId: string, memberId: string) =>
-  and(isThere(companyId), isOpen, eq(task.assigneeId, memberId));
+  and(isThere(companyId), isOpen, eq(task.kind, 'todo'), eq(task.assigneeId, memberId));
 
 export async function countOpenOf(
   tx: CompanyTx,

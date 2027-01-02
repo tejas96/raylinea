@@ -1,9 +1,9 @@
 'use client';
 import { useKnownMe, useSupportMessages, useWriteToSupport } from '@raylinea/data/react';
 import { SUPPORT_TEXT_MAX } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
 import { Text, Textarea, useToast } from '@raylinea/ui';
 import { FormPanel, useCheck, useDraft, useMoment } from '../../shared';
+import { useT } from '../words';
 
 const NOTHING = { text: '' };
 

@@ -29,6 +29,8 @@ import { refuse } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
 import { type Subject, type SubjectRef, Subjects } from '../../common/subjects/subjects';
 import { refuseNoTaker } from '../../common/work/work-taker';
+import { TaskKinds } from './task.kinds';
+import { refuseSecond } from './task.of-lead';
 import { addTask, changeTask, lockTask, type TaskRow } from './task.repository';
 import { subjectOf, TaskWriter } from './task.writer';
 
@@ -51,6 +53,7 @@ export class TaskService {
     @Inject(Subjects) private readonly subjects: Subjects,
     @Inject(CreationReplies) private readonly replies: CreationReplies,
     @Inject(TaskWriter) private readonly writer: TaskWriter,
+    @Inject(TaskKinds) private readonly kinds: TaskKinds,
   ) {}
 
   async create(actor: Actor, sent: NewTask, headers: CreateHeaders): Promise<Task> {
@@ -118,6 +121,7 @@ export class TaskService {
     return this.db.write(actor.companyId, async (tx) => {
       const row = await this.lockOwn(tx, actor, id);
       if ((row.doneAt !== null) === isDone) return this.writer.one(tx, actor, row);
+      if (!isDone) await refuseSecond(tx, row);
       const changed = await changeTask(tx, actor.companyId, id, {
         doneAt: isDone ? new Date() : null,
         doneBy: isDone ? actor.memberId : null,
@@ -265,9 +269,13 @@ export class TaskService {
     type: Extract<EventType, `task.${string}`>,
     more: Pick<Parameters<typeof recordEvent>[2], 'changes' | 'facts'>,
   ): Promise<void> {
+    // The next word with a customer stands in the customer's history and not in that of a to-do.
+    if (await this.kinds.tell(tx, actor, row, type)) return;
+    const about = subjectOf(row);
+    const label = row.title || (about && (await this.subjects.one(tx, actor, about))?.label);
     await recordEvent(tx, actor, {
       type,
-      subject: { id: row.id, label: row.title },
+      subject: { id: row.id, label: label || null },
       customerId: row.customerId,
       leadId: row.leadId,
       projectId: row.projectId,

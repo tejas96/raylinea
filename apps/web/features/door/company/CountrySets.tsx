@@ -1,8 +1,8 @@
 'use client';
 import { useMarketOf } from '@raylinea/data/react';
 import type { MarketPack } from '@raylinea/domain';
-import { useReader } from '@raylinea/i18n/react';
 import { createFormat, Text } from '@raylinea/ui';
+import { useReader } from '../words';
 
 /** An amount that shows how a country groups its digits. */
 const SAMPLE = 125_000;

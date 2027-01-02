@@ -8,7 +8,6 @@ import {
   useMarketRules,
   useSaveAccount,
 } from '@raylinea/data/react';
-import { useReader } from '@raylinea/i18n/react';
 import {
   Button,
   FirstPage,
@@ -22,6 +21,7 @@ import {
 import { useState } from 'react';
 import { useRefusal, useSayFailure } from '../../shared';
 import { AccountPanel } from './AccountPanel';
+import { useReader } from './words';
 
 type Open = CompanyAccount | 'new';
 

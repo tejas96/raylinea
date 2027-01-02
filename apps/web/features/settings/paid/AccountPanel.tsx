@@ -2,10 +2,10 @@
 import type { CompanyAccount } from '@raylinea/contracts';
 import { type MarketRules, useSaveAccount } from '@raylinea/data/react';
 import type { AccountProblem } from '@raylinea/domain';
-import { useReader } from '@raylinea/i18n/react';
 import { Input, Text } from '@raylinea/ui';
 import { useState } from 'react';
 import { FormPanel, useCheck } from '../../shared';
+import { useReader } from './words';
 
 interface AccountPanelProps {
   readonly saved: CompanyAccount | null;

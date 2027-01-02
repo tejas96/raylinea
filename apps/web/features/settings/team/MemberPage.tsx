@@ -1,7 +1,6 @@
 'use client';
 import type { Member } from '@raylinea/contracts';
 import { useAccess, useKnownMe, useMember, useMemberActs, useRoles } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import {
   Avatar,
   Banner,
@@ -31,6 +30,7 @@ import {
 import { useOpened } from '../opened';
 import { MemberAccess } from './MemberAccess';
 import { MemberLogin } from './MemberLogin';
+import { useT } from './words';
 
 const FACE = 64;
 

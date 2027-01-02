@@ -1,9 +1,9 @@
 'use client';
 import { useAskDownload, useCompanyDownload } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button, SettingRow, useToast } from '@raylinea/ui';
 import { useMoment, useRefusal } from '../../shared';
 import { usePicture } from '../../shell';
+import { useT } from './words';
 
 /** All data of the company as one file. It is made in the background, and the bell tells when it is there. */
 export function DownloadRow() {

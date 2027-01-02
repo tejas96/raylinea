@@ -5,5 +5,6 @@
  */
 export * from './modules/business-event/business-event.workflows';
 export * from './modules/clock/clock.workflows';
+export * from './modules/lead-import/lead-import.workflows';
 export * from './modules/outbox/outbox.workflows';
 export * from './modules/platform/platform.workflows';

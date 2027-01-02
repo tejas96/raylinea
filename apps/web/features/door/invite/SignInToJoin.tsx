@@ -1,10 +1,10 @@
 'use client';
 import type { OpenInvitation } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { Button } from '@raylinea/ui';
 import { useGo } from '../../shared';
 import { DoorPage } from '../DoorPage';
 import { withNext } from '../door-params';
+import { useT } from '../words';
 import { loginOf, useInviteHead } from './invite-head';
 
 /** The address has an account: its own password opens the door, and then this page comes back. */

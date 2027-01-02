@@ -91,4 +91,27 @@ export const IN_SOURCES = [
     'No law on days to step back from a sale at home was found.',
   ),
   unproven('company.invoiceNumber', 'https://cbic-gst.gov.in/gst-rules.html', 'Rule 46: 16 signs.'),
+  unproven(
+    'address.languageByRegion',
+    null,
+    'The official language of each state, of those we speak: Hindi and Marathi.',
+  ),
+  unproven(
+    'energy.gridCompanies',
+    null,
+    'Names from the tariff orders of 13 states for 2026-27; those of Mumbai, Noida and Torrent from common knowledge. Other states are open.',
+  ),
+  unproven('payments.financing', null, 'The ways in common use.'),
+  unproven(
+    'identity.incentiveChecks',
+    'https://pmsuryaghar.gov.in/',
+    'The same name on all papers and an account tied to the ID: asked in practice. Ask a vendor of each state.',
+  ),
+  unproven(
+    'privacy.requests',
+    'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf',
+    '90 days at most, in force from 13 May 2027.',
+  ),
+  unproven('privacy.leadKeep', null, 'No number in the law: a start value of 12 months.'),
+  unproven('privacy.notice', 'https://www.taxmann.com/post/blog/privacy-notice-dpdp-act-rule-3'),
 ];

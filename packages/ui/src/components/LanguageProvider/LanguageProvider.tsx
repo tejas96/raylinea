@@ -1,8 +1,14 @@
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import type { FormatPack } from '@raylinea/domain';
 import { documentLanguageOf } from '@raylinea/i18n';
-import { useReader, WordsProvider, type WordsProviderProps } from '@raylinea/i18n/react';
+import {
+  useQuietWords,
+  useReader,
+  WordsProvider,
+  type WordsProviderProps,
+} from '@raylinea/i18n/react';
 import { type ReactNode, useLayoutEffect, useMemo } from 'react';
+import { whenSpare } from '../../primitives/quiet';
 import { createFormat } from '../../utils/format';
 import { FormatContext } from './use-format';
 
@@ -21,6 +27,7 @@ export function LanguageProvider({ children, ...reader }: WordsProviderProps) {
 /** What the page itself takes from the language: its `<html>`, its direction, its dates. */
 function Reading({ children }: { children: ReactNode }) {
   const { language, dir, market } = useReader();
+  useQuietWords(whenSpare);
   useLayoutEffect(() => {
     for (const [name, value] of Object.entries(documentLanguageOf(language))) {
       document.documentElement.setAttribute(name, value);

@@ -5,9 +5,11 @@ import { packVersion } from '../../market/version';
 import { DE_ADDRESS } from './address';
 import { DE_CHANNELS } from './channels';
 import { DE_COMPANY } from './company';
+import { DE_ENERGY } from './energy';
 import { DE_FORMATS } from './formats';
 import { DE_IDENTITY } from './identity';
 import { DE_PAYMENTS } from './payments';
+import { DE_PRIVACY } from './privacy';
 import { DE_SOURCES } from './sources';
 import { DE_TAX } from './tax';
 import { DE_TERMS } from './terms';
@@ -21,6 +23,8 @@ export const DE_PACK: MarketPack = {
   identity: DE_IDENTITY,
   terms: DE_TERMS,
   channels: DE_CHANNELS,
+  energy: DE_ENERGY,
+  privacy: DE_PRIVACY,
   payments: DE_PAYMENTS,
   company: DE_COMPANY,
   countries: NO_COUNTRIES,

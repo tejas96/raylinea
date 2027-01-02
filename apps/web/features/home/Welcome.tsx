@@ -1,9 +1,9 @@
 'use client';
 import type { Home } from '@raylinea/contracts';
 import { useKnownMe, usePutAway } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { FirstPage } from '@raylinea/ui';
 import { useSayFailure, useTour, useWelcomeSentence } from '../shared';
+import { useT } from './words';
 
 /** The first minute of a person who was asked in: where they are, who asked them, and what they may do. */
 export function Welcome({ welcome }: { welcome: NonNullable<Home['welcome']> }) {

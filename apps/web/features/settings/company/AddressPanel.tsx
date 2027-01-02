@@ -1,13 +1,13 @@
 'use client';
 import type { CompanyProfile } from '@raylinea/contracts';
 import { type MarketRules, useAccess, useCompany, useMarketRules } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
 import { ReadFrame, SidePanel } from '@raylinea/ui';
 import { AppLink, useLeave } from '../../shared';
 import { SavedLine } from '../SavedLine';
 import { CompanyAddress } from './CompanyFields';
 import { TaxNumber } from './CompanyNumbers';
 import { useCompanyForm } from './use-company-form';
+import { useT } from './words';
 
 interface AddressPanelProps {
   readonly open: boolean;
