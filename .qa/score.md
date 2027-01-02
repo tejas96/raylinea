@@ -3,3 +3,237 @@
 Theirs comes from our claims, notes and pictures. "not seen" = nobody here saw it work. Ours comes from the running app.
 Lines: nothing missing · clicks · easy to understand · look · speed · links with other modules · automation and AI · works in every country.
 
+## How to read this
+
+- Scored on 2 Jan 2027, from the notes only. Nobody opened the reference for it. **Ours** stays empty until our app runs.
+- Proof: `T-…` = a line in `.qa/clone/claims.jsonl` · `HR-2-…` = a line in `features/hr.jsonl` · `pic 192` = the file in `.qa/clone/shots/` that starts with 192 · "test notes" = the notes of 26 Dec 2026 in `.qa/clone/outside/`.
+- "not seen" = we only have their word. It costs no point. A fault that we did see costs points.
+- A click = one tap, or one choice in a list (open + pick = 2). Typed fields are counted apart. The count starts on the page that is named.
+- Speed has no points: no clock was held to any page. The line only says what the notes show.
+- The roof design tool (`T-201…`, `T-901…`) is a part of its own app and is not scored here.
+- Modules: 1 platform, settings, to-dos, log · 2 lead, quote, catalog, proposal, discount approval, bill scan · 3 project, schedule, survey, stock, subsidy · 4 money, accounts, commissions · 5 customer page, service, monitoring · 6 staff and pay · 7 plans, connections, partner, chat inbox and bot, assistant, business studies, automations, lessons.
+
+## 1 Door and home
+
+| line | theirs | why and proof | ours | why |
+|---|---|---|---|---|
+| nothing missing | 8 | Eight ready roles and own roles, devices with sign-out, act as a teammate, a log with old and new value, to-dos and a search box are all there; missing are a country question, one person in two companies, and taking out all data or the account by oneself (T-341, T-5263, T-687, T-6315, T-7180; account only by mail T-7195; pic 051) | | |
+| number of clicks | 7 | Invite and to-do take 3 clicks each, but the set-up has five pages and the menu is so long that Settings needs scrolling (pic 194, 080, 051) | | |
+| easy to understand | 6 | The five set-up steps are plain, but the home page says that nothing waits while a to-do is a day late, and the log shows addresses of the server and names of data fields (good: T-7133, pic 194; bad: pic 200 with 234, pic 502) | | |
+| look | 7 | Calm, tidy, one style on every page; a heavy dark menu, a to-do board whose fourth column is cut off at 1,100 px, and only the menu can be dark in the pictures, though their lessons speak of a dark look (pic 200, 234, 508; T-575) | | |
+| speed | not measured | Pages come in empty first and then fade in (pic 050, 228, 365) | | |
+| links with other modules | 8 | One button and one search box make a lead, quote, job, ticket or invoice from any page, and the bell brings offers and tickets together; the home page does not count late to-dos (T-683, T-7180, pic 193, 195, 505, 506) | | |
+| automation and AI | 6 | Reminders, a sample company and a company text written by AI, and little more at the door (T-541, T-7132, T-7136; AI text not seen) | | |
+| works in every country | 2 | The sign-in page says that it is made for Indian firms; set-up asks for an Indian state and tax number, never for a country; the 8 languages are Indian ones and English (pic 192, 194, T-7134, T-343) | | |
+
+Clicks of the three most common jobs:
+
+| job | theirs | ours |
+|---|---|---|
+| a · New company until a first quote can be made | 1 to sign up (not seen) + 2 of the 5 set-up pages = **3**; all five pages = 6 | |
+| b · Invite a colleague | in the set-up page **1** + 2 fields (role is preset; another role +2); from the user list 5 + 2 fields | |
+| c · A to-do for tomorrow, from a lead | add → tomorrow → save = **3** + 1 field (pic 080) | |
+
+What ours must do to be higher:
+1. Ask the country with the company name, and set money, tax, address, phone and units from it. Let one person be in several companies.
+2. One list on the home page: late, due today, waits for me. Each line with one button. It never says "nothing" while something is late.
+3. A log in plain words, old value → new value, with no server address and no field name.
+4. Invite in 3 clicks at most from any place, with a link to copy. A working quote after one set-up page.
+5. Own button to take out all data and to delete the account.
+
+## 2 Sell
+
+| line | theirs | why and proof | ours | why |
+|---|---|---|---|---|
+| nothing missing | 9 | From import, map and call log to six offer designs, versions, several options on one link, loans, an output guarantee and a design made from an own PDF; little is missing for a home seller (T-1012, T-2193, T-265, T-1177, T-2196, T-1213) | | |
+| number of clicks | 8 | A lead needs a name and a number only, and a quote can be saved from its first page (pic 016, 027) | | |
+| easy to understand | 7 | After each step the page offers the next one, but there are many short forms of Indian offices, the lead source was set by itself, and an empty roof design got a green tick (pic 020, 026, 104, 490; test notes) | | |
+| look | 8 | The offer and the customer's link look rich and warm, and a live picture stands beside each change; the work pages are plain and crowded with small boxes (pic 089, 098, 092, 396) | | |
+| speed | not measured | The live picture of the quote shows a spinner at first (pic 196); a PDF may take up to a minute (T-1179); "about 60 seconds for a quote" is their claim (T-239) | | |
+| links with other modules | 8 | Opening and accepting the offer rings the bell, and the accepted offer makes project, payment plan and partner pay in one window; the average bill that was typed on the lead was not used in the quote (pic 220, 104, 105; test notes) | | |
+| automation and AI | 7 | Bill scan with a sure/unsure mark for each value, data sheets read by AI, leads given out by rule, follow-ups by themselves, sharing locked until a discount is allowed; but in our test the scan left consumer number, load, bill and units empty on the lead (T-1147, T-5283, T-1060, T-5309, T-6304; test notes) | | |
+| works in every country | 2 | Phone fixed to +91 and ten digits, 91 Indian tariffs, Indian tax split and subsidy in every quote; only one flat own tariff would work elsewhere (pic 016, 490, 396; T-1020, T-241) | | |
+
+Clicks of the three most common jobs:
+
+| job | theirs | ours |
+|---|---|---|
+| a · New lead, from any page | create → lead → save = **3** + 2 fields (pic 193, 016) | |
+| b · From the saved lead to an offer that is sent | quote → system → price → save → send = **5** + 1 or 2 fields; shortest way 3; then one more tap in the chat app (pic 020, 027, 396, 089) | |
+| c · From the accepted offer to a project | won → create = **2** (pic 104, 105) | |
+
+Also: log a call 3; the customer accepts in 3 taps + a signature (test notes).
+
+What ours must do to be higher:
+1. Lead, quote and send in 4 clicks or fewer, with the same flow for a German, a US and an Indian bill, tariff and subsidy.
+2. The scan fills every value it read into the lead and the quote, and names each one it could not read.
+3. If the typed bill and the worked-out bill differ, show both and ask which one counts.
+4. An offer and a customer link at least as beautiful, in the languages and the paper size of each market.
+5. Nothing is set or ticked that nobody did: no source by itself, no green tick for an empty design.
+
+## 3 Do the job
+
+| line | theirs | why and proof | ours | why |
+|---|---|---|---|---|
+| nothing missing | 9 | Boards for four kinds of job, papers filled in, a 21-point job card, survey without network, stock with serial numbers, buying plan, checks before the office refuses; missing is extra work that the customer signs with its price (T-3018, T-3132, T-317, T-4165, T-306, pic 128, 398; no claim found for extra work) | | |
+| number of clicks | 7 | The next step and a planned job are quick; the job card is long by nature, about 25 taps and more (pic 116, 124, 128) | | |
+| easy to understand | 6 | Each step says who acts and the usual days, and names what is missing; but one may go on without giving a reason, the save button of the signature hides behind the bar at the foot, the card counts "21" and "17" for the same checks, and tabs are cut off (pic 107, 116, 128, 418; test notes) | | |
+| look | 7 | The project page is clear, with a bar of four parts and a list of what needs a look; ten sections with up to ten tabs each make it crowded, and the board runs out of the page (pic 402, 409, 418, 107) | | |
+| speed | not measured | After "create" the project page stayed on a spinner until it was opened again, and the material tab went on loading on 26 Dec; it opened on 1 Jan (pic 109, 112, 413; test notes) | | |
+| links with other modules | 8 | Serial numbers go from stock to the project, the card writes back to it, a failed check makes a defect, a ticket stands in the planner's list; but no step made a to-do, and the subsidy page said that no complaint deadline is near while the bell said 26 hours (T-4211, T-305, T-3106, pic 437, 445 with 505; test notes) | | |
+| automation and AI | 7 | Warnings for a missing place on a photo or a value out of limits, clocks of the scheme, reminders to the customer, a morning notice to project managers, a list from the state's site read in; no AI in this part (T-3122, T-3218, T-3230, T-3231, T-3238, pic 149, 445) | | |
+| works in every country | 2 | The main board, the checks and the papers follow one Indian scheme, and without a position the sun is that of central India; stock, crew plan and the boards without subsidy could be used elsewhere (pic 405, 398, T-3182) | | |
+
+Clicks of the three most common jobs:
+
+| job | theirs | ours |
+|---|---|---|
+| a · Move a project to its next step, from the board | open → move = **2**; 3 when checks fail (pic 107, 116) | |
+| b · Plan a job with a crew, from the project | execution → plan → crew (2) → save = **5**, 0 fields, times are preset (pic 124); from the planner's list 1 drag (pic 437) | |
+| c · Fill in the job card on site | start + 21 checks + signature + save + finish = about **25**, photos and numbers not counted (pic 128, 149) | |
+
+Also: send material to a site = 6 (pic 296, 301; not seen to the end, stock was empty).
+
+What ours must do to be higher:
+1. A finished step makes the to-dos of the next one, for the right person, with the usual days of that market.
+2. Going on with a failing check needs a reason, and the reason stays on the project.
+3. Steps, papers and limits come from the market pack: a German and a US job feel as complete as an Indian one.
+4. Job card for one hand: works without network, one count, photos in a row, the signature button always in view.
+5. Extra work on the roof: photo, price, signature of the customer, and it is on the next invoice.
+
+## 4 Money
+
+| line | theirs | why and proof | ours | why |
+|---|---|---|---|---|
+| nothing missing | 9 | Three payers on one job, age of debts, three kinds of invoice, tax held back, budgets, bank statement, profit per job, balance sheet and partner pay; missing are a look ahead at cash by week and a live link to a bookkeeping program (T-318, T-4003, T-4009, T-4053, T-4104, T-4117, T-4133; file only: test notes) | | |
+| number of clicks | 8 | A payment is 3 clicks with the amount filled in; an invoice needs 6 but no typing (pic 151, 154, 162) | | |
+| easy to understand | 8 | It says why an invoice cannot go out yet, shows the tax while you work, warns when a profit looks too high, and starts the books with three answers; hard are the note on who gets the subsidy and amounts without grouping while you type (pic 159, 162, 420, 454; bad: pic 151, 154) | | |
+| look | 7 | Clear big figures and a good payment page; the lists are plain tables, and the last column of the partner list is cut off (pic 151, 444, 453) | | |
+| speed | not measured | No note on waiting; after a cost was added, the new profit came only when the page was loaded again (test notes) | | |
+| links with other modules | 7 | Milestones become dues, receipts stand on invoice and project, and stock, pay, claims and partner pay meet in one list; the profit did not follow a new cost at once (T-4004, T-4035, T-4088; books not seen with data) | | |
+| automation and AI | 7 | Card and link payments mark the invoice as paid and bank lines find their entry; payments from phone to phone are typed by hand, and there is no AI (T-4040, T-4104; not seen) | | |
+| works in every country | 1 | Indian tax split, tax codes, tax held back, bank codes, a year from 1 April and rupees are built in; nothing here is ready for another country (pic 162, 454, T-4080) | | |
+
+Clicks of the three most common jobs:
+
+| job | theirs | ours |
+|---|---|---|
+| a · Record a payment, from the project | money → record → save = **3**, 0 fields, a reference may be typed (pic 151, 154) | |
+| b · Invoice a project | money → invoices → new → save draft → send out → yes = **6**, 0 fields (pic 157, 162, 159; the last two not seen, as the tax number was missing) | |
+| c · Add a cost to a project | money → costs → add → save = **4** + 1 or 2 fields (pic 155) | |
+
+Also: remind a payer = about 3 (T-4005, not seen).
+
+What ours must do to be higher:
+1. Each new cost, receipt or delivery changes the profit and the debts at once, with no reload.
+2. A step that is done drafts its invoice; sending it is one click from the project.
+3. Tax, invoice form and number rules per market: German e-invoice, US sales tax, Indian split, all from the pack, each with its start date.
+4. Cash for the next 13 weeks: what comes, what goes, and the first week with a hole.
+5. Reminders in three steps that stop when the money is in, and a clean file for the bookkeeper of each market.
+
+## 5 After the job
+
+| line | theirs | why and proof | ours | why |
+|---|---|---|---|---|
+| nothing missing | 9 | A full customer page (steps, papers, payments, visits, bill check, sharing with friends), paid care, 18 clouds of inverter makers, neighbour comparison and a page on how right the offers were; missing are taking over a system that another firm built, and asking the customer if all is well (T-5036, T-5014, T-5019, T-5173, T-720 to T-737, T-5129; no claim found for both gaps) | | |
+| number of clicks | 8 | The customer needs one tap to see where the job stands; a ticket is 3 clicks and a title (pic 175, 165, 167) | | |
+| easy to understand | 8 | The customer reads the own language, sees five steps, who acts now and what to do next; the staff page is full of Indian short forms (pic 173, 175; pic 167, 171) | | |
+| look | 8 | The customer page is the best-looking part of the product, and its set-up shows each change on a phone beside it; the staff pages are bare (pic 175, 478, 480; pic 170, 171) | | |
+| speed | not measured | The customer page starts with a moving logo over an empty page (pic 168); plants are read every 15 minutes in daylight (T-5123) | | |
+| links with other modules | 9 | A plant alert opens a ticket that closes when the plant is well again, and our ticket was at once in the planner's list and in the customer's calendar; our own look at the page seemed to count as a visit of the customer (T-5111, pic 437, 174, 170; the last is a guess in STATUS) | | |
+| automation and AI | 9 | Each night real output against the promise and the weather, one ticket per case, five years of visits planned by themselves, a monthly report by chat, bills read by AI (T-363, T-5144, T-323, T-5143, T-5014; not seen) | | |
+| works in every country | 3 | Some inverter clouds have servers for Europe, Australia and China, but the page speaks of Indian schemes and offices, in Indian languages and English, and the complaint clock is the Indian one (T-5153, pic 167, 173, 505) | | |
+
+Monitoring has no picture at all: every word on it is their claim.
+
+Clicks of the three most common jobs:
+
+| job | theirs | ours |
+|---|---|---|
+| a · Open a ticket, from the project | service → new → open = **3** + 1 field (pic 165, 167) | |
+| b · Send somebody to the customer | service → person (2) → on the way = **4** (pic 171, T-5168) | |
+| c · The customer sees where the job stands | open the link = **1** (pic 175); ask for service = about 4 + text (T-5100, not seen) | |
+
+What ours must do to be higher:
+1. A customer page as warm as theirs, in the languages and with the steps and offices of every market. It says who holds the job, since when, and the next date.
+2. Alert → ticket → visit → message → closed with no hand on it, and two different alarms: "no data" and "too little".
+3. Care rules, complaint clocks and warranty rules per market from the pack.
+4. "Take over a system" of a firm that is gone: devices, photos, first visit, care contract.
+5. Ask the customer how it went; a low mark opens a ticket. Our own look at the page never counts as a visit.
+
+## 6 Your team
+
+| line | theirs | why and proof | ours | why |
+|---|---|---|---|---|
+| nothing missing | 8 | From check-in, leave and shifts to pay runs, state returns, letters, hiring, tools given out and a helpdesk; goals and reviews are written but switched off for everybody (T-6001 to T-6297; `shared.md`) | | |
+| number of clicks | 6 | A whole team comes in by one sheet, but each salary is set alone, 3 more clicks and a figure for each person (pic 526, 529, 538) | | |
+| easy to understand | 5 | A refused row is named in plain words and empty fields are listed; but a salary was refused three times with only an error number, a person who had left came in as active without a word, and a stopped account shows an endless wait (pic 529, 528; pic 541, HR-2-060, HR-2-048, HR-2-075) | | |
+| look | 6 | The person's page is neat, but the name slides out of the salary table, the joining date is cut, and the settings are a list of sixteen sections and more (pic 528; pic 549, 531, 523) | | |
+| speed | not measured | The endless spinner on attendance was a stopped account, not a slow page (pic 567, HR-2-075) | | |
+| links with other modules | 8 | A claim becomes a project cost, leave warns of planned jobs, work on a site counts as present, a pay run goes into the books (T-6176, T-6130, T-6109, T-6078; not seen) | | |
+| automation and AI | 7 | Leave is given by itself, late raises are paid with the next run, and the return files are made; joining and leaving lists must be started by hand, and there is no AI (T-6136 and HR-2-037 seen, T-6086, T-6199; HR-2-043) | | |
+| works in every country | 1 | Only Indian states for an office, three Indian holidays, Indian pay parts, funds and tax forms (pic 510, 518, 528, T-6199) | | |
+
+Clicks of the three most common jobs:
+
+| job | theirs | ours |
+|---|---|---|
+| a · Add a person | staff → add → by form → save = **4** + 2 or 3 fields (pic 526, T-6030) | |
+| b · Ask for leave | my page → ask → kind (2) → send = **5** + 2 dates; the yes of the boss 2 (T-6004, T-6127; not seen) | |
+| c · Monthly pay run | pay → new → work out → lock → yes of a second person → paid = about **6** (T-6067, T-6074; not seen) | |
+
+Also: the first salary = 5 clicks + 1 field, each next person 3 + 1 (pic 538).
+
+What ours must do to be higher:
+1. Every refusal names the field and the reason in plain words. No error number ever, no row changed without a word.
+2. Salaries of the whole team from one sheet, with a preview of what will change.
+3. Hours, leave, holidays and pay parts from the market pack, or a clean monthly file for the pay office where we do not work out pay.
+4. Before a pay run, a check by itself: who has no salary, no hours, a strange jump. One list, one click each.
+5. The name stays in view in every wide table, also on a phone.
+
+## 7 Extras
+
+| line | theirs | why and proof | ours | why |
+|---|---|---|---|---|
+| nothing missing | 8 | 29 apps, most of them with a switch, nine ready flows and an own builder, chat inbox with a quoting bot, studies for firms, a partner page, an assistant and 152 lessons; missing are mail as a step in a flow, a second payment service, and one button that takes out everything (pic 176, 184, 202, T-7063, T-7074, T-5187, T-7001, T-4149) | | |
+| number of clicks | 7 | A ready flow is on in 4 clicks; a connection takes 4 clicks, 3 keys and work at the other firm (pic 184, 183, 039) | | |
+| easy to understand | 7 | Each flow is told in one sentence, can be tried with nothing sent, and says why it stopped; but the bot shows a green "on" while no chat is connected, and many connections are locked behind a higher plan (pic 183, 187, T-7089; pic 497, 037) | | |
+| look | 7 | The flow pictures and the apps page are good; the connection list cuts off names and every line of explanation, and the rest is plain forms (pic 184, 176; pic 037) | | |
+| speed | not measured | The chat inbox showed grey bars in place of the chats (pic 364) | | |
+| links with other modules | 8 | Flows start from leads, offers, jobs, debts and tickets; a bot chat becomes a lead and a quote; a study goes into the offer (pic 184, T-5187, T-5196, T-7001; not seen working) | | |
+| automation and AI | 8 | Builder with test and history, a bot that asks for the bill and quotes, an assistant that changes data only after a yes and can undo; the assistant is on the top plan only, and drawing a flow needs a computer (T-7063, T-7116, T-284, T-7065; answers of the assistant not seen) | | |
+| works in every country | 2 | Lead portals, payment service and plan prices are Indian and the assistant speaks English or Hindi; ad forms of the two big networks and an open web address for leads work anywhere (pic 037, 456, T-7114, T-273) | | |
+
+Clicks of the three most common jobs:
+
+| job | theirs | ours |
+|---|---|---|
+| a · Switch on a ready flow | ready-made → pick → save → on = **4**; a test first +3 (pic 184, 183, 187) | |
+| b · Connect an outside account | connections → pick → save → test = **4** + 3 fields, and work at the other firm (pic 039, T-7147) | |
+| c · Ask the assistant to change something | open → send → yes = **3** + the question; a question only = 2 (T-7113, T-7116, not seen) | |
+
+What ours must do to be higher:
+1. The assistant on every plan, in every language of the app, with a yes before each change and an undo after it.
+2. Flows with a mail step and the chat channels of each market, and a flow can be changed on a phone.
+3. "On" is shown only when it truly works; else the page says what is missing, with the button that mends it.
+4. A connection is tested when it is saved, and a failure says in plain words which key is wrong.
+5. Prices in the currency of the company, and one button that takes out all data.
+
+## All parts in one table (theirs)
+
+| part | nothing missing | clicks | easy | look | speed | links | automation and AI | every country | sum of 70 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 Door and home | 8 | 7 | 6 | 7 | not measured | 8 | 6 | 2 | 44 |
+| 2 Sell | 9 | 8 | 7 | 8 | not measured | 8 | 7 | 2 | 49 |
+| 3 Do the job | 9 | 7 | 6 | 7 | not measured | 8 | 7 | 2 | 46 |
+| 4 Money | 9 | 8 | 8 | 7 | not measured | 7 | 7 | 1 | 47 |
+| 5 After the job | 9 | 8 | 8 | 8 | not measured | 9 | 9 | 3 | 54 |
+| 6 Your team | 8 | 6 | 5 | 6 | not measured | 8 | 7 | 1 | 41 |
+| 7 Extras | 8 | 7 | 7 | 7 | not measured | 8 | 8 | 2 | 47 |
+
+Strongest, so we must work hardest here:
+1. **After the job**: the customer page, and the plant that opens and closes its own tickets. Monitoring is only their word.
+2. **Sell**: from the bill to a signed, beautiful offer and a project, in a few clicks. Seen working.
+3. **Money**: a payment in 3 clicks, the tax worked out while you look, and a plain reason when something cannot go out. Extras has the same sum, but nearly all of it is their word; the job is one point behind, and its depth of papers, checks and serial numbers is as hard to beat.
+
+Weakest in every part: other countries (1 to 3).
