@@ -21,7 +21,6 @@ import { useRef } from 'react';
 import { BuilderCatalogAdd } from './components/BuilderCatalogAdd';
 import { BUILDER_WIDE_FROM } from './constants';
 import { useBuilderMoves } from './hooks/use-builder-moves';
-import '../lib/focus-ground.css';
 
 /**
  * The proposal builder on the web: a focus screen — no sidebar, no

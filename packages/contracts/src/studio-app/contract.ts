@@ -1,5 +1,4 @@
 import { initContract } from '@ts-rest/core';
-import { auditContract } from '../audit';
 import { catalogContract } from '../catalog';
 import { catalogImportContract } from '../catalog-import';
 import { catalogReleasesContract } from '../catalog-releases';
@@ -30,7 +29,7 @@ import {
   steelFramesContract,
   studioContract,
 } from '../studio';
-import { documentSettingsContract } from '../tenant-settings';
+import { settingsInForceContract } from '../tenant-settings';
 import { studioCardsContract } from './cards';
 import { studioCompanyContract, studioUserContract } from './company';
 import { studioDealsContract } from './deals';
@@ -50,10 +49,9 @@ const ownRouters = c.router(
   ROOT_OPTIONS,
 );
 
-/** What every server of this repository mounts, beside the company's settings, catalog and prices. */
+/** What every server of this repository mounts: of the company's settings, only the read of what is in force. */
 const sharedRouters = c.router(
   {
-    audit: auditContract,
     catalog: catalogContract,
     catalogImport: catalogImportContract,
     catalogReleases: catalogReleasesContract,
@@ -61,7 +59,7 @@ const sharedRouters = c.router(
     health: healthContract,
     marketPack: marketPackContract,
     priceBook: priceBookContract,
-    settings: documentSettingsContract,
+    settings: settingsInForceContract,
   },
   ROOT_OPTIONS,
 );

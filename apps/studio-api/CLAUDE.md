@@ -6,7 +6,7 @@ and a repository are written is in `apps/api/CLAUDE.md` *Local conventions*; it 
 
 ```
 src/app.ts · main.ts      createApp() is the one boot path; main.ts listens
-src/modules/cards/        what a product sends: a company with its people, a deal, a person who asks for a token
+src/modules/cards/        what a product sends: a company with its people, its proposal defaults, a deal, a person who asks for a token
 src/modules/session/      makes and reads that token; AccessGuard holds the two rights and the pause
 src/modules/deals/        the DealHost of a product's deals: the deal cards behind the studio's door
 src/modules/company/      who a person is, for the shared code that asks
@@ -30,6 +30,7 @@ pnpm --filter @raylinea/studio-api product:add "<name>" [<website that may show 
   not a `GET` to a viewer and to a paused company, unless the route is on one of its two lists.
 - **A card tells the whole of a company or a deal.** An older card number is ignored, and the answer
   says which number the studio holds. Only the facts that differ from the LAST card are written, so
-  what a person changed in the studio stays.
+  what a person changed in the studio stays. The proposal defaults have a number of their own, and
+  each call replaces them all.
 - A lead, a project, a bill, the team, an invitation or a notice has no route here: 404.
 - It reads `.env.local`, then `.env.studio.local`, which holds only what differs (`.env.example`).

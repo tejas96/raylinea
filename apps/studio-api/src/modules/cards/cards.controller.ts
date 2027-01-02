@@ -4,6 +4,7 @@ import { RouteAccessMap } from '@raylinea/server/auth/access';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
 import { bearerOf } from '../session/session.public';
+import { ProposalDefaultsService } from './cards.defaults.service';
 import { ProductsService } from './cards.products.service';
 import { CardsService } from './cards.service';
 
@@ -15,16 +16,26 @@ import { CardsService } from './cards.service';
 export class CardsController {
   constructor(
     @Inject(CardsService) private readonly cards: CardsService,
+    @Inject(ProposalDefaultsService) private readonly defaults: ProposalDefaultsService,
     @Inject(ProductsService) private readonly products: ProductsService,
   ) {}
 
   @TsRestHandler(studioCardsContract)
-  @RouteAccessMap(studioCardsContract, { company: 'public', deal: 'public', session: 'public' })
+  @RouteAccessMap(studioCardsContract, {
+    company: 'public',
+    proposalDefaults: 'public',
+    deal: 'public',
+    session: 'public',
+  })
   handler(@Req() req: Request) {
     return tsRestHandler(studioCardsContract, {
       company: async ({ params, body }) => ({
         status: 200,
         body: await this.cards.company(await this.productOf(req), params.company, body),
+      }),
+      proposalDefaults: async ({ params, body }) => ({
+        status: 200,
+        body: await this.defaults.take(await this.productOf(req), params.company, body),
       }),
       deal: async ({ params, body }) => ({
         status: 200,

@@ -141,8 +141,8 @@ export type TenantSettingsErrorCode = z.infer<typeof tenantSettingsErrorCodeSche
 
 const guarded = { 401: unauthenticatedEnvelope } as const;
 
-/** What the company's documents read: the studio serves these. */
-export const documentSettingsContract = c.router({
+/** The one read of all that is in force: every server that draws a document answers it. */
+export const settingsInForceContract = c.router({
   effective: {
     method: 'GET',
     path: '/settings/effective',
@@ -150,6 +150,10 @@ export const documentSettingsContract = c.router({
       'Every setting in force, the platform default filled where the tenant set nothing — what the builder, Quick mode, documents and the customer link read',
     responses: { 200: effectiveSettingsSchema, ...guarded },
   },
+});
+
+/** What the company's documents read, as the company's own people change it. */
+export const documentSettingsContract = c.router({
   businessProfile: {
     method: 'GET',
     path: '/settings/business-profile',
@@ -269,6 +273,7 @@ export const companySettingsContract = c.router({
 
 /** Every settings route, as a client calls them. */
 export const tenantSettingsContract = c.router({
+  ...settingsInForceContract,
   ...documentSettingsContract,
   ...companySettingsContract,
 });

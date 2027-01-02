@@ -7,13 +7,7 @@ import { LEND_ANSWERS, type LendAnswer, useLending } from './hooks/use-lending';
 import './test-product.css';
 
 /** The pages a product opens by address. */
-const PAGES = [
-  '/proposals',
-  '/settings/branding',
-  '/settings/catalog',
-  '/settings/payment-terms',
-  '/settings/proposal-templates',
-] as const;
+const PAGES = ['/proposals', '/settings/catalog'] as const;
 
 interface Choice<T extends string> {
   readonly label: string;
@@ -66,7 +60,12 @@ export function TestProductScreen() {
   const [answer, setAnswer] = useState<LendAnswer>('token');
   const [paused, setPaused] = useState<YesNo>('no');
   const [moved, setMoved] = useState<YesNo>('no');
-  const choices = { paused: paused === 'yes', moved: moved === 'yes' };
+  const [ownDefaults, setOwnDefaults] = useState<YesNo>('no');
+  const choices = {
+    paused: paused === 'yes',
+    moved: moved === 'yes',
+    ownDefaults: ownDefaults === 'yes',
+  };
   /* `visit` makes the same address a new page: a person who changed asks for their own token. */
   const [shown, setShown] = useState<{ path: string; visit: number } | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
@@ -116,6 +115,12 @@ export function TestProductScreen() {
         />
         <Pick label="Company paused" value={paused} options={YES_NO} onChange={setPaused} />
         <Pick label="Site moved" value={moved} options={YES_NO} onChange={setMoved} />
+        <Pick
+          label="Own colour and proposal defaults"
+          value={ownDefaults}
+          options={YES_NO}
+          onChange={setOwnDefaults}
+        />
         <div className="tp-row">
           Open
           <Act name="The design" onPress={() => show(() => openDeal(deal, choices))} />

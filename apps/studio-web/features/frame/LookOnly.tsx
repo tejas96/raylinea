@@ -7,20 +7,19 @@ import type { ReactNode } from 'react';
 import './frame.css';
 
 /**
- * A settings page for a person who may read it and not change it: a viewer, or anybody of a paused
- * company. The line over the page says why; each screen rests its own controls.
- * `focus`: the page has the whole window and scrolls inside it, so it gives the line its room.
+ * The catalog for a person who may read it and not change it: a viewer, or anybody of a paused
+ * company. The line over the page says why; the screen rests its own controls.
  */
-export function LookOnly({ focus = false, children }: { focus?: boolean; children: ReactNode }) {
+export function LookOnly({ children }: { children: ReactNode }) {
   const words = studioDoorWords(useTranslate());
   const why = useLookOnly();
   if (why === null) return children;
   return (
-    <div className="sw-looks" data-focus={focus || undefined}>
+    <>
       <div className="sw-look-only">
         <Banner kind="info">{why === 'paused' ? words.paused : words.lookOnly}</Banner>
       </div>
       {children}
-    </div>
+    </>
   );
 }

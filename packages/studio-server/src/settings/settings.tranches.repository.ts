@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { Inject, Injectable } from '@nestjs/common';
 import {
+  type DbTransaction,
   type TenantPool,
   type TenantScopedDb,
   trancheTemplate,
@@ -238,14 +239,15 @@ export class SettingsTranchesRepository {
   }
 }
 
-async function writeLines(
-  tx: TenantScopedDb,
+/** The lines of a template that holds none: a changed one loses its old lines first. */
+export async function writeLines(
+  tx: DbTransaction,
   tenantId: string,
   templateId: string,
-  content: TrancheTemplateContent,
+  { lines }: Pick<TrancheTemplateContent, 'lines'>,
 ): Promise<void> {
   await tx.insert(trancheTemplateLine).values(
-    content.lines.map((line, position) => ({
+    lines.map((line, position) => ({
       tenantId,
       trancheTemplateId: templateId,
       position,

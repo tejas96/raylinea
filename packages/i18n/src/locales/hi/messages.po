@@ -273,11 +273,6 @@ msgid "{bank} · from Business profile"
 msgstr "{bank} · व्यवसाय प्रोफ़ाइल से"
 
 #. js-lingui-explicit-id
-#: src/studio-words.ts:102
-msgid "{bank} · from the app your company uses"
-msgstr "{bank} · आपकी कंपनी के ऐप से"
-
-#. js-lingui-explicit-id
 #: src/copy/company-profile.ts:66
 msgid "{bankName} · account ending {ending}"
 msgstr "{bankName} · खाते के अंतिम अंक {ending}"
@@ -10323,12 +10318,13 @@ msgid "Add it"
 msgstr "जोड़ें"
 
 #. js-lingui-explicit-id
-#: src/studio-words.ts:89
+#: src/studio-words.ts:101
 msgid "Add it in the app your company uses. Then it prints on this and every proposal."
 msgstr "इसे अपनी कंपनी के ऐप में जोड़ें। फिर यह इस और हर प्रस्ताव पर छपेगा।"
 
 #. js-lingui-explicit-id
-#: src/studio-words.ts:86
+#: src/studio-words.ts:95
+#: src/studio-words.ts:98
 msgid "Add it in the app your company uses. You can still send."
 msgstr "इसे अपनी कंपनी के ऐप में जोड़ें। आप फिर भी भेज सकते हैं।"
 
@@ -10397,6 +10393,11 @@ msgstr "एक जोड़ें, और हम वायरिंग बना
 #: src/copy/catalog-add-item.ts:45
 msgid "Add optional values"
 msgstr "वैकल्पिक मान जोड़ें"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:92
+msgid "Add or change the bank account in the app your company uses."
+msgstr "बैंक खाता अपनी कंपनी के ऐप में जोड़ें या बदलें।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-many.ts:22
@@ -11401,12 +11402,12 @@ msgid "another customer"
 msgstr "दूसरा ग्राहक"
 
 #. js-lingui-explicit-id
-#: src/studio-words.ts:110
+#: src/studio-words.ts:116
 msgid "Another deal of this customer has a proposal draft."
 msgstr "इस ग्राहक की दूसरी डील में प्रस्ताव का ड्राफ़्ट है।"
 
 #. js-lingui-explicit-id
-#: src/studio-words.ts:107
+#: src/studio-words.ts:113
 msgid "Another deal of this customer has proposal {number}."
 msgstr "इस ग्राहक की दूसरी डील में प्रस्ताव {number} है।"
 
@@ -20411,8 +20412,6 @@ msgstr "स्वीकृत प्रस्ताव से। आपको �
 
 #. js-lingui-explicit-id
 #: src/studio-words.ts:76
-#: src/studio-words.ts:100
-#: src/studio-words.ts:101
 msgid "From the app your company uses"
 msgstr "आपकी कंपनी के ऐप से"
 
@@ -22665,7 +22664,7 @@ msgid "In force"
 msgstr "लागू"
 
 #. js-lingui-explicit-id
-#: src/studio-words.ts:97
+#: src/studio-words.ts:109
 msgid "In force · kept exactly as sent"
 msgstr "लागू · जैसा भेजा, वैसा ही रखा है"
 
@@ -25161,6 +25160,7 @@ msgstr "छोड़ा गया, क्योंकि कंपनी ने 
 
 #. js-lingui-explicit-id
 #: src/studio-words.ts:79
+#: src/studio-words.ts:86
 msgid "Left out, as the company has not added them: {facts}. Add them in the app your company uses."
 msgstr "छोड़ दिए गए, क्योंकि कंपनी ने इन्हें नहीं जोड़ा है: {facts}। इन्हें अपनी कंपनी के ऐप में जोड़ें।"
 
@@ -30654,7 +30654,7 @@ msgid "Nobody else in your team can sign. Add a design engineer in Team."
 msgstr "आपकी टीम में कोई और साइन नहीं कर सकता। टीम में डिज़ाइन इंजीनियर जोड़ें।"
 
 #. js-lingui-explicit-id
-#: src/studio-words.ts:113
+#: src/studio-words.ts:119
 msgid "Nobody else in your team can sign. Add an editor in the app your company uses."
 msgstr "आपकी टीम में कोई और साइन नहीं कर सकता। अपनी कंपनी के ऐप में एक संपादक जोड़ें।"
 
@@ -30840,11 +30840,6 @@ msgstr "न जोड़ा गया, न चुना गया — आपन�
 #: src/copy/proposal-template.ts:57
 msgid "not added yet · from Business profile"
 msgstr "अभी जोड़ा नहीं गया · व्यवसाय प्रोफ़ाइल से"
-
-#. js-lingui-explicit-id
-#: src/studio-words.ts:103
-msgid "not added yet · from the app your company uses"
-msgstr "अभी नहीं जोड़ा · आपकी कंपनी के ऐप से"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-programs.ts:24
@@ -41130,6 +41125,11 @@ msgid "So no {tax} prints. {owner} can add the number."
 msgstr "इसलिए {tax} नहीं छपेगा। {owner} नंबर जोड़ सकते हैं।"
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:89
+msgid "So no {tax} prints. Add the number in the app your company uses."
+msgstr "इसलिए {tax} नहीं छपेगा। नंबर अपनी कंपनी के ऐप में जोड़ें।"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:48
 msgid "soil depth"
 msgstr "मिट्टी की गहराई"
@@ -44684,7 +44684,7 @@ msgid "The customer is won with this proposal."
 msgstr "इस प्रस्ताव से यह ग्राहक मिल गया।"
 
 #. js-lingui-explicit-id
-#: src/studio-words.ts:94
+#: src/studio-words.ts:106
 msgid "The customer pays in these parts."
 msgstr "ग्राहक इन हिस्सों में भुगतान करता है।"
 
@@ -48060,7 +48060,7 @@ msgid "This deal claims no subsidy"
 msgstr "इस डील में सब्सिडी का दावा नहीं"
 
 #. js-lingui-explicit-id
-#: src/studio-words.ts:106
+#: src/studio-words.ts:112
 msgid "This deal is closed"
 msgstr "यह डील बंद है"
 
@@ -48553,7 +48553,7 @@ msgid "This one is kept exactly as it was sent."
 msgstr "यह ठीक वैसा ही रखा गया है जैसा भेजा गया था।"
 
 #. js-lingui-explicit-id
-#: src/studio-words.ts:93
+#: src/studio-words.ts:105
 msgid "This opens WhatsApp. You pick the chat and send."
 msgstr "इससे WhatsApp खुलेगा। आप चैट चुनकर भेजें।"
 

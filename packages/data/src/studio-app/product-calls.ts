@@ -5,6 +5,8 @@ import type {
   DealCardTaken,
   LentToken,
   OpenedDesign,
+  ProposalDefaults,
+  ProposalDefaultsTaken,
   SessionAsk,
 } from '@raylinea/contracts';
 import { createStudioClient, type StudioClient } from '../client/client';
@@ -16,6 +18,8 @@ import { createStudioDealsRepository } from './deals-repository';
 export interface ProductCalls {
   /** The ids in these addresses are the product's own. */
   sendCompany(company: string, card: CompanyCard): Promise<CompanyCardTaken>;
+  /** What every new proposal of the company starts with, whole: a field left out is the standard again. */
+  sendProposalDefaults(company: string, defaults: ProposalDefaults): Promise<ProposalDefaultsTaken>;
   sendDeal(company: string, deal: string, card: DealCard): Promise<DealCardTaken>;
   /** A token of 15 minutes for one person, for the page that shows the studio to them. */
   lend(who: SessionAsk): Promise<LentToken>;
@@ -34,6 +38,8 @@ export function createProductCalls(baseUrl: string, key: string): ProductCalls {
   const lend = (body: SessionAsk) => bodyAt(() => cards.session({ body }), 200);
   return {
     sendCompany: (company, body) => bodyAt(() => cards.company({ params: { company }, body }), 200),
+    sendProposalDefaults: (company, body) =>
+      bodyAt(() => cards.proposalDefaults({ params: { company }, body }), 200),
     sendDeal: (company, deal, body) =>
       bodyAt(() => cards.deal({ params: { company, deal }, body }), 200),
     lend,

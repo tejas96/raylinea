@@ -19,7 +19,6 @@ export interface StudioPaths {
   readonly proposalDocument: (proposalId: string, version?: number) => string;
   readonly proposalVersions: (proposalId: string) => string;
   readonly proposalLinks: (proposalId: string) => string;
-  readonly branding: string;
 }
 
 /** The pages that the studio leads to and does not draw: the customer's lead, the project, the company's own. */
@@ -30,7 +29,6 @@ export interface ProductPaths {
   /** The lead's page, opened on its *Mark won* sheet. */
   readonly leadWon: (leadId: string) => string;
   readonly project: (projectId: string) => string;
-  readonly settings: string;
   readonly companyProfile: string;
   readonly billing: string;
 }

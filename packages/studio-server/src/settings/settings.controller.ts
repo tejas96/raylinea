@@ -1,19 +1,16 @@
 import { Controller, Inject, Req } from '@nestjs/common';
 import { documentSettingsContract } from '@raylinea/contracts';
-import { uiLanguageOrSource } from '@raylinea/domain';
 import { RouteAccessMap } from '@raylinea/server/auth/access';
 import { RouteBillingMap } from '@raylinea/server/auth/route-billing';
-import { actOf, sessionOf, tenantIdOf } from '@raylinea/server/auth/session-context';
+import { actOf, tenantIdOf } from '@raylinea/server/auth/session-context';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
+import { readerOf } from './internal/reader';
 import { SettingsBrandingService } from './settings.branding.service';
 import { SettingsService } from './settings.service';
 import { SettingsTemplatesService } from './settings.templates.service';
 
 const MANAGE = { capability: 'onboarding.manage_tenant_settings' } as const;
-
-/** The language the request's person reads in — the words of any platform default it is shown. */
-const readerOf = (req: Request) => uiLanguageOrSource(sessionOf(req).actor.interfaceLanguage);
 
 @Controller()
 export class SettingsController {
@@ -25,8 +22,7 @@ export class SettingsController {
   ) {}
 
   @TsRestHandler(documentSettingsContract)
-  // The resolved read is every member's: the builder and the documents read it under any
-  // preset. Every write, and the settings screens' own reads, are the owner's (`F2.M01`).
+  // Every write, and the settings screens' own reads, are the owner's.
   @RouteBillingMap(documentSettingsContract, {
     saveBusinessProfile: 'ungated',
     saveTaxRegistrations: 'ungated',
@@ -41,7 +37,6 @@ export class SettingsController {
     previewTrancheSchedule: 'ungated',
   })
   @RouteAccessMap(documentSettingsContract, {
-    effective: 'member',
     businessProfile: MANAGE,
     saveBusinessProfile: MANAGE,
     taxRegistrations: MANAGE,
@@ -63,10 +58,6 @@ export class SettingsController {
   handler(@Req() req: Request) {
     const tenantId = () => tenantIdOf(req);
     return tsRestHandler(documentSettingsContract, {
-      effective: async () => ({
-        status: 200,
-        body: await this.settings.effective(tenantId(), readerOf(req)),
-      }),
       businessProfile: async () => ({
         status: 200,
         body: await this.settings.businessProfile(tenantId()),
