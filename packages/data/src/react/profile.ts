@@ -76,6 +76,12 @@ export function useNoticeChannels() {
   };
 }
 
+/** The code is in the answer alone: nobody can read it again. */
+export function useMakeRecoveryCode() {
+  const { profile } = useRepositories();
+  return useWrite(profile.makeRecoveryCode);
+}
+
 export function useDeleteAccount() {
   const { profile } = useRepositories();
   return useWrite(profile.askDeletion);

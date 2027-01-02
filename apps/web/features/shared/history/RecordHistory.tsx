@@ -39,13 +39,12 @@ export function RecordHistory({ kind, id }: RecordHistoryProps) {
   const t = useT();
   const format = useFormat();
   const feed = useTimeline({ kind, id });
-  const { sentenceOf, detailOf, changesOf, personOf } = useLogWords();
+  const { storyOf, detailOf, changesOf, personOf } = useLogWords();
   const entryOf = (event: TimelineEvent): TimelineEntry => {
     const { id: key, at, type, facts } = event;
-    const who = personOf(event);
     // What somebody wrote is the entry, and who wrote it stands over it.
     if (type === 'task.commented') {
-      const title = t('history.wrote', { who });
+      const title = t('history.wrote', { who: personOf(event) });
       return { key, at, glyph: 'chat', title, note: String(facts.text ?? '') };
     }
     const detail = detailOf(event);
@@ -54,7 +53,7 @@ export function RecordHistory({ kind, id }: RecordHistoryProps) {
       key,
       at,
       glyph: type.startsWith('task.file') ? 'document' : glyphOf(type),
-      title: t('history.line', { what: sentenceOf(type), who }),
+      title: storyOf(event),
       note:
         [detail, ...changes.map((each) => t('history.change', each))]
           .filter((line) => line !== null)

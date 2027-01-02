@@ -3,6 +3,7 @@ import type { Me } from '@raylinea/contracts';
 import { useT } from '@raylinea/i18n/react';
 import { Button, PageHead, SettingRow, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
+import { useMoment, useOverPage } from '../../shared';
 import { DeleteAccount } from './DeleteAccount';
 import { LoginPanel } from './LoginPanel';
 import { PasswordPanel } from './PasswordPanel';
@@ -31,6 +32,7 @@ export function LoginPart({ me }: { me: Me }) {
       <SettingRow name={t('me.password')} about={t('me.passwordWhat')}>
         <ChangeButton of={t('me.password')} onPress={() => setOpen('password')} />
       </SettingRow>
+      {me.member?.isOwner === true ? <RecoveryRow madeAt={me.person.recoveryMadeAt} /> : null}
       <div className="pt-(--sp-12)">
         <DeleteAccount />
       </div>
@@ -42,6 +44,22 @@ export function LoginPart({ me }: { me: Me }) {
       />
       <PasswordPanel open={open === 'password'} onClose={close} />
     </div>
+  );
+}
+
+/** Nobody in a company can open the login of its owner: the owner keeps a code for that day. */
+function RecoveryRow({ madeAt }: { madeAt: string | null }) {
+  const t = useT();
+  const { dayOf } = useMoment();
+  const { open } = useOverPage('recovery');
+  const about =
+    madeAt === null ? t('me.recoveryNone') : t('me.recoveryMade', { day: dayOf(madeAt, 'inText') });
+  return (
+    <SettingRow name={t('me.recovery')} about={about}>
+      <Button size="sm" variant="secondary" onClick={open}>
+        {madeAt === null ? t('me.recoveryMake') : t('me.recoveryNew')}
+      </Button>
+    </SettingRow>
   );
 }
 

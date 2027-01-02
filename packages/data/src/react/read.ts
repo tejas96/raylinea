@@ -5,10 +5,17 @@ import type { ReadKey } from '../cache/keys';
 import { ApiError, DataError } from '../errors/errors';
 
 const NOT_FOUND = 404;
+const BAD_REQUEST = 400;
+
+/** An address with an id that no record can have, as `/team/members/not-an-id`. */
+const isOfNoRecord = ({ status, details = [] }: ApiError) =>
+  status === BAD_REQUEST && details.some(({ path }) => path === 'id');
 
 /** Why a failed request has no value: the transport's reason, else the server refused it. */
 export function readFailureOf(error: unknown): ReadFailure {
-  if (error instanceof ApiError && error.status === NOT_FOUND) return 'gone';
+  if (error instanceof ApiError && (error.status === NOT_FOUND || isOfNoRecord(error))) {
+    return 'gone';
+  }
   return error instanceof DataError && error.failure !== null ? error.failure : 'refused';
 }
 

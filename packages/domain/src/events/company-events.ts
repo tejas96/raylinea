@@ -9,6 +9,8 @@ export const COMPANY_EVENTS = {
   'auth.passwordChanged': { action: 'update', subject: 'member' },
   'auth.passwordForgotten': { action: 'other', subject: 'member' },
   'auth.passwordReset': { action: 'update', subject: 'member' },
+  'auth.recoveryMade': { action: 'create', subject: 'member' },
+  'auth.recoveryUsed': { action: 'update', subject: 'member' },
   'auth.actingStarted': { action: 'signIn', subject: 'member' },
   'auth.actingStopped': { action: 'signIn', subject: 'member' },
   'auth.lookedAs': { action: 'signIn', subject: 'member' },
@@ -56,6 +58,9 @@ export const COMPANY_EVENTS = {
   'role.changed': { action: 'update', subject: 'role' },
   'role.reset': { action: 'update', subject: 'role' },
   'role.deleted': { action: 'delete', subject: 'role' },
+
+  'support.written': { action: 'create', subject: 'member' },
+  'support.answered': { action: 'other', subject: 'member' },
 
   'file.added': { action: 'create', subject: 'file' },
   'log.exported': { action: 'export', subject: 'company' },

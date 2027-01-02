@@ -2,6 +2,7 @@ import { useT } from '@raylinea/i18n/react';
 import { useRef } from 'react';
 import type { FocusHandle } from '../../primitives/FocusAfter';
 import { Button } from '../../shadcn/button';
+import { cn } from '../../shadcn/cn';
 import { Pop } from '../../shadcn/pop';
 import { SearchField } from '../SearchField/SearchField';
 import { isAsked } from './FilterBar.logic';
@@ -31,7 +32,11 @@ export function FilterBar({ label, search, filters, other, onClear }: FilterBarP
           onChange={search.onChange}
           onClear={() => search.onChange('')}
           placeholder={search.placeholder}
-          className="w-full md:w-72"
+          className={cn(
+            'md:max-w-72 md:flex-1 md:basis-36',
+            // One question alone has room beside the letters on a phone too.
+            filters.length === 1 && other === undefined ? 'flex-1 basis-48' : 'w-full',
+          )}
         />
       )}
       {filters.map((filter) => (

@@ -1,5 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import type { ShellGlyphName } from '../AppShell/AppShell.types';
 import type { CategoryHue } from '../Avatar/Avatar.types';
 import type { MenuItem } from '../Menu/Menu.types';
@@ -70,15 +70,20 @@ export interface TopBarProps {
   readonly make?: { readonly label: TranslatedText; readonly items: MenuItem[] };
 }
 
+export interface MenuBesideProps {
+  readonly menu: SideMenuProps;
+  /** Whether the menu is folded to its icons; the app keeps the person's choice. */
+  readonly folded: boolean;
+  readonly onFolded: (folded: boolean) => void;
+}
+
 /**
  * What stands round every page of a signed-in person: the side menu, the bar over the page, the page.
  * On a narrow window the menu waits behind a button and comes in over the page.
  */
-export interface AppFrameProps {
-  readonly menu: SideMenuProps;
+export interface AppFrameProps extends MenuBesideProps {
+  /** `@raylinea/ui/menu-beside`, brought apart: a phone never draws it, and so does not wait for it. */
+  readonly beside: ComponentType<MenuBesideProps>;
   readonly bar: TopBarProps;
-  /** Whether the menu is folded to its icons; the app keeps the person's choice. */
-  readonly folded: boolean;
-  readonly onFolded: (folded: boolean) => void;
   readonly children: ReactNode;
 }

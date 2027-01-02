@@ -14,6 +14,7 @@ import { profileRoutes } from './profile';
 import { registrationRoutes } from './registration';
 import { roleRoutes } from './role';
 import { searchRoutes } from './search';
+import { supportRoutes } from './support';
 import { taskRoutes } from './task';
 import { teamRoutes } from './team';
 
@@ -58,6 +59,8 @@ export * from './profile';
 export * from './registration';
 export * from './role';
 export * from './search';
+// What a person writes to whoever runs the product.
+export type { SupportMessage } from './support';
 export * from './task';
 export * from './team';
 // Words the product says, minted only by packages/i18n.
@@ -88,6 +91,7 @@ const v2 = c.router(
     fact: factRoutes,
     number: numberRoutes,
     home: homeRoutes,
+    support: supportRoutes,
   },
   { pathPrefix: '/v2' },
 );
@@ -109,6 +113,7 @@ export const searchContract = v2.search;
 export const factContract = v2.fact;
 export const numberContract = v2.number;
 export const homeContract = v2.home;
+export const supportContract = v2.support;
 
 /**
  * The root API contract. A module adds its routes to `v2` above — contract FIRST, then implementation;

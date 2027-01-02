@@ -9,6 +9,7 @@ import { ENV } from '../../config/env';
 import { MarketPackService } from '../market/market.public';
 import { AccountsAdminRepository } from './accounts.admin.repository';
 import { PlacesService } from './places.service';
+import { RecoveryAdminRepository } from './recovery.admin.repository';
 import { readProfile, readSeat } from './seats.repository';
 
 /** The one answer the whole frame of the app is drawn from. */
@@ -18,16 +19,18 @@ export class MeService {
   constructor(
     @Inject(AccountsAdminRepository) private readonly accounts: AccountsAdminRepository,
     @Inject(PlacesService) private readonly places: PlacesService,
+    @Inject(RecoveryAdminRepository) private readonly codes: RecoveryAdminRepository,
     @Inject(CompanyDb) private readonly db: CompanyDb,
     @Inject(MarketPackService) private readonly markets: MarketPackService,
     @Inject(MAILER) private readonly mailer: Mailer,
   ) {}
 
   async of(signedIn: SignedIn): Promise<Me> {
-    const [person, companies, closedPlaces] = await Promise.all([
+    const [person, companies, closedPlaces, recoveryMadeAt] = await Promise.all([
       this.accounts.byId(signedIn.personId),
       this.accounts.companiesOf(signedIn.personId),
       this.places.closedFor(signedIn.personId),
+      this.codes.madeAt(signedIn.personId),
     ]);
     if (person === null) throw new UnauthorizedException('Sign in to continue.');
     const { mustChoosePassword } = signedIn;
@@ -43,6 +46,7 @@ export class MeService {
         menuLook: person.menuLook,
         measurementSystem: person.measurementSystem,
         deletesAt: person.deleteAfter?.toISOString() ?? null,
+        recoveryMadeAt: recoveryMadeAt?.toISOString() ?? null,
       },
       mustChoosePassword,
       companies: (mustChoosePassword ? [] : companies).map(({ id, name, role }) => ({

@@ -11,12 +11,12 @@ import {
 import { useReader } from '@raylinea/i18n/react';
 import {
   Button,
+  FirstPage,
   Menu,
   type MenuItem,
   PageHead,
   ReadFrame,
   SettingRow,
-  Text,
   useToast,
 } from '@raylinea/ui';
 import { useState } from 'react';
@@ -83,9 +83,9 @@ function AccountRows({ accounts, rules, onChange }: AccountRowsProps) {
   const { t } = useReader();
   if (accounts.length === 0) {
     return (
-      <Text color="secondary">
-        {onChange === null ? t('settings.accountsNoneYet') : t('settings.accountsNone')}
-      </Text>
+      <FirstPage
+        sentence={onChange === null ? t('settings.accountsNoneYet') : t('settings.accountsNone')}
+      />
     );
   }
   return accounts.map((account) => (

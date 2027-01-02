@@ -30,6 +30,8 @@ export const memberSchema = z.object({
   isOwner: z.boolean(),
   isMe: z.boolean(),
   isOn: z.boolean(),
+  /** They deleted their own account: nobody can switch it on again, only a new invite brings them back. */
+  isErased: z.boolean(),
   /**
    * Since when their place waits: another company helped with a new password, and somebody here has to let
    * them in again. `null` while it is open.

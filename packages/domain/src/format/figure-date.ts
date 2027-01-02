@@ -17,7 +17,7 @@ const YEAR_FIRST = /^(\d{4})-(\d{1,2})-(\d{1,2})$/u;
 const FIGURES = /^(\d{1,2})([/.-])(\d{1,2})(?:\2(?:(\d{4}|\d{2}))?)?$/u;
 const CENTURY = 2000;
 const MONTHS = 12;
-const SHARES = new Set([2, 3, 4, 8, 16]);
+const SIXTEENTHS = 16;
 
 /** The order in which the market writes them is that of its own pattern. */
 const isDayFirst = ({ datePatterns: { full } }: FormatPack) =>
@@ -63,17 +63,17 @@ function isNoDate(pack: FormatPack, { isPadded, first, second, mark, year }: Fig
   return mark === '-' && first <= second && !isPadded;
 }
 
-function isShare({ isPadded, first, second, mark }: Figures): boolean {
-  if (mark !== '/' || isPadded || first >= second || !SHARES.has(second)) return false;
-  // 2/4 and 6/8 are no shares that anybody writes.
-  return second === 3 || first % 2 === 1;
+/** The smaller figure first, as in a share ("1/2", "3/16") and in two sizes of one thing ("10/12 mm"). */
+function isShareOrSizes({ isPadded, first, second, mark }: Figures): boolean {
+  if (mark !== '/' || isPadded || first >= second) return false;
+  return second <= MONTHS || (second === SIXTEENTHS && first % 2 === 1);
 }
 
-/** A share of an inch, a range, or "always": only its place in the sentence makes it a day. */
+/** A share, two sizes, a range, or "always": only its place in the sentence makes it a day. */
 function isDoubtful(figures: Figures): boolean {
   const { first, second, mark, year } = figures;
   if (year !== undefined) return false;
-  return mark === '-' || isShare(figures) || (first === 24 && second === 7);
+  return mark === '-' || isShareOrSizes(figures) || (first === 24 && second === 7);
 }
 
 const inTime = (day: string, today: string): FigureDate | null =>

@@ -3,6 +3,7 @@ import { SearchPalette } from '@raylinea/ui';
 import { useState } from 'react';
 import { addressOf, useGo } from '../../shared';
 import { type SearchLocal, useFound } from './use-found';
+import { usePageFinds } from './use-page-finds';
 
 interface SearchProps extends SearchLocal {
   readonly open: boolean;
@@ -10,7 +11,8 @@ interface SearchProps extends SearchLocal {
 }
 
 /** One box for every page, every act and every record. */
-export function Search({ open, onClose, ...local }: SearchProps) {
+export function Search({ open, onClose, pages, ...others }: SearchProps) {
+  const local = { ...others, pages: usePageFinds(pages) };
   const go = useGo();
   const [typed, setTyped] = useState('');
   const found = useFound(typed, local);

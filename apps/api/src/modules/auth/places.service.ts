@@ -6,6 +6,12 @@ import { recordEvent } from '../../common/events/event.repository';
 import { AccountsAdminRepository, type Person } from './accounts.admin.repository';
 import { closeSeat, openSeat } from './seats.repository';
 
+/** What only the person has, and since when; `null` is from the start. */
+interface OwnProof {
+  readonly by: 'ownMail' | 'ownCode';
+  readonly since: Date | null;
+}
+
 /**
  * One login opens every company of a person. Who helps them with a password in one company must not reach
  * the others by it, so each of those shuts the place until somebody there lets the person in again.
@@ -35,14 +41,14 @@ export class PlacesService {
   }
 
   /**
-   * A link that went to the person's own address proves who they are, as it does for a forgotten password.
-   * It does not where the address was changed after the place was shut: whoever had the password could do it.
+   * A link that went to the person's own address proves who they are, and so does their recovery code. It
+   * does not where the address was changed, or the code made, after the place was shut: whoever had the
+   * password could do it.
    */
-  async openByOwnMail(person: Person, trace: RequestTrace): Promise<void> {
+  async openByOwn(person: Person, { by, since }: OwnProof, trace: RequestTrace): Promise<void> {
     for (const place of await this.accounts.closedCompaniesOf(person.id)) {
       const { closedAt } = place;
-      const changedAt = person.loginChangedAt;
-      if (closedAt === null || (changedAt !== null && changedAt >= closedAt)) continue;
+      if (closedAt === null || (since !== null && since >= closedAt)) continue;
       await this.db.write(place.id, async (tx) => {
         if (!(await openSeat(tx, place.id, place.memberId)) || place.offAt !== null) return;
         const actor: EventActor = {
@@ -55,7 +61,7 @@ export class PlacesService {
         await recordEvent(tx, actor, {
           type: 'team.letIn',
           subject: { id: place.memberId, label: person.name },
-          facts: { by: 'ownMail' },
+          facts: { by },
         });
       });
     }

@@ -170,15 +170,16 @@ export function formatDayMonth(
   return day === null ? '' : written(pack.datePatterns.dayMonth, day, language, 'short');
 }
 
-/** `2026-08-17` → `Monday`, the day's name in the reader's words, on the tenant's zone. */
+/** `2026-08-17` → `Monday`, or `Mon`: the day's name in the reader's words, on the tenant's zone. */
 export function formatWeekday(
   pack: FormatPack,
   value: string | number,
   language: UiLanguage,
+  style: 'long' | 'short' = 'long',
 ): string {
   const day = dayOf(pack, value);
   if (day === null) return '';
-  return nameOf(language, { weekday: 'long' }, Date.UTC(day.year, day.month - 1, Number(day.day)));
+  return nameOf(language, { weekday: style }, Date.UTC(day.year, day.month - 1, Number(day.day)));
 }
 
 /**

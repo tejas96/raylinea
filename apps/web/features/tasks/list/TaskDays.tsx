@@ -15,7 +15,7 @@ interface TaskDaysProps {
   readonly onOpen: (id: string) => void;
 }
 
-/** The week in columns. A card that is dragged to another day keeps its time, and its reminder goes along. */
+/** The next days in columns. A card that is dragged to another day keeps its time, and its reminder goes along. */
 export function TaskDays({ scope, onOpen }: TaskDaysProps) {
   const t = useT();
   const format = useFormat();
@@ -31,7 +31,7 @@ export function TaskDays({ scope, onOpen }: TaskDaysProps) {
     key,
     label:
       section === 'soon' && day !== null
-        ? t('task.dayNamed', { weekday: format.weekday(day), day: format.dayMonth(day) })
+        ? t('task.dayNamed', { weekday: format.weekday(day, 'short'), day: format.dayMonth(day) })
         : t(`taskSection.${section}`),
     tone: section === 'late' && count > 0 ? 'danger' : 'neutral',
     count,
@@ -47,13 +47,16 @@ export function TaskDays({ scope, onOpen }: TaskDaysProps) {
   const move = (task: Task, to: string) => {
     const column = all.find(({ key }) => key === to);
     if (column === undefined) return;
-    // A day a week off or more has no column of its own, so the calendar asks for it.
+    // A day further off has no column of its own, so the calendar asks for it.
     if (column.section === 'later') askDay(task);
     else moveTo(task, column.day);
   };
-  const bodyOf = ({ section, dueOn, dueTime, assignee }: Task) => {
+  const bodyOf = (task: Task) => {
+    const { dueOn, dueTime, assignee } = task;
     const when = dueOn === null ? null : due(dueOn, dueTime);
-    const said = section === 'late' || section === 'later' ? when?.said : when?.rest?.said;
+    // The head of a day says the day.
+    const hasDay = all.some(({ day, tasks }) => day !== null && tasks.includes(task));
+    const said = hasDay ? when?.rest?.said : when?.said;
     return (
       <span className="flex items-center justify-between gap-(--sp-2)">
         <span data-late={when?.isLate} className="data-[late=true]:text-danger">
@@ -67,6 +70,7 @@ export function TaskDays({ scope, onOpen }: TaskDaysProps) {
   return (
     <>
       <Board<Task, string>
+        fits
         label={t('task.asDays')}
         columns={readAs(days, (columns) =>
           // Nothing can be put into what is late, so without a card it is no column.

@@ -110,8 +110,11 @@ export const invitationRoutes = c.router({
         email: z.string().nullable(),
         phoneE164: z.string().nullable(),
         role: roleNameSchema,
-        /** `signIn`: the address has an account already, so its password opens the door. */
-        next: extensibleEnum(['choosePassword', 'signIn', 'join']),
+        /**
+         * `signIn`: the address has an account already, so its password opens the door. `member`: who is
+         * signed in works in the company already, so the invite is not theirs to use.
+         */
+        next: extensibleEnum(['choosePassword', 'signIn', 'join', 'member']),
       }),
       410: refusal('LINK_OVER'),
     },
@@ -129,7 +132,7 @@ export const invitationRoutes = c.router({
     summary: 'Join the company, as the signed-in person or with a new account',
     responses: {
       200: meSchema,
-      409: refusal('LOGIN_TAKEN', SEAT_MOVED),
+      409: refusal('LOGIN_TAKEN', 'ALREADY_MEMBER', SEAT_MOVED),
       410: refusal('LINK_OVER'),
       422: refusal('PASSWORD_MISSING'),
     },

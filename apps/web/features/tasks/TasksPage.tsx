@@ -2,16 +2,28 @@
 import { type TaskListState, useAccess, useTaskCounts, useTasks } from '@raylinea/data/react';
 import { TASK_SECTIONS, TASK_VIEWS, type TaskView } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
-import { FilterBar, FirstPage, PageColumns, PageHead, SegmentedControl } from '@raylinea/ui';
+import {
+  FilterBar,
+  FirstPage,
+  PageColumns,
+  PageHead,
+  SegmentedControl,
+  useWindowStep,
+  whenSpare,
+} from '@raylinea/ui';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { AppLink, later, useLeave, usePersonFilter, useRecords } from '../shared';
+import { Suspense, useEffect } from 'react';
+import { AppLink, later, nextTurn, useLeave, usePersonFilter, useRecords } from '../shared';
 import { Page } from '../shell';
 import { QuickLine } from './line/QuickLine';
 import { FoundTasks } from './list/FoundTasks';
 import { isRowInView } from './list/row-in-view';
-import { TaskDays } from './list/TaskDays';
 import { TaskSections } from './list/TaskSections';
 
+// Most look at the list, and then the board's code does not come with the page.
+const taskDays = () => import('./list/TaskDays').then((file) => file.TaskDays);
+const TaskDays = dynamic(() => nextTurn(taskDays()));
 const TaskPanel = later(() => import('./panel/TaskPanel').then((file) => file.TaskPanel));
 
 const ID_PART = 2;
@@ -59,14 +71,16 @@ function Tasks() {
       const path = id === null ? '/tasks' : `/tasks/${id}`;
       history.pushState(null, '', `${path}${location.search}`);
     });
+  useEffect(() => whenSpare(() => void taskDays().catch(() => undefined)), []);
+  const isNarrow = useWindowStep('--bp-tablet') === false;
   const isFinding = search.trim() !== '';
   return (
     <>
-      <PageColumns>
-        <Head scope={scope} />
+      <PageColumns head={<Head scope={scope} />}>
         <QuickLine onOpen={show} isInView={isRowInView} />
-        <div className="flex flex-wrap items-center gap-(--sp-3) py-(--sp-6)">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-(--sp-3) py-(--sp-6) md:grid-cols-[auto_minmax(0,1fr)_auto]">
           <SegmentedControl
+            className="max-md:col-span-full"
             ariaLabel={t('task.views')}
             value={view}
             onChange={(next) => list.set({ view: next, assigneeId: undefined })}
@@ -76,11 +90,17 @@ function Tasks() {
           {isFinding ? null : (
             <SegmentedControl
               ariaLabel={t('task.look')}
+              // A phone keeps the search and this on one line.
+              iconOnly={isNarrow}
               value={look}
               onChange={(next) => list.set({ look: next === 'days' ? 'days' : undefined })}
               options={[
-                { value: 'list', label: t('task.asList') },
-                { value: 'days', label: t('task.asDays') },
+                {
+                  value: 'list',
+                  label: t('task.asList'),
+                  glyph: isNarrow ? 'list-bullet' : undefined,
+                },
+                { value: 'days', label: t('task.asDays'), glyph: isNarrow ? 'board' : undefined },
               ]}
             />
           )}
@@ -90,7 +110,9 @@ function Tasks() {
         ) : (
           <>
             {look === 'days' ? (
-              <TaskDays scope={scope} onOpen={show} />
+              <Suspense>
+                <TaskDays scope={scope} onOpen={show} />
+              </Suspense>
             ) : (
               <TaskSections scope={scope} sections={TASK_SECTIONS} onOpen={show} />
             )}

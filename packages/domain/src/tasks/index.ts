@@ -22,4 +22,11 @@ export {
 } from './rules';
 export { createLineReader, type TypedTask } from './typed-line';
 export type { UnreadDay } from './typed-line-day';
-export { type LinePerson, personAsked, takePerson, whoWords } from './typed-person';
+export {
+  type LinePerson,
+  lastWordOf,
+  type NamedInLine,
+  namedInLine,
+  personAsked,
+  whoWords,
+} from './typed-person';

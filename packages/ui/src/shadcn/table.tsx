@@ -25,8 +25,8 @@ export type TablePin = 'start' | 'end';
 /** Each a pixel past the edge: on a zoomed page the words that slide under show in the gap. */
 const PINNED: Record<TablePin, string> = {
   start:
-    'sticky -start-px z-1 after:pointer-events-none after:absolute after:inset-y-0 after:start-full after:w-3 after:shade-start rtl:after:shade-end after:opacity-0 after:transition-opacity group-data-[before=true]/slide:after:opacity-100',
-  end: 'sticky -end-px z-1 after:pointer-events-none after:absolute after:inset-y-0 after:end-full after:w-3 after:shade-end rtl:after:shade-start after:opacity-0 after:transition-opacity group-data-[after=true]/slide:after:opacity-100',
+    'sticky -start-px z-1 after:pointer-events-none after:absolute after:inset-y-0 after:start-full after:w-3 after:shade-start rtl:after:shade-end after:hidden group-data-[before=true]/slide:after:block',
+  end: 'sticky -end-px z-1 after:pointer-events-none after:absolute after:inset-y-0 after:end-full after:w-3 after:shade-end rtl:after:shade-start after:hidden group-data-[after=true]/slide:after:block',
 };
 
 interface CellProps {

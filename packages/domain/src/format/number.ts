@@ -81,6 +81,9 @@ export function numberFormatOf(
 /** The default ceiling on decimals. A caller that asks for more, or for a floor, overrides it. */
 const DEFAULT_MAX_FRACTION_DIGITS = 1;
 
+/** From here on a market groups the digits. */
+const FIRST_GROUPED = 1_000;
+
 /**
  * `452471` → `4,52,471` under the IN pack, in every language.
  *
@@ -90,6 +93,9 @@ const DEFAULT_MAX_FRACTION_DIGITS = 1;
  */
 export function formatNumber(pack: Locale, value: Numberish, options?: NumberOptions): string {
   if (!isRenderableNumber(value)) return '';
+  // Every market writes a small whole number alike, and the first formatter of a page is slow to make.
+  const isSmall = Number.isInteger(value) && Number(value) >= 0 && Number(value) < FIRST_GROUPED;
+  if (isSmall && options === undefined) return String(value);
   const minimumFractionDigits = options?.minimumFractionDigits;
   const maximumFractionDigits =
     options?.maximumFractionDigits ??

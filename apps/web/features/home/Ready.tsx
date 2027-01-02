@@ -2,14 +2,14 @@
 import { useKnownMe, usePutAway } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { NextStep } from '@raylinea/ui';
-import { useCorner, useSayFailure } from '../shared';
+import { useOverPage, useSayFailure } from '../shared';
 import { Steps } from './FirstDays';
 import type { ShownStep } from './use-first-days';
 
 /** The end of the first days: the whole line in ink, what is there now, and what comes. */
 export function Ready({ steps }: { steps: readonly ShownStep[] }) {
   const t = useT();
-  const corner = useCorner();
+  const corner = useOverPage('tasks');
   const away = usePutAway();
   const sayFailure = useSayFailure();
   const company = useKnownMe()?.company?.name ?? '';

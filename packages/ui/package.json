@@ -10,6 +10,7 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./menu-beside": "./src/index-menu-beside.ts",
     "./styles.css": "./src/styles.css",
     "./tailwind.css": "./src/tailwind.css"
   },

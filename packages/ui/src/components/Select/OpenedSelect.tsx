@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../../shadcn/select';
+import { SELECT_SMALL } from '../../shadcn/select-field';
 import { ActionReason } from '../ActionReason';
 import { optionsOf } from './Select.logic';
 import type { SelectOption, WebSelectProps } from './Select.types';
@@ -55,7 +56,7 @@ export function OpenedSelect({
       >
         {label === undefined ? null : <SelectLabel className={FIELD_LABEL}>{label}</SelectLabel>}
         <SelectTrigger
-          className={cn(density === 'functional' && 'h-control-sm')}
+          className={cn(density === 'functional' && SELECT_SMALL)}
           aria-label={label === undefined ? ariaLabel : undefined}
           aria-describedby={(error ?? helper) === undefined ? undefined : noteId}
           aria-invalid={error === undefined ? undefined : true}

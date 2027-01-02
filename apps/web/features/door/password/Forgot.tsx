@@ -11,6 +11,7 @@ import { DoorRead } from '../DoorRead';
 import { LoginField } from '../login/LoginField';
 import { useLogin } from '../login/use-login';
 import { OwnerHelp } from './OwnerHelp';
+import { Recover } from './Recover';
 
 const HOUR_MS = 3_600_000;
 
@@ -18,11 +19,13 @@ const HOUR_MS = 3_600_000;
 export function Forgot() {
   const help = useSignInHelp();
   const [sent, setSent] = useState<string | null>(null);
+  const [hasCode, setHasCode] = useState(false);
+  if (hasCode) return <Recover onOther={() => setHasCode(false)} />;
   return (
     <DoorRead read={help}>
       {(value) =>
         sent === null ? (
-          <ForgotForm help={value} onSent={setSent} />
+          <ForgotForm help={value} onSent={setSent} onCode={() => setHasCode(true)} />
         ) : (
           <Asked help={value} login={sent} onAgain={() => setSent(null)} />
         )
@@ -34,9 +37,10 @@ export function Forgot() {
 interface ForgotFormProps {
   readonly help: SignInHelp;
   readonly onSent: (login: string) => void;
+  readonly onCode: () => void;
 }
 
-function ForgotForm({ help, onSent }: ForgotFormProps) {
+function ForgotForm({ help, onSent, onCode }: ForgotFormProps) {
   const t = useT();
   const login = useLogin();
   const forgot = useForgot();
@@ -57,7 +61,12 @@ function ForgotForm({ help, onSent }: ForgotFormProps) {
         const isEmpty = login.sent.login === '';
         if (check.passes([['login', isEmpty ? t('door.loginMissing') : null]])) void send();
       }}
-      other={<AppLink href="/sign-in">{t('door.backToSignIn')}</AppLink>}
+      other={
+        <span className="flex flex-wrap gap-x-(--sp-6) gap-y-(--sp-2)">
+          <AppLink href="/sign-in">{t('door.backToSignIn')}</AppLink>
+          <TextAct onPress={onCode}>{t('door.haveCode')}</TextAct>
+        </span>
+      }
     >
       <LoginField of={login} {...check.field('login', login.setTyped, true)} />
       <Failure of={forgot.failure} />

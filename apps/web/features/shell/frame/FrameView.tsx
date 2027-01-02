@@ -4,19 +4,22 @@ import { useWatchMe } from '@raylinea/data/react';
 import type { MenuLook } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { AppFrame, type MenuItem, ShellGlyph } from '@raylinea/ui';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { type ReactNode, useMemo, useState } from 'react';
+import { type ReactNode, Suspense, startTransition, useCallback, useMemo, useState } from 'react';
 import { keepMenuFolded, keepMenuLook } from '../../../lib/keep';
 import {
-  CornerContext,
-  InviteContext,
   later,
   MenuLookContext,
+  nextTurn,
+  OVER_PAGES,
+  type OverPage,
+  OverPageContext,
   TourContext,
   useGo,
   useHelp,
 } from '../../shared';
-import { type MenuEntry, overPage } from '../menu/entries';
+import { type MenuEntry, overAt } from '../menu/entries';
 import { useMenu } from '../menu/use-menu';
 import { Bell } from '../notices/Bell';
 import { BrowserNotices } from '../notices/BrowserNotices';
@@ -28,6 +31,10 @@ import { TodoButton } from './TodoButton';
 import { useAccount, useCompanyMenu, useOwnActs } from './use-account';
 import { useShortcuts } from './use-shortcuts';
 
+const MenuBeside = dynamic(
+  () => nextTurn(import('@raylinea/ui/menu-beside').then((file) => file.MenuBeside)),
+  { loading: () => <div className="w-sidebar shrink-0" /> },
+);
 const Search = later(() => import('../search/Search').then((file) => file.Search));
 const ActAsPicker = later(() => import('./ActAsPicker').then((file) => file.ActAsPicker));
 const NoticesPanel = later(() =>
@@ -43,7 +50,7 @@ interface FrameViewProps {
   readonly children: ReactNode;
 }
 
-type Over = 'search' | 'notices' | 'tasks' | 'invite' | 'actAs' | 'tour' | null;
+type Over = 'search' | 'notices' | 'actAs' | 'tour' | OverPage | null;
 
 /** What the letters of the lines do: each goes where its line goes. */
 const lettersOf = (entries: readonly MenuEntry[], open: (href: string) => void) =>
@@ -60,6 +67,8 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
   useWatchMe();
   const [folded, setFolded] = useState(isFolded);
   const [place, setPlace] = useState<PagePlace>({ here: '', above: [] });
+  // A page names itself as it wakes. Told at once, React empties each part whose code is still on its way.
+  const namePlace = useCallback((next: PagePlace) => startTransition(() => setPlace(next)), []);
   const [over, setOver] = useState<Over>(null);
   // What stood over the last page does not belong to the next one.
   const pathname = usePathname();
@@ -69,21 +78,10 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
     setOver(null);
   }
   const close = () => setOver(null);
-  const corner = useMemo(
-    () => ({
-      isOpen: over === 'tasks',
-      open: () => setOver('tasks'),
-      close: () => setOver(null),
-    }),
-    [over],
-  );
-  const invite = useMemo(
-    () => ({
-      isOpen: over === 'invite',
-      open: () => setOver('invite'),
-      close: () => setOver(null),
-    }),
-    [over],
+  const at = OVER_PAGES.find((name) => name === over) ?? null;
+  const overPages = useMemo(
+    () => ({ at, open: (name: OverPage) => setOver(name), close: () => setOver(null) }),
+    [at],
   );
   const tour = useMemo(() => ({ start: () => setOver('tour') }), []);
   // What the person chose on another device is where this one begins.
@@ -101,24 +99,33 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
     [look],
   );
   const open = (href: string) => {
-    if (href === overPage.tasks) setOver('tasks');
-    else if (href === overPage.invite) setOver('invite');
-    else go(href);
+    const name = OVER_PAGES.find((each) => overAt(each) === href);
+    if (name === undefined) go(href);
+    else setOver(name);
   };
   const { groups, foot, current, make, pages } = useMenu();
   const ownActs = useOwnActs({
     tour: tour.start,
     actAs: () => setOver('actAs'),
   });
-  const questions = useHelp().map(
-    ({ key, ask, finds }): SearchAct => ({
-      key: `help-${key}`,
-      label: ask(t),
-      finds: finds(t),
-      glyph: 'info',
-      act: () => go(`/help/${key}`),
-    }),
-  );
+  const questions: SearchAct[] = [
+    ...useHelp().map(
+      ({ key, ask, finds }): SearchAct => ({
+        key: `help-${key}`,
+        label: ask(t),
+        finds: finds(t),
+        glyph: 'info',
+        act: () => go(`/help/${key}`),
+      }),
+    ),
+    {
+      key: 'write',
+      label: t('help.writeAct'),
+      finds: t('find.write'),
+      glyph: 'comment',
+      act: () => setOver('write'),
+    },
+  ];
   const account = useAccount(me, ownActs);
   const company = useCompanyMenu(me);
   useShortcuts({
@@ -142,7 +149,7 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
   }));
 
   return (
-    <PagePlaceContext value={setPlace}>
+    <PagePlaceContext value={namePlace}>
       <AppFrame
         folded={folded}
         onFolded={(next) => {
@@ -158,13 +165,14 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
           onNavigate: ({ href }) => go(href),
           look,
         }}
+        beside={MenuBeside}
         bar={{
           trail: place.above.map(({ label, href }) => ({ label, onOpen: () => go(href) })),
           here: place.here,
           onSearch: () => setOver('search'),
           acts: (
             <>
-              <TodoButton onOpen={corner.open} />
+              <TodoButton onOpen={() => setOver('tasks')} />
               <Bell onOpen={() => setOver('notices')} />
             </>
           ),
@@ -172,13 +180,14 @@ export function FrameView({ me, isFolded, menuLook, children }: FrameViewProps) 
         }}
       >
         <Banners me={me} />
-        <CornerContext value={corner}>
-          <InviteContext value={invite}>
-            <MenuLookContext value={menuLooks}>
-              <TourContext value={tour}>{children}</TourContext>
-            </MenuLookContext>
-          </InviteContext>
-        </CornerContext>
+        <OverPageContext value={overPages}>
+          <MenuLookContext value={menuLooks}>
+            {/* The frame answers at once, also while the code of the page is still on its way. */}
+            <TourContext value={tour}>
+              <Suspense>{children}</Suspense>
+            </TourContext>
+          </MenuLookContext>
+        </OverPageContext>
       </AppFrame>
       <Search
         open={over === 'search'}

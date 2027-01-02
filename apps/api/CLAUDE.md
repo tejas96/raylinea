@@ -15,7 +15,7 @@ A module adds itself in `onModuleInit`, and `common/` never names one. `modules/
 
 - `recordEvent(tx, actor, …)` (`common/events`): one for each change, in its transaction. Old and new values come from `changesBetween`. Its type is a line in `packages/domain/src/events/` and a word `event.<type>`.
 - `EventListeners`: what follows from an event, later and with retries. It can run twice.
-- `NoticeRules`: which event puts a line in whose bell. Its kind is a line in `packages/domain/src/notices/`.
+- `NoticeRules`: which event puts a line in whose bell. Its kind is a line in `packages/domain/src/notices/`. Who did it gets none, unless the rule says `reachesDoer`.
 - `ClockJobs`: work that comes due by time, per company (`due`, `run`) or for the product (`sweep`, and `sweepOne` for the same work in one company, which the `nightly` command runs).
 - `Subjects`: how another module reads your record's name, and whether the actor may see it. To-dos, files and histories ask it.
 - `SearchSources`: the search box. `OpenWork`: what is handed over when a person leaves.
@@ -29,6 +29,7 @@ A module adds itself in `onModuleInit`, and `common/` never names one. `modules/
 
 - `pnpm --filter @raylinea/api dev | build | typecheck`
 - `pnpm --filter @raylinea/api pack:publish`: stores each market's pack as its next revision.
+- `pnpm --filter @raylinea/api support`: what people wrote to us. `--answer <id> --text "…"` answers, as a notice.
 - `curl localhost:8084/health`: alive. `/health/ready`: ready.
 
 ## Local conventions

@@ -38,6 +38,8 @@ export interface BoardProps<Card, Stage extends string = string> {
   readonly onMove: (card: Card, column: Stage) => void;
   /** A card's other acts, under the moves. */
   readonly acts?: (card: Card) => MenuItem[];
+  /** Few columns, all to be seen at once: they share the board's width, and no row of names stands over it. */
+  readonly fits?: boolean;
   /** In place of the board when no column has a card: an `EmptyState`. */
   readonly empty: ReactNode;
 }

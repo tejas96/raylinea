@@ -13,6 +13,8 @@ export interface TypedTask {
   readonly dueOn: string | null;
   readonly dueTime: string | null;
   readonly unread: UnreadDay | null;
+  /** The line ends with the day or the time: what stands behind them is said for itself. */
+  readonly isDayLast: boolean;
 }
 
 const MARKS = /[.,;:!?]+$/u;
@@ -69,13 +71,14 @@ export function createLineReader(
     const title = typed.filter((_, at) => !isCut(at)).join(' ');
     const dueOn = day?.day ?? dayOf(time, now, unread !== null);
     if (title === '' || dueOn === null) {
-      return { title: typed.join(' '), dueOn: null, dueTime: null, unread };
+      return { title: typed.join(' '), dueOn: null, dueTime: null, unread, isDayLast: false };
     }
     return {
       title: isCut(0) ? title.charAt(0).toLocaleUpperCase(language) + title.slice(1) : title,
       dueOn,
       dueTime: time?.time ?? null,
       unread: day === null ? unread : null,
+      isDayLast: isCut(typed.length - 1),
     };
   };
 }

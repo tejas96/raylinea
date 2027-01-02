@@ -7,6 +7,7 @@ import { TaskHome } from './task.home';
 import { TaskLinks } from './task.links';
 import { TaskLists } from './task.lists';
 import { TaskService } from './task.service';
+import { TaskWeek } from './task.week';
 import { TaskWriter } from './task.writer';
 
 @Module({
@@ -19,6 +20,7 @@ import { TaskWriter } from './task.writer';
     TaskWriter,
     TaskLinks,
     TaskHome,
+    TaskWeek,
     TaskAdminRepository,
   ],
 })

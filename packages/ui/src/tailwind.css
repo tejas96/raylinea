@@ -119,8 +119,10 @@
   --spacing-page: var(--screen-pad-desktop);
   --spacing-page-narrow: var(--screen-pad-narrow);
 
-  /* How wide a part that covers the page may be: `max-w-dialog`. */
+  /* How wide a page, its fields, and a part that covers it may be: `max-w-page-wide`, `max-w-dialog`. */
   --container-*: initial;
+  --container-page-wide: var(--page-w);
+  --container-form: var(--form-max);
   --container-dialog: var(--dialog-w);
   --container-palette: var(--palette-w);
   --container-panel: var(--panel-w);

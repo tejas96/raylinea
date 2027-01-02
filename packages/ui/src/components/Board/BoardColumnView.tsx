@@ -13,18 +13,28 @@ interface BoardColumnViewProps {
   column: BoardColumn<unknown>;
   /** What a card in hand makes of it: a place it may go, the one under it, or neither. */
   drop: 'open' | 'over' | 'closed' | undefined;
+  narrow: boolean;
+  /** As wide as the board gives it, else the width of a card. */
+  fits: boolean;
   /** The card in hand stands here, so it cannot be let go here. */
   home: boolean;
   children: ReactNode;
 }
 
 /** One stage. With no card it is a narrow strip, and it opens under a card that may come in. */
-export function BoardColumnView({ id, column, drop, home, children }: BoardColumnViewProps) {
+export function BoardColumnView({
+  id,
+  column,
+  drop,
+  narrow,
+  fits,
+  home,
+  children,
+}: BoardColumnViewProps) {
   const t = useT();
   const format = useFormat();
   const frame = useRef<HTMLElement>(null);
   const { key, label, tone, count, sum, cards, more } = column;
-  const narrow = count === 0 && drop !== 'over';
   const left = count - cards.length;
   return (
     <section
@@ -35,7 +45,7 @@ export function BoardColumnView({ id, column, drop, home, children }: BoardColum
       data-drop-state={drop}
       className={cn(
         'rl-focus-target flex flex-col rounded-xl bg-track transition-[width,opacity] data-[drop-state=closed]:opacity-50 data-[drop-state=over]:outline-2 data-[drop-state=over]:outline-ring',
-        narrow ? 'w-12' : 'w-72',
+        !fits && (narrow ? 'w-12' : 'w-72'),
       )}
     >
       <div
@@ -47,6 +57,8 @@ export function BoardColumnView({ id, column, drop, home, children }: BoardColum
           className={cn(
             'm-0 flex items-center gap-2 font-heading text-sm font-medium whitespace-nowrap',
             narrow && '[writing-mode:vertical-rl]',
+            // There a strip has the room for its name as it is read.
+            narrow && fits && 'xl:[writing-mode:horizontal-tb]',
           )}
         >
           <ToneDot tone={tone} />

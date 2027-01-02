@@ -6,6 +6,7 @@ import * as market from './market';
 import * as number from './number';
 import * as outbox from './outbox';
 import * as person from './person';
+import * as support from './support';
 import * as task from './task';
 import * as team from './team';
 import * as tenant from './tenant';
@@ -27,6 +28,7 @@ export const schema = {
   ...task,
   ...link,
   ...number,
+  ...support,
 };
 
 export * from './company';
@@ -39,6 +41,7 @@ export * from './market';
 export * from './number';
 export * from './outbox';
 export * from './person';
+export * from './support';
 export * from './task';
 export * from './team';
 export * from './tenant';

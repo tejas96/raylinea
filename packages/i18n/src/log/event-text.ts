@@ -10,10 +10,11 @@ import {
   type PlainValue,
 } from '@raylinea/domain';
 import type { Translate } from '../translator';
-import { pageText, registrationText, rightText, roleText, type SaidChange } from './change-text';
+import { registrationText, roleText, type SaidChange } from './change-text';
 import type { LogReader } from './reader';
+import { refusedText } from './refused-text';
 
-const AREAS = ['auth', 'company', 'file', 'log', 'role', 'task', 'team'] as const;
+const AREAS = ['auth', 'company', 'file', 'log', 'role', 'support', 'task', 'team'] as const;
 
 /** The part of the product that a line is about. `null`: one that this release does not know. */
 export function areaText(t: Translate, area: string): TranslatedText | null {
@@ -51,38 +52,24 @@ export function eventText(t: Translate, type: string): TranslatedText {
   return isEventType(type) ? t(`event.${type}`) : t('history.unknown');
 }
 
+/** What somebody did at the sign-in page, where nobody can say who it was. */
+const isAtDoor = (type: string) => type === 'auth.passwordForgotten';
+
+/** Who did it, where no person is known: the app by itself, or somebody at the sign-in page. */
+export function nobodyText(t: Translate, type: string): TranslatedText {
+  return isAtDoor(type) ? t('history.atDoor') : t('history.system');
+}
+
+/** What happened and by whom, in one sentence. `null`: no person is known. */
+export function storyText(t: Translate, type: string, who: string | null): TranslatedText {
+  const what = eventText(t, type);
+  if (who !== null) return t('history.line', { what, who });
+  return isAtDoor(type) ? t('history.lineAtDoor', { what }) : t('history.lineSystem', { what });
+}
+
 const textIn = (value: PlainValue | undefined) =>
   typeof value === 'string' && value !== '' ? value : null;
 const numberIn = (value: PlainValue | undefined) => (typeof value === 'number' ? value : null);
-
-/** Why something was refused, by the code of the answer. */
-const REFUSED: Readonly<Record<string, (t: Translate) => TranslatedText>> = {
-  OWNER_STAYS: (t) => t('logDetail.refusedOwner'),
-  OWNER_ONLY: (t) => t('logDetail.ownerOnly'),
-  BEYOND_OWN_RIGHTS: (t) => t('logDetail.refusedBeyond'),
-  WRONG_PASSWORD: (t) => t('logDetail.refusedPassword'),
-  CANNOT_ACT_AS: (t) => t('logDetail.refusedActAs'),
-  OWN_SEAT: (t) => t('logDetail.refusedSelf'),
-  ROLE_CLOSED: (t) => t('logDetail.refusedRole'),
-  RIGHT_LOCKED: (t) => t('logDetail.refusedRole'),
-  MAY_NOT_GIVE: (t) => t('logDetail.refusedGive'),
-};
-
-const PAGE = 'page.';
-
-function refusedText(reader: LogReader, { code, right }: EventFacts): string | null {
-  const { t } = reader;
-  const byCode = REFUSED[textIn(code) ?? '']?.(t);
-  if (byCode !== undefined) return byCode;
-  const needed = textIn(right);
-  if (needed === null) return null;
-  if (needed === 'owner') return t('logDetail.ownerOnly');
-  if (needed.startsWith(PAGE)) {
-    return t('logDetail.needsPage', { page: pageText(reader, needed.slice(PAGE.length)) });
-  }
-  const rights = needed.split(' ').map((each) => rightText(reader, each));
-  return t('logDetail.needsRight', { right: rights.join(', ') });
-}
 
 function daysText({ t, dayOf }: LogReader, from: string | null, to: string | null): string | null {
   if (from !== null && to !== null) {
@@ -156,7 +143,10 @@ const DETAILS: Readonly<Record<string, Detail>> = {
       ? null
       : t('logDetail.handedTo', { count: numberIn(count) ?? 0, who: String(to) }),
   'team.placeClosed': ({ t }) => t('logDetail.helpedElsewhere'),
-  'team.letIn': ({ t }, { by }) => (by === 'ownMail' ? t('logDetail.ownMail') : null),
+  'team.letIn': ({ t }, { by }) => {
+    if (by === 'ownCode') return t('logDetail.ownCode');
+    return by === 'ownMail' ? t('logDetail.ownMail') : null;
+  },
   'role.created': (reader, { from }) =>
     textIn(from) === null
       ? null

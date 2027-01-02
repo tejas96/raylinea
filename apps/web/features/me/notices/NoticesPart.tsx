@@ -1,7 +1,7 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
 import { useNoticeChannels } from '@raylinea/data/react';
-import { NOTICE_CHANNELS, type NoticeChannel } from '@raylinea/domain';
+import { NOTICE_CHANNELS } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { PageHead, TickTable, useToast } from '@raylinea/ui';
 import { useSayFailure } from '../../shared';
@@ -32,8 +32,8 @@ export function NoticesPart({ me }: { me: Me }) {
     }
     sayFailure(await toggle(row.kind, channel));
   };
-  const offReason = (channel: NoticeChannel) =>
-    channel === 'mail' && !me.services.mail ? t('me.notConnected') : undefined;
+  // No way that nothing can come by: mail has a column once a mail service is connected.
+  const ways = NOTICE_CHANNELS.filter((channel) => channel !== 'mail' || me.services.mail);
   return (
     <div>
       <PageHead
@@ -42,15 +42,14 @@ export function NoticesPart({ me }: { me: Me }) {
       />
       <TickTable
         label={t('me.notices')}
-        columns={NOTICE_CHANNELS.map((channel) => ({
+        columns={ways.map((channel) => ({
           key: channel,
           label: t(`me.channel.${channel}`),
-          offReason: offReason(channel),
         }))}
         rows={rows.map((row) => ({
           key: row.kind,
           label: t(`noticeKind.${row.kind}`),
-          on: NOTICE_CHANNELS.filter((channel) => row[channel]),
+          on: ways.filter((channel) => row[channel]),
         }))}
         onTick={(row, column) => void tick(row, column)}
       />

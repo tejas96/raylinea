@@ -1,4 +1,4 @@
-import { callingCodeOf, inThrees } from './calling-codes';
+import { callingCodeOf } from './calling-codes';
 import { asciiDigits } from './digits';
 import type { FormatPack, PhoneFormats } from './pack';
 
@@ -107,9 +107,9 @@ export interface PhoneOptions {
 /**
  * `+919845027746` → `+91 98450 27746`.
  *
- * **A number from another country keeps its own code, and its digits stand in threes.** This pack knows
- * India's grouping and nothing else, so applying 5+5 to a US number renders `14155 551234` — unreadable,
- * and it looks like an Indian number that lost a digit. Relabelling it `+91` would be worse.
+ * **A number from another country keeps its own code, and its digits stand in no groups.** This pack
+ * knows its own market's grouping and nothing else, and a group that the other country does not write
+ * makes its area code look like another one.
  */
 export function formatPhone(pack: FormatPack, value: string, options?: PhoneOptions): string {
   const raw = value.trim();
@@ -119,7 +119,7 @@ export function formatPhone(pack: FormatPack, value: string, options?: PhoneOpti
   if (raw.startsWith('+') && !carriesCode) {
     const foreign = foreignCodeOf(pack, raw);
     if (foreign === null) return raw;
-    const rest = inThrees(digits.slice(foreign.length));
+    const rest = digits.slice(foreign.length);
     return options?.nationalOnly === true ? rest : `+${foreign} ${rest}`.trimEnd();
   }
   if (options?.nationalOnly === true) return groupNationalNumber(national, pack.phone);

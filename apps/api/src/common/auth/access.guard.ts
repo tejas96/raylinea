@@ -12,10 +12,10 @@ import { MEMBER_HEADER, RIGHTS_MARK_HEADER, SEAT_MOVED } from '@raylinea/contrac
 import type { Request } from 'express';
 import { CompanyDb } from '../db/company-db';
 import { ContractException } from '../errors/contract-exception';
-import { recordEvent } from '../events/event.repository';
 import { accessOf, matchedRouteKey, ROUTE_ACCESS, type RouteAccess, routeKey } from './access';
 import { type Actor, attachSignedIn, type SignedIn } from './actor';
 import { responseOf } from './cookies';
+import { recordRefusedTry } from './refused-try';
 import { rightsMarkOf } from './rights-mark';
 import { SessionReader } from './session-reader';
 
@@ -85,20 +85,14 @@ export class AccessGuard implements CanActivate {
     if (access === 'any-seat' || access === 'signed-in') return true;
     // 403 and not 401: the person is signed in, and belongs to no company (now).
     if (signedIn.actor === null) throw refusal('This needs a company.', 'company');
-    await this.refuseLacking(access, signedIn.actor, matchedRouteKey(req) ?? '');
+    await this.refuseLacking(access, signedIn.actor, req);
     return true;
   }
 
-  private async refuseLacking(access: RouteAccess, actor: Actor, route: string): Promise<void> {
+  private async refuseLacking(access: RouteAccess, actor: Actor, req: Request): Promise<void> {
     const right = lacking(access, actor);
     if (right === null) return;
-    await this.db.write(actor.companyId, (tx) =>
-      recordEvent(tx, actor, {
-        type: 'auth.refused',
-        subject: { id: actor.memberId, label: actor.name },
-        facts: { route, right },
-      }),
-    );
+    await recordRefusedTry(this.db, req, actor, { right });
     throw refusal('Your role does not allow this.', right);
   }
 }

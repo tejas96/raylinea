@@ -1,3 +1,4 @@
+import { cn } from '../../shadcn/cn';
 import type { DataTableColumn, DataTableSort, SortWay } from './DataTable.types';
 
 /** What a press on a head asks for: its own first way, then the other. */
@@ -16,5 +17,7 @@ const GONE: Record<Folds, string> = { phone: 'max-md:hidden', middle: 'max-xl:hi
 const UNDER: Record<Folds, string> = { phone: 'md:hidden', middle: 'xl:hidden' };
 
 /** What hides a column where its fact stands under the name, and that fact where the column is there. */
-export const foldedOf = ({ folds }: { folds?: Folds }) =>
-  folds === undefined ? null : { column: GONE[folds], under: UNDER[folds] };
+export const foldedOf = ({ folds, skipsPhone }: { folds?: Folds; skipsPhone?: boolean }) =>
+  folds === undefined
+    ? null
+    : { column: GONE[folds], under: cn(UNDER[folds], skipsPhone === true && 'max-md:hidden') };

@@ -3,7 +3,13 @@
  * directory and nothing else: repositories and screens are unaffected.
  */
 
-export { basisPointsOfShare, csvOf, shareOfBasisPoints } from '@raylinea/domain';
+export {
+  basisPointsOfShare,
+  csvOf,
+  noticePageOf,
+  readRecoveryCode,
+  shareOfBasisPoints,
+} from '@raylinea/domain';
 export type { ListState } from '../client/filters';
 export type { Action, ActionAnswer, ActionOptions } from './action';
 export { useAction } from './action';
@@ -15,6 +21,7 @@ export {
   useForgot,
   useLookAs,
   useMailMeant,
+  useRecover,
   useReset,
   useResetLink,
   useSignIn,
@@ -54,5 +61,7 @@ export {
   useWatchMe,
 } from './seat';
 export { useSettled } from './settled';
+export * from './support';
 export * from './task';
+export * from './task-line';
 export * from './team';

@@ -56,7 +56,7 @@ export function DayList<Row>({
 
 /** The same columns under every day, so that one fact is read straight down. */
 const COLUMNS =
-  'grid grid-cols-[--spacing(16)_minmax(0,1fr)] gap-x-4 gap-y-1 xl:grid-cols-[--spacing(16)_minmax(0,6fr)_minmax(0,3fr)_minmax(0,3fr)_minmax(0,2fr)]';
+  'grid grid-cols-[--spacing(16)_minmax(0,1fr)] gap-x-4 gap-y-1 xl:grid-cols-[--spacing(16)_minmax(0,7fr)_minmax(0,3fr)_minmax(0,2fr)_minmax(0,2fr)]';
 
 function Heads({ heads, order }: Pick<DayListProps<unknown>, 'heads' | 'order'>) {
   return (
@@ -75,7 +75,7 @@ function Heads({ heads, order }: Pick<DayListProps<unknown>, 'heads' | 'order'>)
       </Press>
       <span className="max-xl:hidden">{heads.what}</span>
       <span className="max-xl:hidden">{heads.who}</span>
-      <span className="max-xl:hidden">{heads.kind}</span>
+      <span className="max-xl:hidden">{heads.part}</span>
       <span className="max-xl:hidden">{heads.from}</span>
     </div>
   );
@@ -121,20 +121,20 @@ function Day<Row>({ day, lines, keyOf, onOpen }: DayProps<Row>) {
         {lines.map(({ row, line }) => (
           <li
             key={keyOf(row)}
-            className="-mx-3 border-0 border-b border-solid border-border last:border-b-0"
+            className="border-0 border-b border-solid border-border last:border-b-0"
           >
             <button
               type="button"
               onClick={() => onOpen(row)}
               className={cn(
                 COLUMNS,
-                'w-full cursor-pointer rounded-sm border-0 bg-transparent px-3 py-2.5 text-start [font:inherit] hover:bg-accent',
+                '-mx-3 w-[calc(100%+var(--sp-6))] cursor-pointer rounded-sm border-0 bg-transparent px-3 py-2.5 text-start [font:inherit] hover:bg-accent',
               )}
             >
               <span className="text-muted-foreground tabular-nums">{line.time}</span>
               <Pair {...line.what} />
               <Pair {...line.who} className="max-xl:col-start-2" />
-              <Pair {...line.kind} className="max-xl:hidden" />
+              <span className="text-muted-foreground max-xl:hidden">{line.part}</span>
               <span className="[overflow-wrap:anywhere] text-muted-foreground tabular-nums max-xl:hidden">
                 {line.from}
               </span>

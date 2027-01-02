@@ -13,7 +13,7 @@ const SECOND_MS = 1_000;
 
 export interface Try {
   /** What is tried: counted apart from every other act. */
-  readonly act: 'signIn' | 'signUp' | 'forgot' | 'password';
+  readonly act: 'signIn' | 'signUp' | 'forgot' | 'recover' | 'password' | 'support';
   /** The login or the person it is about. */
   readonly account: string;
   readonly address: string | null;

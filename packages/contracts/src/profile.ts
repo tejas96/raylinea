@@ -67,6 +67,18 @@ export const profileRoutes = c.router(
       summary: 'Set or take away the own photo in this company',
       responses: { 200: meSchema, ...signedInRefusals, 422: refusal('FILE_UNUSABLE') },
     },
+    makeRecoveryCode: {
+      method: 'POST',
+      path: '/recovery-code',
+      body: z.object({ password: typedPasswordSchema }),
+      summary: 'Make a recovery code for the own login; the last one ends. It is shown only here',
+      responses: {
+        200: z.object({ code: z.string() }),
+        ...signedInRefusals,
+        422: refusal('WRONG_PASSWORD', 'OWNER_ONLY'),
+        429: refusal('RATE_LIMITED'),
+      },
+    },
     askDeletion: {
       method: 'POST',
       path: '/deletion',

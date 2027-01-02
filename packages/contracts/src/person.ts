@@ -63,6 +63,8 @@ export const meSchema = z.object({
     measurementSystem: extensibleEnum(MEASUREMENT_SYSTEMS).nullable(),
     /** Set while a deletion of the account waits. */
     deletesAt: z.string().datetime().nullable(),
+    /** When their recovery code was made; `null` while they have none. */
+    recoveryMadeAt: z.string().datetime().nullable(),
   }),
   /**
    * Somebody else chose the password. Until the person chose their own nothing else opens, and this
@@ -81,7 +83,7 @@ export const meSchema = z.object({
       /**
        * `ended`: the company took the access away. `waits`: another company helped with the password, and
        * somebody there has to let them in again. `waitsOwner`: the same for its owner, whom nobody there
-       * can let in: a link to their own mail does.
+       * can let in: a link to their own mail does, and a recovery code.
        */
       why: extensibleEnum(['ended', 'waits', 'waitsOwner']),
     }),

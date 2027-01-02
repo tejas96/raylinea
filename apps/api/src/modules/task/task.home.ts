@@ -35,10 +35,11 @@ export class TaskHome implements OnModuleInit {
     this.waiting.register({
       name: 'tasks',
       read: async (tx, actor) => {
-        const { late } = uses(actor)
+        const { late, today } = uses(actor)
           ? await countTasks(tx, actor, { view: 'mine' }, dayAt(actor, Date.now()))
           : NONE;
-        return { count: late, isLate: true };
+        // As the first page counts them: two numbers for one day make a person look for the difference.
+        return { count: late + today, isLate: late > 0 };
       },
     });
   }

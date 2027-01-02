@@ -15,6 +15,8 @@ interface NamedAt {
   /** Where the name begins, and where it can end. */
   readonly name: number;
   readonly to: number;
+  /** It reaches to there: the words behind it, or the end of the line, fix it. */
+  readonly isWhole: boolean;
   /** How many words behind it belong to it: "के लिए". */
   readonly behind: number;
 }
@@ -41,20 +43,20 @@ const standsAt = (words: readonly string[], side: readonly string[], from: numbe
 /** The places where a name can stand at one word, by one pattern. */
 function placesAt(words: readonly string[], { left, right }: Around, at: number): NamedAt[] {
   if (standsAt(words, left, at - left.length)) {
-    return [{ from: at - left.length, name: at, to: words.length, behind: 0 }];
+    return [{ from: at - left.length, name: at, to: words.length, isWhole: false, behind: 0 }];
   }
   if (!standsAt(words, right, at)) return [];
   const sizes = [...Array(NAME_WORDS).keys()].map((size) => at - size - 1);
   return sizes
     .filter((from) => from >= 0)
-    .map((from) => ({ from, name: from, to: at, behind: right.length }));
+    .map((from) => ({ from, name: from, to: at, isWhole: true, behind: right.length }));
 }
 
 /** The places where a name can stand: "@Priya", "for Priya", "प्रिया के लिए". `patterns` hold `*` for the name. */
 function placesIn(words: readonly string[], patterns: readonly string[]): readonly NamedAt[] {
   const marked = words.flatMap((word, at): NamedAt[] =>
     word.startsWith(AT) && word.length > 1
-      ? [{ from: at, name: at, to: words.length, behind: 0 }]
+      ? [{ from: at, name: at, to: words.length, isWhole: false, behind: 0 }]
       : [],
   );
   const around = patterns.map(aroundOf);
@@ -76,47 +78,89 @@ export function personAsked(line: string, patterns: readonly string[]): string {
   return nameAt(words, from, from + 1);
 }
 
-/** Who has this whole name, or this first name as the only one: of two, nobody is chosen by guess. */
-function personNamed(typed: string, people: readonly LinePerson[]): LinePerson | undefined {
-  const whole = people.find(({ name }) => plain(name) === typed);
-  const first = people.filter(({ name }) => plain(name.split(/\s+/u)[0] ?? '') === typed);
-  return whole ?? (first.length === 1 ? first[0] : undefined);
+/** Who has this whole name, or else everybody with this first name. */
+function peopleNamed(typed: string, people: readonly LinePerson[]): readonly LinePerson[] {
+  const whole = people.filter(({ name }) => plain(name) === typed);
+  if (whole.length > 0) return whole;
+  return people.filter(({ name }) => plain(name.split(/\s+/u)[0] ?? '') === typed);
 }
 
-interface TakenPerson {
-  readonly line: string;
+export interface NamedInLine {
+  /** Whom the line gives the job to, with no doubt. */
   readonly person: LinePerson | null;
+  /** Who can be meant, for a press: two of one first name, or a name that can belong to the job itself. */
+  readonly offered: readonly LinePerson[];
+  /** The line without the words that name them. */
+  readonly rest: string;
 }
 
-/** The person at one place, the longest name first. */
-function takenAt(
+interface Meant {
+  readonly people: readonly LinePerson[];
+  readonly rest: string;
+}
+
+/** Who is named at one place, the longest name first. */
+function meantAt(
   words: readonly string[],
   place: NamedAt,
   people: readonly LinePerson[],
-): TakenPerson | null {
-  // Words that follow a name fix its end; else it ends where a person's name does.
-  const shortest = place.behind > 0 ? place.to - 1 : place.name;
+): Meant | null {
+  // With no fixed end it ends where a person's name does.
+  const shortest = place.isWhole ? place.to - 1 : place.name;
   for (let to = Math.min(place.to, place.name + NAME_WORDS); to > shortest; to -= 1) {
-    const person = personNamed(nameAt(words, place.name, to), people);
-    const rest = [...words.slice(0, place.from), ...words.slice(to + place.behind)].join(' ');
-    if (person !== undefined && rest !== '') return { line: rest, person };
+    const named = peopleNamed(nameAt(words, place.name, to), people);
+    const left = [...words.slice(0, place.from), ...words.slice(to + place.behind)].join(' ');
+    // A line that began with the name begins with its next word now.
+    const rest = place.from > 0 ? left : left.charAt(0).toLocaleUpperCase() + left.slice(1);
+    if (named.length > 0 && rest !== '') return { people: named, rest };
   }
   return null;
 }
 
-/** The person a line names, and the line without those words. */
-export function takePerson(
+const firstOf = <From>(all: readonly From[], read: (each: From) => Meant | null): Meant | null => {
+  for (const each of all) {
+    const meant = read(each);
+    if (meant !== null) return meant;
+  }
+  return null;
+};
+
+/** A name with no word that leads to it, as the last words of a line: "Call the store tomorrow Priya". */
+function endsOf(words: readonly string[]): readonly NamedAt[] {
+  const to = words.length;
+  return [...Array(NAME_WORDS).keys()]
+    .map((size) => to - NAME_WORDS + size)
+    .filter((from) => from > 0)
+    .map((from) => ({ from, name: from, to, isWhole: true, behind: 0 }));
+}
+
+/**
+ * Whom a line names. `isTold` answers whether a line without its last words ends in a day or a time: a name
+ * behind that is no part of the job any more.
+ */
+export function namedInLine(
   line: string,
   patterns: readonly string[],
   people: readonly LinePerson[],
-): TakenPerson {
+  isTold: (rest: string) => boolean,
+): NamedInLine {
   const words = line.trim().split(/\s+/u);
-  for (const place of placesIn(words, patterns)) {
-    const taken = takenAt(words, place, people);
-    if (taken !== null) return taken;
-  }
-  return { line, person: null };
+  const read = (place: NamedAt) => meantAt(words, place, people);
+  const led = firstOf(placesIn(words, patterns), read);
+  const last = led === null ? firstOf(endsOf(words), read) : null;
+  const meant =
+    led ?? last ?? read({ from: 0, name: 0, to: words.length, isWhole: false, behind: 0 });
+  if (meant === null) return { person: null, offered: [], rest: line };
+  const { people: named, rest } = meant;
+  const isGiven = led !== null || (last !== null && isTold(rest));
+  const only = named.length === 1 ? named[0] : undefined;
+  return only !== undefined && isGiven
+    ? { person: only, offered: [], rest }
+    : { person: null, offered: named, rest };
 }
+
+/** The word of a line that can be a name with nothing before it, to ask for in a team of many. */
+export const lastWordOf = (line: string): string => plain(line.trim().split(/\s+/u).at(-1) ?? '');
 
 /** How the reader and the market's languages say for whom a job is: "for *", "* के लिए". */
 export function whoWords(pack: FormatPack, language: UiLanguage): readonly string[] {

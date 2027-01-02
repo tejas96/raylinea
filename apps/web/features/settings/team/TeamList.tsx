@@ -77,7 +77,14 @@ export function TeamList({ onInvite }: { onInvite: () => void }) {
                   ? roleName(role)
                   : t('team.roleWaits', { role: roleName(role) }),
             },
-            { key: 'login', head: t('team.login'), width: 'wide', folds: 'middle', cell: loginOf },
+            {
+              key: 'login',
+              head: t('team.login'),
+              width: 'wide',
+              folds: 'middle',
+              skipsPhone: true,
+              cell: loginOf,
+            },
             ...(can('team.manage')
               ? [
                   {

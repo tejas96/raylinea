@@ -88,7 +88,7 @@ export function BoardCard({
           href={href}
           draggable={false}
           data-board-card={id}
-          className="line-clamp-2 min-w-0 flex-1 text-sm font-medium wrap-break-word text-foreground no-underline outline-none! after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-ring"
+          className="line-clamp-4 min-w-0 flex-1 text-sm font-medium wrap-break-word text-foreground no-underline outline-none! after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-ring"
           onClick={(event) => {
             if (event.defaultPrevented || !isPlainPress(event)) return;
             event.preventDefault();

@@ -10,7 +10,7 @@ export function LinePerson({ typed }: { typed: TypedLine }) {
   const t = useT();
   const me = useKnownMe()?.member?.id;
   const [search, setSearch] = useState('');
-  const { person, setPerson, mayGive } = typed;
+  const { person, offered, setPerson, mayGive } = typed;
   const people = useColleagues(search, 'task', { enabled: mayGive && person === null });
   if (!mayGive) return <Text color="secondary">{t('task.onlyForYou')}</Text>;
   if (person !== null) {
@@ -21,17 +21,24 @@ export function LinePerson({ typed }: { typed: TypedLine }) {
     );
   }
   return (
-    <ChipMenu
-      glyph="user"
-      label={t('task.forWhom')}
-      finds={{ onQuery: setSearch, placeholder: t('task.whoPlaceholder') }}
-      options={readAs(people, (all) =>
-        all.filter(({ id }) => id !== me).map(({ id, name }) => ({ value: id, label: name })),
-      )}
-      none={t('team.none')}
-      onPick={({ value, label }) => setPerson({ value, label })}
-    >
-      {t('task.forMe')}
-    </ChipMenu>
+    <>
+      {offered.map((each) => (
+        <Chip key={each.value} active={false} onClick={() => setPerson(each)}>
+          {t('task.forPerson', { who: each.label })}
+        </Chip>
+      ))}
+      <ChipMenu
+        glyph="user"
+        label={t('task.forWhom')}
+        finds={{ onQuery: setSearch, placeholder: t('task.whoPlaceholder') }}
+        options={readAs(people, (all) =>
+          all.filter(({ id }) => id !== me).map(({ id, name }) => ({ value: id, label: name })),
+        )}
+        none={t('team.none')}
+        onPick={({ value, label }) => setPerson({ value, label })}
+      >
+        {t('task.forMe')}
+      </ChipMenu>
+    </>
   );
 }

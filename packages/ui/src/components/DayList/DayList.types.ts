@@ -17,8 +17,8 @@ export interface DayListLine {
   /** What happened, and what it happened to. */
   readonly what: DayListPair;
   readonly who: DayListPair;
-  /** What sort of thing it was, and in which part of the product. */
-  readonly kind: DayListPair;
+  /** In which part of the product. */
+  readonly part: string;
   /** From where it was done. */
   readonly from: string;
 }
@@ -28,7 +28,7 @@ export interface DayListHeads {
   readonly time: TranslatedText;
   readonly what: TranslatedText;
   readonly who: TranslatedText;
-  readonly kind: TranslatedText;
+  readonly part: TranslatedText;
   readonly from: TranslatedText;
 }
 

@@ -6,7 +6,7 @@ import { SlideBox } from '../../primitives/SlideBox';
 import { useReducedMotion } from '../../primitives/use-reduced-motion';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { ReadFrame } from '../ReadFrame/ReadFrame';
-import { dropStateOf, moveItems } from './Board.logic';
+import { dropStateOf, isNarrow, moveItems, sharedTracks } from './Board.logic';
 import type { BoardColumn, BoardProps } from './Board.types';
 import { BoardCard } from './BoardCard';
 import { BoardColumnView } from './BoardColumnView';
@@ -53,6 +53,7 @@ function BoardColumns<Card, Stage extends string>({
   movesOf,
   onMove,
   acts,
+  fits = false,
 }: BoardColumnsProps<Card, Stage>) {
   const t = useT();
   const id = useId();
@@ -71,6 +72,11 @@ function BoardColumns<Card, Stage extends string>({
   if (hand.drag === null && strip !== cut) setStrip(cut);
   const { ask, said } = useMoved(box, columns, keyOf, nameOf);
 
+  const looks = columns.map((column) => {
+    const drop = dropStateOf(hand.drag, column.key, column.key === home);
+    return { drop, narrow: isNarrow(column, drop) };
+  });
+
   const move = (card: Card, to: Stage, byKeys: boolean) => {
     ask({ card: keyOf(card), to, byKeys });
     onMove(card, to);
@@ -78,7 +84,7 @@ function BoardColumns<Card, Stage extends string>({
 
   return (
     <LayoutGroup id={id}>
-      {shown === null || !strip ? null : (
+      {shown === null || !strip || fits ? null : (
         <BoardStrip
           label={t('board.columns')}
           columns={columns}
@@ -97,14 +103,21 @@ function BoardColumns<Card, Stage extends string>({
       <section aria-label={label}>
         <SlideBox
           ref={box}
-          className="grid h-[calc(100dvh-var(--header-h)-var(--sp-16)*2)] min-h-96 scroll-px-1 scroll-pt-11 auto-cols-max grid-flow-col gap-3 overflow-auto overscroll-x-contain p-1 select-none"
+          className="grid h-[calc(100dvh-var(--header-h)-var(--sp-16)*2)] min-h-96 scroll-px-1 scroll-pt-11 auto-cols-max grid-flow-col gap-3 overflow-auto overscroll-x-contain p-1 select-none [--board-column:--spacing(64)] [--board-strip:--spacing(12)] md:[--board-column:--spacing(36)] xl:[--board-column:--spacing(31)] xl:[--board-strip:minmax(--spacing(28),1fr)]"
+          style={
+            fits
+              ? { gridTemplateColumns: sharedTracks(looks.map(({ narrow }) => narrow)) }
+              : undefined
+          }
         >
-          {columns.map((column) => (
+          {columns.map((column, at) => (
             <BoardColumnView
               key={column.key}
               id={`${id}-${column.key}`}
               column={column}
-              drop={dropStateOf(hand.drag, column.key, column.key === home)}
+              fits={fits}
+              drop={looks[at]?.drop}
+              narrow={looks[at]?.narrow === true}
               home={column.key === home}
             >
               {column.cards.map((card) => {

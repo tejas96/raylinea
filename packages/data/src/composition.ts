@@ -14,6 +14,7 @@ import { createNumberRepository, type NumberRepository } from './number/reposito
 import { createProfileRepository, type ProfileRepository } from './profile/repository';
 import { createRoleRepository, type RoleRepository } from './role/repository';
 import { createSearchRepository, type SearchRepository } from './search/repository';
+import { createSupportRepository, type SupportRepository } from './support/repository';
 import { createTaskRepository, type TaskRepository } from './task/repository';
 import { createTeamRepository, type TeamRepository } from './team/repository';
 import { createTransport, type TransportConfig } from './transport/transport';
@@ -32,6 +33,7 @@ export interface Repositories {
   profile: ProfileRepository;
   role: RoleRepository;
   search: SearchRepository;
+  support: SupportRepository;
   task: TaskRepository;
   team: TeamRepository;
 }
@@ -56,6 +58,7 @@ export function createRepositoryRegistry(config: TransportConfig): Repositories 
     profile: createProfileRepository(api),
     role: createRoleRepository(api),
     search: createSearchRepository(api),
+    support: createSupportRepository(api),
     task: createTaskRepository(api),
     team: createTeamRepository(api),
   };

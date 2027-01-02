@@ -2,7 +2,7 @@
 import type { Me } from '@raylinea/contracts';
 import { useMe } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
-import { PartsPage } from '@raylinea/ui';
+import { PageHead, PartsList, PartsPage, useWindowStep } from '@raylinea/ui';
 import dynamic from 'next/dynamic';
 import { type ComponentType, Suspense } from 'react';
 import { nextTurn, PageMessage, useGo } from '../shared';
@@ -38,14 +38,13 @@ const BODIES: Readonly<Record<MePart, ComponentType<Props>>> = {
   devices: DevicesPart,
 };
 
-/** What a person sets for themselves, one part at a time. */
-export function MePage({ part }: { part: MePart }) {
+/** What a person sets for themselves, one part at a time. A phone lists the parts first. */
+export function MePage({ asked }: { asked: MePart | null }) {
   const t = useT();
   const go = useGo();
   const me = useMe();
+  const isWide = useWindowStep('--bp-desktop');
   const parts = partsIn(t);
-  const here = parts.find(({ key }) => key === part)?.label ?? t('shell.profile');
-  const Body = BODIES[part];
   if (me.kind !== 'ready' || me.value === null) return null;
   // While acting, the server answers with the other person's seat: what is changed here would be theirs or
   // one's own, and nobody could tell.
@@ -60,17 +59,25 @@ export function MePage({ part }: { part: MePart }) {
       </Page>
     );
   }
+  if (asked === null && isWide !== true) {
+    return isWide === null ? null : (
+      <Page title={t('shell.profile')}>
+        <PageHead title={t('shell.profile')} />
+        <PartsList label={t('me.parts')} parts={parts} onNavigate={({ href }) => go(href)} />
+      </Page>
+    );
+  }
+  const part = asked ?? 'you';
+  const Body = BODIES[part];
   return (
     <Page
-      title={part === 'you' ? t('shell.profile') : here}
-      above={part === 'you' ? undefined : [{ label: t('shell.profile'), href: '/me' }]}
+      title={parts.find(({ key }) => key === part)?.label ?? t('shell.profile')}
+      above={[{ label: t('shell.profile'), href: '/me' }]}
     >
       <PartsPage
         label={t('me.parts')}
         parts={parts}
         current={part}
-        // A table, where the others are forms.
-        wide={part === 'notices'}
         onNavigate={({ href }) => go(href)}
       >
         {/* While the next part comes, the last one stays. */}

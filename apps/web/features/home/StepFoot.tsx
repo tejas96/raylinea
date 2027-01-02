@@ -9,13 +9,23 @@ import { stepFaces } from './steps';
 import { useFirstDays } from './use-first-days';
 import { useStepAct } from './use-step-act';
 
-/** On the page where a step of the first days is done: the way back, and then the way on. */
-export function StepFoot({ step }: { step: HomeStep }) {
-  const home = useHome();
-  return home.kind === 'ready' ? <Foot steps={home.value.steps} step={step} /> : null;
+const HOME = { page: '/' } as const;
+
+interface StepFootProps {
+  readonly step: HomeStep;
+  /** It stands in a panel: closing that is the way back. */
+  readonly isOver?: boolean;
 }
 
-function Foot({ steps, step }: { steps: Home['steps']; step: HomeStep }) {
+/** On the page where a step of the first days is done: the way back, and then the way on. */
+export function StepFoot({ step, isOver = false }: StepFootProps) {
+  const home = useHome();
+  return home.kind === 'ready' ? (
+    <Foot steps={home.value.steps} step={step} isOver={isOver} />
+  ) : null;
+}
+
+function Foot({ steps, step, isOver }: Required<StepFootProps> & { steps: Home['steps'] }) {
   const t = useT();
   const go = useGo();
   const openStep = useStepAct();
@@ -23,7 +33,7 @@ function Foot({ steps, step }: { steps: Home['steps']; step: HomeStep }) {
   const here = shown.find(({ name }) => name === step);
   if (state === 'over' || here === undefined) return null;
   if (!here.isDone) {
-    return (
+    return isOver ? null : (
       <span className="text-sm">
         <TextLink href="/" onNavigate={go}>
           {t('home.step.back')}
@@ -41,7 +51,7 @@ function Foot({ steps, step }: { steps: Home['steps']; step: HomeStep }) {
           ? t('home.step.last', { done })
           : t('home.step.next', { done, next: face.label(t) })}
       </Text>
-      <Button size="sm" variant="secondary" onClick={() => openStep(face?.at ?? '/')}>
+      <Button size="sm" variant="secondary" onClick={() => openStep(face?.at ?? HOME)}>
         {face === undefined ? t('home.step.toHome') : face.act(t)}
       </Button>
     </div>

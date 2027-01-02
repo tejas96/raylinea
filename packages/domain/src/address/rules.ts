@@ -11,6 +11,8 @@ export type AddressProblem =
 function problemOf(pack: AddressPack, name: string, value: string): AddressProblem | null {
   const part = pack.parts.find((each) => each.name === name);
   if (part === undefined) return { part: name, reason: 'unknownPart' };
+  // Taken out again: it is missing, as one that nobody gave.
+  if (value.trim() === '') return null;
   if (part.kind === 'region') {
     const isKnown = pack.regions.some(({ code }) => code === value);
     return isKnown ? null : { part: name, reason: 'unknownRegion' };

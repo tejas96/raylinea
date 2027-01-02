@@ -23,6 +23,7 @@ const changedOf: Say = (t, { changedBy }) =>
 /** What each refusal of the server says to the person: what is wrong, and what to do now. */
 const WORDS: Readonly<Record<string, Say>> = {
   WRONG_LOGIN: (t) => t('refusal.wrongLogin'),
+  WRONG_CODE: (t) => t('refusal.wrongCode'),
   WRONG_PASSWORD: (t) => t('refusal.wrongPassword'),
   SAME_PASSWORD: (t) => t('refusal.samePassword'),
   PASSWORD_MISSING: (t) => t('door.passwordMissing'),

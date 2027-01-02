@@ -7,6 +7,7 @@ import {
   notice,
   passwordReset,
   person,
+  recoveryCode,
   role,
   session,
 } from '@raylinea/db';
@@ -254,6 +255,7 @@ export class ProfileAdminRepository {
       await tx.delete(invitation).where(and(isClosed, namesPerson(found, members)));
       await tx.delete(session).where(eq(session.personId, personId));
       await tx.delete(passwordReset).where(eq(passwordReset.personId, personId));
+      await tx.delete(recoveryCode).where(eq(recoveryCode.personId, personId));
       await tx
         .update(person)
         .set({

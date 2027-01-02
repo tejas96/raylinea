@@ -79,6 +79,7 @@ export * from './components/Tour';
 export * from './components/WayLine';
 export * from './components/Wordmark';
 export * from './components/WorkRow';
+export { MotionLater } from './motion/MotionLater';
 export { FloatHost } from './primitives/FloatHost';
 export type { FocusAfter } from './primitives/FocusAfter';
 export { landFocusOn } from './primitives/FocusAfter';

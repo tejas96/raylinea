@@ -4,7 +4,7 @@ import { useAccess } from '@raylinea/data/react';
 import { HOME_GROUPS } from '@raylinea/domain';
 import { useT } from '@raylinea/i18n/react';
 import { NextStep, RestLine, TextAct, TextLink, WorkList } from '@raylinea/ui';
-import { useCorner, useGo } from '../shared';
+import { useGo, useOverPage } from '../shared';
 import { useDayLines } from './use-day-lines';
 
 interface DayProps {
@@ -57,7 +57,7 @@ export function Day({ home, onAll, isListOnly }: DayProps) {
 /** Nothing is late and nothing is due. */
 function FreeDay() {
   const t = useT();
-  const corner = useCorner();
+  const corner = useOverPage('tasks');
   return (
     <div className="flex flex-col gap-(--sp-6)">
       <RestLine of="done" />

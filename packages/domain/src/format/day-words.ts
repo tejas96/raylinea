@@ -33,6 +33,19 @@ export interface DayWords {
 }
 
 type Plain = (word: string) => string;
+
+/** A year of names says the same few words thousands of times: each is made plain once. */
+function onceEach(plain: Plain): Plain {
+  const made = new Map<string, string>();
+  return (word) => {
+    const before = made.get(word);
+    if (before !== undefined) return before;
+    const now = plain(word);
+    made.set(word, now);
+    return now;
+  };
+}
+
 const atNoon = (day: string) => Date.parse(`${day}T12:00:00Z`);
 // January 1970 began on a Thursday, and a week begins on Monday.
 const weekdayOf = (day: string) =>
@@ -42,15 +55,17 @@ const weekdayOf = (day: string) =>
  * Every way the calendars of these languages name a day of the next year, and that day, and the forms
  * people type beside them (`spoken-days.ts`). The first language wins where two share a word.
  */
-export function dayWords(languages: readonly UiLanguage[], today: string, plain: Plain): DayWords {
+export function dayWords(languages: readonly UiLanguage[], today: string, as: Plain): DayWords {
+  const plain = onceEach(as);
   const names = new Map<string, NamedDay>();
   const keyOf = (name: string) => name.split(/\s+/u).map(plain).join(' ');
   const put = (name: string, named: NamedDay) => {
     const key = keyOf(name);
     if (!names.has(key)) names.set(key, named);
   };
+  const days = Array.from({ length: YEAR_DAYS + 1 }, (_, plus) => dayAfter(today, plus));
   const add = (name: string, plus: number | null, isNear: boolean) =>
-    put(name, { day: plus === null ? null : dayAfter(today, plus), isNear });
+    put(name, { day: plus === null ? null : (days[plus] ?? dayAfter(today, plus)), isNear });
   /** The next one, never today: who means today says so. */
   const untilWeekday = (wanted: number) =>
     ((wanted - weekdayOf(today) + WEEK_DAYS - 1) % WEEK_DAYS) + 1;
@@ -61,7 +76,7 @@ export function dayWords(languages: readonly UiLanguage[], today: string, plain:
     add(nextWeekIn(language), untilWeekday(1), true);
     const long = dayFormat(language, { weekday: 'long' });
     for (let plus = 1; plus <= WEEK_DAYS; plus += 1) add(long(dayAfter(today, plus)), plus, false);
-    for (const [name, plus] of datesOfYear(language, today, spoken)) add(name, plus, false);
+    for (const [name, plus] of datesOfYear(language, days, spoken)) add(name, plus, false);
   }
   for (const [name, day] of daysOfMonth(today, spoken)) {
     put(name, { day, isNear: false, isLoose: true });
@@ -105,16 +120,15 @@ function* nearDays(language: string): Generator<readonly [string, number]> {
 /** "15 January", "Jan 15", "15th of January", with the month's whole name and its short one. */
 function* datesOfYear(
   language: string,
-  today: string,
+  days: readonly string[],
   { ordinals }: SpokenDays,
 ): Generator<readonly [string, number]> {
   const formats = (['long', 'short'] as const).map((month) => dayFormat(language, { month }));
   const monthNames = Array.from({ length: MONTHS }, (_, at) => {
-    const day = `${today.slice(0, 4)}-${String(at + 1).padStart(2, '0')}-15`;
+    const day = `1970-${String(at + 1).padStart(2, '0')}-15`;
     return [...new Set(formats.map((format) => format(day)))];
   });
-  for (let plus = 0; plus <= YEAR_DAYS; plus += 1) {
-    const day = dayAfter(today, plus);
+  for (const [plus, day] of days.entries()) {
     const number = Number(day.slice(-2));
     const patterns = [`${number} *`, `* ${number}`, ...ordinals.withMonth(number)];
     for (const month of monthNames[Number(day.slice(5, 7)) - 1] ?? []) {

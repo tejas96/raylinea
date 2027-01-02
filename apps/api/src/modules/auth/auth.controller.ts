@@ -13,6 +13,7 @@ import {
 import { AuthService } from './auth.service';
 import { MeService } from './me.service';
 import { PasswordsService } from './passwords.service';
+import { RecoveryService } from './recovery.service';
 import { type OpenedSession, SessionsService } from './sessions.service';
 
 @Controller()
@@ -22,6 +23,7 @@ export class AuthController {
     @Inject(AuthService) private readonly auth: AuthService,
     @Inject(SessionsService) private readonly sessions: SessionsService,
     @Inject(PasswordsService) private readonly passwords: PasswordsService,
+    @Inject(RecoveryService) private readonly recovery: RecoveryService,
     @Inject(MeService) private readonly me: MeService,
   ) {}
 
@@ -39,6 +41,7 @@ export class AuthController {
     forgot: 'public',
     readReset: 'public',
     reset: 'public',
+    recover: 'public',
     changePassword: 'own-password',
     actAs: 'member',
     lookAs: 'member',
@@ -91,6 +94,10 @@ export class AuthController {
       }),
       reset: async ({ body }) => {
         const opened = await this.passwords.reset(body.token, body.password, traceOf(req));
+        return { status: 200, body: await this.letIn(req, opened) };
+      },
+      recover: async ({ body }) => {
+        const opened = await this.recovery.use(body, traceOf(req));
         return { status: 200, body: await this.letIn(req, opened) };
       },
       changePassword: async ({ body }) => {

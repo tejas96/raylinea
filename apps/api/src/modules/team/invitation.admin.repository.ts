@@ -44,9 +44,18 @@ export class InvitationAdminRepository {
     return found !== undefined && isVouched(found) ? found : null;
   }
 
+  async worksIn(companyId: string, personId: string): Promise<boolean> {
+    const [seat] = await this.db
+      .select({ offAt: membership.offAt })
+      .from(membership)
+      .where(and(eq(membership.tenantId, companyId), eq(membership.personId, personId)));
+    return seat !== undefined && seat.offAt === null;
+  }
+
   /**
    * Uses the link up and makes the person a member, in one step: `over` when somebody was faster,
-   * `taken` when the new login was made by somebody in between.
+   * `taken` when the new login was made by somebody in between, `member` when the person works there
+   * already: the link then stays for the one it was made for.
    */
   async accept(
     tokenHash: string,
@@ -55,6 +64,7 @@ export class InvitationAdminRepository {
   ): Promise<
     | 'over'
     | 'taken'
+    | 'member'
     | {
         readonly personId: string;
         readonly companyId: string;
@@ -68,8 +78,9 @@ export class InvitationAdminRepository {
       const invite = found.invitation;
       const person = 'id' in joiner ? joiner : await insertPerson(tx, joiner);
       if (person === null) return 'taken';
-      const memberId = await this.join(tx, invite, person, now);
-      if (memberId === null) return 'over';
+      const joined = await this.join(tx, invite, person, now);
+      if (typeof joined === 'string') return joined;
+      const { memberId } = joined;
       await endOpenings(tx, [person.id], null);
       await tx
         .update(invitation)
@@ -80,7 +91,7 @@ export class InvitationAdminRepository {
         companyId: invite.tenantId,
         memberId,
         name: person.name,
-        roleName: null,
+        roleName: roleLabel(found.role),
         acting: null,
         trace,
       };
@@ -103,44 +114,44 @@ export class InvitationAdminRepository {
 
   /**
    * A person who was switched off comes back to the same membership, with the role of the invite. An
-   * invite from before that day is no way back: `null`.
+   * invite from before that day is no way back.
    */
   private async join(
     tx: AnyTx,
     invite: typeof invitation.$inferSelect,
     person: Person,
     now: Date,
-  ): Promise<string | null> {
+  ): Promise<'over' | 'member' | { readonly memberId: string }> {
     const [before] = await tx
       .select()
       .from(membership)
       .where(and(eq(membership.tenantId, invite.tenantId), eq(membership.personId, person.id)))
       .for('update');
-    if (before !== undefined) {
-      if (before.offAt !== null) {
-        if (invite.renewedAt <= before.offAt) return null;
-        await tx
-          .update(membership)
-          .set({
-            ...detailsOf(person),
-            offAt: null,
-            roleId: invite.roleId,
-            lastSeenAt: now,
-            version: before.version + 1,
-            updatedAt: now,
-          })
-          .where(eq(membership.id, before.id));
-      }
-      return before.id;
+    if (before === undefined) {
+      const memberId = await addMember(tx, {
+        tenantId: invite.tenantId,
+        personId: person.id,
+        roleId: invite.roleId,
+        ...detailsOf(person),
+        joinedAt: now,
+        lastSeenAt: now,
+      });
+      return { memberId };
     }
-    return addMember(tx, {
-      tenantId: invite.tenantId,
-      personId: person.id,
-      roleId: invite.roleId,
-      ...detailsOf(person),
-      joinedAt: now,
-      lastSeenAt: now,
-    });
+    if (before.offAt === null) return 'member';
+    if (invite.renewedAt <= before.offAt) return 'over';
+    await tx
+      .update(membership)
+      .set({
+        ...detailsOf(person),
+        offAt: null,
+        roleId: invite.roleId,
+        lastSeenAt: now,
+        version: before.version + 1,
+        updatedAt: now,
+      })
+      .where(eq(membership.id, before.id));
+    return { memberId: before.id };
   }
 
   /**

@@ -1,4 +1,5 @@
-import type { TranslatedText } from '@raylinea/contracts';
+import type { Notice, TranslatedText } from '@raylinea/contracts';
+import { noticePageOf } from '@raylinea/data/react';
 import type { SubjectKind } from '@raylinea/domain';
 import type { Translate } from '@raylinea/i18n';
 import type { ShellGlyphName } from '@raylinea/ui';
@@ -44,4 +45,10 @@ export function recordAt(pathname: string): { kind: SubjectKind; id: string } | 
 export function addressOf(kind: string, id: string): string | null {
   const place = Object.entries(recordPlaces).find(([each]) => each === kind)?.[1];
   return place === undefined ? null : place.href(id);
+}
+
+/** Where a notice leads: to the page that its kind names, or else to the record it is about. */
+export function placeOfNotice({ kind, subject }: Pick<Notice, 'kind' | 'subject'>): string | null {
+  const page = noticePageOf(kind);
+  return page === null ? addressOf(subject.kind, subject.id) : `/${page}`;
 }

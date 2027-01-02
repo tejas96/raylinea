@@ -16,6 +16,11 @@
       "types": "./dist/react/index.d.ts",
       "module": "./dist/esm/react/index.js",
       "default": "./dist/react/index.js"
+    },
+    "./words/*": {
+      "types": "./dist/made/languages/*.d.ts",
+      "module": "./dist/esm/made/languages/*.js",
+      "default": "./dist/made/languages/*.js"
     }
   },
   "scripts": {

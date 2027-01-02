@@ -4,7 +4,13 @@
  */
 
 /** In the order a new company takes them. Each ticks itself from the data. */
-export const HOME_STEPS = ['company.address', 'company.look', 'team.invite', 'task.first'] as const;
+export const HOME_STEPS = [
+  'company.address',
+  'company.look',
+  'team.invite',
+  'task.first',
+  'account.recovery',
+] as const;
 export type HomeStep = (typeof HOME_STEPS)[number];
 
 /** What a line of the day is about. */

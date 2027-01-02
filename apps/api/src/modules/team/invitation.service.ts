@@ -110,7 +110,7 @@ export class InvitationService implements OnModuleInit {
       const role = await lockRole(tx, companyId, sent.roleId);
       refuseRole(actor, role);
       if (await isMember(tx, companyId, contact)) {
-        return refuseConflict('ALREADY_MEMBER', 'This person is in the company already.');
+        return refuseMember();
       }
       const id = await addInvitation(tx, {
         tenantId: companyId,
@@ -169,8 +169,6 @@ export class InvitationService implements OnModuleInit {
     const found = await this.invites.byToken(hashSecret(token), new Date());
     if (found === null) return refuseOver();
     const { invitation, role, companyName, logoFileId, sender } = found;
-    const hasAccount = await this.accounts.isTaken(invitation);
-    const withoutSession = hasAccount ? ('signIn' as const) : ('choosePassword' as const);
     return {
       companyName,
       companyLogoUrl: await this.files.shownUrl(invitation.tenantId, logoFileId),
@@ -179,8 +177,17 @@ export class InvitationService implements OnModuleInit {
       email: invitation.email,
       phoneE164: invitation.phoneE164,
       role: { id: role.id, name: role.name, preset: role.preset },
-      next: signedIn === null ? withoutSession : ('join' as const),
+      next: await this.nextOf(invitation, signedIn),
     };
+  }
+
+  private async nextOf(invitation: InvitationRow['invitation'], signedIn: SignedIn | null) {
+    if (signedIn !== null) {
+      const isIn = await this.invites.worksIn(invitation.tenantId, signedIn.personId);
+      return isIn ? ('member' as const) : ('join' as const);
+    }
+    const hasAccount = await this.accounts.isTaken(invitation);
+    return hasAccount ? ('signIn' as const) : ('choosePassword' as const);
   }
 
   /** The secret of a new session, or `null` for a person whose session goes on in the company. */
@@ -200,6 +207,7 @@ export class InvitationService implements OnModuleInit {
     const accepted = await this.invites.accept(tokenHash, joiner, trace);
     if (accepted === 'over') return refuseOver();
     if (accepted === 'taken') return refuseTaken();
+    if (accepted === 'member') return refuseMember();
     this.db.start(accepted.outboxIds);
     if (signedIn !== null) {
       await this.sessions.enter(signedIn.sessionId, accepted.companyId);
@@ -265,6 +273,10 @@ function freshLink(secret: string) {
 
 function refuseTaken(): never {
   return refuseConflict('LOGIN_TAKEN', 'There is an account already. Sign in to join.');
+}
+
+function refuseMember(): never {
+  return refuseConflict('ALREADY_MEMBER', 'This person is in the company already.');
 }
 
 function wireOf(row: InvitationRow): Invitation {

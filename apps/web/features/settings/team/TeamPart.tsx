@@ -1,7 +1,7 @@
 'use client';
 import { useAccess } from '@raylinea/data/react';
 import { useEffect, useRef } from 'react';
-import { useGo, useInvite } from '../../shared';
+import { useGo, useOverPage } from '../../shared';
 import type { SettingsPartProps } from '../part-props';
 import { MemberPage } from './MemberPage';
 import { TeamList } from './TeamList';
@@ -12,7 +12,7 @@ const INVITE = 'invite';
 export function TeamPart({ path: [id] }: SettingsPartProps) {
   const go = useGo();
   const { can } = useAccess();
-  const { isOpen, open } = useInvite();
+  const { isOpen, open } = useOverPage('invite');
   const isAsked = id === INVITE;
   const wasOpen = useRef(false);
   const mayInvite = can('team.manage');

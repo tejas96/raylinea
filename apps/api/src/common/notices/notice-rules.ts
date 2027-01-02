@@ -9,6 +9,8 @@ export interface NoticeRule {
   readonly name: string;
   readonly kind: NoticeKind;
   readonly types: readonly EventType[];
+  /** Set for what somebody else could have done in their name: then they hear of it too. */
+  readonly reachesDoer?: true;
   /**
    * The ids of the members it is for. Who did it, who is switched off and who does not want the kind is
    * left out afterwards; of two rules for one event and one person the first counts.

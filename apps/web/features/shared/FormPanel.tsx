@@ -17,7 +17,7 @@ interface FormPanelProps {
   readonly why?: ReactNode;
   /** The verb of its one button, where "Save changes" is not what it does. */
   readonly act?: TranslatedText;
-  /** It is sent, and the panel shows what came of it: the button begins again, and Cancel is Close. */
+  /** It is sent, and the panel shows what came of it: Cancel is Close, and with an `act` it begins again. */
   readonly isOver?: boolean;
   readonly onSend: () => void;
   readonly onClose: () => void;
@@ -58,9 +58,16 @@ export function FormPanel({
             <Button variant="ghost" disabled={isOut} onClick={() => leave(onClose)}>
               {isOver ? t('save.close') : t('save.cancel')}
             </Button>
-            <Button submits form={form} variant={isOver ? 'secondary' : 'primary'} loading={isOut}>
-              {act ?? t('save.changes')}
-            </Button>
+            {isOver && act === undefined ? null : (
+              <Button
+                submits
+                form={form}
+                variant={isOver ? 'secondary' : 'primary'}
+                loading={isOut}
+              >
+                {act ?? t('save.changes')}
+              </Button>
+            )}
           </div>
         </div>
       }

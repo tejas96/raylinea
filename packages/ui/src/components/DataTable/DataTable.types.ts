@@ -32,6 +32,8 @@ export type DataTableColumn<Row, Key extends string = string> = DataTableHead<Ke
   readonly width?: 'narrow' | 'middle' | 'wide';
   /** The widest window in which the column is gone and its fact stands under the name. Else it slides. */
   readonly folds?: 'phone' | 'middle';
+  /** With `folds`: a phone leaves the fact out, and the record's own page says it. */
+  readonly skipsPhone?: boolean;
 };
 
 export interface DataTableSort<Key extends string = string> {

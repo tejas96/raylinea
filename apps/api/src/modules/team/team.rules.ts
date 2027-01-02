@@ -69,6 +69,10 @@ export function isVouched(invite: {
   );
 }
 
+/** An account always has an address or a number; the one that a person deleted has neither. */
+export const isErased = ({ email, phoneE164 }: Pick<MemberRow, 'email' | 'phoneE164'>) =>
+  email === null && phoneE164 === null;
+
 /** When a colleague was here last is for who looks after the team, and no news for everybody. */
 const mayWatch = (actor: Actor, isMe: boolean) => isMe || actor.rights.has('team.manage');
 
@@ -78,6 +82,7 @@ export function memberWire(actor: Actor, { member, role }: Seat): Member {
   const mayChange =
     !isOwnSeat(actor, member.id) &&
     !member.isOwner &&
+    !isErased(member) &&
     actor.rights.has('team.manage') &&
     rightBeyond(actor.grants.rights, role.rights.filter(isRight)) === null;
   return {
@@ -90,6 +95,7 @@ export function memberWire(actor: Actor, { member, role }: Seat): Member {
     isOwner: member.isOwner,
     isMe,
     isOn: member.offAt === null,
+    isErased: isErased(member),
     joinedAt: member.joinedAt.toISOString(),
     lastSeenAt: mayWatch(actor, isMe) ? (member.lastSeenAt?.toISOString() ?? null) : null,
     showsLastSeen: mayWatch(actor, isMe),

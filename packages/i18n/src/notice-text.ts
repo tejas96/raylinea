@@ -28,6 +28,9 @@ function shortOf(text: unknown): string {
   return whole.length > SHORT ? `${whole.slice(0, SHORT).trimEnd()}…` : whole;
 }
 
+/** The first few records that a notice names, each with whose it is. */
+const listIn = (names: unknown) => (Array.isArray(names) ? names.map(String).join(', ') : '');
+
 const SENTENCES: Readonly<Record<NoticeKind, (t: Translate, told: ToldNotice) => TranslatedText>> =
   {
     'task.given': (t, { who, label }) => t('notice.task.given', { who, label }),
@@ -46,6 +49,14 @@ const SENTENCES: Readonly<Record<NoticeKind, (t: Translate, told: ToldNotice) =>
     'task.returned': (t, { who, label, facts }) =>
       t('notice.task.returned', { who, label, text: shortOf(facts.text) }),
     'task.deleted': (t, { who, label }) => t('notice.task.deleted', { who, label }),
+    'task.week': (t, { facts, writeDay }) =>
+      t('notice.task.week', {
+        late: Number(facts.late ?? 0),
+        lateOnes: listIn(facts.lateOnes),
+        due: Number(facts.due ?? 0),
+        dueOnes: listIn(facts.dueOnes),
+        day: writeDay(String(facts.day ?? '')),
+      }),
     'team.workHandedOver': (t, { label, facts }) =>
       t('notice.team.workHandedOver', { label, count: Number(facts.count ?? 0) }),
     'team.joined': (t, { who }) => t('notice.team.joined', { who }),
@@ -57,6 +68,9 @@ const SENTENCES: Readonly<Record<NoticeKind, (t: Translate, told: ToldNotice) =>
         ? t('notice.team.placeClosedOwner', { label })
         : t('notice.team.placeClosed', { label }),
     'auth.passwordForgotten': (t, { label }) => t('notice.auth.passwordForgotten', { label }),
+    'auth.recoveryMade': (t) => t('notice.auth.recoveryMade'),
+    'auth.recoveryUsed': (t) => t('notice.auth.recoveryUsed'),
+    'support.answered': (t) => t('notice.support.answered'),
     'company.accountChanged': (t, { who, label, facts }) =>
       t('notice.company.accountChanged', { who, label, account: String(facts.account ?? '') }),
     'company.registrationEnding': (t, { label, facts, writeDay }) =>

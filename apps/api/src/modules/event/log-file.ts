@@ -14,6 +14,7 @@ import {
   eventText,
   kindText,
   type LogReader,
+  nobodyText,
   recordText,
   roleText,
 } from '@raylinea/i18n';
@@ -35,8 +36,8 @@ export async function logFileFor(actor: Actor, pack: MarketPack): Promise<LogFil
   const { t, marketWords } = await createTranslator(language, formats);
   const dayOf = (day: string) => formatDate(formats, day, language);
   const reader: LogReader = { language, t, marketWords, pack, dayOf };
-  const personOf = ({ actingName, actorName, actorKind }: EventRow) =>
-    actingName ?? actorName ?? (actorKind === 'system' ? t('log.system') : '');
+  const personOf = ({ type, actingName, actorName, actorKind }: EventRow) =>
+    actingName ?? actorName ?? (actorKind === 'system' ? nobodyText(t, type) : '');
   return {
     name: `${t('log.file', { day: dayAt(formats, Date.now()) })}.csv`,
     end: t('log.fileEnds', { count: LOG_FILE_LINES_MAX }),

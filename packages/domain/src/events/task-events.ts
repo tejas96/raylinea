@@ -12,4 +12,5 @@ export const TASK_EVENTS = {
   'task.fileRemoved': { action: 'other', subject: 'task' },
   'task.returned': { action: 'update', subject: 'task' },
   'task.due': { action: 'other', subject: 'task', starts: true },
+  'task.week': { action: 'other', subject: 'company' },
 } as const satisfies Readonly<Record<string, EventLine>>;

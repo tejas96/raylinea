@@ -43,6 +43,12 @@ export function refuseShown(actor: Actor, before: StoredRole, after: StoredRole)
 const spoken = (name: string, language?: UiLanguage) =>
   name.trim().replace(/\s+/g, ' ').toLocaleLowerCase(language);
 
+/** Each way a person says a name with two endings: `Inhaber/in` is also `Inhaber`, and `Inhaberin`. */
+const waysToSay = (name: string) => {
+  const [first = '', ending] = name.split('/');
+  return ending === undefined ? [name] : [name, first, `${first}${ending}`];
+};
+
 /**
  * The ready role that has this name in one of the languages of the app, or `null`. Each person reads the
  * ready roles in their own language, so a role of that name would be a second one to somebody.
@@ -50,8 +56,9 @@ const spoken = (name: string, language?: UiLanguage) =>
 export async function readyRoleCalled(name: string): Promise<RolePreset | null> {
   for (const language of Object.keys(LANGUAGES) as UiLanguage[]) {
     const { t } = await createTranslator(language, null);
-    const found = ROLE_PRESETS.find(
-      (preset) => spoken(t(`role.${preset}`), language) === spoken(name, language),
+    const said = spoken(name, language);
+    const found = ROLE_PRESETS.find((preset) =>
+      waysToSay(t(`role.${preset}`)).some((way) => spoken(way, language) === said),
     );
     if (found !== undefined) return found;
   }

@@ -3,8 +3,8 @@ import { useAccess } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { PageHead, PartsList, PartsPage, useWindowStep } from '@raylinea/ui';
 import { notFound } from 'next/navigation';
-import { Suspense, useState } from 'react';
-import { GoTo, useGo } from '../shared';
+import { Suspense, startTransition, useCallback, useState } from 'react';
+import { useGo } from '../shared';
 import { Page } from '../shell';
 import { BesideContext } from './beside';
 import { OpenedContext } from './opened';
@@ -16,9 +16,14 @@ export function SettingsPage({ path }: { path: readonly string[] }) {
   const go = useGo();
   const { can } = useAccess();
   const [beside, setBeside] = useState<HTMLElement | null>(null);
+  // Not at once: React would empty the part, whose code is still on its way.
+  const holdBeside = useCallback(
+    (place: HTMLElement | null) => startTransition(() => setBeside(place)),
+    [],
+  );
   const [opened, setOpened] = useState<string | null>(null);
   const isWide = useWindowStep('--bp-desktop');
-  const [name, ...rest] = path;
+  const [asked, ...rest] = path;
   const open = settingsParts.filter(({ rights }) => rights === undefined || rights.some(can));
   const parts = open.map((each) => ({
     key: each.key,
@@ -26,20 +31,19 @@ export function SettingsPage({ path }: { path: readonly string[] }) {
     href: `/settings/${each.key}`,
     group: t(`settings.group.${each.group}`),
   }));
-  const first = parts[0];
-  if (name === undefined) {
-    if (isWide === null || first === undefined) return null;
-    if (isWide) return <GoTo href={first.href} />;
-    return (
+  // A wide window shows the first part at once; a narrow one has no room for their names beside it.
+  if (asked === undefined && isWide !== true) {
+    return isWide === null ? null : (
       <Page title={t('settings.title')}>
         <PageHead title={t('settings.title')} />
         <PartsList label={t('settings.parts')} parts={parts} onNavigate={({ href }) => go(href)} />
       </Page>
     );
   }
+  const name = asked ?? parts[0]?.key;
   const part = settingsParts.find(({ key }) => key === name);
   if (part === undefined) notFound();
-  const { Body, label, rights, shape } = part;
+  const { Body, label, rights, hasBeside } = part;
   return (
     <Page
       title={opened ?? label(t)}
@@ -54,10 +58,9 @@ export function SettingsPage({ path }: { path: readonly string[] }) {
         parts={parts}
         current={part.key}
         onNavigate={({ href }) => go(href)}
-        wide={shape === 'wide'}
         beside={
-          shape === 'beside' ? (
-            <div ref={setBeside} className="xl:sticky xl:top-(--sp-6)" />
+          hasBeside === true ? (
+            <div ref={holdBeside} className="xl:sticky xl:top-(--sp-6)" />
           ) : undefined
         }
       >

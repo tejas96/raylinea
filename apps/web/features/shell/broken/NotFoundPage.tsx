@@ -1,6 +1,6 @@
 'use client';
 import { useT } from '@raylinea/i18n/react';
-import { NextStep } from '@raylinea/ui';
+import { FirstPage } from '@raylinea/ui';
 import { usePathname } from 'next/navigation';
 import { PageTitle, useGo } from '../../shared';
 import { usePlace } from '../page/page-context';
@@ -24,13 +24,11 @@ export function NotFoundPage() {
   return (
     <>
       <PageTitle of={title} />
-      <div className="pt-(--sp-6)">
-        <NextStep
-          sentence={t('pageState.notFoundAt', { path })}
-          note={t('pageState.notFoundWhat')}
-          act={{ label: t('pageState.home'), onPress: () => go('/') }}
-        />
-      </div>
+      <FirstPage
+        sentence={t('pageState.notFoundAt', { path })}
+        note={t('pageState.notFoundWhat')}
+        act={{ label: t('pageState.home'), onPress: () => go('/') }}
+      />
     </>
   );
 }

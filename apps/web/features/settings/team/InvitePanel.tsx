@@ -5,7 +5,7 @@ import { useT } from '@raylinea/i18n/react';
 import { Button, Text, useFormat } from '@raylinea/ui';
 import { useState } from 'react';
 import { StepFoot } from '../../home';
-import { copyWhenIn, FormPanel, useCopy, useGo } from '../../shared';
+import { copyWhenIn, FormPanel, useCopy, useGo, useOpening } from '../../shared';
 import { InviteFields } from './InviteFields';
 import { SendLink } from './SendLink';
 import { type InviteTyped, useInviteForm } from './use-invite-form';
@@ -34,6 +34,10 @@ export function InvitePanel({ open, onClose }: { open: boolean; onClose: () => v
     form.clear();
     clear();
   };
+  useOpening(open, () => {
+    setDone(null);
+    form.clear();
+  });
   const makeLink = async (): Promise<void> => {
     const answer = invite.run(requestOf(form.whole));
     const link = answer.then((made) => {
@@ -88,7 +92,7 @@ export function InvitePanel({ open, onClose }: { open: boolean; onClose: () => v
         />
       ) : null}
       {done?.kind === 'password' ? <Added of={done} onClose={close} /> : null}
-      {done === null ? null : <StepFoot step="team.invite" />}
+      {done === null ? null : <StepFoot step="team.invite" isOver />}
     </FormPanel>
   );
 }

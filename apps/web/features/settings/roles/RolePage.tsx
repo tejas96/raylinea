@@ -1,6 +1,6 @@
 'use client';
 import type { Role } from '@raylinea/contracts';
-import { useLookAs, useRoleActs } from '@raylinea/data/react';
+import { roleChangeOf, roleFormOf, useLookAs, useRoleActs } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
 import { Button, type MenuItem, PageHead, useToast } from '@raylinea/ui';
 import { useState } from 'react';
@@ -41,7 +41,7 @@ function OpenRole({ role, roles }: { role: Role; roles: readonly Role[] }) {
   const toast = useToast();
   const { leave } = useLeave();
   const look = useLookAs();
-  const { reset } = useRoleActs();
+  const { change, reset } = useRoleActs();
   const [over, setOver] = useState<'copy' | 'delete' | null>(null);
   useOpened(roleName(role));
   const seeAs = async (): Promise<boolean> => {
@@ -51,7 +51,16 @@ function OpenRole({ role, roles }: { role: Role; roles: readonly Role[] }) {
   };
   const resetNow = async (): Promise<void> => {
     const answer = await reset.run({ id: role.id, version: role.version });
-    if (sayFailure(answer)) toast.say({ tone: 'success', title: t('roles.isReset') });
+    if (!sayFailure(answer) || answer.kind !== 'done') return;
+    const now = answer.output;
+    const back = async (): Promise<void> => {
+      sayFailure(await change.run(roleChangeOf(now, roleFormOf(role), now.version)));
+    };
+    toast.say({
+      tone: 'success',
+      title: t('roles.isReset'),
+      act: { label: t('save.undo'), onPress: () => void back() },
+    });
   };
   const more: MenuItem[] = role.isOpen
     ? [
@@ -68,7 +77,7 @@ function OpenRole({ role, roles }: { role: Role; roles: readonly Role[] }) {
     });
   }
   return (
-    <div className="flex max-w-panel flex-col">
+    <div>
       <PageHead
         title={roleName(role)}
         lead={t('roles.people', { count: role.peopleCount })}
@@ -85,7 +94,9 @@ function OpenRole({ role, roles }: { role: Role; roles: readonly Role[] }) {
             : { label: t('list.acts', { name: roleName(role) }), items: more }
         }
       />
-      <RoleRights role={role} roles={roles} />
+      <div className="max-w-panel">
+        <RoleRights role={role} roles={roles} />
+      </div>
       <NewRole open={over === 'copy'} roles={roles} from={role.id} onClose={() => setOver(null)} />
       <DeleteRole
         open={over === 'delete'}

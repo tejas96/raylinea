@@ -1,5 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type CompanyMarket, formatDate, isUiLanguage, UI_SOURCE_LOCALE } from '@raylinea/domain';
+import {
+  type CompanyMarket,
+  formatDate,
+  isUiLanguage,
+  noticePageOf,
+  UI_SOURCE_LOCALE,
+} from '@raylinea/domain';
 import { createTranslator, noticeText } from '@raylinea/i18n';
 import { MAILER, type Mailer } from '../../common/mail/mail.port';
 import { webLink } from '../../common/web-links';
@@ -15,10 +21,12 @@ export interface NoticeMailWanted {
 }
 
 /** The page of the web app that a notice is about. */
-function pageOf({ subjectKind, subjectId }: NoticeRow): string {
+function pageOf({ kind, subjectKind, subjectId }: NoticeRow): string {
+  const page = noticePageOf(kind);
+  if (page !== null) return webLink(page);
   if (subjectKind === 'task') return webLink('tasks', subjectId ?? undefined);
   if (subjectKind === 'member') return webLink('settings/team', subjectId ?? undefined);
-  return webLink(subjectKind === 'company' ? 'settings/data' : 'settings/team');
+  return webLink(subjectKind === 'company' ? 'settings/company' : 'settings/team');
 }
 
 /** A notice by mail, for who asked for it. The bell has it in any case, so a mail that fails is let go. */

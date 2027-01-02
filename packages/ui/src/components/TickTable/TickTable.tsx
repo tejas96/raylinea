@@ -2,7 +2,7 @@ import { useT } from '@raylinea/i18n/react';
 import { Checkbox } from '../../shadcn/checkbox';
 import type { TickTableProps } from './TickTable.types';
 
-const CELL = 'w-20 px-1 text-center md:w-28';
+const CELL = 'w-16 px-1 text-center md:w-28';
 
 /** A row to a thing and a column to a way. Each box says both names to a screen reader. */
 export function TickTable({ label, columns, rows, onTick }: TickTableProps) {
@@ -12,18 +12,9 @@ export function TickTable({ label, columns, rows, onTick }: TickTableProps) {
       <thead>
         <tr className="border-0 border-b border-solid border-border">
           <td />
-          {columns.map(({ key, label: name, offReason }) => (
-            <th
-              key={key}
-              scope="col"
-              className={`${CELL} pb-3 align-top font-medium text-foreground`}
-            >
+          {columns.map(({ key, label: name }) => (
+            <th key={key} scope="col" className={`${CELL} pb-3 font-medium text-foreground`}>
               {name}
-              {offReason === undefined ? null : (
-                <span className="block font-normal text-pretty text-muted-foreground">
-                  {offReason}
-                </span>
-              )}
             </th>
           ))}
         </tr>
@@ -45,7 +36,6 @@ export function TickTable({ label, columns, rows, onTick }: TickTableProps) {
                 <Checkbox
                   className="mx-auto after:absolute after:-inset-3 after:content-['']"
                   checked={row.on.includes(column.key)}
-                  disabled={column.offReason !== undefined}
                   aria-label={t('tick.of', { row: row.label, column: column.label })}
                   onCheckedChange={() => onTick(row.key, column.key)}
                 />

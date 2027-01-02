@@ -22,7 +22,9 @@ export {
   eventText,
   kindText,
   lineText,
+  nobodyText,
   recordText,
+  storyText,
 } from './log/event-text';
 export type { LogReader } from './log/reader';
 export { noticeText, type ToldNotice } from './notice-text';

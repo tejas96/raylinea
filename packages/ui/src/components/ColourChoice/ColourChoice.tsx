@@ -1,8 +1,5 @@
-import type { CSSProperties } from 'react';
 import { Radio, RadioGroup } from '../../shadcn/radio-group';
 import type { ColourChoiceProps } from './ColourChoice.types';
-
-type Dot = CSSProperties & Readonly<Record<'--rl-dot', string>>;
 
 export function ColourChoice<Value extends string>({
   label,
@@ -23,16 +20,15 @@ export function ColourChoice<Value extends string>({
         className="flex gap-3"
       >
         {options.map((option) => {
-          const colour = `light-dark(${option.light}, ${option.dark})`;
-          // No words stand on it: the dot is the colour itself, and so it has no name of the theme.
-          const dot: Dot = { '--rl-dot': colour, backgroundColor: colour };
           return (
             <Radio
               key={option.value}
               value={option.value}
               aria-label={option.label}
-              style={dot}
-              className="size-6 inset-ring-0 ring-offset-2 ring-offset-card before:hidden after:absolute after:-inset-2.5 after:content-[''] data-checked:ring-2 data-checked:ring-(--rl-dot) *:data-[slot=radio-indicator]:hidden"
+              // No words stand on it: the dot is the colour itself, and so it has no name of the theme.
+              style={{ backgroundColor: `light-dark(${option.light}, ${option.dark})` }}
+              // On a dark page a dark colour has no edge of its own, so a line goes round it.
+              className="size-6 inset-ring-0 ring-offset-2 ring-offset-card before:hidden after:absolute after:-inset-2.5 after:content-[''] data-checked:ring-2 data-checked:ring-foreground dark:inset-ring dark:inset-ring-placeholder *:data-[slot=radio-indicator]:hidden"
             />
           );
         })}

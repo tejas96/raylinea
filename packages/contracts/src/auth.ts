@@ -1,3 +1,4 @@
+import { RECOVERY_CODE_MAX } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { uuidSchema } from './common';
@@ -125,6 +126,16 @@ export const authRoutes = c.router(
       body: z.object({ token: linkTokenSchema, password: passwordSchema }),
       summary: 'Choose a new password by a link; every other device is signed out',
       responses: { 200: meSchema, 410: refusal('LINK_OVER') },
+    },
+    recover: {
+      method: 'POST',
+      path: '/recover',
+      body: loginFieldsSchema.extend({
+        code: z.string().trim().min(1).max(RECOVERY_CODE_MAX),
+        password: passwordSchema,
+      }),
+      summary: 'Choose a new password by the recovery code, which works once',
+      responses: { 200: meSchema, 422: refusal('WRONG_CODE'), 429: tooMany },
     },
     changePassword: {
       method: 'PUT',

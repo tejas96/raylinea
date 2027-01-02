@@ -91,7 +91,9 @@ export class PasswordsService {
     await this.accounts.setPassword(personId, passwordHash);
     await this.sessions.endAll(personId);
     const person = madeIn === null ? await this.accounts.byId(personId) : null;
-    if (person !== null) await this.places.openByOwnMail(person, trace);
+    if (person !== null) {
+      await this.places.openByOwn(person, { by: 'ownMail', since: person.loginChangedAt }, trace);
+    }
     await this.opener.noteInEach(personId, 'auth.passwordReset', trace);
     return this.opener.open(personId, trace);
   }

@@ -26,7 +26,7 @@ Next.js App Router on port 3002. The door (`app/(door)`), the frame with every p
 - Anything typed and not sent asks before it is lost: `useHold` (`isKept` when it stays on the device). Move with `AppLink` or `useGo`, never with the router, or nobody is asked. An act in `leave` that can fail answers whether it worked, or the text is given up for nothing.
 - A country, or a currency beside one: `CountryChoice` and `useCountryName` (`features/shared/country`). `useCompanyPack` has the company's own choices in it already; a part that writes as another market does stands in `MarketSample`.
 - A day, an hour or "today" on a screen: `useMoment`, in the company's zone. Steps of the first days end in `StepFoot`.
-- What opens over any page (the quick to-do behind the button and the key T, an invite, "work as") is held by the frame: `useCorner`, `useInvite`, `useSeeAs`. Nothing floats over a page. A message keeps off the foot of a page or panel that carries `data-foot`, and says nothing that the page shows already.
+- What opens over any page (the quick to-do, an invite, the company's address, a letter to us) is a name in `OVER_PAGES` (`features/shared/frame-context.ts`), opened with `useOverPage(name)` and drawn in `app/(app)/layout.tsx`. One is open at a time. Nothing floats over a page. A message keeps off the foot of a page or panel that carries `data-foot`, and says nothing that the page shows already.
 - An act whose failure has no place on the page: `useSayFailure`. A `void call.run()` alone says nothing.
 - One browser has one session: another window can change the company, the person or end it. `Elsewhere` (`features/shell/frame`) says so and follows, and waits while something typed is held. So a part that lets somebody type must hold it.
 - A form is `method="post"`: pressed before the page is alive, it goes out by itself, and its fields would stand in the address.
@@ -39,10 +39,13 @@ The server draws every page with its words in it, and a page carries only its ow
 - Read through the hooks of `@raylinea/data`. On the server they wait for the answer with the person's own cookie, and the page brings the answers along. Nothing is set up for a page, and no answer is kept on the server.
 - So every part is also drawn on the server: no `window`, `document`, clock or chance while it draws. What only the browser knows comes through `useSyncExternalStore` with a value for the server (`useMedia`, `useWindowStep`), or in an effect. A day or an hour is the company's, through `useMoment` and `useFormat`.
 - A page with parts of its own (the settings, one's profile) names each with `dynamic(() => nextTurn(import('./part')…))`, written out, inside one `<Suspense>`.
-- A panel, a dialog, a palette: `later(() => import('./Panel')…)`. It comes in a quiet moment, or when it is opened before that.
+- A panel, a dialog, a palette: `later(() => import('./Panel')…)`. It comes in a quiet moment, or when it is opened before that. So does a second look of a page that few choose (the board of the to-dos).
+- What the layout of `app/(app)` names is on every page: it takes only small `index.ts` files, whose panels are `later`.
+- `motion/react` is a small stand-in here (`SMALL_MOTION` in `next.config.ts`): parts are drawn at once, and what moves them comes after the page (`packages/ui/src/motion`).
+- `lib/first-files.ts` puts what every page needs into two files. On a slow line thirty small files wait for each other, and their number counts as much as their weight.
 - A page of the door imports from the `index.ts` of its own folder in `features/door`, and from nothing that holds the frame.
 - What comes in with a fade does not on the first draw (`<AnimatePresence initial={false}>`), or the server's words stay unseen until the script runs.
-- To weigh it: `next build` in a copy of the repository, never beside a running `next dev`. "First Load JS" leaves out the code of the layouts. Measured with them, gzip: a door page 265 KB (with the country field 365), a page of the app 285 to 345 KB. A page that goes over 350 KB has something in it that can come later.
+- To weigh it: `next build` in a copy of the repository, never beside a running `next dev`. "First Load JS" leaves out the code of the layouts. Measured with them, gzip, before the page answers: a door page 256 KB (with the country field 350), a page of the app 250 to 310 KB. A page that goes over 330 KB has something in it that can come later.
 
 ## Traps
 

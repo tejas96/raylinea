@@ -4,6 +4,7 @@
 
 - `words/<code>.json`: one file for each language, by area and name (`list.failed`). `en.json` is the source.
 - `tool/`: checks the files and makes `src/made/` from them. That folder is git-ignored, and each build makes it.
+- `src/log/refused-text.ts`: what a refused try is called in the log. A new route that can be refused adds its line.
 - `.` has no React: a server takes `createTranslator(language, market)`. `./react`: `useT`, `useRich`, `useReader`.
 - A web app's provider is `LanguageProvider` of `@raylinea/ui`, which puts the language on the page too.
 
@@ -30,6 +31,7 @@
 1. One line in `LANGUAGES` (`packages/domain/src/format/languages.ts`), as `draft`.
 2. One file, `words/<code>.json`. What it does not have shows in English.
 3. Turn `draft` to `live`, and every reader can choose it.
+4. One line in `WordsAhead.tsx` of the web app, so its words come beside the code and not after it. Next wants each file written out.
 
 Nothing else changes. If something else must, that is a bug in the system: fix it there.
 

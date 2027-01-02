@@ -10,10 +10,10 @@ import type { DoorFrameProps } from './DoorScene.types';
 export function DoorFrame({ children, foot, hasPanel }: DoorFrameProps) {
   return (
     <div className="flex min-h-dvh flex-col overflow-hidden bg-background">
-      <main className="relative flex flex-1 flex-col lg:min-h-[77dvh] lg:flex-none lg:ps-[6.7vw] lg:pt-14 lg:pb-12">
+      <main className="relative flex flex-1 flex-col lg:min-h-[77dvh] lg:flex-none lg:ps-[6.7vw] lg:pt-14 lg:pb-10">
         <div className="relative z-1 max-lg:px-page-narrow max-lg:pt-6 md:max-lg:px-page">
           <Wordmark size={28} />
-          <div className="w-full max-w-85 pt-16 lg:pt-[11dvh]">{children}</div>
+          <div className="w-full max-w-85 pt-16 lg:pt-[8dvh]">{children}</div>
         </div>
         <div className="rl-door-room">
           <div className="rl-door-size">

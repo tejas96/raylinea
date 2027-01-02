@@ -105,7 +105,7 @@ function fontFaces(): string {
   return BUNDLED_FACES.flatMap((face) =>
     face.web.map((w) => {
       const range = 'unicodeRange' in w ? `unicode-range:${w.unicodeRange};` : '';
-      return `@font-face{font-family:"${face.family}";src:url("./fonts/${w.file}") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;${range}}`;
+      return `@font-face{font-family:"${face.family}";src:url("./fonts/${w.file}") format("woff2");font-weight:${WEIGHTS.regular} ${WEIGHTS.medium};font-style:normal;font-display:swap;${range}}`;
     }),
   ).join('\n');
 }

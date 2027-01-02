@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
+import { useFocusRequest } from '../../primitives/use-focus-request';
 import { cn } from '../../shadcn/cn';
 import { FieldLabel, FieldMessage } from '../../shadcn/field';
 import { Textarea as BaseTextarea } from '../../shadcn/textarea';
@@ -31,10 +32,13 @@ export function Textarea({
   helper,
   error,
   name,
+  focusRequest,
   className,
   style,
 }: WebTextareaProps) {
   const id = useId();
+  const control = useRef<HTMLTextAreaElement>(null);
+  useFocusRequest(control, focusRequest);
   const [focused, setFocused] = useState(false);
   const length = (value ?? '').length;
 
@@ -46,6 +50,7 @@ export function Textarea({
         </FieldLabel>
       )}
       <BaseTextarea
+        ref={control}
         id={id}
         name={name}
         value={value}

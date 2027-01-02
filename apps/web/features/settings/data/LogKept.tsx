@@ -78,7 +78,10 @@ interface OtherDaysProps {
 
 function OtherDays({ start, onSave, onClose }: OtherDaysProps) {
   const t = useT();
-  const [days, setDays] = useState(start);
+  const [days, setDays] = useState<number | undefined>(start);
+  const [isAsked, setAsked] = useState(false);
+  const range = t('settings.logKeptRange', { min: LOG_DAYS_MIN, max: LOG_DAYS_MAX });
+  const isFine = days !== undefined && days >= LOG_DAYS_MIN && days <= LOG_DAYS_MAX;
   return (
     <form
       noValidate
@@ -86,17 +89,19 @@ function OtherDays({ start, onSave, onClose }: OtherDaysProps) {
       className="flex flex-col gap-(--sp-4)"
       onSubmit={(event) => {
         event.preventDefault();
-        onSave(days);
+        setAsked(true);
+        if (isFine) onSave(days);
       }}
     >
       <NumberField
         label={t('settings.logKeptDays')}
         value={days}
-        min={LOG_DAYS_MIN}
-        max={LOG_DAYS_MAX}
-        outOfRange="refuse"
+        // Without the two ends here: the field would put the old number back, and that one would be saved.
         commits="as-typed"
         onCommit={setDays}
+        onClear={() => setDays(undefined)}
+        hint={isAsked && !isFine ? undefined : range}
+        error={isAsked && !isFine ? range : undefined}
       />
       <div className="flex flex-wrap justify-end gap-(--sp-2)">
         <Button variant="secondary" onClick={onClose}>

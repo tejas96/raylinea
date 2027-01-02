@@ -96,6 +96,12 @@ export function useReset() {
   return useEntry(auth.reset);
 }
 
+/** The same by the code that an owner kept. */
+export function useRecover() {
+  const { auth } = useRepositories();
+  return useEntry(auth.recover);
+}
+
 export function useChangePassword() {
   const { auth } = useRepositories();
   return useWrite(auth.changePassword);

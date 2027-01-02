@@ -5,7 +5,7 @@ import type { Actor } from '../../common/auth/actor';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
 import type { StoredEvent } from '../../common/db/stored-event';
 import { EventListeners } from '../../common/events/event-listeners';
-import { NoticeRules } from '../../common/notices/notice-rules';
+import { type NoticeRule, NoticeRules } from '../../common/notices/notice-rules';
 import { NoticeMail, type NoticeMailWanted } from './notice.mail';
 import {
   addNotices,
@@ -65,7 +65,7 @@ export class NoticeService implements OnApplicationBootstrap {
     const mails = await this.db.write(event.tenantId, async (tx) => {
       const wanted: Omit<NoticeMailWanted, 'market'>[] = [];
       for (const rule of this.rules.of(event.type)) {
-        const readers = await this.readersOf(tx, event, await rule.to(event, tx));
+        const readers = await this.readersOf(tx, event, rule);
         const added = await addNotices(
           tx,
           readers.map(({ id, muted }) => ({
@@ -98,8 +98,9 @@ export class NoticeService implements OnApplicationBootstrap {
   }
 
   /** Nobody hears of what they did themselves, also not when they did it as somebody else. */
-  private async readersOf(tx: CompanyTx, event: StoredEvent, ids: readonly (string | null)[]) {
-    const did = event.actingId ?? event.actorId;
+  private async readersOf(tx: CompanyTx, event: StoredEvent, rule: NoticeRule) {
+    const did = rule.reachesDoer === true ? null : (event.actingId ?? event.actorId);
+    const ids = await rule.to(event, tx);
     const wanted = new Set(ids.filter((id) => id !== null && id !== did) as string[]);
     return wanted.size === 0 ? [] : readReaders(tx, event.tenantId, [...wanted]);
   }

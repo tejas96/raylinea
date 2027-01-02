@@ -25,6 +25,7 @@ export function createAuthRepository({ auth }: ApiClient) {
       (await answerOf(auth.readReset({ body: { token } }), 200)).isOpen,
     help: (signal?: AbortSignal) => answerOf(auth.readHelp({ fetchOptions: { signal } }), 200),
     reset: (body: Sent['reset']['body']) => answerOf(auth.reset({ body }), 200),
+    recover: (body: Sent['recover']['body']) => answerOf(auth.recover({ body }), 200),
     changePassword: (body: Sent['changePassword']['body']) =>
       answerOf(auth.changePassword({ body }), 204),
     actAs: (memberId: string) => answerOf(auth.actAs({ body: { memberId } }), 200),

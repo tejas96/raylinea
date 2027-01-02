@@ -3,7 +3,7 @@ import { isMePart, MePage } from '../../../../features/me';
 
 export default async function OwnPage({ params }: { params: Promise<{ part?: string[] }> }) {
   const { part = [] } = await params;
-  const [name = 'you', ...more] = part;
-  if (more.length > 0 || !isMePart(name)) notFound();
-  return <MePage part={name} />;
+  const [name = null, ...more] = part;
+  if (more.length > 0 || (name !== null && !isMePart(name))) notFound();
+  return <MePage asked={name} />;
 }

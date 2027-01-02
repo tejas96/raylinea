@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { Page, Right } from '@raylinea/domain';
 import type { Translate } from '@raylinea/i18n';
 import type { ShellGlyphName } from '@raylinea/ui';
-import { settingsPlaces } from '../../shared';
+import { type OverPage, settingsPlaces } from '../../shared';
 
 /** What a page of the app is called and where it is. The side menu and the search both read it. */
 export interface MenuEntry {
@@ -153,8 +153,8 @@ export const ownPages: readonly MenuEntry[] = [
   },
 ];
 
-/** What opens over the page in view, so that nobody has a way back to go: the to-dos, and the invite. */
-export const overPage = { tasks: 'over:tasks', invite: 'over:invite' } as const;
+/** The address of what opens over the page in view: nobody has a way back to go. */
+export const overAt = (name: OverPage) => `over:${name}`;
 
 /** What can be made from any page: the "New" menu, and the search finds it too. */
 export const makeEntries: readonly MenuEntry[] = [
@@ -163,7 +163,7 @@ export const makeEntries: readonly MenuEntry[] = [
     label: (t) => t('task.one'),
     finds: (t) => t('find.makeTask'),
     glyph: 'list-todo',
-    href: overPage.tasks,
+    href: overAt('tasks'),
     page: 'tasks',
     right: 'task.use',
     letter: 't',
@@ -173,7 +173,7 @@ export const makeEntries: readonly MenuEntry[] = [
     label: (t) => t('team.invite'),
     finds: (t) => t('find.makeInvite'),
     glyph: 'user-plus',
-    href: overPage.invite,
+    href: overAt('invite'),
     right: 'team.manage',
   },
 ];

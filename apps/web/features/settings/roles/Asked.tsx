@@ -2,10 +2,10 @@
 import type { Role } from '@raylinea/contracts';
 import { rightNamed } from '@raylinea/data/react';
 import type { Right } from '@raylinea/domain';
-import { useT } from '@raylinea/i18n/react';
-import { Button, Chip, SettingRow } from '@raylinea/ui';
+import { useReader, useT } from '@raylinea/i18n/react';
+import { Button, SettingRow, TextLink } from '@raylinea/ui';
 import { useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { useGo, useRoleName } from '../../shared';
 import { AnswerPanel } from './AnswerPanel';
 
@@ -79,24 +79,37 @@ function Holders({
   readonly roles: readonly Role[];
 }) {
   const t = useT();
-  const go = useGo();
-  const roleName = useRoleName();
+  const asList = (right: Right) => (
+    <RoleNames right={right} roles={roles.filter((role) => role.rights.includes(right))} />
+  );
+  const [only, ...others] = rights;
+  if (only !== undefined && others.length === 0) return asList(only);
   return (
-    <span className="flex flex-col gap-(--sp-3) pt-(--sp-2)">
+    <span className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-(--sp-4) gap-y-(--sp-1)">
       {rights.map((right) => (
-        <span key={right} className="flex flex-col gap-(--sp-1)">
-          {rights.length === 1 ? null : <span>{t(`right.${right}`)}</span>}
-          <span className="flex flex-wrap gap-(--sp-2)">
-            {roles
-              .filter((role) => role.rights.includes(right))
-              .map((role) => (
-                <Chip key={role.id} onClick={() => go(`/settings/roles/${role.id}?right=${right}`)}>
-                  {roleName(role)}
-                </Chip>
-              ))}
-          </span>
-        </span>
+        <Fragment key={right}>
+          <span>{t(`right.${right}`)}</span>
+          <span>{asList(right)}</span>
+        </Fragment>
       ))}
     </span>
   );
+}
+
+/** The names as a sentence has them, each a way to its role. */
+function RoleNames({ right, roles }: { right: Right; roles: readonly Role[] }) {
+  const { language } = useReader();
+  const go = useGo();
+  const roleName = useRoleName();
+  const between = new Intl.ListFormat(language, { type: 'conjunction' })
+    .formatToParts(roles.map(roleName))
+    .flatMap(({ type, value }) => (type === 'literal' ? [value] : []));
+  return roles.map((role, at) => (
+    <Fragment key={role.id}>
+      {at === 0 ? null : between[at - 1]}
+      <TextLink href={`/settings/roles/${role.id}?right=${right}`} onNavigate={go} tone="ink">
+        {roleName(role)}
+      </TextLink>
+    </Fragment>
+  ));
 }

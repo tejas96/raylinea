@@ -11,6 +11,7 @@ import { useHash } from '../use-hash';
 import type { Join } from './invite-head';
 import { JoinAsNew } from './JoinAsNew';
 import { JoinSignedIn } from './JoinSignedIn';
+import { MemberHere } from './MemberHere';
 import { SignInToJoin } from './SignInToJoin';
 
 /** What an invite opens: for somebody new, for somebody who has an account, and for who is signed in. */
@@ -49,6 +50,7 @@ function Opened({ token, person }: { token: string; person: Me['person'] | null 
     <DoorRead read={link}>
       {(invite) => {
         if (invite === null) return <InviteOver />;
+        if (guest !== null && invite.next === 'member') return <MemberHere invite={invite} />;
         if (guest !== null) return <JoinSignedIn invite={invite} join={join} person={guest} />;
         return invite.next === 'signIn' ? (
           <SignInToJoin token={token} invite={invite} />

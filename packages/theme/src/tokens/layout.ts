@@ -32,6 +32,8 @@ export const LAYOUT = {
   'bp-tablet': 768,
   'bp-desktop': 968,
   'bp-wide': 1280,
+  /** The widest a page's content, and a line of fields on it, may be. */
+  'page-w': 1200,
   'form-max': 480,
   /** The widest a dialog, the search, a form's panel and a panel with columns in it may be. */
   'dialog-w': 448,

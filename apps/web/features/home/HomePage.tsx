@@ -63,12 +63,14 @@ function Whole({ home, onAll }: { home: Home; onAll: () => void }) {
   const tiles = homeTiles.filter(({ right }) => can(right));
   return (
     <PageColumns
-      aside={state === 'over' ? tiles.map(({ key, Tile }) => <Tile key={key} />) : undefined}
+      head={
+        <PageHead
+          title={t('home.day', { weekday: format.weekday(today), day: format.longDate(today) })}
+          lead={lead()}
+        />
+      }
+      aside={tiles.map(({ key, Tile }) => <Tile key={key} />)}
     >
-      <PageHead
-        title={t('home.day', { weekday: format.weekday(today), day: format.longDate(today) })}
-        lead={lead()}
-      />
       <div className="flex flex-col gap-(--sp-12)">
         {above}
         <Day home={home} onAll={onAll} isListOnly={above !== null} />

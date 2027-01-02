@@ -9,9 +9,8 @@ import type { Request } from 'express';
 import { catchError, from, type Observable, switchMap, throwError } from 'rxjs';
 import { CompanyDb } from '../db/company-db';
 import { ContractException } from '../errors/contract-exception';
-import { recordEvent } from '../events/event.repository';
-import { matchedRouteKey } from './access';
 import { findSession } from './actor';
+import { recordRefusedTry } from './refused-try';
 
 /** The refusals that say somebody reached for more than they may: the log of a company shows each. */
 const WATCHED: readonly string[] = [
@@ -47,12 +46,6 @@ export class RefusalLog implements NestInterceptor {
     if (!(error instanceof ContractException) || !WATCHED.includes(error.code)) return;
     const actor = findSession(req)?.actor ?? null;
     if (actor === null) return;
-    await this.db.write(actor.companyId, (tx) =>
-      recordEvent(tx, actor, {
-        type: 'auth.refused',
-        subject: { id: actor.memberId, label: actor.name },
-        facts: { route: matchedRouteKey(req) ?? '', code: error.code },
-      }),
-    );
+    await recordRefusedTry(this.db, req, actor, { code: error.code });
   }
 }

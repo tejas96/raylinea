@@ -1,6 +1,6 @@
 'use client';
 import { type ReadLine, useAccess, useKnownMe, useTaskLine } from '@raylinea/data/react';
-import { TASK_TITLE_MAX } from '@raylinea/domain';
+import { type LinePerson, TASK_TITLE_MAX } from '@raylinea/domain';
 import { useReader } from '@raylinea/i18n/react';
 import type { ComboboxOption } from '@raylinea/ui';
 import { useState } from 'react';
@@ -19,12 +19,13 @@ export function useTypedTask(line: string) {
   const me = useKnownMe()?.member?.id;
   const [chosen, setChosen] = useState<Chosen>({});
   const mayGive = can('task.give');
-  // Who was pressed away stays a word of the sentence.
-  const read: ReadLine = useTaskLine(line, language, mayGive && chosen.person === undefined);
-  const named =
-    read.person === null || read.person.id === me
-      ? null
-      : { value: read.person.id, label: read.person.name };
+  const read: ReadLine = useTaskLine(line, language, {
+    mayGive,
+    pressedId: chosen.person === undefined ? undefined : (chosen.person?.value ?? null),
+  });
+  const optionOf = ({ id, name }: LinePerson): ComboboxOption => ({ value: id, label: name });
+  const others = read.offered.filter(({ id }) => id !== me).map(optionOf);
+  const named = read.person === null || read.person.id === me ? null : optionOf(read.person);
   const hasDay = chosen.day === undefined;
   const title = hasDay ? read.title : line.trim();
   return {
@@ -35,6 +36,8 @@ export function useTypedTask(line: string) {
     /** A figure that looks like a date and was not taken; nothing once a day was pressed. */
     unread: hasDay ? read.unread : null,
     person: chosen.person === undefined ? named : chosen.person,
+    /** Whom the line may mean. */
+    offered: others,
     /** How many signs are too many; 0 while it fits. */
     over: Math.max(0, title.length - TASK_TITLE_MAX),
     setDay: (day: string | null) => setChosen((before) => ({ ...before, day })),

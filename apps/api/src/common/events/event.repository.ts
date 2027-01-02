@@ -6,10 +6,11 @@ import {
   type EventType,
   eventLineOf,
   isEventType,
+  SUBJECT_KINDS,
   type SubjectKind,
   secretNameIn,
 } from '@raylinea/domain';
-import { and, count, eq, gte, inArray } from 'drizzle-orm';
+import { and, count, desc, eq, gte, inArray, isNotNull } from 'drizzle-orm';
 import type { EventActor } from '../auth/actor';
 import type { AnyTx, CompanyTx } from '../db/company-db';
 import type { StoredEvent } from '../db/stored-event';
@@ -91,6 +92,29 @@ export async function hadSince(
     eq(event.type, type),
   );
   return (await tx.$count(event, same)) > 0;
+}
+
+/** What a record was called the last time something happened to it; `null` when nothing named it yet. */
+export async function lastNamed(
+  tx: CompanyTx,
+  companyId: string,
+  subjectId: string,
+): Promise<{ readonly kind: string; readonly id: string; readonly label: string } | null> {
+  const [last] = await tx
+    .select({ kind: event.subjectKind, label: event.subjectLabel })
+    .from(event)
+    .where(
+      and(
+        eq(event.tenantId, companyId),
+        // Named, so that the index of the records serves it.
+        inArray(event.subjectKind, [...SUBJECT_KINDS]),
+        eq(event.subjectId, subjectId),
+        isNotNull(event.subjectLabel),
+      ),
+    )
+    .orderBy(desc(event.at))
+    .limit(1);
+  return last?.label == null ? null : { kind: last.kind, id: subjectId, label: last.label };
 }
 
 /** How often something happened to each of some records. */

@@ -6,6 +6,8 @@ export const PASSWORD_MIN = 8;
 /** Longer than any phrase a person types, and short enough that hashing one costs the same for all. */
 export const PASSWORD_MAX = 200;
 export const PERSON_NAME_MAX = 120;
+/** What a person writes to whoever runs the product. */
+export const SUPPORT_TEXT_MAX = 2_000;
 
 /** A session ends when nobody used it for this long. */
 export const SESSION_LIFE_MS = 30 * DAY_MS;

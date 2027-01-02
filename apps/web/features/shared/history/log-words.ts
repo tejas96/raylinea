@@ -9,9 +9,11 @@ import {
   kindText,
   type LogReader,
   lineText,
+  nobodyText,
   recordText,
   roleText,
   type SaidChange,
+  storyText,
 } from '@raylinea/i18n';
 import { useReader } from '@raylinea/i18n/react';
 import { useMemo } from 'react';
@@ -32,7 +34,9 @@ export interface LogWords {
   /** The role a person had then: the company's own name for it, or the reader's word for a ready one. */
   readonly roleOf: (role: string) => string;
   /** Who did it, with their own name while they worked as somebody else. */
-  readonly personOf: (event: Pick<TimelineEvent, 'actor' | 'actingName'>) => string;
+  readonly personOf: (event: Pick<TimelineEvent, 'type' | 'actor' | 'actingName'>) => string;
+  /** What happened and by whom, in one sentence. */
+  readonly storyOf: (event: Pick<TimelineEvent, 'type' | 'actor' | 'actingName'>) => TranslatedText;
   /** What sort of thing it was, and in which part of the product. */
   readonly kindOf: (type: string) => ReturnType<typeof kindText>;
   /** The fields whose names hold what somebody types: the server knows none of them. */
@@ -49,6 +53,10 @@ export function useLogWords(): LogWords {
       ...{ t, marketWords, language, pack },
       dayOf: (day) => dayOf(day, 'inText'),
     };
+    const whoOf = ({ actor: { name }, actingName }: Pick<TimelineEvent, 'actor' | 'actingName'>) =>
+      name === null || actingName === null
+        ? name
+        : t('history.byActing', { who: actingName, as: name });
     return {
       sentenceOf: (type) => eventText(t, type),
       detailOf: ({ type, facts }) => detailText(reader, type, facts),
@@ -56,10 +64,8 @@ export function useLogWords(): LogWords {
       changesOf: (changes) => changesText(reader, changes),
       recordOf: ({ subject, facts }) => recordText(reader, subject, facts),
       roleOf: (role) => roleText(reader, role),
-      personOf: ({ actor: { name }, actingName }) => {
-        if (name === null) return t('history.system');
-        return actingName === null ? name : t('history.byActing', { who: actingName, as: name });
-      },
+      personOf: (event) => whoOf(event) ?? nobodyText(t, event.type),
+      storyOf: (event) => storyText(t, event.type, whoOf(event)),
       kindOf: (type) => kindText(t, type),
       fieldsNamed: (words) => fieldsNamed(reader, words),
     };

@@ -8,6 +8,7 @@
     "dev": "tsx watch --env-file-if-exists=../../.env.local src/main.ts",
     "start": "node --env-file-if-exists=../../.env.local dist/main.js",
     "nightly": "tsx --env-file-if-exists=../../.env.local src/scripts/nightly.ts",
+    "support": "tsx --env-file-if-exists=../../.env.local src/scripts/support.ts",
     "pack:publish": "tsx --env-file-if-exists=../../.env.local src/scripts/publish-pack.ts"
   },
   "dependencies": {

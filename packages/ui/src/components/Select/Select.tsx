@@ -4,7 +4,7 @@ import { fieldBox } from '../../primitives/FieldBox';
 import { type Before, late } from '../../primitives/late';
 import { cn } from '../../shadcn/cn';
 import { FIELD_LABEL, FieldMessage } from '../../shadcn/field';
-import { SELECT_FIELD, SELECT_MARK } from '../../shadcn/select-field';
+import { SELECT_FIELD, SELECT_MARK, SELECT_SMALL } from '../../shadcn/select-field';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { optionsOf } from './Select.logic';
 import type { WebSelectProps } from './Select.types';
@@ -40,7 +40,7 @@ const SelectBefore: Before<WebSelectProps> = ({
         type="button"
         disabled={disabled}
         onClick={start}
-        className={cn(SELECT_FIELD, density === 'functional' && 'h-control-sm')}
+        className={cn(SELECT_FIELD, density === 'functional' && SELECT_SMALL)}
         data-placeholder={chosen === undefined ? '' : undefined}
         aria-haspopup="listbox"
         aria-expanded={false}

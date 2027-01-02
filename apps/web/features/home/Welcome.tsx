@@ -2,8 +2,8 @@
 import type { Home } from '@raylinea/contracts';
 import { useKnownMe, usePutAway } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
-import { NextStep } from '@raylinea/ui';
-import { useRoleSentences, useSayFailure, useTour } from '../shared';
+import { FirstPage } from '@raylinea/ui';
+import { useSayFailure, useTour, useWelcomeSentence } from '../shared';
 
 /** The first minute of a person who was asked in: where they are, who asked them, and what they may do. */
 export function Welcome({ welcome }: { welcome: NonNullable<Home['welcome']> }) {
@@ -11,10 +11,10 @@ export function Welcome({ welcome }: { welcome: NonNullable<Home['welcome']> }) 
   const tour = useTour();
   const away = usePutAway();
   const sayFailure = useSayFailure();
-  const sentences = useRoleSentences();
+  const sentence = useWelcomeSentence();
   const me = useKnownMe();
   const company = me?.company?.name ?? '';
-  const { can } = sentences(me?.member?.rights ?? []);
+  const can = sentence(me?.member?.rights ?? []);
   const end = () => {
     if (away.mayPut) void away.put('welcome').then(sayFailure);
   };
@@ -22,7 +22,7 @@ export function Welcome({ welcome }: { welcome: NonNullable<Home['welcome']> }) 
   const hasWork = me?.member?.rights.includes('task.use') ?? false;
   const who = hasWork ? welcome.invitedByName : null;
   return (
-    <NextStep
+    <FirstPage
       sentence={
         who === null ? t('home.welcomeAlone', { company }) : t('home.welcome', { company, who })
       }

@@ -1,7 +1,7 @@
 'use client';
 import { useFreshNotices, useKnownMe } from '@raylinea/data/react';
 import { useEffect, useRef } from 'react';
-import { addressOf, useGo } from '../../shared';
+import { placeOfNotice, useGo } from '../../shared';
 import { useNoticeFace } from './notice-words';
 
 const isAllowed = () => 'Notification' in window && Notification.permission === 'granted';
@@ -31,7 +31,7 @@ export function BrowserNotices() {
       shown.onclick = () => {
         window.focus();
         shown.close();
-        const address = addressOf(notice.subject.kind, notice.subject.id);
+        const address = placeOfNotice(notice);
         if (address !== null) go(address);
       };
     }

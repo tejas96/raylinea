@@ -1,7 +1,8 @@
+import type { NoticePage } from '@raylinea/domain';
 import { ENV } from '../config/env';
 
 /** The pages of the web app that a mail leads to. */
-type LinkedPage = 'tasks' | 'settings/team' | 'settings/data';
+type LinkedPage = 'tasks' | 'settings/team' | 'settings/company' | NoticePage;
 /** The pages that somebody opens with nothing but a link. */
 type SecretPage = 'invite' | 'reset';
 
@@ -11,6 +12,9 @@ export function webLink(page: LinkedPage, last?: string): string {
     '/',
   );
 }
+
+/** The same for a page that somebody wrote about, by its address in the app. */
+export const appLink = (path: string): string => `${ENV.WEB_ORIGIN}${path}`;
 
 /**
  * **The one way to write a secret into an address.** It stands behind the `#`, which a browser sends to no

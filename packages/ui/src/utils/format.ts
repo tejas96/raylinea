@@ -113,7 +113,7 @@ export interface MarketFormat {
   /** A temperature held in degrees Celsius: `21 °C`, `70 °F`. */
   temperature: (celsius: number, system?: MeasurementSystem, digits?: number) => string;
   /** A day's name in the reader's words, on the pack's zone — `Monday`. */
-  weekday: (value: string) => string;
+  weekday: (value: string, style?: 'long' | 'short') => string;
   /** Resolved ISO week start, 1 = Monday … 7 = Sunday. `Calendar`'s first column reads this. */
   firstDayOfWeek: number;
   /** 12 month names in calendar order, in the reader's words. */
@@ -170,7 +170,7 @@ export function createFormat(pack: FormatPack, language: UiLanguage): MarketForm
     area: (squareMetres, system, digits) => figure(formatArea(pack, squareMetres, system, digits)),
     temperature: (celsius, system, digits) =>
       figure(formatTemperature(pack, celsius, system, digits)),
-    weekday: (value) => formatWeekday(pack, value, language),
+    weekday: (value, style) => formatWeekday(pack, value, language, style),
     firstDayOfWeek: pack.firstDayOfWeek,
     monthNames: (style) => monthNames(language, style),
     weekdayNames: (style) => weekdayNames(pack, language, style),

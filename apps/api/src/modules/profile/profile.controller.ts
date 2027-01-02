@@ -5,7 +5,7 @@ import type { Request } from 'express';
 import { RouteAccessMap } from '../../common/auth/access';
 import { actorOf, signedInOf, traceOf } from '../../common/auth/actor';
 import { sessionSecretOf } from '../../common/auth/cookies';
-import { MeService, SessionsService } from '../auth/auth.public';
+import { MeService, RecoveryService, SessionsService } from '../auth/auth.public';
 import { ProfileService } from './profile.service';
 
 @Controller()
@@ -13,6 +13,7 @@ export class ProfileController {
   // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(ProfileService) private readonly profiles: ProfileService,
+    @Inject(RecoveryService) private readonly recovery: RecoveryService,
     @Inject(SessionsService) private readonly sessions: SessionsService,
     @Inject(MeService) private readonly me: MeService,
   ) {}
@@ -22,6 +23,7 @@ export class ProfileController {
     change: 'signed-in',
     changeLogin: 'signed-in',
     changePhoto: 'member',
+    makeRecoveryCode: 'signed-in',
     askDeletion: 'signed-in',
     cancelDeletion: 'signed-in',
   })
@@ -39,6 +41,10 @@ export class ProfileController {
         await this.profiles.changePhoto(signedInOf(req), actorOf(req), body.fileId);
         return { status: 200, body: await this.meAgain(req) };
       },
+      makeRecoveryCode: async ({ body }) => ({
+        status: 200,
+        body: { code: await this.recovery.make(signedInOf(req), body.password) },
+      }),
       askDeletion: async ({ body }) => ({
         status: 200,
         body: await this.profiles.askDeletion(signedInOf(req), body.password),

@@ -6,6 +6,8 @@ import { AuthService } from './auth.service';
 import { MeService } from './me.service';
 import { PasswordsService } from './passwords.service';
 import { PlacesService } from './places.service';
+import { RecoveryAdminRepository } from './recovery.admin.repository';
+import { RecoveryService } from './recovery.service';
 import { SessionsAdminRepository } from './sessions.admin.repository';
 import { SessionsService } from './sessions.service';
 
@@ -19,6 +21,8 @@ import { SessionsService } from './sessions.service';
     AuthService,
     PasswordsService,
     PlacesService,
+    RecoveryAdminRepository,
+    RecoveryService,
     MeService,
   ],
   exports: [
@@ -27,6 +31,7 @@ import { SessionsService } from './sessions.service';
     SessionsService,
     PasswordsService,
     PlacesService,
+    RecoveryService,
     MeService,
   ],
 })

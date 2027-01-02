@@ -88,7 +88,11 @@ function Folded<Row>({ row, columns }: Pick<DataTableRowProps<Row>, 'row' | 'col
       <span
         key={column.key}
         data-cut=""
-        className={cn('truncate text-xs text-muted-foreground', folded.under)}
+        className={cn(
+          // The first fact says what the record is, and the others come after it.
+          'truncate text-xs text-muted-foreground first-of-type:text-sm first-of-type:text-foreground',
+          folded.under,
+        )}
       >
         {column.cell(row)}
       </span>

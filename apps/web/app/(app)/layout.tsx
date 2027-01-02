@@ -1,4 +1,7 @@
 import { type ReactNode, Suspense } from 'react';
+import { WriteOver } from '../../features/help/write';
+import { RecoveryOver } from '../../features/me/login';
+import { AddressOver } from '../../features/settings/company';
 import { InviteOver } from '../../features/settings/team';
 import { Frame } from '../../features/shell';
 import { TaskCorner } from '../../features/tasks/corner';
@@ -12,6 +15,9 @@ export default async function FrameLayout({ children }: { children: ReactNode })
         {children}
         <TaskCorner />
         <InviteOver />
+        <AddressOver />
+        <RecoveryOver />
+        <WriteOver />
       </Frame>
     </Suspense>
   );

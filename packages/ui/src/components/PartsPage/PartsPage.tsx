@@ -1,43 +1,27 @@
 import { motion } from 'motion/react';
-import { type CSSProperties, useEffect, useId, useRef } from 'react';
+import { useId } from 'react';
 import { isPlainPress } from '../../primitives/plain-press';
 import { cn } from '../../shadcn/cn';
 import { Glide } from '../../shadcn/glide';
 import type { PagePart, PartsPageProps } from './PartsPage.types';
 import { groupsOf } from './parts-groups';
 
-const FORM: CSSProperties = { maxWidth: 'var(--form-max)' };
-
 /**
  * A page of settings: the names of its parts at the start, the part in view beside them, each with its
- * own address. On a narrow page the names are one line that slides.
+ * own address. A narrow page has no room for the names: the bar over it leads back to their list.
  */
-export function PartsPage({
-  label,
-  parts,
-  current,
-  onNavigate,
-  children,
-  beside,
-  wide = false,
-}: PartsPageProps) {
+export function PartsPage({ label, parts, current, onNavigate, children, beside }: PartsPageProps) {
   const lit = useId();
   return (
-    <div className="flex min-w-0 flex-1 gap-x-12 gap-y-6 max-lg:flex-col">
-      <motion.nav
-        layoutRoot
-        aria-label={label}
-        className="lg:w-48 lg:shrink-0 max-lg:-mx-page-narrow max-lg:overflow-x-auto max-lg:px-page-narrow [scrollbar-width:none]"
-      >
-        <div className="flex gap-0.5 lg:-ms-3 lg:flex-col lg:gap-5">
+    <div className="flex w-full max-w-page-wide min-w-0 flex-1 gap-x-12">
+      <motion.nav layoutRoot aria-label={label} className="w-48 shrink-0 max-lg:hidden">
+        <div className="-ms-3 flex flex-col gap-5">
           {groupsOf(parts).map(({ name, items }) => (
             <div key={name ?? ''}>
               {name === undefined ? null : (
-                <span className="block px-3 pb-1 text-xs text-muted-foreground max-lg:hidden">
-                  {name}
-                </span>
+                <span className="block px-3 pb-1 text-xs text-muted-foreground">{name}</span>
               )}
-              <ul aria-label={name} className="m-0 flex list-none gap-0.5 p-0 lg:flex-col">
+              <ul aria-label={name} className="m-0 flex list-none flex-col gap-0.5 p-0">
                 {items.map((part) => (
                   <Part
                     key={part.key}
@@ -54,9 +38,7 @@ export function PartsPage({
       </motion.nav>
       {/* Two narrow columns read worse than one: what stands beside the form goes under it first. */}
       <div className="flex min-w-0 flex-1 gap-x-12 gap-y-6 max-xl:flex-col">
-        <div className="w-full min-w-0 xl:flex-1" style={wide ? undefined : FORM}>
-          {children}
-        </div>
+        <div className="w-full min-w-0 xl:flex-1">{children}</div>
         {beside === undefined ? null : <div className="min-w-0 xl:flex-1">{beside}</div>}
       </div>
     </div>
@@ -71,13 +53,8 @@ interface PartProps {
 }
 
 function Part({ part, current, lit, onNavigate }: PartProps) {
-  const line = useRef<HTMLLIElement>(null);
-  useEffect(() => {
-    // On a phone the line of names is longer than the page: the one in view must show.
-    if (current) line.current?.scrollIntoView({ inline: 'center', block: 'nearest' });
-  }, [current]);
   return (
-    <li ref={line} className="relative shrink-0">
+    <li className="relative">
       {current ? <Glide id={lit} className="rounded-sm bg-accent" /> : null}
       <a
         href={part.href}

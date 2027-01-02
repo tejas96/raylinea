@@ -50,7 +50,7 @@ export function MemberPage({ id }: { id: string }) {
     );
   }
   return (
-    <div className="flex max-w-panel flex-col">
+    <div className="flex flex-col">
       <ReadFrame read={member} isNone={() => false} empty={null} failed={t('list.failed')}>
         {(value) => (value === null ? null : <Opened member={value} />)}
       </ReadFrame>
@@ -64,7 +64,8 @@ function Opened({ member }: { member: Member }) {
   const { dayOf, momentOf } = useMoment();
   const { can } = useAccess();
   const faceOf = useFaces([member]);
-  const { id, name, isOn, email, phoneE164, joinedAt, lastSeenAt, showsLastSeen } = member;
+  const { id, name, isOn, isErased, email, phoneE164, joinedAt, lastSeenAt, showsLastSeen } =
+    member;
   // Not `member.isMe`: that was read before the app was opened as this person.
   const isMe = useKnownMe()?.member?.id === id;
   const mayChange = member.may.change && can('team.manage') && !isMe;
@@ -90,7 +91,7 @@ function Opened({ member }: { member: Member }) {
                         lastSeenAt === null ? t('team.neverSeen') : momentOf(lastSeenAt, 'inText'),
                     })
                   : t('team.sinceOnly', { day: dayOf(joinedAt, 'inText') })
-                : t('team.isOff')
+                : t(isErased ? 'team.isErased' : 'team.isOff')
             }
           />
         </div>

@@ -14,7 +14,7 @@ import {
   SidePanel,
 } from '@raylinea/ui';
 import { useState } from 'react';
-import { AppLink, addressOf, useGo, useMoment, useSayFailure } from '../../shared';
+import { AppLink, placeOfNotice, useGo, useMoment, useSayFailure } from '../../shared';
 import { useNoticeFace } from './notice-words';
 
 const NONE_NEW = { count: 0, general: 0 } as const;
@@ -51,7 +51,7 @@ export function NoticesPanel({ open, onClose }: NoticesPanelProps) {
     isRead: notice.isRead,
     onPress: () => {
       if (!notice.isRead) void markRead.run(notice.id).then(sayFailure);
-      const address = addressOf(notice.subject.kind, notice.subject.id);
+      const address = placeOfNotice(notice);
       if (address === null) return;
       onClose();
       go(address);

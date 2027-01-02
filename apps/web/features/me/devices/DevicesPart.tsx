@@ -1,7 +1,7 @@
 'use client';
 import { type NamedDevice, useDevices, useSignOutDevice } from '@raylinea/data/react';
 import { useT } from '@raylinea/i18n/react';
-import { Button, ConfirmDialog, PageHead, ReadFrame, useToast } from '@raylinea/ui';
+import { Button, ConfirmDialog, FirstPage, PageHead, ReadFrame, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { DeviceRow, useDeviceName, useLeave, useRefusal, useSignOut } from '../../shared';
 
@@ -24,7 +24,7 @@ export function DevicesPart() {
               {all.map((device) => (
                 <OwnDevice key={device.id} device={device} />
               ))}
-              <Everywhere />
+              {all.length === 1 ? <FirstPage sentence={t('me.devicesOne')} /> : <Everywhere />}
             </>
           )
         }

@@ -6,6 +6,7 @@ import { LIVE_LANGUAGES, LOOKS, UI_SOURCE_LOCALE } from '@raylinea/domain';
 import {
   FirstWindow,
   LanguageProvider,
+  MotionLater,
   TipProvider,
   ToastHost,
   useToast,
@@ -18,6 +19,7 @@ import { keepLanguage, keepLook } from '../../../lib/keep';
 import { LeaveProvider, useRefusal } from '../../shared';
 import { FirstAnswers } from './FirstAnswers';
 import { ReleaseContext } from './release-context';
+import { WordsAhead } from './WordsAhead';
 
 interface AppProvidersProps {
   /** How the server drew the first page. */
@@ -46,8 +48,11 @@ export function AppProviders({ first, ticket, release, children }: AppProvidersP
     <ReleaseContext value={release}>
       <DataProvider layer={layer}>
         <FirstAnswers />
+        <WordsAhead language={first.language} />
         <FirstWindow value={first.isPhone ? 'narrow' : 'wide'}>
-          <Reading language={first.language}>{children}</Reading>
+          <MotionLater>
+            <Reading language={first.language}>{children}</Reading>
+          </MotionLater>
         </FirstWindow>
       </DataProvider>
     </ReleaseContext>

@@ -64,7 +64,7 @@ function LogLines({ list, filter, onOpen }: LogLinesProps) {
         time: t('log.when'),
         what: t('log.what'),
         who: t('log.who'),
-        kind: t('log.action'),
+        part: t('log.area'),
         from: t('log.address'),
       }}
       order={{
@@ -76,14 +76,15 @@ function LogLines({ list, filter, onOpen }: LogLinesProps) {
       keyOf={({ id }) => id}
       onOpen={onOpen}
       lineOf={(entry) => {
-        const { action, area } = kindOf(entry.type);
+        const { area } = kindOf(entry.type);
         const { role } = entry.actor;
         return {
           day: dayOf(entry.at),
           time: format.clockAt(entry.at),
           what: { main: lineOf(entry), more: recordOf(entry) },
           who: { main: personOf(entry), more: role === null ? null : roleOf(role) },
-          kind: { main: action ?? '', more: area },
+          // What was done is in the line itself; the panel has it with the rest.
+          part: area ?? '',
           from: entry.address ?? '',
         };
       }}

@@ -9,7 +9,16 @@ interface NoticeLine {
   readonly reaches?: readonly Right[];
   /** Only the owner gets it. */
   readonly isForOwner?: true;
+  /** The page of the app that it opens, where the page of its record does not say what it is about. */
+  readonly opens?: NoticePage;
 }
+
+export type NoticePage =
+  | 'help/write'
+  | 'me/sign-in'
+  | 'settings/data'
+  | 'settings/paid'
+  | 'tasks?view=team';
 
 /**
  * The lines a bell can hold, by permanent name. Its sentence is the word `notice.<name>`, its switch
@@ -26,16 +35,30 @@ export const NOTICE_KINDS = {
   'task.moved': { mutable: true, reaches: ['task.use'] },
   'task.returned': { mutable: true, reaches: ['task.give'] },
   'task.deleted': { mutable: true, reaches: ['task.use'] },
+  'task.week': {
+    mutable: true,
+    isGeneral: true,
+    reaches: ['task.seeTeam'],
+    opens: 'tasks?view=team',
+  },
   'team.workHandedOver': { mutable: true, reaches: ['task.use'] },
   'team.joined': { mutable: true, reaches: ['team.manage'] },
   'team.inviteExpired': { mutable: true, reaches: ['team.manage'] },
   'team.roleGiven': { mutable: true },
   'team.placeClosed': { mutable: false, isGeneral: true, reaches: ['team.manage'] },
   'auth.passwordForgotten': { mutable: true, isGeneral: true, reaches: ['team.manage'] },
-  'company.accountChanged': { mutable: false, isGeneral: true, isForOwner: true },
+  'auth.recoveryMade': { mutable: false, isForOwner: true, opens: 'me/sign-in' },
+  'auth.recoveryUsed': { mutable: false, isForOwner: true, opens: 'me/sign-in' },
+  'support.answered': { mutable: false, opens: 'help/write' },
+  'company.accountChanged': {
+    mutable: false,
+    isGeneral: true,
+    isForOwner: true,
+    opens: 'settings/paid',
+  },
   'company.registrationEnding': { mutable: true, isGeneral: true, reaches: ['company.numbers'] },
-  'company.downloadReady': { mutable: true, isForOwner: true },
-  'company.deletionAsked': { mutable: false, isGeneral: true },
+  'company.downloadReady': { mutable: true, isForOwner: true, opens: 'settings/data' },
+  'company.deletionAsked': { mutable: false, isGeneral: true, opens: 'settings/data' },
 } as const satisfies Readonly<Record<string, NoticeLine>>;
 export type NoticeKind = keyof typeof NOTICE_KINDS;
 
@@ -56,6 +79,11 @@ export function isNoticeKind(name: string): name is NoticeKind {
 export const MUTABLE_NOTICE_KINDS = ALL_NOTICE_KINDS.filter(
   (kind): kind is MutableNoticeKind => LINES[kind].mutable,
 );
+
+/** The page that a notice opens by its kind, or `null`: then the page of its record. */
+export function noticePageOf(kind: string): NoticePage | null {
+  return isNoticeKind(kind) ? (LINES[kind].opens ?? null) : null;
+}
 
 /** Whether a notice of this kind can come to somebody with these rights, so that its switch means something. */
 export function canReach(

@@ -2,32 +2,22 @@
 import type { Paginated, Task, TaskCounts, TaskFile } from '@raylinea/contracts';
 import { MAX_PAGE_LIMIT } from '@raylinea/contracts';
 import {
-  createLineReader,
   dayAfter,
   dayAt,
-  type LinePerson,
   mapRead,
   missedReminder,
-  personAsked,
   type Read,
   type ReadFailure,
   soonDays,
   TASK_SECTIONS,
   type TaskDue,
   type TaskSection,
-  type TypedTask,
-  takePerson,
-  timeAt,
-  type UiLanguage,
-  whoWords,
 } from '@raylinea/domain';
-import { useMemo } from 'react';
 import { companyReads } from '../cache/keys';
 import type { TaskListState, TaskScope } from '../task/repository';
 import { useCompanyFeed, useCompanyList, useCompanyRead } from './company-read';
 import { useRepositories } from './context';
 import { useCompanyPack } from './market';
-import { useColleagues } from './team';
 import { useWrite } from './write';
 
 export type { TaskListState, TaskScope };
@@ -99,7 +89,10 @@ export interface TaskDay {
   readonly count: number;
 }
 
-/** The open to-dos of a view, by day: what is late, a week of days, what comes later, and what has no day. */
+/** As many days as stand beside one another with room for a to-do's name. */
+const DAYS_SHOWN = 5;
+
+/** The open to-dos of a view, by day: what is late, the next days, what comes later, and what has no day. */
 export function useTaskDayColumns(scope: TaskScope): Read<readonly TaskDay[]> {
   const days = useTaskDays();
   const sections = useSections(scope, OPEN_SECTIONS, MAX_PAGE_LIMIT);
@@ -112,18 +105,25 @@ export function useTaskDayColumns(scope: TaskScope): Read<readonly TaskDay[]> {
     ...{ key: day ?? section, section, day },
     ...{ tasks: shown, count: totalCount },
   });
-  const week = soonDays(days.today).map((day): TaskDay => {
-    const tasks = soon.shown.filter(({ dueOn }) => dueOn === day);
-    return { key: day, section: 'soon', day, tasks, count: tasks.length };
-  });
+  const next = soonDays(days.today)
+    // Today and tomorrow are the first two.
+    .slice(0, DAYS_SHOWN - 2)
+    .map((day): TaskDay => {
+      const tasks = soon.shown.filter(({ dueOn }) => dueOn === day);
+      return { key: day, section: 'soon', day, tasks, count: tasks.length };
+    });
+  const past = soon.shown.filter(({ dueOn }) => !next.some(({ day }) => day === dueOn));
   return {
     kind: 'ready',
     value: [
       whole('late', late, null),
       whole('today', today, days.today),
       whole('tomorrow', tomorrow, days.tomorrow),
-      ...week,
-      whole('later', later, null),
+      ...next,
+      {
+        ...{ key: 'later', section: 'later', day: null },
+        ...{ tasks: [...past, ...later.shown], count: past.length + later.totalCount },
+      },
       whole('noDate', noDate, null),
     ],
   };
@@ -156,42 +156,6 @@ export function useTaskPeople({ enabled }: { readonly enabled: boolean }) {
     enabled,
     isEmpty: (people) => people.length === 0,
   });
-}
-
-const NOBODY: readonly LinePerson[] = [];
-
-export interface ReadLine extends TypedTask {
-  /** A colleague whom the line names and who can be given a to-do. */
-  readonly person: LinePerson | null;
-}
-
-/**
- * Reads one typed line into a to-do: "Call Ravi tomorrow at 4 for Priya". `mayGive`: whether the person
- * can give it to somebody; else a name is a word like any other.
- */
-export function useTaskLine(line: string, language: UiLanguage, mayGive: boolean): ReadLine {
-  const pack = useCompanyPack();
-  const formats = pack.kind === 'ready' ? pack.value.formats : null;
-  const now = Date.now();
-  const today = formats === null ? null : dayAt(formats, now);
-  // A year of day names is made once a day, not with every key.
-  const read = useMemo(
-    () => (formats === null || today === null ? null : createLineReader(formats, language, today)),
-    [formats, today, language],
-  );
-  const patterns = useMemo(
-    () => (formats === null ? [] : whoWords(formats, language)),
-    [formats, language],
-  );
-  const asked = mayGive ? personAsked(line, patterns) : '';
-  const found = useColleagues(asked, 'task', { enabled: asked !== '' });
-  const people = mayGive && found.kind === 'ready' ? found.value : NOBODY;
-  const { line: rest, person } = takePerson(line, patterns, people);
-  const typed =
-    read === null || formats === null
-      ? { title: rest.trim(), dueOn: null, dueTime: null, unread: null }
-      : read(rest, timeAt(formats, now));
-  return { ...typed, person: person === null ? null : { id: person.id, name: person.name } };
 }
 
 export function useTask(id: string): Read<Task> {

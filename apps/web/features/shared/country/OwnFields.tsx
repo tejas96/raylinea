@@ -44,17 +44,19 @@ export function OwnFields({ countries, choice, own, onChange }: OwnFieldsProps) 
       <MarketSample market={formats}>
         <TaxFields value={own} onChange={set} />
       </MarketSample>
-      <DateFormSelect
-        value={own.dateForm}
-        onChange={(dateForm) => set({ dateForm })}
-        formats={formats}
-      />
-      <SegmentedControl
-        label={t('field.measurementSystem')}
-        value={choice.measurementSystem ?? MEASUREMENT_SYSTEMS[0]}
-        onChange={(measurementSystem) => onChange({ ...choice, measurementSystem })}
-        options={MEASUREMENT_SYSTEMS.map((each) => ({ value: each, label: t(`units.${each}`) }))}
-      />
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-(--sp-3)">
+        <DateFormSelect
+          value={own.dateForm}
+          onChange={(dateForm) => set({ dateForm })}
+          formats={formats}
+        />
+        <SegmentedControl
+          label={t('field.measurementSystem')}
+          value={choice.measurementSystem ?? MEASUREMENT_SYSTEMS[0]}
+          onChange={(measurementSystem) => onChange({ ...choice, measurementSystem })}
+          options={MEASUREMENT_SYSTEMS.map((each) => ({ value: each, label: t(`units.${each}`) }))}
+        />
+      </div>
     </div>
   );
 }

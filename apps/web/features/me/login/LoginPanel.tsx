@@ -1,8 +1,8 @@
 'use client';
 import type { Me } from '@raylinea/contracts';
-import { useChangeLogin } from '@raylinea/data/react';
-import { useT } from '@raylinea/i18n/react';
-import { Input, PasswordField, PhoneField, useToast } from '@raylinea/ui';
+import { useChangeLogin, useMarketRules } from '@raylinea/data/react';
+import { useReader } from '@raylinea/i18n/react';
+import { Input, PasswordField, PhoneField, useFormat, useToast } from '@raylinea/ui';
 import { useState } from 'react';
 import { FormPanel, isCode, useCheck } from '../../shared';
 
@@ -16,8 +16,10 @@ export function LoginPanel({
   open: 'email' | 'phone' | null;
   onClose: () => void;
 }) {
-  const t = useT();
+  const { t, language } = useReader();
+  const format = useFormat();
   const toast = useToast();
+  const rules = useMarketRules();
   const change = useChangeLogin();
   const saved = { email: me.person.email ?? '', phone: me.person.phoneE164 ?? '', password: '' };
   const [typed, setTyped] = useState(saved);
@@ -39,13 +41,18 @@ export function LoginPanel({
     });
     if (answer.kind === 'done') {
       close();
-      toast.say({ tone: 'success', title: t('me.loginDone') });
+      const ways = [email, typed.phone === '' ? '' : format.phone(typed.phone)];
+      const logins = new Intl.ListFormat(language, { type: 'disjunction' }).format(
+        ways.filter((way) => way !== ''),
+      );
+      toast.say({ tone: 'success', title: t('me.loginDone', { logins }) });
     } else if (answer.kind === 'failed' && isCode(answer.error, 'WRONG_PASSWORD')) {
       change.clear();
       check.passes([['password', t('refusal.wrongPassword')]]);
     }
   };
   const isEmail = typed.email.trim() === '' || /^\S+@\S+\.\S+$/.test(typed.email.trim());
+  const isPhone = typed.phone === '' || rules.kind !== 'ready' || rules.value.isPhone(typed.phone);
   return (
     <FormPanel
       open={open !== null}
@@ -59,6 +66,7 @@ export function LoginPanel({
         const passes = check.passes([
           ['email', hasNone ? t('refusal.noAddress') : null],
           ['email', isEmail ? null : t('me.emailUnread')],
+          ['phone', isPhone ? null : t('me.phoneUnread')],
           ['password', typed.password === '' ? t('door.passwordMissing') : null],
         ]);
         if (passes) void send();

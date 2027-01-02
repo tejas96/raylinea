@@ -1,9 +1,9 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Translate } from '@raylinea/i18n';
 
-/** The parts of the own profile, in the order a person needs them. Each has its own address. */
+/** The parts of the own profile, in the order a person needs them. `/me` itself is their list on a phone. */
 const PARTS = {
-  you: { href: '/me', label: (t: Translate): TranslatedText => t('me.you') },
+  you: { href: '/me/you', label: (t: Translate): TranslatedText => t('me.you') },
   'sign-in': { href: '/me/sign-in', label: (t: Translate) => t('me.login') },
   look: { href: '/me/look', label: (t: Translate) => t('me.look') },
   notices: { href: '/me/notices', label: (t: Translate) => t('me.notices') },

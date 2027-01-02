@@ -10,6 +10,8 @@ export function createProfileRepository({ profile }: ApiClient) {
       answerOf(profile.changeLogin({ body }), 200),
     changePhoto: (fileId: string | null) =>
       answerOf(profile.changePhoto({ body: { fileId } }), 200),
+    makeRecoveryCode: async (password: string) =>
+      (await answerOf(profile.makeRecoveryCode({ body: { password } }), 200)).code,
     askDeletion: (password: string) => answerOf(profile.askDeletion({ body: { password } }), 200),
     cancelDeletion: () => answerOf(profile.cancelDeletion(), 204),
   };

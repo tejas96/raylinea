@@ -50,7 +50,7 @@ export function DataTableGrid<Row, Key extends string>({
         className="transition-opacity data-[waiting=true]:opacity-60"
       >
         <colgroup>
-          <col className="w-52 md:w-72" />
+          <col className="w-52 md:w-64" />
           {columns.map(({ key, figure, width = figure ? 'narrow' : 'middle', folds }) => (
             <col key={key} className={cn(WIDTH[width], foldedOf({ folds })?.column)} />
           ))}

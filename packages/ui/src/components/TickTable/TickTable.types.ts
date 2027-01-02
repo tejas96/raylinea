@@ -3,8 +3,6 @@ import type { TranslatedText } from '@raylinea/contracts';
 export interface TickColumn {
   readonly key: string;
   readonly label: TranslatedText;
-  /** Why none of its boxes can be ticked now: it is off as a whole. */
-  readonly offReason?: TranslatedText;
 }
 
 export interface TickRow {

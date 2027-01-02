@@ -3,6 +3,7 @@ import { parseArgs } from 'node:util';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from '../app.module';
 import { type ClockJob, ClockJobs } from '../common/clock/clock-jobs';
+import { isUuid } from '../common/uuid';
 import { ENV } from '../config/env';
 import { CompanyAdminRepository } from '../modules/company/company.public';
 import { redactCredentials } from './redact-credentials';
@@ -13,7 +14,6 @@ import { redactCredentials } from './redact-credentials';
  * did not run, and what happens only after weeks can be seen now. In production only today is possible:
  * another day would delete what is not over yet.
  */
-const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 function asked(): { readonly companyId: string; readonly now: Date } {
@@ -23,7 +23,7 @@ function asked(): { readonly companyId: string; readonly now: Date } {
   const now = new Date();
   const [today = '', time = ''] = now.toISOString().split('T');
   const { company = '', day = today } = values;
-  if (!UUID.test(company)) throw new Error('--company takes the id of one company');
+  if (!isUuid(company)) throw new Error('--company takes the id of one company');
   const then = new Date(`${day}T${time}`);
   if (!DAY.test(day) || Number.isNaN(+then)) throw new Error('--day takes a day: 2027-01-31');
   if (ENV.NODE_ENV === 'production' && day !== today) {

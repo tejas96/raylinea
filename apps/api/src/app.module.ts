@@ -18,6 +18,7 @@ import { NumberModule } from './modules/number/number.public';
 import { ProfileModule } from './modules/profile/profile.public';
 import { RoleModule } from './modules/role/role.public';
 import { SearchModule } from './modules/search/search.public';
+import { SupportModule } from './modules/support/support.public';
 import { TaskModule } from './modules/task/task.public';
 import { TeamModule } from './modules/team/team.public';
 
@@ -44,6 +45,7 @@ import { TeamModule } from './modules/team/team.public';
     FactModule,
     NumberModule,
     HomeModule,
+    SupportModule,
   ],
 })
 export class AppModule {}

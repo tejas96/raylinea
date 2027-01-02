@@ -17,4 +17,6 @@ export interface TextareaProps {
   helper?: TranslatedText;
   error?: TranslatedText;
   name?: string;
+  /** Each new number puts the keyboard here: the first wrong field of a form asks with one. */
+  focusRequest?: number;
 }

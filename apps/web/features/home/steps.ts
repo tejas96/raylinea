@@ -1,6 +1,9 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { HomeStep } from '@raylinea/domain';
 import type { Translate } from '@raylinea/i18n';
+import type { OverPage } from '../shared';
+
+export type StepPlace = { readonly page: string } | { readonly over: OverPage };
 
 interface StepFace {
   /** Its name on the line. */
@@ -8,12 +11,9 @@ interface StepFace {
   /** What to do, and what it is good for. */
   readonly sentence: (t: Translate) => TranslatedText;
   readonly act: (t: Translate) => TranslatedText;
-  /** Where it is done: a page, or what opens over this one (`useStepAct`). */
-  readonly at: string;
+  /** Where it is done: on a page, or in what opens over this one. */
+  readonly at: StepPlace;
 }
-
-export const CORNER = 'corner';
-export const INVITE = 'invite';
 
 /**
  * **The first days, a step to a part of the product.** A later part adds its name to `HOME_STEPS`, its
@@ -24,24 +24,30 @@ export const stepFaces: Readonly<Record<HomeStep, StepFace>> = {
     label: (t) => t('home.step.address'),
     sentence: (t) => t('home.step.addressDo'),
     act: (t) => t('home.step.addressAct'),
-    at: '/settings/company',
+    at: { over: 'address' },
   },
   'company.look': {
     label: (t) => t('home.step.look'),
     sentence: (t) => t('home.step.lookDo'),
     act: (t) => t('home.step.lookAct'),
-    at: '/settings/look',
+    at: { page: '/settings/look' },
   },
   'team.invite': {
     label: (t) => t('home.step.team'),
     sentence: (t) => t('home.step.teamDo'),
     act: (t) => t('home.step.teamAct'),
-    at: INVITE,
+    at: { over: 'invite' },
   },
   'task.first': {
     label: (t) => t('home.step.task'),
     sentence: (t) => t('home.step.taskDo'),
     act: (t) => t('home.step.taskAct'),
-    at: CORNER,
+    at: { over: 'tasks' },
+  },
+  'account.recovery': {
+    label: (t) => t('home.step.recovery'),
+    sentence: (t) => t('home.step.recoveryDo'),
+    act: (t) => t('me.recoveryMake'),
+    at: { over: 'recovery' },
   },
 };

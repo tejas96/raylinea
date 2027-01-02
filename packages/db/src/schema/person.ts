@@ -95,6 +95,15 @@ export const passwordReset = pgTable(
   ],
 );
 
+/** The code that an owner keeps on paper: good for one new password, and then it is gone. */
+export const recoveryCode = pgTable('recovery_code', {
+  personId: uuid('person_id')
+    .primaryKey()
+    .references(() => person.id),
+  codeHash: text('code_hash').notNull(),
+  createdAt: at('created_at').notNull(),
+});
+
 export const signInAttempt = pgTable(
   'sign_in_attempt',
   {

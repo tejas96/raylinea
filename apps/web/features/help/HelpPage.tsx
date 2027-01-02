@@ -1,10 +1,9 @@
 'use client';
-import { useSignInHelp } from '@raylinea/data/react';
 import type { Translate } from '@raylinea/i18n';
-import { useRich, useT } from '@raylinea/i18n/react';
-import { Accordion, Button, PageHead, SearchField, Text, TextLink } from '@raylinea/ui';
+import { useT } from '@raylinea/i18n/react';
+import { Accordion, Button, PageHead, SearchField, Text } from '@raylinea/ui';
 import { useState } from 'react';
-import { AppLink, fitsTyped, type HelpQuestion, useHelp, useTour } from '../shared';
+import { AppLink, fitsTyped, type HelpQuestion, useHelp, useOverPage, useTour } from '../shared';
 import { KeyList, Page } from '../shell';
 
 /** Short answers to what people ask in their first days, and what the keyboard does, side by side. */
@@ -91,18 +90,16 @@ function Answer({ question: { answer, place } }: { question: HelpQuestion }) {
   );
 }
 
-/** Who runs this installation. Where nobody gave an address, no line says that there is one. */
+/** The last answer: a person who reads it. */
 function WriteToUs() {
-  const rich = useRich();
-  const help = useSignInHelp();
-  const email = help.kind === 'ready' ? help.value.supportEmail : null;
-  if (email === null) return null;
+  const t = useT();
+  const { open } = useOverPage('write');
   return (
-    <Text color="secondary">
-      {rich('help.write', {
-        email,
-        link: (words) => <TextLink href={`mailto:${email}`}>{words}</TextLink>,
-      })}
-    </Text>
+    <div className="flex flex-wrap items-center gap-(--sp-3)">
+      <Text color="secondary">{t('help.notHere')}</Text>
+      <Button size="sm" variant="secondary" onClick={open}>
+        {t('help.writeAct')}
+      </Button>
+    </div>
   );
 }

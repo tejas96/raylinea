@@ -33,21 +33,21 @@ const DataPart = dynamic<Props>(() =>
 
 interface PartBody {
   readonly Body: ComponentType<SettingsPartProps>;
-  /** What the part shows beside its form (`Beside`), or a list over the whole width. */
-  readonly shape?: 'beside' | 'wide';
+  /** It draws something beside its form (`Beside`). */
+  readonly hasBeside?: true;
 }
 
 export type SettingsPart = SettingsPlace & PartBody;
 
 /** What each page of the settings draws. Its name, its group and its right are in `settingsPlaces`. */
 const BODIES: Readonly<Record<(typeof settingsPlaces)[number]['key'], PartBody>> = {
-  company: { Body: CompanyPart, shape: 'beside' },
-  look: { Body: LookPart, shape: 'beside' },
+  company: { Body: CompanyPart, hasBeside: true },
+  look: { Body: LookPart, hasBeside: true },
   numbers: { Body: NumbersPart },
   paid: { Body: PaidPart },
-  team: { Body: TeamPart, shape: 'wide' },
-  roles: { Body: RolesPart, shape: 'wide' },
-  log: { Body: LogPart, shape: 'wide' },
+  team: { Body: TeamPart },
+  roles: { Body: RolesPart },
+  log: { Body: LogPart },
   data: { Body: DataPart },
 };
 
