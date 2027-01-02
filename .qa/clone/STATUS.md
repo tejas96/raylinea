@@ -7,8 +7,10 @@ The order is `.qa/cloud/prompt.md`. Plans: `journeys/`. Briefs of each step: `jo
 
 | Part | State |
 |---|---|
-| 1 Door and home | Built: accounts, rules for India, Germany, USA, web app, door, frame, profile, home, to-dos, team, roles, company, log. 6 lines wait for a later part (see below). Now: five sides, repairs, check, score |
-| 2 to 7 | Plans and briefs are ready, nothing is built |
+| 1 Door and home | Built: accounts, rules for India, Germany, USA, web app, door, frame, profile, home, to-dos, team, roles, company, log. Looked at from five sides, checked by two helpers, scored once (ours was higher in only two lines), repaired three times. Now: last repairs (speed, a pack for any other country, American words, help page), second check and score |
+| 2 to 7 | Plans, briefs and drawings are ready (`design/offer`, `design/work`, `design/run`), nothing is built |
+
+The one pull request: https://github.com/tejas96/raylinea/pull/631 into `chore/frontend-cleanup`. It shows CI for each push. You merge it, nobody else.
 
 ### How to open it on this machine
 `bash .qa/cloud/start.sh`, then the servers of `.claude/launch.json`: api 8084, worker, web 3002.

@@ -37,3 +37,15 @@ Home with the first steps and then "Today", to-dos, team, roles in plain words, 
 - The country is asked with the company name; it can be changed until the first paper (quote, invoice) exists.
 - Sample data: a button on the first page that fills an **empty** company with a small worked example and takes it all out again with one button. It is built at the end of part 3, when there is something to fill.
 - An organisation's data is kept apart by three walls that exist already: guard, repository, row security.
+
+## The general market pack "Another country" (point 10, written before it was built)
+1. **The pack** is a fourth authored one, `packages/domain/src/packs/zz/`, market code `ZZ` (ISO 3166 leaves it to its users, and CLDR means "no known country" by it). It is published and versioned by `pack:publish` like the others, and `formats.isGeneral` marks it.
+2. **Start values of a country** are in the pack too, in a new key `countries`: for each ISO 3166 country without a pack of its own its currency (ISO 4217, with its decimals), calling code, zones, first day of the week, clock, date form and units, from CLDR, the IANA zones and the ITU numbers. They are only a start for a choice. An older stored pack reads the key as empty.
+3. **What the company chose lives with the company**: country and currency on `tenant` (`country_code`, `currency_code`), which stay from the first numbered paper on; tax name, tax rate, date form, units and zone on `company_profile`, which may change any day in the settings, with the version and the log of every other field. Migration 0010.
+4. **One function of the domain**, `companyPack(pack, own)`, lays the choices over the pack. The api (`MarketPackService.packFor(company)`) and the browser (`useCompanyPack`) both read through it, so a later part never asks which market it is in. Of the other markets it gives the pack back as it is.
+5. **Absent, not zero**: no tax name and no rate when the company gave none (`tax.rates` is empty, `terms.taxName` is not there), no terms of the country, no regions, no withdrawal days, no rule for an invoice's number, no keep times, no rules for adverts.
+6. **Switched off by that**: subsidy, fixed papers, checks of tax and licence numbers (any text is taken), the pay code, adverts that go out by themselves, tax split by region.
+7. **Still works**: everything that reads the pack by name. Ways to pay (transfer, card, cash), sources of leads and an account form with free text are in it, because none of them is law.
+8. **Address** is four free lines, the first one is needed; they print as they are typed.
+9. **It says so**: "General rules" where the country is chosen, in the company's details and beside the country in the settings, with what nobody checked. `sources.ts` lists each such fact as `unproven`.
+10. **When a country gets its own pack** later, its companies go over by the same change of the market as today, before their first paper; after it by a job of its own, which is not built now.
